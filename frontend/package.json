@@ -25,9 +25,9 @@
     "@vueuse/router": "15.0.0",
     "pinia": "4.1.0",
     "vue": "3.5.45",
-    "vue-i18n": "11.4.17",
+    "vue-i18n": "11.4.23",
     "vue-router": "5.4.0",
-    "vuetify": "4.3.3"
+    "vuetify": "4.3.4"
   },
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "7.0.1",
@@ -40,7 +40,7 @@
     "@pinia/testing": "2.0.2",
     "@tsconfig/node-lts": "26.0.1",
     "@types/jsdom": "30.0.0",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@vitejs/plugin-vue": "6.0.11",
     "@vue/devtools-api": "8.2.1",
     "@vue/eslint-config-typescript": "14.9.0",

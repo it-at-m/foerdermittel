@@ -160,10 +160,10 @@ const navigationItems: NavigationItem[] = [
         },
       },
       {
-        title: t("model.haushaltsjahr.modelName", 2),
-      },
-      {
         title: t("model.haushaltsplanung.modelName", 2),
+        props: {
+          to: "/haushaltsplanung",
+        },
       },
     ],
   },
@@ -298,6 +298,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("model.archiv.modelName"),
+        props: {
+          to: "/report/auswertungarchiv",
+        },
       },
       {
         title: t("domain.report.unbedenklichkeitsAntrag", 2),
