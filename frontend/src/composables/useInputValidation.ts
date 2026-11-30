@@ -1,4 +1,4 @@
-import type { ValidationAttributes } from "@/util/validation";
+import type { ValidationAttributes } from "@/utils/validation";
 import type { ComputedRef, MaybeRefOrGetter } from "vue";
 import type { ValidationRule } from "vuetify";
 
@@ -6,7 +6,7 @@ import { computed, toValue, useTemplateRef, watch } from "vue";
 
 import useOpenApiRules from "@/composables/useOpenApiRules";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getOpenAPIValidationConstraint } from "@/util/validation";
+import { getOpenAPIValidationConstraint } from "@/utils/validation";
 
 export function useInputValidation<
   T extends { validate: () => Promise<unknown> } = {

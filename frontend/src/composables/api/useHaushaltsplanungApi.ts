@@ -2,15 +2,15 @@ import type {
   HhplanResponseDTO,
   Pageable,
   PagedModelHhplanResponseDTO,
-} from "@/api/generated/foerdermittel-backend";
-import type { ApiComposables } from "@/util/composable-helper";
+} from "@/apis/generated/foerdermittel-backend";
+import type { ApiComposables } from "@/utils/composable-helper";
 import type { ComputedRef } from "vue";
 
-import { HhplanControllerApi } from "@/api/generated/foerdermittel-backend";
+import { HhplanControllerApi } from "@/apis/generated/foerdermittel-backend";
 import {
   createAPIComposables,
   requireComposables,
-} from "@/util/composable-helper";
+} from "@/utils/composable-helper";
 
 export function useHaushaltsplanungApi(
   hhjahr: ComputedRef<number | undefined>

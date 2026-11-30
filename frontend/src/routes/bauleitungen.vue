@@ -30,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BauleitungResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { BauleitungResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { computed, useTemplateRef } from "vue";

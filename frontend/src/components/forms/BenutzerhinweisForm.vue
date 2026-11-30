@@ -45,12 +45,12 @@
 </template>
 
 <script setup lang="ts">
-import type { BenutzerhinweisResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { BenutzerhinweisResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { VForm } from "vuetify/components";
 
 import { useI18n } from "vue-i18n";
 
-import { BenutzerhinweisCreateDTOPropertyValidationAttributesMap } from "@/api/generated/foerdermittel-backend";
+import { BenutzerhinweisCreateDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 

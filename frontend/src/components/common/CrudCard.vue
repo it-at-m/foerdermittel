@@ -161,7 +161,7 @@
     TDeleteRequest extends {}
   "
 >
-import type { ApiComposables } from "@/util/composable-helper";
+import type { ApiComposables } from "@/utils/composable-helper";
 import type { Awaitable } from "@vueuse/core";
 import type { DataTableHeader } from "vuetify/framework";
 

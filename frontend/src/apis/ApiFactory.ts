@@ -1,5 +1,5 @@
-import { getSecurityHeaders } from "@/api/fetch-utils";
-import { BaseAPI, Configuration } from "@/api/generated/foerdermittel-backend";
+import { getSecurityHeaders } from "@/apis/fetch-utils";
+import { BaseAPI, Configuration } from "@/apis/generated/foerdermittel-backend";
 import { BASE_API_PATH } from "@/constants";
 
 export type ApiCtor<T extends BaseAPI> = new (config: Configuration) => T;

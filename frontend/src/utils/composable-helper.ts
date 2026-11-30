@@ -1,13 +1,13 @@
-import type { ApiCtor } from "@/api/ApiFactory";
+import type { ApiCtor } from "@/apis/ApiFactory";
 import type {
   Pageable,
   PageMetadata,
   RequestOpts,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { ApiComposable, ReportApiComposable } from "@/composables/useAPI";
 
-import { ApiFactory } from "@/api/ApiFactory";
-import { BaseAPI } from "@/api/generated/foerdermittel-backend";
+import { ApiFactory } from "@/apis/ApiFactory";
+import { BaseAPI } from "@/apis/generated/foerdermittel-backend";
 import { useAPI, useAPICall } from "@/composables/useAPI";
 
 export interface ApiComposableMethods<
