@@ -1,4 +1,4 @@
-import type { ReportAuswertungBewilligungenFormContextZuwendungenEnum } from "@/api/generated/foerdermittel-backend/models";
+import type { ReportAuswertungBewilligungenFormContextZuwendungenEnum } from "@/apis/generated/foerdermittel-backend/models";
 
 const antraegeBezeichnungen = new Map<
   ReportAuswertungBewilligungenFormContextZuwendungenEnum,
