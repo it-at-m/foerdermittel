@@ -1,7 +1,12 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
+import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
+import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -9,18 +14,24 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "bewilligungen")
-public class Bewilligung implements Serializable {
+@SuppressWarnings("PMD.UnusedPrivateMethod")
+public class Bewilligung extends AuditableEntity implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
@@ -36,5 +47,56 @@ public class Bewilligung implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ant_id", referencedColumnName = "id")
     private Antrag antrag;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(
+            name = "pro_projnr",
+            referencedColumnName = "projnr",
+            nullable = false
+    )
+    @NotNull private Projekt projekt;
+
+    @Column(name = "afsatz", precision = 8, scale = 2, nullable = false)
+    private BigDecimal afsatz;
+
+    @Column(name = "bfsatz", precision = 8, scale = 2, nullable = false)
+    private BigDecimal bfsatz;
+
+    @Column(name = "bzwfkosten", precision = 10, scale = 0)
+    private BigDecimal bzwfkosten;
+
+    @Column(name = "bzuwendung_z", precision = 10, scale = 0)
+    private BigDecimal bzuwendungZ;
+
+    @Column(name = "bzuwendung_d", precision = 10, scale = 0)
+    private BigDecimal bzuwendungD;
+
+    @Column(name = "bzuwendung_k", precision = 10, scale = 0)
+    private BigDecimal bzuwendungK;
+
+    @Column(name = "geszuwendungen", precision = 10, scale = 0)
+    private BigDecimal geszuwendungen;
+
+    @Column(name = "geskonnex", precision = 10, scale = 0)
+    private BigDecimal geskonnex;
+
+    @Column(name = "baktenzeichen")
+    private String baktenzeichen;
+
+    @Column(name = "notizen")
+    private String notizen;
+
+    @Column(name = "bdatum")
+    private LocalDate bdatum;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "bzuwart", columnDefinition = "bewilligungen_bzuwart")
+    private Zuwendungsart bzuwart;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(name = "krw", columnDefinition = "bewilligungen_krw")
+    private Kostenrichtwert krw;
 
 }
