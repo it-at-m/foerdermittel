@@ -1,9 +1,5 @@
 package de.muenchen.oss.foerdermittel.backend.configuration.security;
 
-import java.util.Optional;
-
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.restclient.autoconfigure.RestClientAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,22 +9,16 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 /// The central class for configuration of all security aspects. Configures all endpoints to require
-/// authentication via access token. (except the Spring Boot Actuator endpoints) Additionally it
-/// configures the use of role-based authorization (via application.yml) or
-/// [KeycloakPermissionsAuthoritiesConverter] (when profile "keycloak-permissions" is set).
-@RequiredArgsConstructor
+/// authentication via access token (except the explicitly permitted endpoints).
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(securedEnabled = true)
 @Import(RestClientAutoConfiguration.class)
-@Slf4j
 public class SecurityConfiguration {
-    private final Optional<KeycloakPermissionsAuthoritiesConverter> keycloakPermissionsAuthoritiesConverter;
 
     @Bean
     public SecurityFilterChain filterChain(final HttpSecurity http) throws Exception {
@@ -57,17 +47,7 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests((requests) -> requests
                         .anyRequest()
                         .authenticated())
-                .oauth2ResourceServer(oAuth2ResourceServerConfigurer -> keycloakPermissionsAuthoritiesConverter.ifPresentOrElse(
-                        converter -> oAuth2ResourceServerConfigurer.jwt(jwtConfigurer -> {
-                            log.info("Using permission-based authorization. Start without 'keycloak-permissions' profile to use role-based authorization.");
-                            final JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
-                            jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(converter);
-                            jwtConfigurer.jwtAuthenticationConverter(jwtAuthenticationConverter);
-                        }),
-                        () -> {
-                            log.info("Using role-based authorization. Start with 'keycloak-permissions' profile to use permission-based authorization.");
-                            oAuth2ResourceServerConfigurer.jwt(Customizer.withDefaults());
-                        }));
+                .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
 
         return http.build();
     }
