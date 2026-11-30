@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import type { HhjahrResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { HhjahrResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { mdiArrowTopRight } from "@mdi/js";

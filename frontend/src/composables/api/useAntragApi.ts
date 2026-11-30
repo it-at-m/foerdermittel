@@ -6,11 +6,11 @@ import type {
   GetAntraegeRequest,
   PagedModelAntragResponseDTO,
   UpdateAntragRequest,
-} from "@/api/generated/foerdermittel-backend";
-import type { ApiComposables } from "@/util/composable-helper";
+} from "@/apis/generated/foerdermittel-backend";
+import type { ApiComposables } from "@/utils/composable-helper";
 
-import { AntragControllerApi } from "@/api/generated/foerdermittel-backend";
-import { createAPIComposables } from "@/util/composable-helper";
+import { AntragControllerApi } from "@/apis/generated/foerdermittel-backend";
+import { createAPIComposables } from "@/utils/composable-helper";
 
 export const {
   useCreate: useCreateAntrag,

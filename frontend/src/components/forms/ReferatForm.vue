@@ -39,7 +39,7 @@
 import type {
   ReferatFormContext,
   ReferatResponseDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
@@ -47,7 +47,7 @@ import { ref, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReferatCreateDTOPropertyValidationAttributesMap } from "@/api/generated/foerdermittel-backend";
+import { ReferatCreateDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";

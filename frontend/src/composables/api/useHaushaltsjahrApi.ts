@@ -2,11 +2,11 @@ import type {
   GetHhjahreRequest,
   HhjahrResponseDTO,
   PagedModelHhjahrResponseDTO,
-} from "@/api/generated/foerdermittel-backend";
-import type { ApiComposables } from "@/util/composable-helper";
+} from "@/apis/generated/foerdermittel-backend";
+import type { ApiComposables } from "@/utils/composable-helper";
 
-import { HhjahrControllerApi } from "@/api/generated/foerdermittel-backend";
-import { createAPIComposables } from "@/util/composable-helper";
+import { HhjahrControllerApi } from "@/apis/generated/foerdermittel-backend";
+import { createAPIComposables } from "@/utils/composable-helper";
 
 export const { useGetAll: useGetHaushaltsjahre } = createAPIComposables<
   HhjahrControllerApi,
