@@ -318,7 +318,7 @@
 import type {
   AntragProjektFormContextDTO,
   AntragResponseDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef, watch } from "vue";
@@ -328,7 +328,7 @@ import { useRules } from "vuetify";
 import {
   AntragCreateDTOAntragstypEnum,
   AntragCreateDTOPropertyValidationAttributesMap,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmDateInput from "@/components/common/FmDateInput.vue";

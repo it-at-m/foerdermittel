@@ -1,14 +1,14 @@
 import type {
   GetReportAuswertungAntraegeRequest,
   ReportAuswertungAntraegeFormContext,
-} from "@/api/generated/foerdermittel-backend";
-import type { ReportApiComposables } from "@/util/composable-helper";
+} from "@/apis/generated/foerdermittel-backend";
+import type { ReportApiComposables } from "@/utils/composable-helper";
 
-import { ReportAuswertungAntraegeControllerApi } from "@/api/generated/foerdermittel-backend";
+import { ReportAuswertungAntraegeControllerApi } from "@/apis/generated/foerdermittel-backend";
 import {
   createReportAPIComposables,
   requireComposables,
-} from "@/util/composable-helper";
+} from "@/utils/composable-helper";
 
 export const {
   useGetOpts: useGetReportAuswertungAntraegeOpts,

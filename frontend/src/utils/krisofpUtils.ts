@@ -1,4 +1,4 @@
-import type { ReportProjektuebersichtMsFormContextKrisofpsEnum } from "@/api/generated/foerdermittel-backend/models";
+import type { ReportProjektuebersichtMsFormContextKrisofpsEnum } from "@/apis/generated/foerdermittel-backend/models";
 
 const krisofpBezeichnungen = new Map<
   ReportProjektuebersichtMsFormContextKrisofpsEnum,
