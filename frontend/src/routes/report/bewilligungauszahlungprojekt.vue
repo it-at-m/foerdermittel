@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GetReportBewilligungAuszahlungProjektRequest } from "@/api/generated/foerdermittel-backend";
+import type { GetReportBewilligungAuszahlungProjektRequest } from "@/apis/generated/foerdermittel-backend";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";

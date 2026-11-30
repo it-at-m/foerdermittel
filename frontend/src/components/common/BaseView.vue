@@ -41,7 +41,7 @@ import type {
   BenutzerhinweisCreateDTO,
   BenutzerhinweisResponseDTO,
   BenutzerhinweisUpdateDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 
 import { mdiHelpCircle } from "@mdi/js";
 import { computed, ref, watch } from "vue";

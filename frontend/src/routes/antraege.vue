@@ -53,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-import type { AntragResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { AntragResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { mdiCheck } from "@mdi/js";
