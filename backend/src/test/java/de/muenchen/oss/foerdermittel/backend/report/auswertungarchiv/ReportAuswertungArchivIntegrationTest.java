@@ -103,7 +103,7 @@ public class ReportAuswertungArchivIntegrationTest {
                     false, false);
             foerderbereichRepository.save(foerderbereich);
 
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test");
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test", null);
             stadtbezirkRepository.save(stadtbezirk);
 
             final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("ha", "bz2");
