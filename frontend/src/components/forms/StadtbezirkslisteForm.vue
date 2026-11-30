@@ -212,7 +212,7 @@ import type {
   StadtbezirkResponseDTO,
   StadtbezirkslisteFormContext,
   StadtbezirkslisteResponseDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
@@ -224,7 +224,7 @@ import { useRules } from "vuetify";
 import {
   ListennameCreateDTOPropertyValidationAttributesMap,
   StadtbezirkslisteAssignmentResponseDTOPropertyValidationAttributesMap,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { useGetStadtbezirke } from "@/composables/api/useStadtbezirkApi";

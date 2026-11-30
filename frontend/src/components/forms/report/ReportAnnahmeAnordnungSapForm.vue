@@ -43,14 +43,14 @@ import type {
   GetReportAnnahmeAnordnungSapRequest,
   ReportAnnahmeAnordnungSapFormContext,
   ReportAnnahmeAnordnungSapFormContextDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAnnahmeAnordnungSapDTOPropertyValidationAttributesMap } from "@/api/generated/foerdermittel-backend";
+import { ReportAnnahmeAnordnungSapDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";

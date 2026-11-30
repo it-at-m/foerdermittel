@@ -30,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SiedlungsgebietResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { SiedlungsgebietResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { computed, useTemplateRef } from "vue";

@@ -138,14 +138,14 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ReportHaushaltsplanungFormContext,
   StadtbezirkFormContextDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportHaushaltsplanungDTOPropertyValidationAttributesMap } from "@/api/generated/foerdermittel-backend";
+import { ReportHaushaltsplanungDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 
 const { t } = useI18n();

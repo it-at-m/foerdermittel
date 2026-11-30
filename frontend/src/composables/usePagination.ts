@@ -1,4 +1,4 @@
-import type { Pageable } from "@/api/generated/foerdermittel-backend";
+import type { Pageable } from "@/apis/generated/foerdermittel-backend";
 import type { Ref } from "vue";
 import type { DataTableSortItem } from "vuetify";
 

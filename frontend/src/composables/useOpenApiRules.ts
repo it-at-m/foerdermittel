@@ -1,4 +1,4 @@
-import type { ValidationAttributes } from "@/util/validation";
+import type { ValidationAttributes } from "@/utils/validation";
 import type { MaybeRefOrGetter } from "vue";
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import type { ValidationRule } from "vuetify";
@@ -6,7 +6,7 @@ import type { ValidationRule } from "vuetify";
 import { computed, toValue } from "vue";
 import { useRules } from "vuetify";
 
-import { mapOpenAPIToVuetifyValidationRules } from "@/util/validation";
+import { mapOpenAPIToVuetifyValidationRules } from "@/utils/validation";
 
 /**
  * Creates Vuetify {@link ValidationRule}s from OpenAPI-generated validation

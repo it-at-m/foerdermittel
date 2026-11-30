@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GetReportStichworteRequest } from "@/api/generated/foerdermittel-backend";
+import type { GetReportStichworteRequest } from "@/apis/generated/foerdermittel-backend";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";

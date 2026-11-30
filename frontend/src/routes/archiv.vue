@@ -72,7 +72,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ArchivResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { ArchivResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { mdiCheck } from "@mdi/js";

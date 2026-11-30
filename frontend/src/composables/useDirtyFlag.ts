@@ -3,7 +3,7 @@ import type { Ref } from "vue";
 import { computed, onMounted, onUnmounted, ref, toRaw } from "vue";
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from "vue-router";
 
-import { deepEqualTrimmed } from "@/util/validation";
+import { deepEqualTrimmed } from "@/utils/validation";
 
 function cloneValue<T>(value: T): T {
   return structuredClone(toRaw(value));
