@@ -30,7 +30,6 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @NoArgsConstructor
 @Getter
 @ToString
-@EqualsAndHashCode
 @EntityListeners(AuditingEntityListener.class)
 public abstract class AuditableEntity implements Serializable {
 
