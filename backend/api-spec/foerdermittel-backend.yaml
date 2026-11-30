@@ -5312,8 +5312,9 @@ components:
         monat:
           pattern: "^([1-9]|1[0-2])$"
           type: string
-        datum:
+        bdatum:
           type: string
+          format: date
         bez:
           type: string
         fb:

@@ -60,9 +60,13 @@
         md="1"
       >
         <fm-date-input
-          v-model="datumAsDate"
+          v-model="modelValue.parameters!.bdatum"
+          :validation-attribute-map="
+            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="bdatum"
           :label="t('domain.report.auswertungBewilligungen.datum')"
-          :display-mode="InputDisplayMode.EDIT"
+          density="comfortable"
           clearable
         />
       </v-col>
@@ -533,44 +537,6 @@ const formatOptions = [
   },
 ];
 
-const datumAsDate = computed<Date | undefined>({
-  get: () => {
-    const datum = modelValue.value.parameters?.datum;
-
-    if (!datum) {
-      return undefined;
-    }
-
-    const parts = datum.split(".");
-
-    const day = Number(parts[0] ?? "");
-    const month = Number(parts[1] ?? "");
-    const year = Number(parts[2] ?? "");
-
-    const date = new Date(year, month - 1, day);
-
-    return Number.isNaN(date.getTime()) ? undefined : date;
-  },
-
-  set: (date) => {
-    const parameters = modelValue.value.parameters;
-
-    if (!parameters) {
-      return;
-    }
-
-    if (!date) {
-      delete parameters.datum;
-      return;
-    }
-
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const year = date.getFullYear();
-
-    parameters.datum = `${day}.${month}.${year}`;
-  },
-});
 
 const monat = computed<string | undefined>({
   get: () => modelValue.value.parameters?.monat,

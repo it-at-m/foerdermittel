@@ -16,7 +16,7 @@ public class ReportAuswertungBewilligungenMapper {
 
         parameters.put("P_JAHR_VON", ReportControllerUtil.toTrimmedStringOrNull(dto.jahrVon()));
         parameters.put("P_JAHR_BIS", ReportControllerUtil.toTrimmedStringOrNull(dto.jahrBis()));
-        parameters.put("P_BDATUM", ReportControllerUtil.toTrimmedStringOrNull(dto.datum()));
+        parameters.put("P_BDATUM", ReportControllerUtil.toDateParameter(dto.bdatum()));
         parameters.put("P_MONAT", ReportControllerUtil.toTrimmedStringOrNull(dto.monat()));
         parameters.put("P_FB", ReportControllerUtil.toTrimmedStringOrNull(dto.fb()));
         parameters.put("P_UA", ReportControllerUtil.toTrimmedStringOrNull(dto.ua()));

@@ -432,7 +432,7 @@ public class AntragIntegrationTest {
         void givenAntragWithBewilligung_thenReturnConflict() {
             final AntragResponseDTO existing = createExistingAntrag(erstantrag());
             bewilligungRepository.save(new Bewilligung(null, antragRepository.findById(Long.valueOf(existing.id())).orElseThrow(), existing.projnr(),
-                    new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), LocalDateTime.now(), "test"));
+                    new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), LocalDate.of(2024, 3, 12)));
 
             delete(existing.id()).expectStatus().isEqualTo(HttpStatus.CONFLICT);
 

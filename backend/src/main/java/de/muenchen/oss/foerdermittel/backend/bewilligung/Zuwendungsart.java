@@ -1,4 +1,4 @@
-package de.muenchen.oss.foerdermittel.backend.projekt;
+package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
