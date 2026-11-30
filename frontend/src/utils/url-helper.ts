@@ -1,6 +1,6 @@
 import type { RequestOpts } from "@/apis/generated/foerdermittel-backend";
 
-import { serializeDate } from "@/api/generated/foerdermittel-backend";
+import { serializeDate } from "@/apis/generated/foerdermittel-backend";
 import { BASE_API_PATH } from "@/constants";
 
 function flattenQuery(obj: Record<string, unknown>): Record<string, string> {
