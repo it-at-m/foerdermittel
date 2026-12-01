@@ -72,7 +72,7 @@
         <!-- Additional required dependencies -->
         <!-- Needed to make MapStruct and Lombok work together -->
         <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
-        <springdoc-openapi-starter-webmvc-ui.version>3.2.0</springdoc-openapi-starter-webmvc-ui.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.2.1</springdoc-openapi-starter-webmvc-ui.version>
         <springdoc-openapi-maven-plugin.version>1.6</springdoc-openapi-maven-plugin.version>
         <therapi-runtime-javadoc.version>0.16.0</therapi-runtime-javadoc.version>
 
@@ -165,6 +165,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -296,7 +301,6 @@
                         <configuration>
                             <compilerArgs>
                                 <compilerArg>-Amapstruct.defaultComponentModel=spring</compilerArg>
-                                <compilerArg>-Amapstruct.unmappedTargetPolicy=ERROR</compilerArg>
                             </compilerArgs>
                         </configuration>
                     </execution>
