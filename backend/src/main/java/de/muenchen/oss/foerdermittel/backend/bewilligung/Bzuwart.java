@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum Zuwendungsart {
+public enum Bzuwart {
 
     G("Gesamtzuwendung"),
     R("Restzuwendung"),

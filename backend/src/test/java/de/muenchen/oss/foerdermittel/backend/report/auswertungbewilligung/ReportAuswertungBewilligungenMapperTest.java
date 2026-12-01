@@ -3,7 +3,7 @@ package de.muenchen.oss.foerdermittel.backend.report.auswertungbewilligung;
 import static de.muenchen.oss.foerdermittel.backend.report.auswertungbewilligung.dto.ReportAuswertungBewilligungenSort.PROJEKTNUMMER_BEWILLIGTAM;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Zuwendungsart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
 import de.muenchen.oss.foerdermittel.backend.report.auswertungbewilligung.dto.ReportAuswertungBewilligungenDTO;
@@ -21,7 +21,7 @@ public class ReportAuswertungBewilligungenMapperTest {
         final ReportAuswertungBewilligungenDTO dto = new ReportAuswertungBewilligungenDTO(2023, 2025, "10", LocalDate.of(2024, 3, 12), "1", "1", "11", "KB1",
                 "Projektstraße 1", "Projekt 1",
                 "1234567", "1",
-                "SBL1", "1", Krisofp.K, Zuwendungsart.G, "1", "1", "1", PROJEKTNUMMER_BEWILLIGTAM, ReportFormat.PDF);
+                "SBL1", "1", Krisofp.K, Bzuwart.G, "1", "1", "1", PROJEKTNUMMER_BEWILLIGTAM, ReportFormat.PDF);
 
         // When
         final Map<String, Object> parameters = reportAuswertungBewilligungenMapper.toJasperParameters(dto);
@@ -46,7 +46,7 @@ public class ReportAuswertungBewilligungenMapperTest {
                 .containsEntry("P_PROJNR", "1234567")
                 .containsEntry("P_ERFOLGT", "1")
                 .containsEntry("P_KRISOFP", Krisofp.K.name())
-                .containsEntry("P_BZUWART", Zuwendungsart.G.name())
+                .containsEntry("P_BZUWART", Bzuwart.G.name())
                 .containsEntry("P_NOTIZ", "1");
 
     }

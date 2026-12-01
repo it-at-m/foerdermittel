@@ -1,7 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.report.auswertungbewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Zuwendungsart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
@@ -82,7 +82,7 @@ public class ReportAuswertungBewilligungenService {
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
                 projektService.getReportAuswertungBewilligungFormContextDTOs(),
                 List.of(Krisofp.values()),
-                List.of(Zuwendungsart.values()),
+                List.of(Bzuwart.values()),
                 siedlungsgebietService.getSiedlungsgebietFormContextDTOs(),
                 bauprogrammService.getBauprogrammFormContextDTOs());
 

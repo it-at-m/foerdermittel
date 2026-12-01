@@ -1,7 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.report.auswertungbewilligung.formcontext;
 
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Zuwendungsart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
@@ -21,7 +21,7 @@ public record ReportAuswertungBewilligungenFormContext(
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
         @NotNull List<ReportAuswertungBewilligungFormContextDTO> projs,
         @NotNull List<Krisofp> krisofps,
-        @NotNull List<Zuwendungsart> zuwendungen,
+        @NotNull List<Bzuwart> zuwendungen,
         @NotNull List<SiedlungsgebietFormContextDTO> sgts,
         @NotNull List<BauprogrammFormContextDTO> bpgs) {
 

@@ -1,6 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.report.auswertungbewilligung.dto;
 
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Zuwendungsart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
 import jakarta.validation.constraints.Digits;
@@ -30,7 +30,7 @@ public record ReportAuswertungBewilligungenDTO(
         String sbl,
         String bpg,
         Krisofp krisofp,
-        Zuwendungsart zuwendungsart,
+        Bzuwart bzuwart,
 
         String fag,
         String erfolgt,
