@@ -5,6 +5,8 @@ import de.muenchen.oss.foerdermittel.backend.bewilligung.BewilligungFormContext;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.util.List;
+
 @Mapper
 public interface BewilligungMapper {
 
@@ -32,6 +34,6 @@ public interface BewilligungMapper {
     @Mapping(target = "id", ignore = true)
     Bewilligung toEntity(BewilligungUpdateDTO bewilligungUpdateDTO);
 
-w    List<BewilligungFormContextDTO> toFormContext(List<Bewilligung> bewilligungList);
+   List<BewilligungFormContext> toFormContext(List<Bewilligung> bewilligungList);
 
 }

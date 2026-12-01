@@ -12,11 +12,15 @@ import java.util.List;
 public record BewilligungFormContext(
         @NotNull List<BigDecimal> bewilligungen,
         List<ProjektFormContextDTO> projekte,
-        List<AntragProjektFormContextDTO> antraege) {
+        List<AntragProjektFormContextDTO> antraege,
+        List<Krw> krws,
+        List <Bzuwart> bzuwarts) {
     public BewilligungFormContext {
         bewilligungen = List.copyOf(bewilligungen);
         projekte = List.copyOf(projekte);
         antraege = List.copyOf(antraege);
+        krws = List.copyOf(krws);
+        bzuwarts = List.copyOf(bzuwarts);
 
     }
 }
