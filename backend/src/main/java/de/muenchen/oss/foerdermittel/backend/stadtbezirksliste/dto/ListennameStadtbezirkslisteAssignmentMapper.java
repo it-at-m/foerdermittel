@@ -6,18 +6,18 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(
-        componentModel = "spring",
         uses = NumberMapper.class
 )
-public interface ListennameStadtbezirkslisteAssignmentMapper {
+public abstract class ListennameStadtbezirkslisteAssignmentMapper {
 
     @Mapping(source = "id.stadtbezirk", target = "stadtbezirkId")
     @Mapping(source = "stadtbezirk.bezeichnung", target = "stadtbezirkBezeichnung")
-    StadtbezirkslisteAssignmentResponseDTO toDTO(Stadtbezirksliste entity);
+    public abstract StadtbezirkslisteAssignmentResponseDTO toDTO(Stadtbezirksliste entity);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "listenName", ignore = true)
     @Mapping(target = "stadtbezirk.stadtbezirk", source = "stadtbezirkId")
     @Mapping(target = "stadtbezirk.bezeichnung", ignore = true)
-    Stadtbezirksliste toEntity(StadtbezirkslisteAssignmentResponseDTO dto);
+    public abstract Stadtbezirksliste toEntity(StadtbezirkslisteAssignmentResponseDTO dto);
+
 }

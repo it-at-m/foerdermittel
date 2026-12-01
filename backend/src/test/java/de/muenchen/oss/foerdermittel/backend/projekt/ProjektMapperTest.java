@@ -184,7 +184,6 @@ class ProjektMapperTest {
 
     @Nested
     class ToFormContext {
-
         @Test
         void givenEntity_thenReturnsCorrectFormContextDTO() {
 
@@ -203,12 +202,13 @@ class ProjektMapperTest {
 
         @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
-
             final Projekt projekt = createProjekt();
+            final ProjektFormContextDTO expected = new ProjektFormContextDTO(projekt.getProjnr(), projekt.getPname(), projekt.getPstrasse(),
+                    projekt.getFobFb().getFb(), projekt.getBezStadtbezirk().getStadtbezirk());
 
             final List<ProjektFormContextDTO> result = projektMapper.toFormContext(List.of(projekt));
 
-            assertThat(result).containsExactly(projektMapper.toFormContext(projekt));
+            assertThat(result).containsExactly(expected);
         }
     }
 

@@ -7,19 +7,19 @@ import org.mapstruct.Mapping;
 
 @Mapper
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface KrankenhausMapper {
+public abstract class KrankenhausMapper {
 
     @Mapping(source = "krhname", target = "id")
     @Mapping(source = "krhname", target = "krhname")
-    KrankenhausResponseDTO toDTO(Krankenhaus krankenhaus);
+    public abstract KrankenhausResponseDTO toDTO(Krankenhaus krankenhaus);
 
-    Krankenhaus toEntity(KrankenhausCreateDTO krankenhausCreateDTO);
+    public abstract Krankenhaus toEntity(KrankenhausCreateDTO krankenhausCreateDTO);
 
     @Mapping(target = "krhname", ignore = true)
-    Krankenhaus toEntity(KrankenhausUpdateDTO krankenhausUpdateDTO);
+    public abstract Krankenhaus toEntity(KrankenhausUpdateDTO krankenhausUpdateDTO);
 
-    KrankenhausFormContextDTO toFormContext(Krankenhaus krankenhaus);
+    public abstract KrankenhausFormContextDTO toFormContext(Krankenhaus krankenhaus);
 
-    List<KrankenhausFormContextDTO> toFormContext(List<Krankenhaus> krankenhausList);
+    public abstract List<KrankenhausFormContextDTO> toFormContext(List<Krankenhaus> krankenhausList);
 
 }

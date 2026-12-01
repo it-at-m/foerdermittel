@@ -6,24 +6,24 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper
-public interface AntragMapper {
+public abstract class AntragMapper {
 
     @Mapping(source = "projekt.projnr", target = "projnr")
     @Mapping(source = "projekt.pname", target = "pname")
     @Mapping(source = "projekt.pstrasse", target = "pstrasse")
     @Mapping(source = "projekt.fobFb.fb", target = "fobFb")
     @Mapping(source = "projekt.bezStadtbezirk.stadtbezirk", target = "bezStadtbezirk")
-    AntragResponseDTO toDTO(Antrag antrag);
+    public abstract AntragResponseDTO toDTO(Antrag antrag);
 
     @Mapping(source = "projnr", target = "projekt.projnr")
     @Mapping(target = "id", ignore = true)
-    Antrag toEntity(AntragCreateDTO antragCreateDTO);
+    public abstract Antrag toEntity(AntragCreateDTO antragCreateDTO);
 
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
-    Antrag toEntity(AntragUpdateDTO antragUpdateDTO);
+    public abstract Antrag toEntity(AntragUpdateDTO antragUpdateDTO);
 
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
-    void update(Antrag source, @MappingTarget Antrag target);
+    public abstract void update(Antrag source, @MappingTarget Antrag target);
 }

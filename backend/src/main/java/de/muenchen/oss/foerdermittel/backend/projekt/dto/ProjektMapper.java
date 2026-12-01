@@ -7,17 +7,17 @@ import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-@Mapper(componentModel = "spring")
-public interface ProjektMapper {
+@Mapper
+public abstract class ProjektMapper {
 
-    String FOB_FB = "fobFb";
-    String UAS_UA = "uasUa";
-    String KUR_KURZBEZ = "kurKurzbez";
-    String BEZ_STADTBEZIRK = "bezStadtbezirk";
-    String KRN_KRHNAME = "krnKrhname";
-    String SGT_SIEDLUNGSGEBIET = "sgtSiedlungsgebiet";
-    String BPG_BAUPROGRAMM = "bpgBauprogramm";
-    String HH_PLAENE = "hhplaene";
+    private static final String FOB_FB = "fobFb";
+    private static final String UAS_UA = "uasUa";
+    private static final String KUR_KURZBEZ = "kurKurzbez";
+    private static final String BEZ_STADTBEZIRK = "bezStadtbezirk";
+    private static final String KRN_KRHNAME = "krnKrhname";
+    private static final String SGT_SIEDLUNGSGEBIET = "sgtSiedlungsgebiet";
+    private static final String BPG_BAUPROGRAMM = "bpgBauprogramm";
+    private static final String HH_PLAENE = "hhplaene";
 
     @Mapping(source = "projnr", target = "id")
     @Mapping(source = "fobFb.fb", target = FOB_FB)
@@ -27,7 +27,7 @@ public interface ProjektMapper {
     @Mapping(source = "krnKrhname.krhname", target = KRN_KRHNAME)
     @Mapping(source = "sgtSiedlungsgebiet.siedlungsgebiet", target = SGT_SIEDLUNGSGEBIET)
     @Mapping(source = "bpgBauprogramm.bauprogramm", target = BPG_BAUPROGRAMM)
-    ProjektResponseDTO toDTO(Projekt projekt);
+    public abstract ProjektResponseDTO toDTO(Projekt projekt);
 
     @Mapping(target = FOB_FB, ignore = true)
     @Mapping(target = UAS_UA, ignore = true)
@@ -37,7 +37,7 @@ public interface ProjektMapper {
     @Mapping(target = SGT_SIEDLUNGSGEBIET, ignore = true)
     @Mapping(target = BPG_BAUPROGRAMM, ignore = true)
     @Mapping(target = HH_PLAENE, ignore = true)
-    Projekt toEntity(ProjektCreateDTO projektCreateDTO);
+    public abstract Projekt toEntity(ProjektCreateDTO projektCreateDTO);
 
     @Mapping(target = "projnr", ignore = true)
     @Mapping(target = "jahr", ignore = true)
@@ -51,29 +51,30 @@ public interface ProjektMapper {
     @Mapping(target = SGT_SIEDLUNGSGEBIET, ignore = true)
     @Mapping(target = BPG_BAUPROGRAMM, ignore = true)
     @Mapping(target = HH_PLAENE, ignore = true)
-    Projekt toEntity(ProjektUpdateDTO projektUpdateDTO);
+    public abstract Projekt toEntity(ProjektUpdateDTO projektUpdateDTO);
 
     @Mapping(source = "fobFb.fb", target = FOB_FB)
     @Mapping(source = "bezStadtbezirk.stadtbezirk", target = BEZ_STADTBEZIRK)
-    ProjektFormContextDTO toFormContext(Projekt projekt);
+    public abstract ProjektFormContextDTO toFormContext(Projekt projekt);
 
-    List<ProjektFormContextDTO> toFormContext(List<Projekt> projektList);
+    public abstract List<ProjektFormContextDTO> toFormContext(List<Projekt> projektList);
 
-    List<ReportProjektuebersichtFormContextDTO> toReportProjektuebersichtFormContext(
+    public abstract List<ReportProjektuebersichtFormContextDTO> toReportProjektuebersichtFormContext(
             List<BasicProjektDAO> projekte);
 
-    List<ReportAuswertungProjektFormContextDTO> toReportAuswertungProjektFormContext(
+    public abstract List<ReportAuswertungProjektFormContextDTO> toReportAuswertungProjektFormContext(
             List<AuswertungProjektDAO> projekte);
 
-    List<ReportBewilligungAuszahlungProjektFormContextDTO> toReportBewilligungAuszahlungProjektFormContext(
+    public abstract List<ReportBewilligungAuszahlungProjektFormContextDTO> toReportBewilligungAuszahlungProjektFormContext(
             List<BasicProjektDAO> projekte);
 
-    List<ReportAnnahmeAnordnungSapFormContextDTO> toReportAnnahmeAnordnungSapFormContext(
+    public abstract List<ReportAnnahmeAnordnungSapFormContextDTO> toReportAnnahmeAnordnungSapFormContext(
             List<BasicProjektDAO> projekte);
 
-    List<ReportAuswertungAntragFormContextDTO> toReportAuswertungAntragFormContext(
+    public abstract List<ReportAuswertungAntragFormContextDTO> toReportAuswertungAntragFormContext(
             List<BasicProjektDAO> projekte);
 
-    List<ReportAuswertungArchivFormContextDTO> toReportAuswertungArchivFormContext(
+    public abstract List<ReportAuswertungArchivFormContextDTO> toReportAuswertungArchivFormContext(
             List<BasicProjektDAO> projekte);
+
 }

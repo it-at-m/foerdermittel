@@ -8,19 +8,19 @@ import org.mapstruct.Mapping;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface ReferatMapper {
+public abstract class ReferatMapper {
 
     @Mapping(source = "refnr", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "refnr", target = "refnr")
-    ReferatResponseDTO toDTO(Referat referat);
+    public abstract ReferatResponseDTO toDTO(Referat referat);
 
-    Referat toEntity(ReferatCreateDTO referatCreateDTO);
+    public abstract Referat toEntity(ReferatCreateDTO referatCreateDTO);
 
     @Mapping(target = "refnr", ignore = true)
-    Referat toEntity(ReferatUpdateDTO referatUpdateDTO);
+    public abstract Referat toEntity(ReferatUpdateDTO referatUpdateDTO);
 
-    ReferatFormContextDTO toFormContext(Referat referat);
+    public abstract ReferatFormContextDTO toFormContext(Referat referat);
 
-    List<ReferatFormContextDTO> toFormContext(List<Referat> referatList);
+    public abstract List<ReferatFormContextDTO> toFormContext(List<Referat> referatList);
 
 }

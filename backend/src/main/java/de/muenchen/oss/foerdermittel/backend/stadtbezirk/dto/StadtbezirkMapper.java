@@ -8,21 +8,21 @@ import org.mapstruct.Mapping;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface StadtbezirkMapper {
+public abstract class StadtbezirkMapper {
 
     @Mapping(source = "stadtbezirk", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "stadtbezirk", target = "stadtbezirk")
-    StadtbezirkResponseDTO toDTO(Stadtbezirk stadtbezirk);
+    public abstract StadtbezirkResponseDTO toDTO(Stadtbezirk stadtbezirk);
 
-    @Mapping(target = "stadtbezirkslisten", ignore = true)
+    public abstract @Mapping(target = "stadtbezirkslisten", ignore = true)
     Stadtbezirk toEntity(StadtbezirkCreateDTO stadtbezirkCreateDTO);
 
     @Mapping(target = "stadtbezirk", ignore = true)
     @Mapping(target = "stadtbezirkslisten", ignore = true)
-    Stadtbezirk toEntity(StadtbezirkUpdateDTO stadtbezirkUpdateDTO);
+    public abstract Stadtbezirk toEntity(StadtbezirkUpdateDTO stadtbezirkUpdateDTO);
 
-    StadtbezirkFormContextDTO toFormContext(Stadtbezirk stadtbezirk);
+    public abstract StadtbezirkFormContextDTO toFormContext(Stadtbezirk stadtbezirk);
 
-    List<StadtbezirkFormContextDTO> toFormContext(List<Stadtbezirk> stadtbezirkList);
+    public abstract List<StadtbezirkFormContextDTO> toFormContext(List<Stadtbezirk> stadtbezirkList);
 
 }

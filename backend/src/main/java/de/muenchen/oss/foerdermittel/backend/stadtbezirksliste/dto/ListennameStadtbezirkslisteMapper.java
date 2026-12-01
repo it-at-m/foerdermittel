@@ -8,29 +8,28 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(
-        componentModel = "spring",
         uses = {
                 NumberMapper.class,
                 ListennameStadtbezirkslisteAssignmentMapper.class
         }
 )
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface ListennameStadtbezirkslisteMapper {
+public abstract class ListennameStadtbezirkslisteMapper {
 
     @Mapping(source = "kurzbez", target = "id")
     @Mapping(source = "kurzbez", target = "kurzbez")
     @Mapping(source = "stadtbezirkslisten", target = "assignedStadtbezirke")
-    StadtbezirkslisteResponseDTO toDTO(Listenname listenname);
+    public abstract StadtbezirkslisteResponseDTO toDTO(Listenname listenname);
 
     @Mapping(source = "assignedStadtbezirke", target = "stadtbezirkslisten")
-    Listenname toEntity(ListennameCreateDTO listennameCreateDTO);
+    public abstract Listenname toEntity(ListennameCreateDTO listennameCreateDTO);
 
     @Mapping(target = "kurzbez", ignore = true)
     @Mapping(source = "assignedStadtbezirke", target = "stadtbezirkslisten")
-    Listenname toEntity(ListennameUpdateDTO listennameUpdateDTO);
+    public abstract Listenname toEntity(ListennameUpdateDTO listennameUpdateDTO);
 
     @Mapping(target = "stadtbezirkslistenIds", ignore = true)
-    StadtbezirkslisteFormContext toFormContext(Listenname listenname);
+    public abstract StadtbezirkslisteFormContext toFormContext(Listenname listenname);
 
-    List<ListennameStadtbezirkslisteFormContextDTO> toFormContext(List<Listenname> listennameList);
+    public abstract List<ListennameStadtbezirkslisteFormContextDTO> toFormContext(List<Listenname> listennameList);
 }

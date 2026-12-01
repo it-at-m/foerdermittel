@@ -5,7 +5,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper
-public interface TerminMapper {
+public abstract class TerminMapper {
 
     @Mapping(source = "id", target = "id")
     @Mapping(source = "projekt.projnr", target = "projnr")
@@ -13,13 +13,14 @@ public interface TerminMapper {
     @Mapping(source = "projekt.pstrasse", target = "pstrasse")
     @Mapping(source = "projekt.fobFb.fb", target = "fob_fb")
     @Mapping(source = "projekt.bezStadtbezirk.stadtbezirk", target = "bez_stadtbezirk")
-    TerminResponseDTO toDTO(Termin termin);
+    public abstract TerminResponseDTO toDTO(Termin termin);
 
     @Mapping(source = "projnr", target = "projekt.projnr")
     @Mapping(target = "id", ignore = true)
-    Termin toEntity(TerminCreateDTO terminCreateDTO);
+    public abstract Termin toEntity(TerminCreateDTO terminCreateDTO);
 
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
-    Termin toEntity(TerminUpdateDTO terminUpdateDTO);
+    public abstract Termin toEntity(TerminUpdateDTO terminUpdateDTO);
+
 }

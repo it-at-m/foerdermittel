@@ -7,7 +7,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 
 @Mapper
-public interface IstkostenMapper {
+public abstract class IstkostenMapper {
 
     @Mapping(source = "id.projnr", target = "projnr")
     @Mapping(source = "id.jahr", target = "jahr")
@@ -16,20 +16,20 @@ public interface IstkostenMapper {
     @Mapping(source = "projekt.pname", target = "pname")
     @Mapping(source = "projekt.pstrasse", target = "pstrasse")
     @Mapping(source = "projekt.fobFb.fb", target = "fob_fb")
-    IstkostenResponseDTO toDTO(Istkosten istkosten);
+    public abstract IstkostenResponseDTO toDTO(Istkosten istkosten);
 
     @Mapping(source = "projnr", target = "id.projnr")
     @Mapping(source = "monat", target = "id.monat")
     @Mapping(source = "jahr", target = "id.jahr")
     @Mapping(source = "projnr", target = "projekt.projnr")
-    Istkosten toEntity(IstkostenCreateDTO istkostenCreateDTO);
+    public abstract Istkosten toEntity(IstkostenCreateDTO istkostenCreateDTO);
 
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
-    Istkosten toEntity(IstkostenUpdateDTO istkostenUpdateDTO);
+    public abstract Istkosten toEntity(IstkostenUpdateDTO istkostenUpdateDTO);
 
     @Named("stringToPrimaryKey")
-    default IstkostenPrimaryKey mapStringToPrimaryKey(final String id) {
+    public IstkostenPrimaryKey mapStringToPrimaryKey(final String id) {
         if (id != null) {
             return IstkostenPrimaryKey.toPrimaryKey(id);
         }
@@ -37,7 +37,7 @@ public interface IstkostenMapper {
     }
 
     @Named("buildIdString")
-    default String buildIdString(final IstkostenPrimaryKey id) {
+    public String buildIdString(final IstkostenPrimaryKey id) {
         if (id != null) {
             return id.toString();
         }

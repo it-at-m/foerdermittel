@@ -7,19 +7,19 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(uses = NumberMapper.class)
-public interface FoerderbereichMapper {
+public abstract class FoerderbereichMapper {
 
     @Mapping(source = "fb", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "fb", target = "fb")
-    FoerderbereichResponseDTO toDTO(Foerderbereich foerderbereich);
+    public abstract FoerderbereichResponseDTO toDTO(Foerderbereich foerderbereich);
 
-    Foerderbereich toEntity(FoerderbereichCreateDTO foerderbereichCreateDTO);
+    public abstract Foerderbereich toEntity(FoerderbereichCreateDTO foerderbereichCreateDTO);
 
     @Mapping(target = "fb", ignore = true)
-    Foerderbereich toEntity(FoerderbereichUpdateDTO foerderbereichUpdateDTO);
+    public abstract Foerderbereich toEntity(FoerderbereichUpdateDTO foerderbereichUpdateDTO);
 
-    FoerderbereichFormContextDTO toFormContext(Foerderbereich foerderbereich);
+    public abstract FoerderbereichFormContextDTO toFormContext(Foerderbereich foerderbereich);
 
-    List<FoerderbereichFormContextDTO> toFormContext(List<Foerderbereich> foerderbereichList);
+    public abstract List<FoerderbereichFormContextDTO> toFormContext(List<Foerderbereich> foerderbereichList);
 
 }

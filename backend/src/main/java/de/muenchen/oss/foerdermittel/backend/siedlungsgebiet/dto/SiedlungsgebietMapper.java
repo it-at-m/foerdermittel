@@ -8,19 +8,19 @@ import org.mapstruct.Mapping;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface SiedlungsgebietMapper {
+public abstract class SiedlungsgebietMapper {
 
     @Mapping(source = "siedlungsgebiet", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "siedlungsgebiet", target = "siedlungsgebiet")
-    SiedlungsgebietResponseDTO toDTO(Siedlungsgebiet siedlungsgebiet);
+    public abstract SiedlungsgebietResponseDTO toDTO(Siedlungsgebiet siedlungsgebiet);
 
-    Siedlungsgebiet toEntity(SiedlungsgebietCreateDTO siedlungsgebietCreateDTO);
+    public abstract Siedlungsgebiet toEntity(SiedlungsgebietCreateDTO siedlungsgebietCreateDTO);
 
     @Mapping(target = "siedlungsgebiet", ignore = true)
-    Siedlungsgebiet toEntity(SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO);
+    public abstract Siedlungsgebiet toEntity(SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO);
 
-    SiedlungsgebietFormContextDTO toFormContext(Siedlungsgebiet siedlungsgebiet);
+    public abstract SiedlungsgebietFormContextDTO toFormContext(Siedlungsgebiet siedlungsgebiet);
 
-    List<SiedlungsgebietFormContextDTO> toFormContext(List<Siedlungsgebiet> siedlungsgebietList);
+    public abstract List<SiedlungsgebietFormContextDTO> toFormContext(List<Siedlungsgebiet> siedlungsgebietList);
 
 }

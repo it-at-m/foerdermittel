@@ -8,19 +8,19 @@ import org.mapstruct.Mapping;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface TraegerMapper {
+public abstract class TraegerMapper {
 
     @Mapping(source = "kurzform", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "kurzform", target = "kurzform")
-    TraegerResponseDTO toDTO(Traeger traeger);
+    public abstract TraegerResponseDTO toDTO(Traeger traeger);
 
-    Traeger toEntity(TraegerCreateDTO traegerCreateDTO);
+    public abstract Traeger toEntity(TraegerCreateDTO traegerCreateDTO);
 
     @Mapping(target = "kurzform", ignore = true)
-    Traeger toEntity(TraegerUpdateDTO traegerUpdateDTO);
+    public abstract Traeger toEntity(TraegerUpdateDTO traegerUpdateDTO);
 
-    TraegerFormContextDTO toFormContext(Traeger traeger);
+    public abstract TraegerFormContextDTO toFormContext(Traeger traeger);
 
-    List<TraegerFormContextDTO> toFormContext(List<Traeger> traegerList);
+    public abstract List<TraegerFormContextDTO> toFormContext(List<Traeger> traegerList);
 
 }

@@ -7,19 +7,19 @@ import org.mapstruct.Mapping;
 
 @Mapper
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface KurzbezeichnungMapper {
+public abstract class KurzbezeichnungMapper {
 
     @Mapping(source = "kurzbez", target = "id")
     @Mapping(source = "kurzbez", target = "kurzbez")
-    KurzbezeichnungResponseDTO toDTO(Kurzbezeichnung kurzbezeichnung);
+    public abstract KurzbezeichnungResponseDTO toDTO(Kurzbezeichnung kurzbezeichnung);
 
-    Kurzbezeichnung toEntity(KurzbezeichnungCreateDTO kurzbezeichnungCreateDTO);
+    public abstract Kurzbezeichnung toEntity(KurzbezeichnungCreateDTO kurzbezeichnungCreateDTO);
 
     @Mapping(target = "kurzbez", ignore = true)
-    Kurzbezeichnung toEntity(KurzbezeichnungUpdateDTO kurzbezeichnungUpdateDTO);
+    public abstract Kurzbezeichnung toEntity(KurzbezeichnungUpdateDTO kurzbezeichnungUpdateDTO);
 
-    KurzbezeichnungFormContextDTO toFormContext(Kurzbezeichnung kurzbezeichnung);
+    public abstract KurzbezeichnungFormContextDTO toFormContext(Kurzbezeichnung kurzbezeichnung);
 
-    List<KurzbezeichnungFormContextDTO> toFormContext(List<Kurzbezeichnung> kurzbezeichnungList);
+    public abstract List<KurzbezeichnungFormContextDTO> toFormContext(List<Kurzbezeichnung> kurzbezeichnungList);
 
 }

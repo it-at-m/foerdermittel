@@ -11,13 +11,12 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(
-        componentModel = "spring",
         uses = {
                 NumberMapper.class,
                 ListennameStadtbezirkslisteMapper.class
         }
 )
-public interface HhplanMapper {
+public abstract class HhplanMapper {
 
     @Mapping(
             target = "id",
@@ -34,9 +33,9 @@ public interface HhplanMapper {
     @Mapping(source = "anlagedatum", target = "anlagedatum")
     @Mapping(source = "aenderungvon", target = "aenderungvon")
     @Mapping(source = "aenderungsdatum", target = "aenderungsdatum")
-    HhplanResponseDTO toDTO(Hhplan hhplan);
+    public abstract HhplanResponseDTO toDTO(Hhplan hhplan);
 
-    default String mapStadtbezirkToListenname(final Stadtbezirk stadtbezirk) {
+    protected String mapStadtbezirkToListenname(final Stadtbezirk stadtbezirk) {
         if (stadtbezirk == null || stadtbezirk.getStadtbezirkslisten() == null
                 || stadtbezirk.getStadtbezirkslisten().isEmpty()) {
             return null;
@@ -48,15 +47,16 @@ public interface HhplanMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "hhjJahr", ignore = true)
     @Mapping(target = "proProjnr", ignore = true)
-    Hhplan toEntity(HhplanResponseDTO dto);
+    public abstract Hhplan toEntity(HhplanResponseDTO dto);
 
     @Mapping(source = "proProjnr.projnr", target = "proProjnr")
     @Mapping(source = "hhjJahr.hhjahr", target = "hhjJahr")
-    HhplanFormContextDTO toFormContext(Hhplan hhplan);
+    public abstract HhplanFormContextDTO toFormContext(Hhplan hhplan);
 
-    List<HhplanFormContextDTO> toFormContext(List<Hhplan> hhplanList);
+    public abstract List<HhplanFormContextDTO> toFormContext(List<Hhplan> hhplanList);
 
-    ReportHhplanFormContextDTO toFormContext(BasicHhplanDAO hhplan);
+    public abstract ReportHhplanFormContextDTO toFormContext(BasicHhplanDAO hhplan);
 
-    List<HhplanFormContextDTO> toFormContextFromBasic(List<BasicHhplanDAO> hhplanList);
+    public abstract List<HhplanFormContextDTO> toFormContextFromBasic(List<BasicHhplanDAO> hhplanList);
+
 }

@@ -6,23 +6,23 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper
-public interface UnterabschnittMapper {
+public abstract class UnterabschnittMapper {
 
     @Mapping(source = "ua", target = "id")
     @Mapping(source = "ua", target = "ua")
     @Mapping(source = "hasHa.ha", target = "hasHa")
     @Mapping(source = "hasHa.bezeichnung", target = "haBezeichnung")
-    UnterabschnittResponseDTO toDTO(Unterabschnitt unterabschnitt);
+    public abstract UnterabschnittResponseDTO toDTO(Unterabschnitt unterabschnitt);
 
     @Mapping(target = "hasHa", ignore = true)
-    Unterabschnitt toEntity(UnterabschnittCreateDTO unterabschnittCreateDTO);
+    public abstract Unterabschnitt toEntity(UnterabschnittCreateDTO unterabschnittCreateDTO);
 
     @Mapping(target = "hasHa", ignore = true)
     @Mapping(target = "ua", ignore = true)
-    Unterabschnitt toEntity(UnterabschnittUpdateDTO unterabschnittUpdateDTO);
+    public abstract Unterabschnitt toEntity(UnterabschnittUpdateDTO unterabschnittUpdateDTO);
 
-    UnterabschnittFormContextDTO toFormContext(Unterabschnitt unterabschnitt);
+    public abstract UnterabschnittFormContextDTO toFormContext(Unterabschnitt unterabschnitt);
 
-    List<UnterabschnittFormContextDTO> toFormContext(List<Unterabschnitt> unterabschnittList);
+    public abstract List<UnterabschnittFormContextDTO> toFormContext(List<Unterabschnitt> unterabschnittList);
 
 }

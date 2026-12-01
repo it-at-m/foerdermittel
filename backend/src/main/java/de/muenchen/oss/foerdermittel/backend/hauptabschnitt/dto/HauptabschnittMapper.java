@@ -6,19 +6,19 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper
-public interface HauptabschnittMapper {
+public abstract class HauptabschnittMapper {
 
     @Mapping(source = "ha", target = "id")
     @Mapping(source = "ha", target = "ha")
-    HauptabschnittResponseDTO toDTO(Hauptabschnitt hauptabschnitt);
+    public abstract HauptabschnittResponseDTO toDTO(Hauptabschnitt hauptabschnitt);
 
-    Hauptabschnitt toEntity(HauptabschnittCreateDTO hauptabschnittCreateDTO);
+    public abstract Hauptabschnitt toEntity(HauptabschnittCreateDTO hauptabschnittCreateDTO);
 
     @Mapping(target = "ha", ignore = true)
-    Hauptabschnitt toEntity(HauptabschnittUpdateDTO hauptabschnittUpdateDTO);
+    public abstract Hauptabschnitt toEntity(HauptabschnittUpdateDTO hauptabschnittUpdateDTO);
 
-    HauptabschnittFormContextDTO toFormContext(Hauptabschnitt hauptabschnitt);
+    public abstract HauptabschnittFormContextDTO toFormContext(Hauptabschnitt hauptabschnitt);
 
-    List<HauptabschnittFormContextDTO> toFormContext(List<Hauptabschnitt> hauptabschnittList);
+    public abstract List<HauptabschnittFormContextDTO> toFormContext(List<Hauptabschnitt> hauptabschnittList);
 
 }

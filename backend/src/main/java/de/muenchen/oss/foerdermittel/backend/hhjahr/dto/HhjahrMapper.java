@@ -8,16 +8,16 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(
-        componentModel = "spring",
         uses = {
                 NumberMapper.class,
                 HhplanMapper.class
         }
 )
-public interface HhjahrMapper {
+public abstract class HhjahrMapper {
 
     @Mapping(source = "hhjahr", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "hhjahr", target = "hhjahr")
     @Mapping(source = "hhplanlisten", target = "assignedProProjnr")
-    HhjahrResponseDTO toDTO(Hhjahr hhjahr);
+    public abstract HhjahrResponseDTO toDTO(Hhjahr hhjahr);
+
 }

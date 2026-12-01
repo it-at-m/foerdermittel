@@ -5,13 +5,13 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper
-public interface BenutzerhinweisMapper {
+public abstract class BenutzerhinweisMapper {
 
-    BenutzerhinweisResponseDTO toDTO(Benutzerhinweis benutzerhinweis);
+    public abstract BenutzerhinweisResponseDTO toDTO(Benutzerhinweis benutzerhinweis);
 
-    Benutzerhinweis toEntity(BenutzerhinweisCreateDTO benutzerhinweisCreateDTO);
+    public abstract Benutzerhinweis toEntity(BenutzerhinweisCreateDTO benutzerhinweisCreateDTO);
 
     @Mapping(target = "viewId", ignore = true)
-    Benutzerhinweis toEntity(BenutzerhinweisUpdateDTO benutzerhinweisUpdateDTO);
+    public abstract Benutzerhinweis toEntity(BenutzerhinweisUpdateDTO benutzerhinweisUpdateDTO);
 
 }
