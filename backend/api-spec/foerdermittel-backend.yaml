@@ -5436,7 +5436,7 @@ components:
           - X
           - "Y"
           - Z
-        zuwendungsart:
+        bzuwart:
           type: string
           enum:
           - G
