@@ -74,6 +74,9 @@ public abstract class ProjektMapper {
     public abstract List<ReportAuswertungAntragFormContextDTO> toReportAuswertungAntragFormContext(
             List<BasicProjektDAO> projekte);
 
+    public abstract List<ReportAuswertungBewilligungFormContextDTO> toReportAuswertungBewilligungFormContext(
+            List<BasicProjektDAO> projekte);
+
     public abstract List<ReportAuswertungArchivFormContextDTO> toReportAuswertungArchivFormContext(
             List<BasicProjektDAO> projekte);
 
