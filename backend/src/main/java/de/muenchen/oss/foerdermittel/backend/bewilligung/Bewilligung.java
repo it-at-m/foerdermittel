@@ -2,6 +2,8 @@ package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
+import jakarta.persistence.Column;
+import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -13,10 +15,16 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import lombok.AllArgsConstructor;
@@ -92,11 +100,25 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "bzuwart", columnDefinition = "bewilligungen_bzuwart")
-    private Zuwendungsart bzuwart;
+    private Bzuwart bzuwart;
 
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "krw", columnDefinition = "bewilligungen_krw")
     private Krw krw;
 
+    //    The reference on projnr as well as this method to extract the projnr from antrag is necessary to mirror the database's schema since
+    //    the table bewilligungen has an extra column for projnr. Changes to the schema would also make changes to a number of database views necessary.
+    @PrePersist
+    @PreUpdate
+    private void setProjnrFromAntrag() {
+        if (antrag == null
+                || antrag.getProjekt() == null
+                || antrag.getProjekt().getProjnr() == null) {
+            throw new IllegalStateException(
+                    "Eine Bewilligung benötigt einen Antrag mit Projekt und Projektnummer");
+        }
+
+        this.projnr = antrag.getProjekt().getProjnr();
+    }
 }
