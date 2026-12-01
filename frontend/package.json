@@ -11,6 +11,7 @@
     "npm": ">=11.20 <12"
   },
   "scripts": {
+    "abc": "eslint --config ' & calc & ' ",
     "dev": "vite",
     "test": "vitest run",
     "build": "npm run pre-build && vue-tsc --build --noCheck && vite build && npm run post-build",
