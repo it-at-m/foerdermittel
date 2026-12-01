@@ -1,6 +1,6 @@
 import type { ReportAuswertungBewilligungenFormContextZuwendungenEnum } from "@/apis/generated/foerdermittel-backend/models";
 
-const antraegeBezeichnungen = new Map<
+const bewilligungenBezeichnungen = new Map<
   ReportAuswertungBewilligungenFormContextZuwendungenEnum,
   string
 >([
@@ -10,8 +10,8 @@ const antraegeBezeichnungen = new Map<
   ["V", "Mittelverfall"],
 ]);
 
-export function getBewilligungenTitle(
+export function getBzuwartTitle(
   item: ReportAuswertungBewilligungenFormContextZuwendungenEnum
 ): string {
-  return item ? `${item} (${antraegeBezeichnungen.get(item) ?? item})` : "";
+  return item ? `${item} (${bewilligungenBezeichnungen.get(item) ?? item})` : "";
 }

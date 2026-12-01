@@ -277,15 +277,15 @@
         md="3"
       >
         <fm-autocomplete
-          v-model="modelValue.parameters!.zuwendungsart"
+          v-model="modelValue.parameters!.bzuwart"
           :items="reportauswertungbewilligungenformcontext?.zuwendungen"
-          :item-title="getBewilligungenTitle"
-          :item-value="getBewilligungenValue"
+          :item-title="getBzuwartTitle"
+          :item-value="getBzuwartValue"
           :validation-attribute-map="
             ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bewilligungen"
-          :label="t('domain.report.auswertungBewilligungen.zuwendungsart')"
+          validation-attribute-key="bzuwart"
+          :label="t('domain.report.auswertungBewilligungen.bzuwart')"
           density="comfortable"
           clearable
         />
@@ -391,7 +391,7 @@ import FmDateInput from "@/components/common/FmDateInput.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getBewilligungenTitle } from "@/utils/bewilligungenUtils.ts";
+import { getBzuwartTitle} from "@/utils/bewilligungenUtils.ts";
 import { getKrisofpTitle } from "@/utils/krisofpUtils";
 
 const { t } = useI18n();
@@ -444,7 +444,7 @@ function getKrisofpValue(
   return item;
 }
 
-function getBewilligungenValue(
+function getBzuwartValue(
   item: ReportAuswertungBewilligungenFormContextZuwendungenEnum
 ): string {
   return item;
