@@ -43,7 +43,7 @@ public class ArchivController {
     public Page<ArchivResponseDTO> getArchiveintraege(
             @ParameterObject @PageableDefault(sort = { "projekt.projnr", "speicherDatum" }) final Pageable pageable) {
 
-        final Page<Archiv> pageWithArchiv = archivService.getArchiveintraege(pageable);
+        final Page<Archiv> pageWithArchiv = archivService.getArchive(pageable);
 
         final List<ArchivResponseDTO> archivResponseDTOList = pageWithArchiv.getContent().stream()
                 .map(archivMapper::toDTO)

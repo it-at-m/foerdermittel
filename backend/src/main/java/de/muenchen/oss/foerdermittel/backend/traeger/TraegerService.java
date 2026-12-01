@@ -49,7 +49,8 @@ public class TraegerService {
         final Traeger foundTraeger = ServiceUtils.getEntityOrThrowNotFoundException(
                 traegerId, traegerRepository, Traeger.class);
 
-        foundTraeger.setBezeichnung(traeger.getBezeichnung());
+        traegerMapper.update(traeger, foundTraeger);
+
         log.debug("Update Traeger {}", foundTraeger);
         return traegerRepository.update(foundTraeger);
     }

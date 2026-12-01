@@ -5,6 +5,7 @@ import de.muenchen.oss.foerdermittel.backend.traeger.Traeger;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
@@ -18,6 +19,9 @@ public abstract class TraegerMapper {
 
     @Mapping(target = "kurzform", ignore = true)
     public abstract Traeger toEntity(TraegerUpdateDTO traegerUpdateDTO);
+
+    @Mapping(target = "kurzform", ignore = true)
+    public abstract void update(Traeger source, @MappingTarget Traeger target);
 
     public abstract List<TraegerFormContextDTO> toFormContext(List<Traeger> traegerList);
 

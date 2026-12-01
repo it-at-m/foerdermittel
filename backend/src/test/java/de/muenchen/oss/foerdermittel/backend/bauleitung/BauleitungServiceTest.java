@@ -6,6 +6,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungMapper;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import java.util.Arrays;
 import java.util.List;
@@ -29,6 +30,9 @@ class BauleitungServiceTest {
 
     @Mock
     private BauleitungRepository bauleitungRepository;
+
+    @Mock
+    private BauleitungMapper bauleitungMapper;
 
     @InjectMocks
     private BauleitungService unitUnderTest;
@@ -93,6 +97,7 @@ class BauleitungServiceTest {
 
             // Then
             verify(bauleitungRepository, times(1)).findById(id);
+            verify(bauleitungMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(bauleitungRepository, times(1)).update(foundEntity);
             assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
         }

@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationMapper;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -32,6 +33,9 @@ class PublikationServiceTest {
 
     @Mock
     private PublikationRepository publikationRepository;
+
+    @Mock
+    private PublikationMapper publikationMapper;
 
     @InjectMocks
     private PublikationService unitUnderTest;
@@ -100,6 +104,7 @@ class PublikationServiceTest {
 
             // Then
             verify(publikationRepository, times(1)).findById(id);
+            verify(publikationMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(publikationRepository, times(1)).update(foundEntity);
             assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
         }

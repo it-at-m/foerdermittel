@@ -6,6 +6,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisMapper;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import java.util.Optional;
 import org.junit.jupiter.api.Assertions;
@@ -22,6 +23,9 @@ class BenutzerhinweisServiceTest {
 
     @Mock
     private BenutzerhinweisRepository benutzerhinweisRepository;
+
+    @Mock
+    private BenutzerhinweisMapper benutzerhinweisMapper;
 
     @InjectMocks
     private BenutzerhinweisService unitUnderTest;
@@ -93,6 +97,7 @@ class BenutzerhinweisServiceTest {
 
             // Then
             verify(benutzerhinweisRepository, times(1)).findById(id);
+            verify(benutzerhinweisMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(benutzerhinweisRepository, times(1)).update(foundEntity);
             assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
         }

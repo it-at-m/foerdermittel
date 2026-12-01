@@ -52,7 +52,9 @@ public class StichwortbereichService {
     public Stichwortbereich updateStichwortbereich(final Stichwortbereich stichwortbereich, final String bereich) {
         final Stichwortbereich foundStichwortbereich = ServiceUtils.getEntityOrThrowNotFoundException(bereich, stichwortbereichRepository,
                 Stichwortbereich.class);
-        foundStichwortbereich.setBezeichnung(stichwortbereich.getBezeichnung());
+
+        stichwortbereichMapper.update(stichwortbereich, foundStichwortbereich);
+
         log.debug("Update Stichwortbereich {}", foundStichwortbereich);
         return stichwortbereichRepository.update(foundStichwortbereich);
     }

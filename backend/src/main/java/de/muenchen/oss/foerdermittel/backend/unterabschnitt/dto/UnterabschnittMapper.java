@@ -4,6 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper
 public abstract class UnterabschnittMapper {
@@ -20,6 +21,10 @@ public abstract class UnterabschnittMapper {
     @Mapping(target = "hasHa", ignore = true)
     @Mapping(target = "ua", ignore = true)
     public abstract Unterabschnitt toEntity(UnterabschnittUpdateDTO unterabschnittUpdateDTO);
+
+    @Mapping(target = "hasHa", ignore = true)
+    @Mapping(target = "ua", ignore = true)
+    public abstract void update(Unterabschnitt source, @MappingTarget Unterabschnitt target);
 
     public abstract List<UnterabschnittFormContextDTO> toFormContext(List<Unterabschnitt> unterabschnittList);
 

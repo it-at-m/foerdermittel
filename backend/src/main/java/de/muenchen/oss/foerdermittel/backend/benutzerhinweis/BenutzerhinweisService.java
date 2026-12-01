@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.benutzerhinweis;
 
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisMapper;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BenutzerhinweisService {
 
     private final BenutzerhinweisRepository benutzerhinweisRepository;
+    private final BenutzerhinweisMapper benutzerhinweisMapper;
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
@@ -32,9 +34,9 @@ public class BenutzerhinweisService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Benutzerhinweis updateBenutzerhinweis(final Benutzerhinweis benutzerhinweis, final String viewId) {
         final Benutzerhinweis foundBenutzerhinweis = ServiceUtils.getEntityOrThrowNotFoundException(viewId, benutzerhinweisRepository, Benutzerhinweis.class);
-        foundBenutzerhinweis.setFunktionsbeschreibung(benutzerhinweis.getFunktionsbeschreibung());
-        foundBenutzerhinweis.setBedienung(benutzerhinweis.getBedienung());
-        foundBenutzerhinweis.setPruefungVorgaben(benutzerhinweis.getPruefungVorgaben());
+
+        benutzerhinweisMapper.update(benutzerhinweis, foundBenutzerhinweis);
+
         log.debug("Update Benutzerhinweis {}", foundBenutzerhinweis);
         return benutzerhinweisRepository.update(foundBenutzerhinweis);
     }

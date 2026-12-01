@@ -57,7 +57,8 @@ public class SiedlungsgebietService {
         final Siedlungsgebiet foundSiedlungsgebiet = ServiceUtils.getEntityOrThrowNotFoundException(
                 siedlungsgebietId, siedlungsgebietRepository, Siedlungsgebiet.class);
 
-        foundSiedlungsgebiet.setBezeichnung(siedlungsgebiet.getBezeichnung());
+        siedlungsgebietMapper.update(siedlungsgebiet, foundSiedlungsgebiet);
+
         log.debug("Update Siedlungsgebiet {}", foundSiedlungsgebiet);
         return siedlungsgebietRepository.update(foundSiedlungsgebiet);
     }

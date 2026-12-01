@@ -5,6 +5,7 @@ import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
@@ -20,6 +21,10 @@ public abstract class StadtbezirkMapper {
     @Mapping(target = "stadtbezirk", ignore = true)
     @Mapping(target = "stadtbezirkslisten", ignore = true)
     public abstract Stadtbezirk toEntity(StadtbezirkUpdateDTO stadtbezirkUpdateDTO);
+
+    @Mapping(target = "stadtbezirk", ignore = true)
+    @Mapping(target = "stadtbezirkslisten", ignore = true)
+    public abstract void update(Stadtbezirk source, @MappingTarget Stadtbezirk target);
 
     public abstract List<StadtbezirkFormContextDTO> toFormContext(List<Stadtbezirk> stadtbezirkList);
 

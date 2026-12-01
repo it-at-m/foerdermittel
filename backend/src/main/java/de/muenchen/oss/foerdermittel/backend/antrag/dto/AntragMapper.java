@@ -26,4 +26,5 @@ public abstract class AntragMapper {
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
     public abstract void update(Antrag source, @MappingTarget Antrag target);
+
 }

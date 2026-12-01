@@ -62,11 +62,9 @@ public class FoerderbereichService {
     public Foerderbereich updateFoerderbereich(final Foerderbereich foerderbereich, final BigDecimal foerderbereichId) {
         final Foerderbereich foundFoerderbereich = ServiceUtils.getEntityOrThrowNotFoundException(foerderbereichId, foerderbereichRepository,
                 Foerderbereich.class);
-        foundFoerderbereich.setBezeichnung(foerderbereich.getBezeichnung());
-        foundFoerderbereich.setFinanzausgleich(foerderbereich.getFinanzausgleich());
-        foundFoerderbereich.setJahresstatistik(foerderbereich.getJahresstatistik());
-        foundFoerderbereich.setKindergarten(foerderbereich.getKindergarten());
-        foundFoerderbereich.setNichtRelevant(foerderbereich.getNichtRelevant());
+
+        foerderbereichMapper.update(foerderbereich, foundFoerderbereich);
+
         log.debug("Update Foerderbereich {}", foundFoerderbereich);
         return foerderbereichRepository.update(foundFoerderbereich);
     }

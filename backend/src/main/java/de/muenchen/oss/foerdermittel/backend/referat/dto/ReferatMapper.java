@@ -5,6 +5,7 @@ import de.muenchen.oss.foerdermittel.backend.referat.Referat;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
@@ -18,6 +19,9 @@ public abstract class ReferatMapper {
 
     @Mapping(target = "refnr", ignore = true)
     public abstract Referat toEntity(ReferatUpdateDTO referatUpdateDTO);
+
+    @Mapping(target = "refnr", ignore = true)
+    public abstract void update(Referat source, @MappingTarget Referat target);
 
     public abstract List<ReferatFormContextDTO> toFormContext(List<Referat> referatList);
 

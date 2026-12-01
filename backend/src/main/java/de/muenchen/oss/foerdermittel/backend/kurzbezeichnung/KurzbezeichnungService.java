@@ -53,7 +53,9 @@ public class KurzbezeichnungService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Kurzbezeichnung updateKurzbezeichnung(final Kurzbezeichnung kurzbezeichnung, final String kurzBez) {
         final Kurzbezeichnung foundKurzbezeichnung = ServiceUtils.getEntityOrThrowNotFoundException(kurzBez, kurzbezeichnungRepository, Kurzbezeichnung.class);
-        foundKurzbezeichnung.setBezeichnung(kurzbezeichnung.getBezeichnung());
+
+        kurzbezeichnungMapper.update(kurzbezeichnung, foundKurzbezeichnung);
+
         log.debug("Update Kurzbezeichnung {}", foundKurzbezeichnung);
         return kurzbezeichnungRepository.update(foundKurzbezeichnung);
     }

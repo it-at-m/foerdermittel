@@ -4,6 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.istkosten.Istkosten;
 import de.muenchen.oss.foerdermittel.backend.istkosten.IstkostenPrimaryKey;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = { IstkostenPrimaryKey.class })
 public abstract class IstkostenMapper {
@@ -26,5 +27,9 @@ public abstract class IstkostenMapper {
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
     public abstract Istkosten toEntity(IstkostenUpdateDTO istkostenUpdateDTO);
+
+    @Mapping(target = "projekt", ignore = true)
+    @Mapping(target = "id", ignore = true)
+    public abstract void update(Istkosten source, @MappingTarget Istkosten target);
 
 }

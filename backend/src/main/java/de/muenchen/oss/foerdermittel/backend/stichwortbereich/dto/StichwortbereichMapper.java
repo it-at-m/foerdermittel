@@ -4,6 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.stichwortbereich.Stichwortbereich;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
@@ -17,6 +18,9 @@ public abstract class StichwortbereichMapper {
 
     @Mapping(target = "bereich", ignore = true)
     public abstract Stichwortbereich toEntity(StichwortbereichUpdateDTO stichwortbereichUpdateDTO);
+
+    @Mapping(target = "bereich", ignore = true)
+    public abstract void update(Stichwortbereich source, @MappingTarget Stichwortbereich target);
 
     public abstract List<StichwortbereichFormContextDTO> toFormContext(List<Stichwortbereich> stichwortbereichList);
 

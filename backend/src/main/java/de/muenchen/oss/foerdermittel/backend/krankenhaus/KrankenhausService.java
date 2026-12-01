@@ -53,7 +53,9 @@ public class KrankenhausService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Krankenhaus updateKrankenhaus(final Krankenhaus krankenhaus, final String krhName) {
         final Krankenhaus foundKrankenhaus = ServiceUtils.getEntityOrThrowNotFoundException(krhName, krankenhausRepository, Krankenhaus.class);
-        foundKrankenhaus.setBezeichnung(krankenhaus.getBezeichnung());
+
+        krankenhausMapper.update(krankenhaus, foundKrankenhaus);
+
         log.debug("Update Krankenhaus {}", foundKrankenhaus);
         return krankenhausRepository.update(foundKrankenhaus);
     }

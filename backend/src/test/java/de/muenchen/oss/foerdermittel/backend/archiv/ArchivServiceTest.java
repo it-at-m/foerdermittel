@@ -7,6 +7,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivMapper;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
@@ -39,6 +40,9 @@ class ArchivServiceTest {
     private ArchivRepository archivRepository;
 
     @Mock
+    private ArchivMapper archivMapper;
+
+    @Mock
     private ProjektService projektService;
 
     @InjectMocks
@@ -65,7 +69,7 @@ class ArchivServiceTest {
                     .thenReturn(expectedPage);
 
             // When
-            final Page<Archiv> result = unitUnderTest.getArchiveintraege(pageable);
+            final Page<Archiv> result = unitUnderTest.getArchive(pageable);
 
             // Then
             verify(archivRepository, times(1))
@@ -202,6 +206,7 @@ class ArchivServiceTest {
 
             // Then
             verify(archivRepository, times(1)).findById(ARCHIV_ID);
+            verify(archivMapper, times(1)).update(archivToUpdate, foundArchiv);
             verify(projektService, never()).getProjekt(any());
             verify(archivRepository, times(1)).update(foundArchiv);
 
@@ -231,6 +236,7 @@ class ArchivServiceTest {
 
             // Then
             verify(archivRepository, times(1)).findById(ARCHIV_ID);
+            verify(archivMapper, never()).update(any(), any());
             verify(projektService, never()).getProjekt(any());
             verify(archivRepository, never()).update(any(Archiv.class));
 
@@ -258,6 +264,7 @@ class ArchivServiceTest {
 
             // Then
             verify(archivRepository, times(1)).findById(ARCHIV_ID);
+            verify(archivMapper, times(1)).update(archivToUpdate, foundArchiv);
             verify(projektService, never()).getProjekt(any());
             verify(archivRepository, times(1)).update(foundArchiv);
 

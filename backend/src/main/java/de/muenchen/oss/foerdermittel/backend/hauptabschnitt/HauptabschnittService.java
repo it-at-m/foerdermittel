@@ -58,7 +58,9 @@ public class HauptabschnittService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Hauptabschnitt updateHauptabschnitt(final Hauptabschnitt hauptabschnitt, final String ha) {
         final Hauptabschnitt foundHauptabschnitt = ServiceUtils.getEntityOrThrowNotFoundException(ha, hauptabschnittRepository, Hauptabschnitt.class);
-        foundHauptabschnitt.setBezeichnung(hauptabschnitt.getBezeichnung());
+
+        hauptabschnittMapper.update(hauptabschnitt, foundHauptabschnitt);
+
         log.debug("Update Hauptabschnitt {}", foundHauptabschnitt);
         return hauptabschnittRepository.update(foundHauptabschnitt);
     }

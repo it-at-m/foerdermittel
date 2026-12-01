@@ -55,7 +55,9 @@ public class BauprogrammService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Bauprogramm updateBauprogramm(final Bauprogramm bauprogramm, final BigDecimal bauprogrammId) {
         final Bauprogramm foundBauprogramm = ServiceUtils.getEntityOrThrowNotFoundException(bauprogrammId, bauprogrammRepository, Bauprogramm.class);
-        foundBauprogramm.setBezeichnung(bauprogramm.getBezeichnung());
+
+        bauprogrammMapper.update(bauprogramm, foundBauprogramm);
+
         log.debug("Update Bauprogramm {}", foundBauprogramm);
         return bauprogrammRepository.update(foundBauprogramm);
     }

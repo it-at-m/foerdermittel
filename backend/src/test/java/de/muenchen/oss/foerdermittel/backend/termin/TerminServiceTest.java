@@ -11,6 +11,7 @@ import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminMapper;
 import jakarta.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -37,6 +38,9 @@ public class TerminServiceTest {
 
     @Mock
     private TerminRepository terminRepository;
+
+    @Mock
+    private TerminMapper terminMapper;
 
     @Mock
     private ProjektService projektService;
@@ -202,6 +206,7 @@ public class TerminServiceTest {
 
             // Then
             verify(terminRepository, times(1)).findById(TERMIN_ID);
+            verify(terminMapper, times(1)).update(terminToUpdate, foundTermin);
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, times(1)).update(foundTermin);
 
@@ -230,6 +235,7 @@ public class TerminServiceTest {
 
             // Then
             verify(terminRepository, times(1)).findById(TERMIN_ID);
+            verify(terminMapper, never()).update(any(), any());
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, never()).update(any(Termin.class));
 
@@ -257,6 +263,7 @@ public class TerminServiceTest {
 
             // Then
             verify(terminRepository, times(1)).findById(TERMIN_ID);
+            verify(terminMapper, times(1)).update(terminToUpdate, foundTermin);
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, times(1)).update(foundTermin);
 

@@ -3,6 +3,7 @@ package de.muenchen.oss.foerdermittel.backend.termin.dto;
 import de.muenchen.oss.foerdermittel.backend.termin.Termin;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper
 public abstract class TerminMapper {
@@ -22,5 +23,9 @@ public abstract class TerminMapper {
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
     public abstract Termin toEntity(TerminUpdateDTO terminUpdateDTO);
+
+    @Mapping(target = "projekt", ignore = true)
+    @Mapping(target = "id", ignore = true)
+    public abstract void update(Termin source, @MappingTarget Termin target);
 
 }

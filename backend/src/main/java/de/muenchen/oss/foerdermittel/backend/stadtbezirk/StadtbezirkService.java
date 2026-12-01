@@ -64,7 +64,8 @@ public class StadtbezirkService {
         final Stadtbezirk foundStadtbezirk = ServiceUtils.getEntityOrThrowNotFoundException(
                 stadtbezirkId, stadtbezirkRepository, Stadtbezirk.class);
 
-        foundStadtbezirk.setBezeichnung(stadtbezirk.getBezeichnung());
+        stadtbezirkMapper.update(stadtbezirk, foundStadtbezirk);
+
         log.debug("Update Stadtbezirk {}", foundStadtbezirk);
         return stadtbezirkRepository.update(foundStadtbezirk);
     }

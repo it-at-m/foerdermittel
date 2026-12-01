@@ -5,6 +5,7 @@ import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
@@ -18,6 +19,9 @@ public abstract class SiedlungsgebietMapper {
 
     @Mapping(target = "siedlungsgebiet", ignore = true)
     public abstract Siedlungsgebiet toEntity(SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO);
+
+    @Mapping(target = "siedlungsgebiet", ignore = true)
+    public abstract void update(Siedlungsgebiet source, @MappingTarget Siedlungsgebiet target);
 
     public abstract List<SiedlungsgebietFormContextDTO> toFormContext(List<Siedlungsgebiet> siedlungsgebietList);
 

@@ -51,7 +51,9 @@ public class PublikationService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Publikation updatePublikation(final Publikation publikation, final String kurzform) {
         final Publikation foundPublikation = ServiceUtils.getEntityOrThrowNotFoundException(kurzform, publikationRepository, Publikation.class);
-        foundPublikation.setBezeichnung(publikation.getBezeichnung());
+
+        publikationMapper.update(publikation, foundPublikation);
+
         log.debug("Update Publikation {}", foundPublikation);
         return publikationRepository.update(foundPublikation);
     }

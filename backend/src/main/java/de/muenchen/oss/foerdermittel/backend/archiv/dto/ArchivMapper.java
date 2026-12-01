@@ -3,6 +3,7 @@ package de.muenchen.oss.foerdermittel.backend.archiv.dto;
 import de.muenchen.oss.foerdermittel.backend.archiv.Archiv;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper
 public abstract class ArchivMapper {
@@ -21,5 +22,9 @@ public abstract class ArchivMapper {
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
     public abstract Archiv toEntity(ArchivUpdateDTO archivUpdateDTO);
+
+    @Mapping(target = "projekt", ignore = true)
+    @Mapping(target = "id", ignore = true)
+    public abstract void update(Archiv source, @MappingTarget Archiv target);
 
 }

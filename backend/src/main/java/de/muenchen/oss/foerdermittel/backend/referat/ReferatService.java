@@ -47,7 +47,9 @@ public class ReferatService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Referat updateReferat(final Referat referat, final BigDecimal referatId) {
         final Referat foundReferat = ServiceUtils.getEntityOrThrowNotFoundException(referatId, referatRepository, Referat.class);
-        foundReferat.setBezeichnung(referat.getBezeichnung());
+
+        referatMapper.update(referat, foundReferat);
+
         log.debug("Update Referat {}", foundReferat);
         return referatRepository.update(foundReferat);
     }

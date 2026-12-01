@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.bauleitung;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungMapper;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BauleitungService {
 
     private final BauleitungRepository bauleitungRepository;
+    private final BauleitungMapper bauleitungMapper;
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
@@ -41,7 +43,9 @@ public class BauleitungService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Bauleitung updateBauleitung(final Bauleitung bauleitung, final String bauleitungId) {
         final Bauleitung foundBauleitung = ServiceUtils.getEntityOrThrowNotFoundException(bauleitungId, bauleitungRepository, Bauleitung.class);
-        foundBauleitung.setBezeichnung(bauleitung.getBezeichnung());
+
+        bauleitungMapper.update(bauleitung, foundBauleitung);
+
         log.debug("Update Bauleitung {}", foundBauleitung);
         return bauleitungRepository.update(foundBauleitung);
     }

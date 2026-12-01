@@ -8,6 +8,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
@@ -40,6 +41,9 @@ class IstkostenServiceTest {
 
     @Mock
     private IstkostenRepository istkostenRepository;
+
+    @Mock
+    private IstkostenMapper istkostenMapper;
 
     @Mock
     private ProjektService projektService;
@@ -207,6 +211,7 @@ class IstkostenServiceTest {
 
             // Then
             verify(istkostenRepository, times(1)).findById(ISTKOSTEN_ID);
+            verify(istkostenMapper, times(1)).update(istkostenToUpdate, foundIstkosten);
             verify(projektService, never()).getProjekt(any());
             verify(istkostenRepository, times(1)).update(foundIstkosten);
             assertThat(result).usingRecursiveComparison().isEqualTo(expectedIstkosten);
@@ -228,6 +233,7 @@ class IstkostenServiceTest {
 
             // Then
             verify(istkostenRepository, times(1)).findById(ISTKOSTEN_ID);
+            verify(istkostenMapper, never()).update(any(), any());
             verify(projektService, never()).getProjekt(any());
             verify(istkostenRepository, never()).update(any(Istkosten.class));
 
@@ -255,6 +261,7 @@ class IstkostenServiceTest {
 
             // Then
             verify(istkostenRepository, times(1)).findById(ISTKOSTEN_ID);
+            verify(istkostenMapper, times(1)).update(istkostenToUpdate, foundIstkosten);
             verify(projektService, never()).getProjekt(any());
             verify(istkostenRepository, times(1)).update(foundIstkosten);
 

@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.istkosten;
 
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
@@ -21,6 +22,7 @@ public class IstkostenService {
 
     private final IstkostenRepository istkostenRepository;
     private final ProjektService projektService;
+    private final IstkostenMapper istkostenMapper;
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
@@ -52,12 +54,12 @@ public class IstkostenService {
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Istkosten updateIstkosten(final Istkosten istkosten, final IstkostenPrimaryKey istkostenId) {
-        final Istkosten foundIstkosteneintrag = ServiceUtils.getEntityOrThrowNotFoundException(istkostenId, istkostenRepository, Istkosten.class);
+        final Istkosten foundIstkosten = ServiceUtils.getEntityOrThrowNotFoundException(istkostenId, istkostenRepository, Istkosten.class);
 
-        foundIstkosteneintrag.setIstkosten(istkosten.getIstkosten());
+        istkostenMapper.update(istkosten, foundIstkosten);
 
-        log.debug("Update Istkosteneintrag {}", foundIstkosteneintrag);
-        return istkostenRepository.update(foundIstkosteneintrag);
+        log.debug("Update Istkosteneintrag {}", foundIstkosten);
+        return istkostenRepository.update(foundIstkosten);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
