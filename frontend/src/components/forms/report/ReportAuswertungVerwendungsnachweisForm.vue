@@ -350,7 +350,7 @@ import type {
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
@@ -360,12 +360,12 @@ import { useI18n } from "vue-i18n";
 import {
   ReportAuswertungVerwendungsnachweisDTOKrisofpEnum,
   ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode.ts";
-import { getKrisofpTitle } from "@/util/krisofpUtils.ts";
+import { getKrisofpTitle } from "@/utils/krisofpUtils.ts";
 
 const { t } = useI18n();
 
