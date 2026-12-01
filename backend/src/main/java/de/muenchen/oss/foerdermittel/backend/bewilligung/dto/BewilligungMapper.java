@@ -1,6 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.BewilligungFormContext;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -30,5 +31,7 @@ public interface BewilligungMapper {
     @Mapping(target = "antrag", ignore = true)
     @Mapping(target = "id", ignore = true)
     Bewilligung toEntity(BewilligungUpdateDTO bewilligungUpdateDTO);
+
+w    List<BewilligungFormContextDTO> toFormContext(List<Bewilligung> bewilligungList);
 
 }

@@ -8,8 +8,11 @@ import de.muenchen.oss.foerdermittel.backend.common.ConflictException;
 import de.muenchen.oss.foerdermittel.backend.common.DeleteNotAllowedException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
+
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -104,4 +107,13 @@ public class AntragService {
             throw new ConflictException(String.format("Projekt %s already has an Antrag of type %s", projnr, antragstyp));
         }
     }
+
+    @PreAuthorize(Authorities.HAS_ANY_ROLE)
+    @Transactional(readOnly = true)
+    public List<AntragProjektFormContextDTO> getAntragProjektFormContextDTOs() {
+        return antragMapper.toFormContext(antragRepository.findUniqueAntraege());
+
+    }
+
+
 }
