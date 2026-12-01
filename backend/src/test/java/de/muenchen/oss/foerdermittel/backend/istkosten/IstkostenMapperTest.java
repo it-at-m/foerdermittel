@@ -78,20 +78,20 @@ class IstkostenMapperTest {
             assertThat(entity.getIstkosten()).isEqualByComparingTo(dto.istkosten());
         }
 
-//        @Test
-//        void givenString_thenReturnsCorrectPrimaryKey() {
-//            final String pn = "1124101";
-//            final String jahr = "2026";
-//            final String monat = "10";
-//            final String id = pn + "-" + jahr + "-" + monat;
-//
-//            final IstkostenPrimaryKey result = istkostenMapper.mapStringToPrimaryKey(id);
-//
-//            assertThat(result).isNotNull();
-//            assertThat(result.getProjnr()).isEqualTo(pn);
-//            assertThat(result.getJahr()).isEqualTo(new BigDecimal(jahr));
-//            assertThat(result.getMonat()).isEqualTo(new BigDecimal(monat));
-//
-//        }
+        //        @Test
+        //        void givenString_thenReturnsCorrectPrimaryKey() {
+        //            final String pn = "1124101";
+        //            final String jahr = "2026";
+        //            final String monat = "10";
+        //            final String id = pn + "-" + jahr + "-" + monat;
+        //
+        //            final IstkostenPrimaryKey result = istkostenMapper.mapStringToPrimaryKey(id);
+        //
+        //            assertThat(result).isNotNull();
+        //            assertThat(result.getProjnr()).isEqualTo(pn);
+        //            assertThat(result.getJahr()).isEqualTo(new BigDecimal(jahr));
+        //            assertThat(result.getMonat()).isEqualTo(new BigDecimal(monat));
+        //
+        //        }
     }
 }

@@ -1,13 +1,12 @@
 package de.muenchen.oss.foerdermittel.backend.istkosten;
 
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-
-import java.math.BigDecimal;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.math.BigDecimal;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 
 public class IstkostenPrimaryKeyTest {
 
@@ -35,8 +34,7 @@ public class IstkostenPrimaryKeyTest {
 
             final IllegalArgumentException exception = assertThrows(
                     IllegalArgumentException.class,
-                    () -> IstkostenPrimaryKey.deserialize(invalidId)
-            );
+                    () -> IstkostenPrimaryKey.deserialize(invalidId));
 
             assertEquals("Ungültige ID: " + invalidId, exception.getMessage());
         }
@@ -65,13 +63,11 @@ public class IstkostenPrimaryKeyTest {
             final IstkostenPrimaryKey key = new IstkostenPrimaryKey(
                     "123",
                     null,
-                    null
-            );
+                    null);
 
             final IllegalStateException exception = assertThrows(
                     IllegalStateException.class,
-                    () -> IstkostenPrimaryKey.serialize(key)
-            );
+                    () -> IstkostenPrimaryKey.serialize(key));
 
             assertEquals("Jahr darf nicht null sein", exception.getMessage());
         }
