@@ -39,7 +39,7 @@ public class IstkostenPrimaryKey implements Serializable {
     private static final Pattern ID_PATTERN = Pattern.compile(
             PRIMARYKEY_REGEX);
 
-    public static IstkostenPrimaryKey toPrimaryKey(final String id) {
+    public static IstkostenPrimaryKey deserialize(final String id) {
         if (id == null || id.isEmpty()) {
             return null;
         }
@@ -47,7 +47,7 @@ public class IstkostenPrimaryKey implements Serializable {
         final Matcher matcher = ID_PATTERN.matcher(id);
 
         if (!matcher.matches()) {
-            throwInvalidId(id);
+            throw new IllegalArgumentException("Ungültige ID: " + id);
         }
 
         return new IstkostenPrimaryKey(
@@ -56,23 +56,23 @@ public class IstkostenPrimaryKey implements Serializable {
                 new BigDecimal(matcher.group("monat")));
     }
 
-    private static void throwInvalidId(final String id) {
-        throw new IllegalArgumentException("Ungültige ID: " + id);
-    }
-
-    @Override
-    public String toString() {
-        if (jahr == null) {
+    public static String serialize(final IstkostenPrimaryKey key) {
+        if (key.jahr == null) {
             throw new IllegalStateException("Jahr darf nicht null sein");
         }
-        if (monat == null) {
+        if (key.monat == null) {
             throw new IllegalStateException("Monat darf nicht null sein");
         }
 
         return String.format("%s-%s-%s",
-                projnr,
-                jahr.setScale(0, RoundingMode.UNNECESSARY).toPlainString(),
-                monat.setScale(0, RoundingMode.UNNECESSARY).toPlainString());
+                key.projnr,
+                key.jahr.setScale(0, RoundingMode.UNNECESSARY).toPlainString(),
+                key.monat.setScale(0, RoundingMode.UNNECESSARY).toPlainString());
+    }
+
+    @Override
+    public String toString() {
+        return IstkostenPrimaryKey.serialize(this);
     }
 
 }
