@@ -12,7 +12,6 @@ CVE-2026-126346
 # glob: No attacker-influenced patterns or directory trees possible
 CVE-2026-118773
 CVE-2026-137196
-CVE-2026-137196
 
 # minimatch: No attacker-controlled **/.. pattern segments possible
 CVE-2026-118764
@@ -23,5 +22,5 @@ CVE-2026-103923
 # picomatch: denial of service not possible because picomatch is not used in production
 CVE-2026-112366
 
-# cross-spawn: this vulnerability specifically affects applications running on Windows
+# cross-spawn: command arguments are statically defined in the scripts; build is unaffected
 CVE-2026-137199
