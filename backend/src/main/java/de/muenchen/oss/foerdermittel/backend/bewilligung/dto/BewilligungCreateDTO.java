@@ -1,7 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Kostenrichtwert;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Zuwendungsart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 
@@ -22,6 +22,6 @@ public record BewilligungCreateDTO(
         String baktenzeichen,
         String notizen,
         LocalDate bdatum,
-        Zuwendungsart bzuwart,
-        Kostenrichtwert krw) {
+        Bzuwart bzuwart,
+        Krw krw) {
 }

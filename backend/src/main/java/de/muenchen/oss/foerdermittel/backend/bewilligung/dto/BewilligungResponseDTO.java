@@ -1,8 +1,8 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antragstyp;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Kostenrichtwert;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Zuwendungsart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
@@ -34,6 +34,6 @@ public record BewilligungResponseDTO(
         @NotNull String baktenzeichen,
         String notizen,
         LocalDate bdatum,
-        @NotNull Zuwendungsart bzuwart,
-        @NotNull Kostenrichtwert krw) {
+        @NotNull Bzuwart bzuwart,
+        @NotNull Krw krw) {
 }

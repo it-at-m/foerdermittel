@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public enum Kostenrichtwert {
+public enum Krw {
 
     Z("ZTK"),
     H("Höchstwert"),

@@ -97,6 +97,6 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "krw", columnDefinition = "bewilligungen_krw")
-    private Kostenrichtwert krw;
+    private Krw krw;
 
 }
