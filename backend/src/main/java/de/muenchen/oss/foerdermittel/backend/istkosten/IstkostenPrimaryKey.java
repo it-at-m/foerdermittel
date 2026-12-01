@@ -72,7 +72,7 @@ public class IstkostenPrimaryKey implements Serializable {
 
     @Override
     public String toString() {
-        return IstkostenPrimaryKey.serialize(this);
+        return serialize(this);
     }
 
 }

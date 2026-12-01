@@ -15,8 +15,8 @@ public abstract class StadtbezirkMapper {
     @Mapping(source = "stadtbezirk", target = "stadtbezirk")
     public abstract StadtbezirkResponseDTO toDTO(Stadtbezirk stadtbezirk);
 
-    public abstract @Mapping(target = "stadtbezirkslisten", ignore = true)
-    Stadtbezirk toEntity(StadtbezirkCreateDTO stadtbezirkCreateDTO);
+    @Mapping(target = "stadtbezirkslisten", ignore = true)
+    public abstract Stadtbezirk toEntity(StadtbezirkCreateDTO stadtbezirkCreateDTO);
 
     @Mapping(target = "stadtbezirk", ignore = true)
     @Mapping(target = "stadtbezirkslisten", ignore = true)
