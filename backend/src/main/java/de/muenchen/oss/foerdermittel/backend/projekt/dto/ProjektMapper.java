@@ -72,6 +72,9 @@ public interface ProjektMapper {
     List<ReportAuswertungAntragFormContextDTO> toReportAuswertungAntragFormContext(
             List<BasicProjektDAO> projekte);
 
+    List<ReportAuswertungArchivFormContextDTO> toReportAuswertungArchivFormContext(
+            List<BasicProjektDAO> projekte);
+
     List<ReportAuswertungVerwendungsnachweisFormContextDTO> toReportAuswertungVerwendungsnachweisFormContext(
             List<AuswertungVerwendungsnachhweisDAO> projekte);
 }
