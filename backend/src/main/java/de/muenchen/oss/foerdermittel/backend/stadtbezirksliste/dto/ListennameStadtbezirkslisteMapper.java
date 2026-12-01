@@ -29,6 +29,7 @@ public interface ListennameStadtbezirkslisteMapper {
     @Mapping(source = "assignedStadtbezirke", target = "stadtbezirkslisten")
     Listenname toEntity(ListennameUpdateDTO listennameUpdateDTO);
 
+    @Mapping(target = "stadtbezirkslistenIds", ignore = true)
     StadtbezirkslisteFormContext toFormContext(Listenname listenname);
 
     List<ListennameStadtbezirkslisteFormContextDTO> toFormContext(List<Listenname> listennameList);

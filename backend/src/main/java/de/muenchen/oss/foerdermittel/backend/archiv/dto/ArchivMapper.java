@@ -15,6 +15,7 @@ public interface ArchivMapper {
     ArchivResponseDTO toDTO(Archiv archiv);
 
     @Mapping(source = "projnr", target = "projekt.projnr")
+    @Mapping(target = "id", ignore = true)
     Archiv toEntity(ArchivCreateDTO archivCreateDTO);
 
     @Mapping(target = "projekt", ignore = true)

@@ -17,6 +17,7 @@ public interface ProjektMapper {
     String KRN_KRHNAME = "krnKrhname";
     String SGT_SIEDLUNGSGEBIET = "sgtSiedlungsgebiet";
     String BPG_BAUPROGRAMM = "bpgBauprogramm";
+    String HH_PLAENE = "hhplaene";
 
     @Mapping(source = "projnr", target = "id")
     @Mapping(source = "fobFb.fb", target = FOB_FB)
@@ -35,6 +36,7 @@ public interface ProjektMapper {
     @Mapping(target = BEZ_STADTBEZIRK, ignore = true)
     @Mapping(target = SGT_SIEDLUNGSGEBIET, ignore = true)
     @Mapping(target = BPG_BAUPROGRAMM, ignore = true)
+    @Mapping(target = HH_PLAENE, ignore = true)
     Projekt toEntity(ProjektCreateDTO projektCreateDTO);
 
     @Mapping(target = "projnr", ignore = true)
@@ -48,6 +50,7 @@ public interface ProjektMapper {
     @Mapping(target = BEZ_STADTBEZIRK, ignore = true)
     @Mapping(target = SGT_SIEDLUNGSGEBIET, ignore = true)
     @Mapping(target = BPG_BAUPROGRAMM, ignore = true)
+    @Mapping(target = HH_PLAENE, ignore = true)
     Projekt toEntity(ProjektUpdateDTO projektUpdateDTO);
 
     @Mapping(source = "fobFb.fb", target = FOB_FB)

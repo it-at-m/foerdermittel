@@ -16,6 +16,7 @@ public interface TerminMapper {
     TerminResponseDTO toDTO(Termin termin);
 
     @Mapping(source = "projnr", target = "projekt.projnr")
+    @Mapping(target = "id", ignore = true)
     Termin toEntity(TerminCreateDTO terminCreateDTO);
 
     @Mapping(target = "projekt", ignore = true)
