@@ -13,5 +13,7 @@ const bewilligungenBezeichnungen = new Map<
 export function getBzuwartTitle(
   item: ReportAuswertungBewilligungenFormContextZuwendungenEnum
 ): string {
-  return item ? `${item} (${bewilligungenBezeichnungen.get(item) ?? item})` : "";
+  return item
+    ? `${item} (${bewilligungenBezeichnungen.get(item) ?? item})`
+    : "";
 }

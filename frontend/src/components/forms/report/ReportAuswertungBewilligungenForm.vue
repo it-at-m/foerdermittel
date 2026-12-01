@@ -391,7 +391,7 @@ import FmDateInput from "@/components/common/FmDateInput.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getBzuwartTitle} from "@/utils/bewilligungenUtils.ts";
+import { getBzuwartTitle } from "@/utils/bewilligungenUtils.ts";
 import { getKrisofpTitle } from "@/utils/krisofpUtils";
 
 const { t } = useI18n();
