@@ -5,6 +5,9 @@ CVE-2025-10492
 CVE-2026-6009
 
 # basic-ftp: No FTP functionality is used
+CVE-2026-102990
+CVE-2026-126345
+CVE-2026-126346
 
 # glob: No attacker-influenced patterns or directory trees possible
 CVE-2026-118773
@@ -13,6 +16,9 @@ CVE-2026-137196
 
 # minimatch: No attacker-controlled **/.. pattern segments possible
 CVE-2026-118764
+
+# katex: No attacker-controlled mathematical LaTeX expressions possible
+CVE-2026-103923
 
 # picomatch: denial of service not possible because picomatch is not used in production
 CVE-2026-112366
