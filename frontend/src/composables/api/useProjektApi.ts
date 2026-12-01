@@ -6,11 +6,11 @@ import type {
   ProjektFormContext,
   ProjektResponseDTO,
   UpdateProjektRequest,
-} from "@/api/generated/foerdermittel-backend";
-import type { ApiComposables } from "@/util/composable-helper";
+} from "@/apis/generated/foerdermittel-backend";
+import type { ApiComposables } from "@/utils/composable-helper";
 
-import { ProjektControllerApi } from "@/api/generated/foerdermittel-backend";
-import { createAPIComposables } from "@/util/composable-helper";
+import { ProjektControllerApi } from "@/apis/generated/foerdermittel-backend";
+import { createAPIComposables } from "@/utils/composable-helper";
 
 export const {
   useCreate: useCreateProjekt,

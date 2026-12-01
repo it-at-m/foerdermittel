@@ -6,11 +6,11 @@ import type {
   KrankenhausResponseDTO,
   PagedModelKrankenhausResponseDTO,
   UpdateKrankenhausRequest,
-} from "@/api/generated/foerdermittel-backend";
-import type { ApiComposables } from "@/util/composable-helper";
+} from "@/apis/generated/foerdermittel-backend";
+import type { ApiComposables } from "@/utils/composable-helper";
 
-import { KrankenhausControllerApi } from "@/api/generated/foerdermittel-backend";
-import { createAPIComposables } from "@/util/composable-helper";
+import { KrankenhausControllerApi } from "@/apis/generated/foerdermittel-backend";
+import { createAPIComposables } from "@/utils/composable-helper";
 
 export const {
   useCreate: useCreateKrankenhaus,

@@ -57,7 +57,7 @@
 </template>
 
 <script setup lang="ts">
-import type { TerminResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { TerminResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { mdiCheck } from "@mdi/js";

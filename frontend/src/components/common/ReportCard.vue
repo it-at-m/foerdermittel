@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts" generic="TGetOptsRequest, TContextResponse extends {}">
-import type { ReportApiComposables } from "@/util/composable-helper";
+import type { ReportApiComposables } from "@/utils/composable-helper";
 
 import { mdiDownload } from "@mdi/js";
 import { computed, onMounted, ref, toRaw } from "vue";
@@ -40,7 +40,7 @@ import { useI18n } from "vue-i18n";
 
 import { STATUS_INDICATORS } from "@/constants";
 import { useSnackbarStore } from "@/stores/snackbar";
-import { openURL, toURL } from "@/util/url-helper";
+import { openURL, toURL } from "@/utils/url-helper";
 
 const { t } = useI18n();
 

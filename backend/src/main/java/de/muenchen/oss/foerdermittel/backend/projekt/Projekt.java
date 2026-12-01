@@ -37,6 +37,7 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
 @SuppressWarnings("PMD.TooManyFields")
