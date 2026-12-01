@@ -21,8 +21,6 @@ public abstract class UnterabschnittMapper {
     @Mapping(target = "ua", ignore = true)
     public abstract Unterabschnitt toEntity(UnterabschnittUpdateDTO unterabschnittUpdateDTO);
 
-    public abstract UnterabschnittFormContextDTO toFormContext(Unterabschnitt unterabschnitt);
-
     public abstract List<UnterabschnittFormContextDTO> toFormContext(List<Unterabschnitt> unterabschnittList);
 
 }

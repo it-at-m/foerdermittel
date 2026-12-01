@@ -18,8 +18,6 @@ public abstract class FoerderbereichMapper {
     @Mapping(target = "fb", ignore = true)
     public abstract Foerderbereich toEntity(FoerderbereichUpdateDTO foerderbereichUpdateDTO);
 
-    public abstract FoerderbereichFormContextDTO toFormContext(Foerderbereich foerderbereich);
-
     public abstract List<FoerderbereichFormContextDTO> toFormContext(List<Foerderbereich> foerderbereichList);
 
 }

@@ -19,8 +19,6 @@ public abstract class BauprogrammMapper {
     @Mapping(target = "bauprogramm", ignore = true)
     public abstract Bauprogramm toEntity(BauprogrammUpdateDTO bauprogrammUpdateDTO);
 
-    public abstract BauprogrammFormContextDTO toFormContext(Bauprogramm bauprogramm);
-
     public abstract List<BauprogrammFormContextDTO> toFormContext(List<Bauprogramm> bauprogrammList);
 
 }

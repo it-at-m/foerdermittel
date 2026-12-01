@@ -19,8 +19,6 @@ public abstract class SiedlungsgebietMapper {
     @Mapping(target = "siedlungsgebiet", ignore = true)
     public abstract Siedlungsgebiet toEntity(SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO);
 
-    public abstract SiedlungsgebietFormContextDTO toFormContext(Siedlungsgebiet siedlungsgebiet);
-
     public abstract List<SiedlungsgebietFormContextDTO> toFormContext(List<Siedlungsgebiet> siedlungsgebietList);
 
 }

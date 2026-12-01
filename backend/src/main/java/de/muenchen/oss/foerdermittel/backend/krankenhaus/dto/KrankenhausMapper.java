@@ -18,8 +18,6 @@ public abstract class KrankenhausMapper {
     @Mapping(target = "krhname", ignore = true)
     public abstract Krankenhaus toEntity(KrankenhausUpdateDTO krankenhausUpdateDTO);
 
-    public abstract KrankenhausFormContextDTO toFormContext(Krankenhaus krankenhaus);
-
     public abstract List<KrankenhausFormContextDTO> toFormContext(List<Krankenhaus> krankenhausList);
 
 }

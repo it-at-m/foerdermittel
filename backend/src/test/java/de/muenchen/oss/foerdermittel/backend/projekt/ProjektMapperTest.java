@@ -184,21 +184,6 @@ class ProjektMapperTest {
 
     @Nested
     class ToFormContext {
-        @Test
-        void givenEntity_thenReturnsCorrectFormContextDTO() {
-
-            final Projekt projekt = createProjekt();
-
-            final ProjektFormContextDTO dto = projektMapper.toFormContext(projekt);
-
-            assertThat(dto).isNotNull();
-            assertThat(dto.projnr()).isEqualTo(projekt.getProjnr());
-            assertThat(dto.pname()).isEqualTo(projekt.getPname());
-            assertThat(dto.pstrasse()).isEqualTo(projekt.getPstrasse());
-
-            assertThat(dto.fobFb()).isEqualByComparingTo(projekt.getFobFb().getFb());
-            assertThat(dto.bezStadtbezirk()).isEqualByComparingTo(projekt.getBezStadtbezirk().getStadtbezirk());
-        }
 
         @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
@@ -210,6 +195,7 @@ class ProjektMapperTest {
 
             assertThat(result).containsExactly(expected);
         }
+
     }
 
     @Nested

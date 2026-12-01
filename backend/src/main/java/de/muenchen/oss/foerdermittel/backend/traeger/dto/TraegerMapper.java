@@ -19,8 +19,6 @@ public abstract class TraegerMapper {
     @Mapping(target = "kurzform", ignore = true)
     public abstract Traeger toEntity(TraegerUpdateDTO traegerUpdateDTO);
 
-    public abstract TraegerFormContextDTO toFormContext(Traeger traeger);
-
     public abstract List<TraegerFormContextDTO> toFormContext(List<Traeger> traegerList);
 
 }

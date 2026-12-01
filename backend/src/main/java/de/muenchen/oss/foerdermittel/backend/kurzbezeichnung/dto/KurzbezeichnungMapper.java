@@ -18,8 +18,6 @@ public abstract class KurzbezeichnungMapper {
     @Mapping(target = "kurzbez", ignore = true)
     public abstract Kurzbezeichnung toEntity(KurzbezeichnungUpdateDTO kurzbezeichnungUpdateDTO);
 
-    public abstract KurzbezeichnungFormContextDTO toFormContext(Kurzbezeichnung kurzbezeichnung);
-
     public abstract List<KurzbezeichnungFormContextDTO> toFormContext(List<Kurzbezeichnung> kurzbezeichnungList);
 
 }

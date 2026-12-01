@@ -21,8 +21,6 @@ public abstract class StadtbezirkMapper {
     @Mapping(target = "stadtbezirkslisten", ignore = true)
     public abstract Stadtbezirk toEntity(StadtbezirkUpdateDTO stadtbezirkUpdateDTO);
 
-    public abstract StadtbezirkFormContextDTO toFormContext(Stadtbezirk stadtbezirk);
-
     public abstract List<StadtbezirkFormContextDTO> toFormContext(List<Stadtbezirk> stadtbezirkList);
 
 }

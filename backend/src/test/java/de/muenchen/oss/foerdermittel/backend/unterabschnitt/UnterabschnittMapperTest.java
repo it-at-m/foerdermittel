@@ -97,6 +97,7 @@ public class UnterabschnittMapperTest {
             assertThat(dtos.get(1).ua()).isEqualTo(entity2.getUa());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

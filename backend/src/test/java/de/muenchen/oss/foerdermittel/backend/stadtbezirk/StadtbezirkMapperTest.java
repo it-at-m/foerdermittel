@@ -96,6 +96,7 @@ public class StadtbezirkMapperTest {
                     .isEqualTo(entity2.getStadtbezirk().intValueExact());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

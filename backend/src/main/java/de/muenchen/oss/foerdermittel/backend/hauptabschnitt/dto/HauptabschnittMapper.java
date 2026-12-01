@@ -17,8 +17,6 @@ public abstract class HauptabschnittMapper {
     @Mapping(target = "ha", ignore = true)
     public abstract Hauptabschnitt toEntity(HauptabschnittUpdateDTO hauptabschnittUpdateDTO);
 
-    public abstract HauptabschnittFormContextDTO toFormContext(Hauptabschnitt hauptabschnitt);
-
     public abstract List<HauptabschnittFormContextDTO> toFormContext(List<Hauptabschnitt> hauptabschnittList);
 
 }

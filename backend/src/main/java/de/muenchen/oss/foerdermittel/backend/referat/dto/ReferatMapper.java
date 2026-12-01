@@ -19,8 +19,6 @@ public abstract class ReferatMapper {
     @Mapping(target = "refnr", ignore = true)
     public abstract Referat toEntity(ReferatUpdateDTO referatUpdateDTO);
 
-    public abstract ReferatFormContextDTO toFormContext(Referat referat);
-
     public abstract List<ReferatFormContextDTO> toFormContext(List<Referat> referatList);
 
 }

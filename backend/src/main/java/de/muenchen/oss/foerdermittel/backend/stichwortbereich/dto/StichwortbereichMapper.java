@@ -18,8 +18,6 @@ public abstract class StichwortbereichMapper {
     @Mapping(target = "bereich", ignore = true)
     public abstract Stichwortbereich toEntity(StichwortbereichUpdateDTO stichwortbereichUpdateDTO);
 
-    public abstract StichwortbereichFormContextDTO toFormContext(Stichwortbereich stichwortbereich);
-
     public abstract List<StichwortbereichFormContextDTO> toFormContext(List<Stichwortbereich> stichwortbereichList);
 
 }

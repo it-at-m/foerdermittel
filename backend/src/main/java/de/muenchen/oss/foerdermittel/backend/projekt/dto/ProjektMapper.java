@@ -55,7 +55,7 @@ public abstract class ProjektMapper {
 
     @Mapping(source = "fobFb.fb", target = FOB_FB)
     @Mapping(source = "bezStadtbezirk.stadtbezirk", target = BEZ_STADTBEZIRK)
-    public abstract ProjektFormContextDTO toFormContext(Projekt projekt);
+    protected abstract ProjektFormContextDTO toFormContext(Projekt projekt);
 
     public abstract List<ProjektFormContextDTO> toFormContext(List<Projekt> projektList);
 

@@ -18,8 +18,6 @@ public abstract class PublikationMapper {
     @Mapping(target = "kurzform", ignore = true)
     public abstract Publikation toEntity(PublikationUpdateDTO publikationUpdateDTO);
 
-    public abstract PublikationFormContextDTO toFormContext(Publikation publikation);
-
     public abstract List<PublikationFormContextDTO> toFormContext(List<Publikation> publikationList);
 
 }
