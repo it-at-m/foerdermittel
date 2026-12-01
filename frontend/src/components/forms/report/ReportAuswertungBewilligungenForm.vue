@@ -57,7 +57,7 @@
       </v-col>
       <v-col
         cols="12"
-        md="1"
+        md="2"
       >
         <fm-date-input
           v-model="modelValue.parameters!.bdatum"
@@ -72,7 +72,7 @@
       </v-col>
       <v-col
         cols="12"
-        md="3"
+        md="2"
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
