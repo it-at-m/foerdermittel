@@ -135,13 +135,9 @@ class StadtbezirkslisteServiceTest {
 
             // Then
             verify(listennameRepository, times(1)).findById(KURZBEZ);
+            verify(listennameStadtbezirkslisteMapper).update(updateEntity, foundEntity);
             verify(listennameRepository, times(1)).update(foundEntity);
             assertThat(result).isSameAs(foundEntity);
-            assertThat(foundEntity.getBezeichnung()).isEqualTo(BEZEICHNUNG);
-            assertThat(foundEntity.getStadtbezirkslisten()).containsExactly(newAssignment);
-            assertThat(newAssignment.getListenName()).isSameAs(foundEntity);
-            assertThat(newAssignment.getId())
-                    .isEqualTo(new StadtbezirkslistePrimaryKey(KURZBEZ, BigDecimal.ONE));
         }
 
         @Test

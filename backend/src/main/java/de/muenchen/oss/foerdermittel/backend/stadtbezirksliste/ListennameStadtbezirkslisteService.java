@@ -60,8 +60,7 @@ public class ListennameStadtbezirkslisteService {
         final Listenname foundListenname = ServiceUtils.getEntityOrThrowNotFoundException(
                 kurzBez, listennameRepository, Listenname.class);
 
-        foundListenname.setBezeichnung(listenname.getBezeichnung());
-        foundListenname.updateStadtbezirke(listenname.getStadtbezirkslisten(), kurzBez);
+        listennameStadtbezirkslisteMapper.update(listenname, foundListenname);
 
         return listennameRepository.update(foundListenname);
     }

@@ -7,9 +7,14 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import de.muenchen.oss.foerdermittel.backend.TestSecurityConfiguration;
 import de.muenchen.oss.foerdermittel.backend.TestUtils;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkRepository;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameUpdateDTO;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.StadtbezirkslisteAssignmentResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.StadtbezirkslisteResponseDTO;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -56,6 +61,12 @@ class StadtbezirkslisteIntegrationTest {
 
     @Autowired
     private ListennameRepository listennameRepository;
+
+    @Autowired
+    private StadtbezirkRepository stadtbezirkRepository;
+
+    @Autowired
+    private StadtbezirkslisteRepository stadtbezirkslisteRepository;
 
     @BeforeEach
     public void setUp() {
@@ -209,6 +220,46 @@ class StadtbezirkslisteIntegrationTest {
 
     @Nested
     class UpdateStadtbezirksliste {
+
+        @Test
+        void givenAssignmentsChanged_thenPersistAddedUpdatedAndRemovedAssignments() {
+            final BigDecimal first = BigDecimal.valueOf(91);
+            final BigDecimal second = BigDecimal.valueOf(92);
+            final BigDecimal third = BigDecimal.valueOf(93);
+            for (final BigDecimal id : List.of(first, second, third)) {
+                if (!stadtbezirkRepository.existsById(id)) {
+                    stadtbezirkRepository.save(new Stadtbezirk(id, "Testbezirk " + id, new ArrayList<>()));
+                }
+            }
+
+            final ListennameUpdateDTO initial = new ListennameUpdateDTO("Initial", List.of(
+                    new StadtbezirkslisteAssignmentResponseDTO(first, null, "First"),
+                    new StadtbezirkslisteAssignmentResponseDTO(second, null, "Old")));
+            restTestClient.put()
+                    .uri("/stadtbezirkslisten/{id}", EXISTING_ID)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(initial)
+                    .exchange()
+                    .expectStatus().isOk();
+
+            final ListennameUpdateDTO updated = new ListennameUpdateDTO("Updated", List.of(
+                    new StadtbezirkslisteAssignmentResponseDTO(second, null, "Changed"),
+                    new StadtbezirkslisteAssignmentResponseDTO(third, null, "New")));
+            restTestClient.put()
+                    .uri("/stadtbezirkslisten/{id}", EXISTING_ID)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(updated)
+                    .exchange()
+                    .expectStatus().isOk();
+
+            assertThat(listennameRepository.findById(EXISTING_ID)).get()
+                    .extracting(Listenname::getBezeichnung).isEqualTo("Updated");
+            assertThat(stadtbezirkslisteRepository.findById(new StadtbezirkslistePrimaryKey(EXISTING_ID, first))).isEmpty();
+            assertThat(stadtbezirkslisteRepository.findById(new StadtbezirkslistePrimaryKey(EXISTING_ID, second))).get()
+                    .extracting(Stadtbezirksliste::getBezeichnung).isEqualTo("Changed");
+            assertThat(stadtbezirkslisteRepository.findById(new StadtbezirkslistePrimaryKey(EXISTING_ID, third))).get()
+                    .extracting(Stadtbezirksliste::getBezeichnung).isEqualTo("New");
+        }
 
         @Test
         void givenEntityExists_thenEntityIsUpdated() {

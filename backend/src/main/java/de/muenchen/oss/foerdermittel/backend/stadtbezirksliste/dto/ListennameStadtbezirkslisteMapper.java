@@ -3,9 +3,12 @@ package de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto;
 import de.muenchen.oss.foerdermittel.backend.common.NumberMapper;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.Listenname;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.StadtbezirkslisteFormContext;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.StadtbezirkslistePrimaryKey;
 import java.util.List;
+import org.mapstruct.AfterMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(
         uses = {
@@ -27,6 +30,22 @@ public abstract class ListennameStadtbezirkslisteMapper {
     @Mapping(target = "kurzbez", ignore = true)
     @Mapping(source = "assignedStadtbezirke", target = "stadtbezirkslisten")
     public abstract Listenname toEntity(ListennameUpdateDTO listennameUpdateDTO);
+
+    @Mapping(target = "kurzbez", ignore = true)
+    public abstract void update(Listenname source, @MappingTarget Listenname target);
+
+    @AfterMapping
+    protected void linkAssignments(Listenname source, @MappingTarget Listenname target) {
+        if (target.getStadtbezirkslisten() == null) {
+            return;
+        }
+        target.getStadtbezirkslisten().forEach(assignment -> {
+            assignment.setListenName(target);
+            assignment.setId(new StadtbezirkslistePrimaryKey(
+                    target.getKurzbez(),
+                    assignment.getStadtbezirk().getStadtbezirk()));
+        });
+    }
 
     @Mapping(target = "stadtbezirkslistenIds", ignore = true)
     public abstract StadtbezirkslisteFormContext toFormContext(Listenname listenname);
