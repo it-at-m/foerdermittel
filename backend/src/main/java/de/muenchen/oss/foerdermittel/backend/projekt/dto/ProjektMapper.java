@@ -1,10 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.projekt.dto;
 
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
 import java.util.List;
-
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

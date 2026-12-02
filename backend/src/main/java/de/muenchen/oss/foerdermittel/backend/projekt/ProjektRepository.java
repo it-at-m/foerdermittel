@@ -1,11 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.projekt;
 
 import de.muenchen.oss.foerdermittel.backend.common.InsertAndUpdateRepository;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
-
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
 import java.util.List;
-
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.ListCrudRepository;
