@@ -126,7 +126,33 @@
       }
     },
     "bewilligung": {
-      "modelName": "Bewilligung | Bewilligungen"
+      "modelName": "Bewilligung | Bewilligungen",
+      "projnr": "Projektnummer",
+      "fobFb": "FB",
+      "pname": "Projektname",
+      "pstrasse": "Projektstraße",
+      "antId": "Antragsnummer",
+      "antragstyp": "Antragstyp",
+      "antragsdatum": "Antragsdatum",
+      "geskosten": "Beantragte Gesamtkosten",
+      "zwfkosten": "Beantragte zuwendungsfähige Kosten",
+      "asuZ": "Beantragte Zuwendung",
+      "asuD": "Beantragtes Darlehen",
+      "asuK": "Beantragte Konnexität",
+      "unbeddat": "Unbedenklichkeit gestellt am",
+      "afsatz": "Fördersatz bewilligt",
+      "bfsatz": "Fördersatz beantragt",
+      "bzwfkosten": "Zuwendungsfähige Kosten",
+      "bzuwendungZ": "Bewilligte Zuwendung",
+      "bzuwendungD": "Bewilligte Darlehen",
+      "bzuwendungK": "Bewilligte Konnexität",
+      "geszuwendungen": "vorauss. Gesamt Zuwend.",
+      "geskonnex": "vorauss. Gesamt Konnex.",
+      "baktenzeichen": "Aktenzeichen",
+      "notizen": "Notizen",
+      "bdatum": "Bewilligung vom",
+      "bzuwart": "Art der Zuwendung",
+      "krw": "Kostenrichtwert"
     },
     "abruf": {
       "modelName": "Abruf | Abrufe"
