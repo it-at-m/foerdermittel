@@ -13,14 +13,14 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public record ReportAusstehendeBewilligungenFormContext(
-        @NotNull List<ListennameStadtbezirkslisteFormContextDTO>sbls,
+        @NotNull List<ListennameStadtbezirkslisteFormContextDTO> sbls,
         @NotNull List<StadtbezirkFormContextDTO> bezs,
         @NotNull List<FoerderbereichFormContextDTO> fbs,
         @NotNull List<UnterabschnittFormContextDTO> uas,
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
         @NotNull List<ReportAuswertungArchivFormContextDTO> projs,
         @NotNull List<Krisofp> krisofps,
-        @NotNull List<Antragstyp> antraege){
+        @NotNull List<Antragstyp> antraege) {
 
     public ReportAusstehendeBewilligungenFormContext {
         sbls = List.copyOf(sbls);

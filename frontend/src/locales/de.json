@@ -443,6 +443,10 @@
           "notiz": "Notiz"
         }
       },
+      "ausstehendeBewilligungen": {
+        "modelName": "Ausstehende Bewilligungen nach Projekt",
+        "notiz": "Ausgabe Notiz"
+      },
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",

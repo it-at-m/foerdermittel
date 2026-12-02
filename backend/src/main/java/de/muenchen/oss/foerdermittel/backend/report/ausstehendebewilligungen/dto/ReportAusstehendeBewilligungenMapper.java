@@ -1,11 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.report.ausstehendebewilligungen.dto;
 
-import de.muenchen.oss.foerdermittel.backend.report.auswertungantrag.dto.ReportAuswertungAntraegeDTO;
 import de.muenchen.oss.foerdermittel.backend.report.util.ReportControllerUtil;
-import org.springframework.stereotype.Component;
-
 import java.util.HashMap;
 import java.util.Map;
+import org.springframework.stereotype.Component;
 
 @Component
 @SuppressWarnings("CPD-START")
@@ -33,8 +31,7 @@ public class ReportAusstehendeBewilligungenMapper {
                         : null);
         parameters.put("P_ATYP", dto.antragstyp() != null ? dto.antragstyp().name() : null);
         parameters.put("P_FAG", dto.fag() ? "1" : "0");
-        parameters.put("P_NOTIZ",dto.notiz() ? "1" : "0");
-
+        parameters.put("P_NOTIZ", dto.notiz() ? "1" : "0");
 
         return parameters;
     }
