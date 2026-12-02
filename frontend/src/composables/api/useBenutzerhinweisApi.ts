@@ -3,13 +3,13 @@ import type {
   CreateBenutzerhinweisRequest,
   GetBenutzerhinweisRequest,
   UpdateBenutzerhinweisRequest,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 
-import { BenutzerhinweisControllerApi } from "@/api/generated/foerdermittel-backend";
+import { BenutzerhinweisControllerApi } from "@/apis/generated/foerdermittel-backend";
 import {
   createAPIComposables,
   requireComposables,
-} from "@/util/composable-helper";
+} from "@/utils/composable-helper";
 
 export const {
   useCreate: useCreateBenutzerhinweis,

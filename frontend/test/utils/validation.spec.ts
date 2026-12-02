@@ -1,7 +1,7 @@
 import type {
   ValidationAttributes,
   VuetifyRuleAliases,
-} from "@/util/validation";
+} from "@/utils/validation";
 
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -9,7 +9,7 @@ import {
   deepEqualTrimmed,
   getOpenAPIValidationConstraint,
   mapOpenAPIToVuetifyValidationRules,
-} from "@/util/validation";
+} from "@/utils/validation";
 
 describe("deepEqualTrimmed", () => {
   describe("strings", () => {

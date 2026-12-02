@@ -118,7 +118,7 @@
 </template>
 
 <script setup lang="ts">
-import type { HhplanResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { HhplanResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { mdiArrowLeft } from "@mdi/js";

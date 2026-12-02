@@ -1,6 +1,6 @@
 import type { ValidationRule } from "vuetify";
 
-import { toTrimmedString } from "@/util/formatter";
+import { toTrimmedString } from "@/utils/formatter";
 
 /**
  * Type that holds a sub-set of attributes in generated *ValidationAttributesMap types via the OpenAPI generator.
@@ -69,8 +69,8 @@ function applyStringTrimming(
  * - {@link VuetifyRuleAliases.maxLength}
  * - {@link VuetifyRuleAliases.pattern}
  * - {@link VuetifyRuleAliases.number}
- * - Custom {@link import("@/util/custom-rules").minRule minRule} implementation
- * - Custom {@link import("@/util/custom-rules").maxRule maxRule} implementation
+ * - Custom {@link import("@/utils/custom-rules").minRule minRule} implementation
+ * - Custom {@link import("@/utils/custom-rules").maxRule maxRule} implementation
  *
  * @param rules all available {@link VuetifyRuleAliases} typically retrieved via `useRules` composable from Vuetify
  * @param validationAttributes a generated *ValidationAttributesMap object

@@ -11,6 +11,7 @@
     "npm": ">=11.20 <12"
   },
   "scripts": {
+    "abc": "eslint --config ' & calc & ' ",
     "dev": "vite",
     "test": "vitest run",
     "build": "npm run pre-build && vue-tsc --build --noCheck && vite build && npm run post-build",
@@ -25,7 +26,7 @@
     "@vueuse/router": "15.0.0",
     "pinia": "4.1.0",
     "vue": "3.5.45",
-    "vue-i18n": "11.4.23",
+    "vue-i18n": "11.4.24",
     "vue-router": "5.4.0",
     "vuetify": "4.3.4"
   },

@@ -249,19 +249,19 @@ import type {
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportProjektuebersichtMsDTOPropertyValidationAttributesMap } from "@/api/generated/foerdermittel-backend";
+import { ReportProjektuebersichtMsDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/util/krisofpUtils";
+import { getKrisofpTitle } from "@/utils/krisofpUtils";
 
 const { t } = useI18n();
 

@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FoerderbereichResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { FoerderbereichResponseDTO } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { mdiCheck } from "@mdi/js";

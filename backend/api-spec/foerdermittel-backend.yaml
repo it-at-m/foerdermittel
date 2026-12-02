@@ -2483,36 +2483,40 @@ paths:
                 format: binary
       security:
       - bearerAuth: []
-  /report/auswertungistausgaben/form-context:
+  /report/auswertungbewilligungen/form-context:
     get:
       tags:
-      - report-auswertung-istausgaben-controller
-      operationId: getReportAuswertungIstausgabenFormContext
+      - report-auswertung-bewilligungen-controller
+      operationId: getReportAuswertungBewilligungenFormContext
       responses:
         "200":
           description: OK
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ReportAuswertungIstausgabenFormContext"
+                $ref: "#/components/schemas/ReportAuswertungBewilligungenFormContext"
       security:
       - bearerAuth: []
-  /report/auswertungistausgaben/:
+  /report/auswertungbewilligungen/:
     get:
       tags:
-      - report-auswertung-istausgaben-controller
-      operationId: getReportAuswertungIstausgaben
+      - report-auswertung-bewilligungen-controller
+      operationId: getReportAuswertungBewilligungen
       parameters:
       - name: parameters
         in: query
         required: true
         schema:
-          $ref: "#/components/schemas/ReportAuswertungIstausgabenDTO"
+          $ref: "#/components/schemas/ReportAuswertungBewilligungenDTO"
       responses:
         "200":
           description: OK
           content:
             application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
               schema:
                 type: string
                 format: binary
@@ -5131,7 +5135,6 @@ components:
       properties:
         projnr:
           minLength: 1
-          pattern: \S
           type: string
         erfolgt:
           type: boolean
@@ -5295,28 +5298,29 @@ components:
           - FOERDERBEREICH_PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
-    KrankenhausFormContextDTO:
+    ReportAuswertungBewilligungFormContextDTO:
       required:
-      - bezeichnung
-      - krhname
+      - projnr
       type: object
       properties:
-        krhname:
+        projnr:
           type: string
-          description: ""
-        bezeichnung:
+        pname:
           type: string
-          description: ""
-    ReportAuswertungIstausgabenFormContext:
+        pstrasse:
+          type: string
+    ReportAuswertungBewilligungenFormContext:
       required:
       - bezs
+      - bpgs
       - fbs
-      - krhs
       - krisofps
       - kurzs
       - projs
       - sbls
+      - sgts
       - uas
+      - zuwendungen
       type: object
       properties:
         sbls:
@@ -5342,7 +5346,7 @@ components:
         projs:
           type: array
           items:
-            $ref: "#/components/schemas/ReportAuswertungIstausgabenFormContextDTO"
+            $ref: "#/components/schemas/ReportAuswertungBewilligungFormContextDTO"
         krisofps:
           type: array
           items:
@@ -5356,35 +5360,45 @@ components:
             - X
             - "Y"
             - Z
-        krhs:
+        zuwendungen:
           type: array
           items:
-            $ref: "#/components/schemas/KrankenhausFormContextDTO"
-    ReportAuswertungIstausgabenFormContextDTO:
-      required:
-      - pname
-      - projnr
-      - pstrasse
-      type: object
-      properties:
-        projnr:
-          type: string
-        pname:
-          type: string
-        pstrasse:
-          type: string
-    ReportAuswertungIstausgabenDTO:
+            type: string
+            enum:
+            - G
+            - R
+            - T
+            - V
+        sgts:
+          type: array
+          items:
+            $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
+        bpgs:
+          type: array
+          items:
+            $ref: "#/components/schemas/BauprogrammFormContextDTO"
+    ReportAuswertungBewilligungenDTO:
       required:
       - sort
+      - type
       type: object
       properties:
-        jahr:
+        jahrVon:
           maximum: 2100
           minimum: 1970
           type: integer
           format: int32
-        sbl:
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        monat:
+          pattern: "^([1-9]|1[0-2])$"
           type: string
+        bdatum:
+          type: string
+          format: date
         bez:
           type: string
         fb:
@@ -5405,6 +5419,12 @@ components:
           maxLength: 7
           minLength: 0
           type: string
+        sgt:
+          type: string
+        sbl:
+          type: string
+        bpg:
+          type: string
         krisofp:
           type: string
           enum:
@@ -5416,18 +5436,29 @@ components:
           - X
           - "Y"
           - Z
-        krh:
+        bzuwart:
           type: string
+          enum:
+          - G
+          - R
+          - T
+          - V
         fag:
-          type: boolean
-        offen:
-          type: boolean
+          type: string
+        erfolgt:
+          type: string
+        notizen:
+          type: string
         sort:
           type: string
           enum:
-          - STRASSE_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTNUMMER
+          - FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM
+          - FOERDERBEREICH_STRASSE_PROJEKTNUMMER
+          - PROJEKTNUMMER_BEWILLIGTAM
+          - PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM
+          - BEWILLIGTAM
+        type:
+          $ref: "#/components/schemas/ReportFormat"
     ReportAuswertungArchivFormContext:
       required:
       - bezs
@@ -5701,6 +5732,18 @@ components:
           - PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
+    KrankenhausFormContextDTO:
+      required:
+      - bezeichnung
+      - krhname
+      type: object
+      properties:
+        krhname:
+          type: string
+          description: ""
+        bezeichnung:
+          type: string
+          description: ""
     ReferatFormContextDTO:
       required:
       - bezeichnung
@@ -5878,7 +5921,6 @@ components:
       properties:
         projnr:
           minLength: 1
-          pattern: \S
           type: string
     ReportAnnahmeAnordnungSapFormContext:
       required:
