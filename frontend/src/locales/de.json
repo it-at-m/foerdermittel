@@ -153,6 +153,9 @@
       "pstrasse": "Straße",
       "fobFb": "FB"
     },
+    "istausgaben": {
+      "modelName": "Ist-Ausgaben"
+    },
     "archiv": {
       "modelName": "Archiv",
       "speicherDatum": "Ablage in Speicher am",
@@ -424,6 +427,14 @@
           "fbStrasse": "Förderbereich, Projektstraße",
           "projektnummer": "Projektnummer",
           "notiz": "Notiz"
+        }
+      },
+      "auswertungIstausgaben": {
+        "modelName": "Auswertung Ist-Ausgaben",
+        "sortEnum": {
+          "strasseProjektnummer": "Projektstraße, Projektnummer",
+          "fbStrasse": "Förderbereich, Projektstraße",
+          "projektnummer": "Projektnummer"
         }
       },
       "fortsetzungsAntrag": {
