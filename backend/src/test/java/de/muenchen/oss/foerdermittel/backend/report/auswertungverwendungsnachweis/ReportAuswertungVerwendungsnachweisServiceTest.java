@@ -89,8 +89,8 @@ class ReportAuswertungVerwendungsnachweisServiceTest {
         void givenValidParameters_thenGeneratesReport() {
             // Given
             final ReportAuswertungVerwendungsnachweisDTO parameters = new ReportAuswertungVerwendungsnachweisDTO(
-                    "2025",
-                    "01",
+                    2025,
+                    1,
                     "SBL1",
                     "1",
                     "11",
@@ -99,10 +99,10 @@ class ReportAuswertungVerwendungsnachweisServiceTest {
                     "Projekt 1",
                     "Projektstraße 1",
                     "KB1",
-                    "0",
-                    "0",
-                    "0",
-                    "0",
+                    false,
+                    false,
+                    false,
+                    false,
                     Krisofp.K,
                     "1",
                     "1",
@@ -162,8 +162,8 @@ class ReportAuswertungVerwendungsnachweisServiceTest {
         void givenInvalidCommonSearchParameters_thenDoesNotGenerateReport() {
             // Given
             final ReportAuswertungVerwendungsnachweisDTO parameters = new ReportAuswertungVerwendungsnachweisDTO(
-                    "2025",
-                    "01",
+                    2025,
+                    1,
                     "SBL1",
                     "1",
                     "11",
@@ -172,10 +172,10 @@ class ReportAuswertungVerwendungsnachweisServiceTest {
                     "Projekt 1",
                     "Projektstraße 1",
                     "KB1",
-                    "0",
-                    "0",
-                    "0",
-                    "0",
+                    false,
+                    false,
+                    false,
+                    false,
                     Krisofp.K,
                     "1",
                     "1",

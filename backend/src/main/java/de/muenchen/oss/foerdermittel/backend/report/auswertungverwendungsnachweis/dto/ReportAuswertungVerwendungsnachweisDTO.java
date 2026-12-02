@@ -2,15 +2,17 @@ package de.muenchen.oss.foerdermittel.backend.report.auswertungverwendungsnachwe
 
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public record ReportAuswertungVerwendungsnachweisDTO(
 
-        @Pattern(regexp = "^\\d{4}$") String jahr,
-
-        @Pattern(regexp = "^(0?[1-9]|1[0-2])$") String monat,
+        @Min(1970) @Max(2100) @Digits(integer = 4, fraction = 0) Integer jahr,
+        @Min(1) @Max(12) @Digits(integer = 2, fraction = 0) Integer monat,
         String sbl,
         @Pattern(regexp = "^\\d*$") String bez,
         @Pattern(regexp = "^\\d*$") String fb,
@@ -19,10 +21,10 @@ public record ReportAuswertungVerwendungsnachweisDTO(
         String pname,
         String pstrasse,
         String kurz,
-        String ohneschluss,
-        String notizen,
-        String fag,
-        String win,
+        Boolean ohneschluss,
+        Boolean notizen,
+        Boolean fag,
+        Boolean win,
         Krisofp krisofp,
         @Pattern(regexp = "^\\d*$") String sgt,
         @Pattern(regexp = "^\\d*$") String bpg,

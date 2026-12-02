@@ -136,7 +136,7 @@ public class ProjektService {
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public List<ReportAuswertungVerwendungsnachweisFormContextDTO> getReportAuswertungVerwendungsnachweisFormContextDTOs() {
-        return projektMapper.toReportAuswertungVerwendungsnachweisFormContext(projektRepository.findAllAuswertungVerwendungsnachweis());
+        return projektMapper.toReportAuswertungVerwendungsnachweisFormContext(projektRepository.findAllAsBasic());
 
     }
 }

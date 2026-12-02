@@ -29,10 +29,10 @@ public class ReportAuswertungVerwendungsnachweisMapper {
         parameters.put("P_KRH", ReportControllerUtil.toTrimmedStringOrNull(dto.krh()));
         parameters.put("P_PSTRASSE", ReportControllerUtil.toLikeParameter(dto.pstrasse()));
         parameters.put("P_PNAME", ReportControllerUtil.toLikeParameter(dto.pname()));
-        parameters.put("P_NOTIZ", ReportControllerUtil.toTrimmedStringOrNull(dto.notizen()));
-        parameters.put("P_OHNE_SCHLUSS", ReportControllerUtil.toTrimmedStringOrNull(dto.ohneschluss()));
-        parameters.put("P_FAG", ReportControllerUtil.toTrimmedStringOrNull(dto.fag()));
-        parameters.put("P_WIN", ReportControllerUtil.toTrimmedStringOrNull(dto.win()));
+        parameters.put("P_NOTIZ", dto.notizen() ? "1" : "0");
+        parameters.put("P_OHNE_SCHLUSS", dto.ohneschluss() ? "1" : "0");
+        parameters.put("P_FAG", dto.fag() ? "1" : "0");
+        parameters.put("P_WIN", dto.win() ? "1" : "0");
 
         return parameters;
     }

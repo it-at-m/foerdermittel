@@ -17,8 +17,8 @@ class ReportAuswertungVerwendungsnachweisMapperTest {
     @Test
     void givenReportAuswertungVerwendungsnachweisDTO_thenReturnsCorrectParameters() {
         final ReportAuswertungVerwendungsnachweisDTO dto = new ReportAuswertungVerwendungsnachweisDTO(
-                "2025",
-                "01",
+                2025,
+                1,
                 "SBL1",
                 "1",
                 "11",
@@ -27,10 +27,10 @@ class ReportAuswertungVerwendungsnachweisMapperTest {
                 "Projekt 1",
                 "Projektstraße 1",
                 "KB1",
-                "0",
-                "0",
-                "0",
-                "0",
+                false,
+                false,
+                false,
+                false,
                 Krisofp.K,
                 "1",
                 "1",
@@ -42,7 +42,7 @@ class ReportAuswertungVerwendungsnachweisMapperTest {
         assertThat(parameters)
                 .hasSize(17)
                 .containsEntry("P_JAHR", "2025")
-                .containsEntry("P_MONAT", "01")
+                .containsEntry("P_MONAT", "1")
                 .containsEntry("P_BEZ", "1")
                 .containsEntry("P_SBL", "SBL1")
                 .containsEntry("P_FB", "11")

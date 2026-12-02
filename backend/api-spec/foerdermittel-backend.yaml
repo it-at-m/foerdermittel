@@ -5297,11 +5297,15 @@ components:
       type: object
       properties:
         jahr:
-          pattern: "^\\d{4}$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         monat:
-          pattern: "^(0?[1-9]|1[0-2])$"
-          type: string
+          maximum: 12
+          minimum: 1
+          type: integer
+          format: int32
         sbl:
           type: string
         bez:
@@ -5321,13 +5325,13 @@ components:
         kurz:
           type: string
         ohneschluss:
-          type: string
+          type: boolean
         notizen:
-          type: string
+          type: boolean
         fag:
-          type: string
+          type: boolean
         win:
-          type: string
+          type: boolean
         krisofp:
           type: string
           enum:

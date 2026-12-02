@@ -8,9 +8,8 @@
         cols="12"
         md="3"
       >
-        <fm-autocomplete
+        <fm-number-input
           v-model="modelValue.parameters!.jahr"
-          :items="jahrOptions"
           :display-mode="InputDisplayMode.EDIT"
           :validation-attribute-map="
             ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
@@ -24,9 +23,8 @@
         cols="12"
         md="3"
       >
-        <fm-autocomplete
+        <fm-number-input
           v-model="modelValue.parameters!.monat"
-          :items="monatOptions"
           :validation-attribute-map="
             ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
           "
@@ -76,8 +74,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
           :label="t('domain.report.auswertungVerwendungsnachweis.fag')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -89,8 +85,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.notizen"
           :label="t('domain.report.auswertungVerwendungsnachweis.notizen')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -102,8 +96,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.win"
           :label="t('domain.report.auswertungVerwendungsnachweis.win')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -114,8 +106,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.ohneschluss"
           :label="t('domain.report.auswertungVerwendungsnachweis.ohneschluss')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -363,6 +353,7 @@ import {
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
+import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode.ts";
 import { getKrisofpTitle } from "@/utils/krisofpUtils.ts";
@@ -495,25 +486,4 @@ const formatOptions = [
     value: "PDF_FLAT",
   },
 ];
-
-const jahrOptions = computed(() =>
-  [
-    ...new Set(
-      (props.reportAuswertungVerwendungsnachweisFormContext?.projekte ?? [])
-        .map((projekt) => projekt.vndat?.getFullYear())
-        .filter((jahr): jahr is number => jahr !== undefined)
-    ),
-  ].sort((a, b) => b - a)
-);
-
-const monatOptions = computed(() =>
-  [
-    ...new Set(
-      (props.reportAuswertungVerwendungsnachweisFormContext?.projekte ?? [])
-        .map((projekt) => projekt.vndat?.getMonth())
-        .filter((monat): monat is number => monat !== undefined)
-        .map((monat) => monat + 1)
-    ),
-  ].sort((a, b) => a - b)
-);
 </script>
