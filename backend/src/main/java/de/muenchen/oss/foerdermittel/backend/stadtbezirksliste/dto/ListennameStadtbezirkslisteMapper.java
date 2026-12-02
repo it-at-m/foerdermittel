@@ -1,8 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto;
 
-import de.muenchen.oss.foerdermittel.backend.common.NumberMapper;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.Listenname;
-import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.StadtbezirkslisteFormContext;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.Stadtbezirksliste;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.StadtbezirkslistePrimaryKey;
 import java.util.List;
 import org.mapstruct.AfterMapping;
@@ -10,12 +9,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-@Mapper(
-        uses = {
-                NumberMapper.class,
-                ListennameStadtbezirkslisteAssignmentMapper.class
-        }
-)
+@Mapper
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class ListennameStadtbezirkslisteMapper {
 
@@ -30,6 +24,16 @@ public abstract class ListennameStadtbezirkslisteMapper {
     @Mapping(target = "kurzbez", ignore = true)
     @Mapping(source = "assignedStadtbezirke", target = "stadtbezirkslisten")
     public abstract Listenname toEntity(ListennameUpdateDTO listennameUpdateDTO);
+
+    @Mapping(source = "id.stadtbezirk", target = "stadtbezirkId")
+    @Mapping(source = "stadtbezirk.bezeichnung", target = "stadtbezirkBezeichnung")
+    public abstract StadtbezirkslisteAssignmentResponseDTO toDTO(Stadtbezirksliste entity);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "listenName", ignore = true)
+    @Mapping(target = "stadtbezirk.stadtbezirk", source = "stadtbezirkId")
+    @Mapping(target = "stadtbezirk.bezeichnung", ignore = true)
+    public abstract Stadtbezirksliste toEntity(StadtbezirkslisteAssignmentResponseDTO dto);
 
     @Mapping(target = "kurzbez", ignore = true)
     public abstract void update(Listenname source, @MappingTarget Listenname target);
@@ -46,9 +50,6 @@ public abstract class ListennameStadtbezirkslisteMapper {
                     assignment.getStadtbezirk().getStadtbezirk()));
         });
     }
-
-    @Mapping(target = "stadtbezirkslistenIds", ignore = true)
-    public abstract StadtbezirkslisteFormContext toFormContext(Listenname listenname);
 
     public abstract List<ListennameStadtbezirkslisteFormContextDTO> toFormContext(List<Listenname> listennameList);
 }
