@@ -42,7 +42,7 @@ public class BewilligungController {
     @ResponseStatus(HttpStatus.OK)
     public Page<BewilligungResponseDTO> getBewilligung(
             @ParameterObject @PageableDefault(sort = { "projekt.projnr", "aenderungsdatum" }, direction = Sort.Direction.DESC) final Pageable pageable) {
-        final Page<Bewilligung> pageWithBewilligungen = bewilligungService.getBewilligung(pageable);
+        final Page<Bewilligung> pageWithBewilligungen = bewilligungService.getBewilligungen(pageable);
 
         final List<BewilligungResponseDTO> bewilligungResponseDTOList = pageWithBewilligungen.getContent().stream()
                 .map(bewilligungMapper::toDTO)

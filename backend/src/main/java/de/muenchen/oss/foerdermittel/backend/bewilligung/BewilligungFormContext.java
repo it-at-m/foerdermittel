@@ -1,9 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragProjektFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.ProjektFormContext;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.report.auswertungantrag.formcontext.ReportAuswertungAntraegeFormContext;
 import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
@@ -14,7 +12,7 @@ public record BewilligungFormContext(
         List<ProjektFormContextDTO> projekte,
         List<AntragProjektFormContextDTO> antraege,
         List<Krw> krws,
-        List <Bzuwart> bzuwarts) {
+        List<Bzuwart> bzuwarts) {
     public BewilligungFormContext {
         bewilligungen = List.copyOf(bewilligungen);
         projekte = List.copyOf(projekte);

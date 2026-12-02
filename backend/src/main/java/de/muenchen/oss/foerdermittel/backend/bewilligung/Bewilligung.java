@@ -2,8 +2,6 @@ package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
-import jakarta.persistence.Column;
-import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,13 +16,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import lombok.AllArgsConstructor;
@@ -63,6 +57,9 @@ public class Bewilligung extends AuditableEntity implements Serializable {
             nullable = false
     )
     @NotNull private Projekt projekt;
+
+    @Column(name = "pro_projnr", insertable = false, updatable = false)
+    private String projnr;
 
     @Column(name = "afsatz", precision = 8, scale = 2, nullable = false)
     private BigDecimal afsatz;
@@ -119,6 +116,7 @@ public class Bewilligung extends AuditableEntity implements Serializable {
                     "Eine Bewilligung benötigt einen Antrag mit Projekt und Projektnummer");
         }
 
+        this.projekt = antrag.getProjekt();
         this.projnr = antrag.getProjekt().getProjnr();
     }
 }

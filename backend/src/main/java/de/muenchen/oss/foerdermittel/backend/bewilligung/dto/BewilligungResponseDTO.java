@@ -1,10 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antragstyp;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
 import jakarta.validation.constraints.NotNull;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
