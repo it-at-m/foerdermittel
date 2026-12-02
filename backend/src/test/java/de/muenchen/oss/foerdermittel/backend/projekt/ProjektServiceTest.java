@@ -145,7 +145,7 @@ class ProjektServiceTest {
 
             verify(projektRepository, times(1)).findAllBasic();
             verify(projektMapper, times(1))
-                    .toFormContext(List.of());
+                    .toBasicFormContext(List.of());
             assertThat(result).isEqualTo(expected);
         }
     }
@@ -292,7 +292,7 @@ class ProjektServiceTest {
 
         assertThat(result).isEqualTo(expected);
         verify(projektRepository).findAllBasic();
-        verify(projektMapper).toFormContext(List.of());
+        verify(projektMapper).toBasicFormContext(List.of());
     }
 
     @Test

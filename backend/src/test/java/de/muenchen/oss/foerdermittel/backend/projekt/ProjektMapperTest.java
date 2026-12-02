@@ -196,7 +196,7 @@ class ProjektMapperTest {
         }
 
         @Test
-        void givenProjektBasicDAOList_thenReturnsProjektFormContextList() {
+        void givenProjektBasicDAOList_thenReturnsProjektBasicFormContextList() {
             final ProjektBasicDAO projekt = new ProjektBasicDAO("P-123", "Projektname", "Projektstraße 1");
 
             final List<ProjektBasicFormContextDTO> result = projektMapper.toBasicFormContext(List.of(projekt));

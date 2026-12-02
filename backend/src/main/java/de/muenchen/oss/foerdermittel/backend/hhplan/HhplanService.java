@@ -39,6 +39,15 @@ public class HhplanService {
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
+    public HhplanFormContext getHhplanFormContext() {
+        log.info("Get Hhplan form context");
+
+        return new HhplanFormContext(
+                hhplanRepository.findAllHhplan());
+    }
+
+    @PreAuthorize(Authorities.HAS_ANY_ROLE)
+    @Transactional(readOnly = true)
     public List<HhplanFormContextDTO> getHhplanFormContextDTOs() {
         log.info("Get Hhplan report form context");
 
@@ -46,12 +55,4 @@ public class HhplanService {
                 hhplanRepository.findReportHhplan());
     }
 
-    @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    @Transactional(readOnly = true)
-    public HhplanFormContext getHhplanFormContext() {
-        log.info("Get Hhplan form context");
-
-        return new HhplanFormContext(
-                hhplanRepository.findAllHhplan());
-    }
 }
