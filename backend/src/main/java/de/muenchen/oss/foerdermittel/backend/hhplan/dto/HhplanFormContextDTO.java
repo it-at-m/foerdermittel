@@ -9,6 +9,5 @@ import java.math.BigDecimal;
 public record HhplanFormContextDTO(
         @NotNull BigDecimal hhjJahr,
         @NotNull String proProjnr,
-        String fipo
-) {
+        String fipo) {
 }

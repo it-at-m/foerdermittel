@@ -199,7 +199,7 @@ public class ProjektService {
                 sgtSiedlungsgebiet == null
                         ? null
                         : siedlungsgebietService.getSiedlungsgebiet(
-                        BigDecimal.valueOf(sgtSiedlungsgebiet)));
+                                BigDecimal.valueOf(sgtSiedlungsgebiet)));
 
         projekt.setBpgBauprogramm(
                 bpgBauprogramm == null
