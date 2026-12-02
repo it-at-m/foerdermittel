@@ -18,4 +18,6 @@ public interface BewilligungRepository extends PagingAndSortingRepository<Bewill
     @Query("SELECT b.id FROM Bewilligung b")
     List<BigDecimal> findAllBewilligung();
 
+    List<Bewilligung> findAllByOrderByBewilligungAsc();
+
 }

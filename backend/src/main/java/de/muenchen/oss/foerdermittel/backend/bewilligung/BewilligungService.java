@@ -1,11 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.AntragService;
-import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragMapper;
-import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
-import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammFormContext;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungMapper;
-import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import lombok.RequiredArgsConstructor;
@@ -41,11 +37,12 @@ public class BewilligungService {
     public BewilligungFormContext getBewilligungFormContext() {
         log.info("Get Bewilligung form context");
         return new BewilligungFormContext(
-                bewilligungMapper.toFormContext(bewilligungRepository.findAll()),
+                bewilligungMapper.toFormContext(bewilligungRepository.findAllByOrderByBewilligungAsc()),
                 projektService.getProjektFormContextDTOs(),
                 antragService.getAntragProjektFormContextDTOs(),
                 List.of(Krw.values()),
-                List.of(Bzuwart.values());
+                List.of(Bzuwart.values()));
+
     }
 
 
