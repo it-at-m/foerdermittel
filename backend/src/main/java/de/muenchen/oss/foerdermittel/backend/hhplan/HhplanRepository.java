@@ -2,9 +2,10 @@
 package de.muenchen.oss.foerdermittel.backend.hhplan;
 
 import de.muenchen.oss.foerdermittel.backend.common.InsertAndUpdateRepository;
-import de.muenchen.oss.foerdermittel.backend.hhplan.dao.BasicHhplanDAO;
+import de.muenchen.oss.foerdermittel.backend.hhplan.dao.HhplanDAO;
 import java.math.BigDecimal;
 import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -24,7 +25,7 @@ public interface HhplanRepository extends
     List<BigDecimal> findAllHhplan();
 
     @Query("SELECT DISTINCT h.id.hhjJahr, h.id.proProjnr, h.fipo FROM Hhplan h ORDER BY h.fipo")
-    List<BasicHhplanDAO> findReportHhplan();
+    List<HhplanDAO> findReportHhplan();
 
     @Query(
         "SELECT DISTINCT h FROM Hhplan h "

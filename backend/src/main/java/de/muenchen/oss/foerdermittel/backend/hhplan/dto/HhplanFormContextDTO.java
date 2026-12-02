@@ -10,6 +10,5 @@ public record HhplanFormContextDTO(
         @NotNull BigDecimal hhjJahr,
         @NotNull String proProjnr,
         String fipo
-
 ) {
 }

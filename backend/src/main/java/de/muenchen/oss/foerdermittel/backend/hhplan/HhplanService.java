@@ -51,7 +51,7 @@ public class HhplanService {
     public List<HhplanFormContextDTO> getHhplanFormContextDTOs() {
         log.info("Get Hhplan report form context");
 
-        return hhplanMapper.toFormContextFromBasic(
+        return hhplanMapper.toFormContext(
                 hhplanRepository.findReportHhplan());
     }
 
