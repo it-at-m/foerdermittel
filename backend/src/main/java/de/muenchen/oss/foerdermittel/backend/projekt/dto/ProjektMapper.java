@@ -1,9 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.projekt.dto;
 
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.AuswertungProjektDAO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.BasicProjektDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
 import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -53,31 +54,16 @@ public abstract class ProjektMapper {
     @Mapping(target = HH_PLAENE, ignore = true)
     public abstract Projekt toEntity(ProjektUpdateDTO projektUpdateDTO);
 
+    public abstract List<ProjektFormContextDTO> toFormContext(List<Projekt> projektList);
+
+    public abstract List<ProjektBasicFormContextDTO> toBasicFormContext(
+            List<ProjektBasicDAO> projekte);
+
+    public abstract List<ProjektKrisofpFormContextDTO> toKrisofpFormContext(
+            List<ProjektKrisofpDAO> projekte);
+
     @Mapping(source = "fobFb.fb", target = FOB_FB)
     @Mapping(source = "bezStadtbezirk.stadtbezirk", target = BEZ_STADTBEZIRK)
     protected abstract ProjektFormContextDTO toFormContext(Projekt projekt);
-
-    public abstract List<ProjektFormContextDTO> toFormContext(List<Projekt> projektList);
-
-    public abstract List<ReportProjektuebersichtFormContextDTO> toReportProjektuebersichtFormContext(
-            List<BasicProjektDAO> projekte);
-
-    public abstract List<ReportAuswertungProjektFormContextDTO> toReportAuswertungProjektFormContext(
-            List<AuswertungProjektDAO> projekte);
-
-    public abstract List<ReportBewilligungAuszahlungProjektFormContextDTO> toReportBewilligungAuszahlungProjektFormContext(
-            List<BasicProjektDAO> projekte);
-
-    public abstract List<ReportAnnahmeAnordnungSapFormContextDTO> toReportAnnahmeAnordnungSapFormContext(
-            List<BasicProjektDAO> projekte);
-
-    public abstract List<ReportAuswertungAntragFormContextDTO> toReportAuswertungAntragFormContext(
-            List<BasicProjektDAO> projekte);
-
-    public abstract List<ReportAuswertungBewilligungFormContextDTO> toReportAuswertungBewilligungFormContext(
-            List<BasicProjektDAO> projekte);
-
-    public abstract List<ReportAuswertungArchivFormContextDTO> toReportAuswertungArchivFormContext(
-            List<BasicProjektDAO> projekte);
 
 }

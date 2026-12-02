@@ -35,28 +35,28 @@ public abstract class HhplanMapper {
     @Mapping(source = "aenderungsdatum", target = "aenderungsdatum")
     public abstract HhplanResponseDTO toDTO(Hhplan hhplan);
 
-    protected String mapStadtbezirkToListenname(final Stadtbezirk stadtbezirk) {
-        if (stadtbezirk == null || stadtbezirk.getStadtbezirkslisten() == null
-                || stadtbezirk.getStadtbezirkslisten().isEmpty()) {
-            return null;
-        }
-
-        return stadtbezirk.getStadtbezirkslisten().get(0).getListenName().getKurzbez();
-    }
-
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "hhjJahr", ignore = true)
     @Mapping(target = "proProjnr", ignore = true)
     public abstract Hhplan toEntity(HhplanResponseDTO dto);
-
-    @Mapping(source = "proProjnr.projnr", target = "proProjnr")
-    @Mapping(source = "hhjJahr.hhjahr", target = "hhjJahr")
-    public abstract HhplanFormContextDTO toFormContext(Hhplan hhplan);
 
     public abstract List<HhplanFormContextDTO> toFormContext(List<Hhplan> hhplanList);
 
     public abstract ReportHhplanFormContextDTO toFormContext(BasicHhplanDAO hhplan);
 
     public abstract List<HhplanFormContextDTO> toFormContextFromBasic(List<BasicHhplanDAO> hhplanList);
+
+    @Mapping(source = "proProjnr.projnr", target = "proProjnr")
+    @Mapping(source = "hhjJahr.hhjahr", target = "hhjJahr")
+    protected abstract HhplanFormContextDTO toFormContext(Hhplan hhplan);
+
+    protected String mapStadtbezirkToListenname(final Stadtbezirk stadtbezirk) {
+        if (stadtbezirk == null || stadtbezirk.getStadtbezirkslisten() == null
+                || stadtbezirk.getStadtbezirkslisten().isEmpty()) {
+            return null;
+        }
+
+        return stadtbezirk.getStadtbezirkslisten().getFirst().getListenName().getKurzbez();
+    }
 
 }

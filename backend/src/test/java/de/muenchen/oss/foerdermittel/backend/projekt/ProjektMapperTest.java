@@ -7,16 +7,15 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.AuswertungProjektDAO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.BasicProjektDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektUpdateDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungProjektFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportBewilligungAuszahlungProjektFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportProjektuebersichtFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
@@ -196,45 +195,28 @@ class ProjektMapperTest {
             assertThat(result).containsExactly(expected);
         }
 
-    }
-
-    @Nested
-    class ReportMappings {
-
         @Test
-        void givenBasicProjektDAOList_thenReturnsProjektuebersichtFormContextList() {
+        void givenProjektBasicDAOList_thenReturnsProjektFormContextList() {
+            final ProjektBasicDAO projekt = new ProjektBasicDAO("P-123", "Projektname", "Projektstraße 1");
 
-            final BasicProjektDAO projekt = new BasicProjektDAO("P-123", "Projektname", "Projektstraße 1");
-
-            final List<ReportProjektuebersichtFormContextDTO> result = projektMapper.toReportProjektuebersichtFormContext(List.of(projekt));
+            final List<ProjektBasicFormContextDTO> result = projektMapper.toBasicFormContext(List.of(projekt));
 
             assertThat(result).containsExactly(
-                    new ReportProjektuebersichtFormContextDTO(
+                    new ProjektBasicFormContextDTO(
                             "P-123", "Projektname", "Projektstraße 1"));
         }
 
         @Test
-        void givenAuswertungProjektDAOList_thenReturnsAuswertungProjektFormContextList() {
-            final AuswertungProjektDAO projekt = new AuswertungProjektDAO("2026", "Projektname", "Projektstraße 1", Krisofp.K);
+        void givenProjektKrisofpDAOList_thenReturnsProjektKrisofpFormContextList() {
+            final ProjektKrisofpDAO projekt = new ProjektKrisofpDAO("2026", "Projektname", "Projektstraße 1", Krisofp.K);
 
-            final List<ReportAuswertungProjektFormContextDTO> result = projektMapper.toReportAuswertungProjektFormContext(List.of(projekt));
+            final List<ProjektKrisofpFormContextDTO> result = projektMapper.toKrisofpFormContext(List.of(projekt));
 
             assertThat(result).containsExactly(
-                    new ReportAuswertungProjektFormContextDTO(
+                    new ProjektKrisofpFormContextDTO(
                             "2026", "Projektstraße 1", "Projektname", Krisofp.K));
         }
 
-        @Test
-        void givenBasicProjektDAOList_thenReturnsBewilligungAuszahlungFormContextList() {
-
-            final BasicProjektDAO projekt = new BasicProjektDAO("P-123", "Projektname", "Projektstraße 1");
-
-            final List<ReportBewilligungAuszahlungProjektFormContextDTO> result = projektMapper
-                    .toReportBewilligungAuszahlungProjektFormContext(List.of(projekt));
-
-            assertThat(result).containsExactly(
-                    new ReportBewilligungAuszahlungProjektFormContextDTO(
-                            "P-123", "Projektstraße 1", "Projektname"));
-        }
     }
+
 }

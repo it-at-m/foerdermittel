@@ -22,18 +22,7 @@ class HhplanMapperTest {
     private final HhplanMapper hhplanMapper = Mappers.getMapper(HhplanMapper.class);
 
     @Nested
-    class ToFormContextDTO {
-
-        @Test
-        void givenEntity_thenReturnsCorrectDTO() {
-            Hhplan entity = createHhplan();
-
-            HhplanFormContextDTO dto = hhplanMapper.toFormContext(entity);
-
-            assertThat(dto).isNotNull();
-            assertThat(dto.hhjJahr()).isEqualTo(entity.getHhjJahr().getHhjahr());
-            assertThat(dto.proProjnr()).isEqualTo(entity.getProProjnr().getProjnr());
-        }
+    class ToFormContext {
 
         @Test
         void givenList_thenReturnsCorrectDTO() {
@@ -65,6 +54,7 @@ class HhplanMapperTest {
 
             assertThat(dto).isEmpty();
         }
+
     }
 
     @Nested
