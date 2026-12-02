@@ -58,9 +58,9 @@ public class ProjektService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Projekt updateProjekt(final ProjektUpdateDTO projektUpdateDTO, final String ha) {
+    public Projekt updateProjekt(final ProjektUpdateDTO projektUpdateDTO, final String projektId) {
         final Projekt foundProjekt = ServiceUtils.getEntityOrThrowNotFoundException(
-                ha, projektRepository, Projekt.class);
+                projektId, projektRepository, Projekt.class);
 
         projektAllgemeinService.updateProjekt(foundProjekt, projektUpdateDTO);
 
@@ -69,10 +69,10 @@ public class ProjektService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public void deleteProjekt(final String ha) {
-        log.debug("Delete Projekt with ID {}", ha);
-        ServiceUtils.getEntityOrThrowNotFoundException(ha, projektRepository, Projekt.class);
-        projektRepository.deleteById(ha);
+    public void deleteProjekt(final String projektId) {
+        log.debug("Delete Projekt with ID {}", projektId);
+        ServiceUtils.getEntityOrThrowNotFoundException(projektId, projektRepository, Projekt.class);
+        projektRepository.deleteById(projektId);
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)

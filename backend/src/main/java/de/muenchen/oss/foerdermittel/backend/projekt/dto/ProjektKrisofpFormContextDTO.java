@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 public record ProjektKrisofpFormContextDTO(
         @NotNull String jahr,
-        String pstrasse,
-        String pname,
-        Krisofp krisofp) {
+        @NotNull String pstrasse,
+        @NotNull String pname,
+        @NotNull Krisofp krisofp) {
 }
