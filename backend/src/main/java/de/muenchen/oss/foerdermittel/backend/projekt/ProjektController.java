@@ -57,7 +57,7 @@ public class ProjektController {
     @ResponseStatus(HttpStatus.CREATED)
     public ProjektResponseDTO createProjekt(
             @Valid @RequestBody final ProjektCreateDTO projektCreateDTO) {
-        return projektMapper.toDTO(projektService.createProjekt(projektCreateDTO));
+        return projektMapper.toDTO(projektService.createProjekt(projektMapper.toEntity(projektCreateDTO)));
     }
 
     @PutMapping("/{id}")
@@ -65,7 +65,7 @@ public class ProjektController {
     public ProjektResponseDTO updateProjekt(
             @Valid @RequestBody final ProjektUpdateDTO projektUpdateDTO,
             @PathVariable("id") final String projektId) {
-        return projektMapper.toDTO(projektService.updateProjekt(projektUpdateDTO, projektId));
+        return projektMapper.toDTO(projektService.updateProjekt(projektMapper.toEntity(projektUpdateDTO), projektId));
     }
 
     @DeleteMapping("/{id}")

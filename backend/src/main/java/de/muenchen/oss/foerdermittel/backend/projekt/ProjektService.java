@@ -5,18 +5,15 @@ import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichServic
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.KrankenhausService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietService;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkService;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittService;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 
-import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -78,56 +75,16 @@ public class ProjektService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Projekt createProjekt(final ProjektCreateDTO projektCreateDTO) {
-        log.debug("Create Projekt {}", projektCreateDTO);
-        final Projekt projekt = projektMapper.toEntity(projektCreateDTO);
-
-        setRequiredFields(
-                projekt,
-                projektCreateDTO.fobFb(),
-                projektCreateDTO.uasUa(),
-                projektCreateDTO.kurKurzbez());
-
-        setOptionalFields(
-                projekt,
-                projektCreateDTO.bezStadtbezirk(),
-                projektCreateDTO.krnKrhname(),
-                projektCreateDTO.sgtSiedlungsgebiet(),
-                projektCreateDTO.bpgBauprogramm());
-
-        projekt.setKauf(Boolean.TRUE.equals(projekt.getKauf()));
-        projekt.setRefinanzierbar(!Boolean.FALSE.equals(projekt.getRefinanzierbar()));
-
-        return projekt;
+    public Projekt createProjekt(final Projekt projekt) {
+        log.debug("Create Projekt {}", projekt);
+        return projektRepository.insert(projekt);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Projekt updateProjekt(final ProjektUpdateDTO projektUpdateDTO, final String projektId) {
+    public Projekt updateProjekt(final Projekt projekt, final String projektId) {
         final Projekt foundProjekt = ServiceUtils.getEntityOrThrowNotFoundException(
                 projektId, projektRepository, Projekt.class);
-
-        final Projekt mappedProjekt = projektMapper.toEntity(projektUpdateDTO);
-
-        projektMapper.update(mappedProjekt, foundProjekt);
-
-        if (projektUpdateDTO.fobFb() != null) {
-            foundProjekt.setFobFb(
-                    foerderbereichService.getFoerderbereich(
-                            BigDecimal.valueOf(projektUpdateDTO.fobFb())));
-        }
-
-        if (projektUpdateDTO.kurKurzbez() != null) {
-            foundProjekt.setKurKurzbez(
-                    kurzbezeichnungService.getKurzbezeichnung(projektUpdateDTO.kurKurzbez()));
-        }
-
-        setOptionalFields(
-                foundProjekt,
-                projektUpdateDTO.bezStadtbezirk(),
-                projektUpdateDTO.krnKrhname(),
-                projektUpdateDTO.sgtSiedlungsgebiet(),
-                projektUpdateDTO.bpgBauprogramm());
-
+        projektMapper.update(projekt, foundProjekt);
         log.debug("Update Projekt {}", foundProjekt);
         return projektRepository.update(foundProjekt);
     }
@@ -155,45 +112,6 @@ public class ProjektService {
     @Transactional(readOnly = true)
     public List<ProjektKrisofpFormContextDTO> getProjektKrisofpFormContextDTOs() {
         return projektMapper.toKrisofpFormContext(projektRepository.findAllKrisofp());
-    }
-
-    private void setRequiredFields(
-            final Projekt projekt,
-            final Integer fobFb,
-            final String uasUa,
-            final String kurKurzbez) {
-        projekt.setFobFb(
-                foerderbereichService.getFoerderbereich(BigDecimal.valueOf(fobFb)));
-        projekt.setUasUa(unterabschnittService.getUnterabschnitt(uasUa));
-        projekt.setKurKurzbez(kurzbezeichnungService.getKurzbezeichnung(kurKurzbez));
-    }
-
-    private void setOptionalFields(
-            final Projekt projekt,
-            final Integer bezStadtbezirk,
-            final String krnKrhname,
-            final Integer sgtSiedlungsgebiet,
-            final Integer bpgBauprogramm) {
-        projekt.setBezStadtbezirk(
-                bezStadtbezirk == null
-                        ? null
-                        : stadtbezirkService.getStadtbezirk(BigDecimal.valueOf(bezStadtbezirk)));
-
-        projekt.setKrnKrhname(
-                krnKrhname == null || krnKrhname.isBlank()
-                        ? null
-                        : krankenhausService.getKrankenhaus(krnKrhname));
-
-        projekt.setSgtSiedlungsgebiet(
-                sgtSiedlungsgebiet == null
-                        ? null
-                        : siedlungsgebietService.getSiedlungsgebiet(
-                                BigDecimal.valueOf(sgtSiedlungsgebiet)));
-
-        projekt.setBpgBauprogramm(
-                bpgBauprogramm == null
-                        ? null
-                        : bauprogrammService.getBauprogramm(BigDecimal.valueOf(bpgBauprogramm)));
     }
 
 }

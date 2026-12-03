@@ -1,14 +1,16 @@
 package de.muenchen.oss.foerdermittel.backend.projekt.dto;
 
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
 import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-@Mapper
+@Mapper(uses = { ReferenceMapper.class })
 public abstract class ProjektMapper {
 
     private static final String FOB_FB = "fobFb";
@@ -30,42 +32,36 @@ public abstract class ProjektMapper {
     @Mapping(source = "bpgBauprogramm.bauprogramm", target = BPG_BAUPROGRAMM)
     public abstract ProjektResponseDTO toDTO(Projekt projekt);
 
-    @Mapping(target = FOB_FB, ignore = true)
-    @Mapping(target = UAS_UA, ignore = true)
-    @Mapping(target = KUR_KURZBEZ, ignore = true)
-    @Mapping(target = KRN_KRHNAME, ignore = true)
-    @Mapping(target = BEZ_STADTBEZIRK, ignore = true)
-    @Mapping(target = SGT_SIEDLUNGSGEBIET, ignore = true)
-    @Mapping(target = BPG_BAUPROGRAMM, ignore = true)
     @Mapping(target = HH_PLAENE, ignore = true)
+    @Mapping(target = FOB_FB, source = FOB_FB, qualifiedByName = "resolveDatabase")
+    @Mapping(target = UAS_UA, source = UAS_UA, qualifiedByName = "resolveDatabase")
+    @Mapping(target = KUR_KURZBEZ, source = KUR_KURZBEZ, qualifiedByName = "resolveDatabase")
+    @Mapping(target = KRN_KRHNAME, source = KRN_KRHNAME, qualifiedByName = "resolveDatabase")
+    @Mapping(target = BEZ_STADTBEZIRK, source = BEZ_STADTBEZIRK, qualifiedByName = "resolveDatabase")
+    @Mapping(target = SGT_SIEDLUNGSGEBIET, source = SGT_SIEDLUNGSGEBIET, qualifiedByName = "resolveDatabase")
+    @Mapping(target = BPG_BAUPROGRAMM, source = BPG_BAUPROGRAMM, qualifiedByName = "resolveDatabase")
     public abstract Projekt toEntity(ProjektCreateDTO projektCreateDTO);
 
     @Mapping(target = "projnr", ignore = true)
     @Mapping(target = "jahr", ignore = true)
     @Mapping(target = "lfdnr1", ignore = true)
     @Mapping(target = "lfdnr2", ignore = true)
-    @Mapping(target = UAS_UA, ignore = true)
-    @Mapping(target = FOB_FB, ignore = true)
-    @Mapping(target = KUR_KURZBEZ, ignore = true)
-    @Mapping(target = KRN_KRHNAME, ignore = true)
-    @Mapping(target = BEZ_STADTBEZIRK, ignore = true)
-    @Mapping(target = SGT_SIEDLUNGSGEBIET, ignore = true)
-    @Mapping(target = BPG_BAUPROGRAMM, ignore = true)
     @Mapping(target = HH_PLAENE, ignore = true)
+    @Mapping(target = UAS_UA, ignore = true)
+    @Mapping(target = FOB_FB, source = FOB_FB, qualifiedByName = "resolveDatabase")
+    @Mapping(target = KUR_KURZBEZ, source = KUR_KURZBEZ, qualifiedByName = "resolveDatabase")
+    @Mapping(target = KRN_KRHNAME, source = KRN_KRHNAME, qualifiedByName = "resolveDatabase")
+    @Mapping(target = BEZ_STADTBEZIRK, source = BEZ_STADTBEZIRK, qualifiedByName = "resolveDatabase")
+    @Mapping(target = SGT_SIEDLUNGSGEBIET, source = SGT_SIEDLUNGSGEBIET, qualifiedByName = "resolveDatabase")
+    @Mapping(target = BPG_BAUPROGRAMM, source = BPG_BAUPROGRAMM, qualifiedByName = "resolveDatabase")
     public abstract Projekt toEntity(ProjektUpdateDTO projektUpdateDTO);
 
     @Mapping(target = "projnr", ignore = true)
     @Mapping(target = "jahr", ignore = true)
     @Mapping(target = "lfdnr1", ignore = true)
     @Mapping(target = "lfdnr2", ignore = true)
-    @Mapping(target = UAS_UA, ignore = true)
-    @Mapping(target = FOB_FB, ignore = true)
-    @Mapping(target = KUR_KURZBEZ, ignore = true)
-    @Mapping(target = KRN_KRHNAME, ignore = true)
-    @Mapping(target = BEZ_STADTBEZIRK, ignore = true)
-    @Mapping(target = SGT_SIEDLUNGSGEBIET, ignore = true)
-    @Mapping(target = BPG_BAUPROGRAMM, ignore = true)
     @Mapping(target = HH_PLAENE, ignore = true)
+    @Mapping(target = UAS_UA, ignore = true)
     public abstract void update(Projekt source, @MappingTarget Projekt target);
 
     public abstract List<ProjektFormContextDTO> toFormContext(List<Projekt> projektList);
