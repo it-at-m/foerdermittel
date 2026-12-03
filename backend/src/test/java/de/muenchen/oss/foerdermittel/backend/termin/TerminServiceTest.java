@@ -2,6 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.termin;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -11,7 +12,9 @@ import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminMapper;
+import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminUpdateDTO;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -126,6 +129,7 @@ public class TerminServiceTest {
         @Test
         void givenTerminWithProjekt_thenInsertTermin() {
             // Given
+            final TerminCreateDTO dto = mock(TerminCreateDTO.class);
             final Projekt projekt = new Projekt();
             projekt.setProjnr(PROJNR);
 
@@ -135,12 +139,14 @@ public class TerminServiceTest {
             final Termin expectedTermin = createTermin(TERMIN_ID, PROJNR);
             expectedTermin.setProjekt(projekt);
 
+            when(terminMapper.toEntity(dto)).thenReturn(termin);
             when(terminRepository.insert(termin)).thenReturn(expectedTermin);
 
             // When
-            final Termin result = unitUnderTest.createTermin(termin);
+            final Termin result = unitUnderTest.createTermin(dto);
 
             // Then
+            verify(terminMapper, times(1)).toEntity(dto);
             verify(terminRepository, times(1)).insert(termin);
 
             assertThat(termin.getProjekt()).isSameAs(projekt);
@@ -155,6 +161,7 @@ public class TerminServiceTest {
         @Test
         void givenTerminExists_thenUpdateTermin() {
             // Given
+            final TerminUpdateDTO dto = mock(TerminUpdateDTO.class);
             final Projekt existingProjekt = new Projekt();
             existingProjekt.setProjnr(PROJNR);
 
@@ -169,16 +176,18 @@ public class TerminServiceTest {
             when(terminRepository.findById(TERMIN_ID))
                     .thenReturn(Optional.of(foundTermin));
 
+            when(terminMapper.toEntity(dto)).thenReturn(terminToUpdate);
             when(terminRepository.update(foundTermin))
                     .thenReturn(expectedTermin);
 
             // When
             final Termin result = unitUnderTest.updateTermin(
-                    terminToUpdate,
+                    dto,
                     TERMIN_ID);
 
             // Then
             verify(terminRepository, times(1)).findById(TERMIN_ID);
+            verify(terminMapper, times(1)).toEntity(dto);
             verify(terminMapper, times(1)).update(terminToUpdate, foundTermin);
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, times(1)).update(foundTermin);
@@ -195,7 +204,7 @@ public class TerminServiceTest {
         @Test
         void givenTerminDoesNotExist_thenThrowNotFoundException() {
             // Given
-            final Termin termin = createTermin(null, null);
+            final TerminUpdateDTO dto = mock(TerminUpdateDTO.class);
 
             when(terminRepository.findById(TERMIN_ID)).thenReturn(Optional.empty());
 
@@ -203,11 +212,12 @@ public class TerminServiceTest {
             final Exception exception = Assertions.assertThrows(
                     NotFoundException.class,
                     () -> unitUnderTest.updateTermin(
-                            termin,
+                            dto,
                             TERMIN_ID));
 
             // Then
             verify(terminRepository, times(1)).findById(TERMIN_ID);
+            verify(terminMapper, never()).toEntity(dto);
             verify(terminMapper, never()).update(any(), any());
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, never()).update(any(Termin.class));
@@ -218,6 +228,7 @@ public class TerminServiceTest {
         @Test
         void givenTerminWithoutProjekt_thenUpdateWithoutChangingProjekt() {
             // Given
+            final TerminUpdateDTO dto = mock(TerminUpdateDTO.class);
             final Projekt existingProjekt = new Projekt();
             existingProjekt.setProjnr(PROJNR);
 
@@ -229,13 +240,15 @@ public class TerminServiceTest {
             terminToUpdate.setProjekt(null);
 
             when(terminRepository.findById(TERMIN_ID)).thenReturn(Optional.of(foundTermin));
+            when(terminMapper.toEntity(dto)).thenReturn(terminToUpdate);
             when(terminRepository.update(foundTermin)).thenReturn(foundTermin);
 
             // When
-            final Termin result = unitUnderTest.updateTermin(terminToUpdate, TERMIN_ID);
+            final Termin result = unitUnderTest.updateTermin(dto, TERMIN_ID);
 
             // Then
             verify(terminRepository, times(1)).findById(TERMIN_ID);
+            verify(terminMapper, times(1)).toEntity(dto);
             verify(terminMapper, times(1)).update(terminToUpdate, foundTermin);
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, times(1)).update(foundTermin);

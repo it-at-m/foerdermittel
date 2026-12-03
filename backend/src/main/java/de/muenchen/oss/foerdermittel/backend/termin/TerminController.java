@@ -18,6 +18,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -62,7 +63,7 @@ public class TerminController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public TerminResponseDTO createTermin(@Valid @RequestBody final TerminCreateDTO terminCreateDTO) {
-        return terminMapper.toDTO(terminService.createTermin(terminMapper.toEntity(terminCreateDTO)));
+        return terminMapper.toDTO(terminService.createTermin(terminCreateDTO));
     }
 
     @PutMapping("/{id}")
@@ -70,7 +71,7 @@ public class TerminController {
     public TerminResponseDTO updateTermin(
             @Valid @RequestBody final TerminUpdateDTO terminUpdateDTO,
             @PathVariable("id") final String terminID) {
-        return terminMapper.toDTO(terminService.updateTermin(terminMapper.toEntity(terminUpdateDTO),
+        return terminMapper.toDTO(terminService.updateTermin(terminUpdateDTO,
                 ControllerUtils.convertStringToLong(terminID)));
     }
 

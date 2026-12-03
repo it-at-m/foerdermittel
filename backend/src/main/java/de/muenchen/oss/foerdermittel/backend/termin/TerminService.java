@@ -2,7 +2,9 @@ package de.muenchen.oss.foerdermittel.backend.termin;
 
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
+import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminMapper;
+import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -40,14 +42,16 @@ public class TerminService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Termin createTermin(final Termin termin) {
+    public Termin createTermin(final TerminCreateDTO terminCreateDTO) {
+        final Termin termin = terminMapper.toEntity(terminCreateDTO);
         log.debug("Create Termin: {}", termin);
         return terminRepository.insert(termin);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Termin updateTermin(final Termin termin, final Long terminID) {
+    public Termin updateTermin(final TerminUpdateDTO terminUpdateDTO, final Long terminID) {
         final Termin foundTermin = ServiceUtils.getEntityOrThrowNotFoundException(terminID, terminRepository, Termin.class);
+        final Termin termin = terminMapper.toEntity(terminUpdateDTO);
         terminMapper.update(termin, foundTermin);
         log.debug("Update Termin: {}", foundTermin);
         return terminRepository.update(foundTermin);
