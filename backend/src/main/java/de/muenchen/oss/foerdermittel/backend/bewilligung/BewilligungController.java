@@ -41,7 +41,7 @@ public class BewilligungController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<BewilligungResponseDTO> getBewilligung(
-            @ParameterObject @PageableDefault(sort = { "projekt.projnr", "aenderungsdatum" }, direction = Sort.Direction.DESC) final Pageable pageable) {
+            @ParameterObject @PageableDefault(sort = { "projekt.projnr", "antrag.antId", "aenderungsdatum" }, direction = Sort.Direction.DESC) final Pageable pageable) {
         final Page<Bewilligung> pageWithBewilligungen = bewilligungService.getBewilligungen(pageable);
 
         final List<BewilligungResponseDTO> bewilligungResponseDTOList = pageWithBewilligungen.getContent().stream()
@@ -65,7 +65,7 @@ public class BewilligungController {
     public BewilligungResponseDTO createBewilligung(@Valid @RequestBody final BewilligungCreateDTO bewilligungCreateDTO) {
         final Bewilligung bewilligung = bewilligungMapper.toEntity(bewilligungCreateDTO);
 
-        return bewilligungMapper.toDTO(bewilligungService.createBewilligung(bewilligung, bewilligungCreateDTO.projnr()));
+        return bewilligungMapper.toDTO(bewilligungService.createBewilligung(bewilligung, bewilligungCreateDTO.projnr(), bewilligungCreateDTO.antId()));
     }
 
     @PutMapping("/{id}")

@@ -1,11 +1,14 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
+import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
 import de.muenchen.oss.foerdermittel.backend.antrag.AntragService;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
+
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -38,7 +41,6 @@ public class BewilligungService {
     public BewilligungFormContext getBewilligungFormContext() {
         log.info("Get Bewilligung form context");
         return new BewilligungFormContext(
-                bewilligungRepository.findAllByOrderByBewilligungAsc(),
                 projektService.getProjektFormContextDTOs(),
                 antragService.getAntragProjektFormContextDTOs(),
                 List.of(Krw.values()),
@@ -46,12 +48,12 @@ public class BewilligungService {
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    public Bewilligung createBewilligung(final Bewilligung bewilligung, final String projnr) {
+    public Bewilligung createBewilligung(final Bewilligung bewilligung, final String projnr, final Long antID) {
         final Projekt projekt = projektService.getProjekt(projnr);
         bewilligung.setProjekt(projekt);
 
-        // Hier zusätzlich den Antrag anhand seiner ID laden.
-        // bewilligung.setAntrag(...);
+        final Antrag antrag = antragService.getAntrag(antID);
+        bewilligung.setAntrag(antrag);
 
         log.debug("Create Bewilligung: {}", bewilligung);
         return bewilligungRepository.insert(bewilligung);

@@ -39,6 +39,13 @@ public class AntragService {
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
+    public Antrag getAntrag(final Long antrag) {
+        log.info("Get Antrag {}", antrag);
+        return ServiceUtils.getEntityOrThrowNotFoundException(antrag, antragRepository, Antrag.class);
+    }
+
+    @PreAuthorize(Authorities.HAS_ANY_ROLE)
+    @Transactional(readOnly = true)
     public Page<Antrag> getAntraege(final Pageable pageable) {
         log.info("Get Antraege with Pageable: {}", pageable);
         return antragRepository.findAll(pageable);
