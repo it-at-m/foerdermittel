@@ -13,7 +13,7 @@ public class ReportAuswertungVerwendungsnachweisMapper {
         final Map<String, Object> parameters = new HashMap<>();
 
         parameters.put("P_JAHR", ReportControllerUtil.toTrimmedStringOrNull(dto.jahr()));
-        parameters.put("P_MONAT", ReportControllerUtil.toTrimmedStringOrNull(dto.monat()));
+        parameters.put("P_MONAT", dto.monat() == null ? null : String.format("%02d", dto.monat()));
         parameters.put("P_BEZ", ReportControllerUtil.toTrimmedStringOrNull(dto.bez()));
         parameters.put("P_SBL", ReportControllerUtil.toTrimmedStringOrNull(dto.sbl()));
         parameters.put("P_FB", ReportControllerUtil.toTrimmedStringOrNull(dto.fb()));
