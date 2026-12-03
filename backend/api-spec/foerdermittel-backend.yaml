@@ -630,6 +630,47 @@ paths:
           description: OK
       security:
       - bearerAuth: []
+  /bewilligungen/{id}:
+    put:
+      tags:
+      - bewilligung-controller
+      operationId: updateAntrag
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BewilligungUpdateDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BewilligungResponseDTO"
+      security:
+      - bearerAuth: []
+    delete:
+      tags:
+      - bewilligung-controller
+      operationId: deleteBewilligung
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+      security:
+      - bearerAuth: []
   /benutzerhinweise/{id}:
     get:
       tags:
@@ -802,7 +843,7 @@ paths:
     put:
       tags:
       - antrag-controller
-      operationId: updateAntrag
+      operationId: updateAntrag_1
       parameters:
       - name: id
         in: path
@@ -1786,6 +1827,69 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/FoerderbereichResponseDTO"
+      security:
+      - bearerAuth: []
+  /bewilligungen:
+    get:
+      tags:
+      - bewilligung-controller
+      operationId: getBewilligung
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          minimum: 0
+          type: integer
+          default: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+          default: 10
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+          default:
+          - "projekt.projnr,DESC"
+          - "antrag.antId,DESC"
+          - "aenderungsdatum,DESC"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagedModelBewilligungResponseDTO"
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - bewilligung-controller
+      operationId: createBewilligung
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BewilligungCreateDTO"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BewilligungResponseDTO"
       security:
       - bearerAuth: []
   /benutzerhinweise:
@@ -2885,6 +2989,20 @@ paths:
                 $ref: "#/components/schemas/FoerderbereichFormContext"
       security:
       - bearerAuth: []
+  /bewilligungen/form-context:
+    get:
+      tags:
+      - bewilligung-controller
+      operationId: getBewilligungFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BewilligungFormContext"
+      security:
+      - bearerAuth: []
   /bauprogramme/form-context:
     get:
       tags:
@@ -3645,6 +3763,144 @@ components:
           type: boolean
         nichtRelevant:
           type: boolean
+    BewilligungUpdateDTO:
+      type: object
+      properties:
+        afsatz:
+          type: number
+        bfsatz:
+          type: number
+        bzwfkosten:
+          type: number
+        bzuwendungZ:
+          type: number
+        bzuwendungD:
+          type: number
+        bzuwendungK:
+          type: number
+        geszuwendungen:
+          type: number
+        geskonnex:
+          type: number
+        baktenzeichen:
+          type: string
+        notizen:
+          type: string
+        bdatum:
+          type: string
+          format: date
+        bzuwart:
+          type: string
+          enum:
+          - G
+          - R
+          - T
+          - V
+        krw:
+          type: string
+          enum:
+          - Z
+          - H
+          - P
+    BewilligungResponseDTO:
+      required:
+      - afsatz
+      - antId
+      - antragstyp
+      - asuD
+      - asuK
+      - asuZ
+      - baktenzeichen
+      - bfsatz
+      - bzuwart
+      - bzuwendungD
+      - bzuwendungK
+      - bzuwendungZ
+      - bzwfkosten
+      - fobFb
+      - geskonnex
+      - geskosten
+      - geszuwendungen
+      - id
+      - krw
+      - pname
+      - projnr
+      - pstrasse
+      - zwfkosten
+      type: object
+      properties:
+        id:
+          type: string
+        antId:
+          type: number
+        antragsdatum:
+          type: string
+          format: date
+        antragstyp:
+          type: string
+          enum:
+          - A
+          - E
+          - F
+          - U
+          - V
+        zwfkosten:
+          type: number
+        asuZ:
+          type: number
+        asuD:
+          type: number
+        asuK:
+          type: number
+        geskosten:
+          type: number
+        unbeddat:
+          type: string
+          format: date
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        fobFb:
+          type: number
+        afsatz:
+          type: number
+        bfsatz:
+          type: number
+        bzwfkosten:
+          type: number
+        bzuwendungZ:
+          type: number
+        bzuwendungD:
+          type: number
+        bzuwendungK:
+          type: number
+        geszuwendungen:
+          type: number
+        geskonnex:
+          type: number
+        baktenzeichen:
+          type: string
+        notizen:
+          type: string
+        bdatum:
+          type: string
+          format: date
+        bzuwart:
+          type: string
+          enum:
+          - G
+          - R
+          - T
+          - V
+        krw:
+          type: string
+          enum:
+          - Z
+          - H
+          - P
     BenutzerhinweisUpdateDTO:
       required:
       - bedienung
@@ -4291,6 +4547,54 @@ components:
           type: boolean
         nichtRelevant:
           type: boolean
+    BewilligungCreateDTO:
+      required:
+      - antId
+      - projnr
+      type: object
+      properties:
+        antId:
+          type: integer
+          format: int64
+        projnr:
+          minLength: 1
+          type: string
+        afsatz:
+          type: number
+        bfsatz:
+          type: number
+        bzwfkosten:
+          type: number
+        bzuwendungZ:
+          type: number
+        bzuwendungD:
+          type: number
+        bzuwendungK:
+          type: number
+        geszuwendungen:
+          type: number
+        geskonnex:
+          type: number
+        baktenzeichen:
+          type: string
+        notizen:
+          type: string
+        bdatum:
+          type: string
+          format: date
+        bzuwart:
+          type: string
+          enum:
+          - G
+          - R
+          - T
+          - V
+        krw:
+          type: string
+          enum:
+          - Z
+          - H
+          - P
     BenutzerhinweisCreateDTO:
       required:
       - bedienung
@@ -6288,6 +6592,77 @@ components:
           type: array
           items:
             type: number
+    PagedModelBewilligungResponseDTO:
+      required:
+      - content
+      - page
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/BewilligungResponseDTO"
+        page:
+          $ref: "#/components/schemas/PageMetadata"
+    AntragProjektFormContextDTO:
+      required:
+      - fobFb
+      - pname
+      - projnr
+      - pstrasse
+      type: object
+      properties:
+        projnr:
+          type: string
+          description: ""
+        pname:
+          type: string
+          description: ""
+        pstrasse:
+          type: string
+          description: ""
+        fobFb:
+          type: number
+          description: ""
+        erstantragId:
+          type: integer
+          description: "id of the existing Antrag of type E, null if there is none"
+          format: int64
+        unbedenklichkeitsantragId:
+          type: integer
+          description: "id of the existing Antrag of type U, null if there is none"
+          format: int64
+      description: |-
+        Projekt for the [de.muenchen.oss.foerdermittel.backend.antrag.AntragFormContext], including
+        the existing Antraege of the types that may exist only once per Projekt.
+    BewilligungFormContext:
+      type: object
+      properties:
+        projekte:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektFormContextDTO"
+        antraege:
+          type: array
+          items:
+            $ref: "#/components/schemas/AntragProjektFormContextDTO"
+        krws:
+          type: array
+          items:
+            type: string
+            enum:
+            - Z
+            - H
+            - P
+        bzuwarts:
+          type: array
+          items:
+            type: string
+            enum:
+            - G
+            - R
+            - T
+            - V
     PagedModelBauprogrammResponseDTO:
       required:
       - content
@@ -6385,37 +6760,6 @@ components:
           items:
             $ref: "#/components/schemas/AntragProjektFormContextDTO"
       description: "FormContext for [Antrag]."
-    AntragProjektFormContextDTO:
-      required:
-      - fobFb
-      - pname
-      - projnr
-      - pstrasse
-      type: object
-      properties:
-        projnr:
-          type: string
-          description: ""
-        pname:
-          type: string
-          description: ""
-        pstrasse:
-          type: string
-          description: ""
-        fobFb:
-          type: number
-          description: ""
-        erstantragId:
-          type: integer
-          description: "id of the existing Antrag of type E, null if there is none"
-          format: int64
-        unbedenklichkeitsantragId:
-          type: integer
-          description: "id of the existing Antrag of type U, null if there is none"
-          format: int64
-      description: |-
-        Projekt for the [de.muenchen.oss.foerdermittel.backend.antrag.AntragFormContext], including
-        the existing Antraege of the types that may exist only once per Projekt.
     Link:
       type: object
       properties:
