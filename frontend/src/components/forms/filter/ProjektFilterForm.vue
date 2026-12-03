@@ -77,7 +77,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ProjektFilter } from "@/api/generated/foerdermittel-backend";
+import type { ProjektFilter } from "@/apis/generated/foerdermittel-backend";
 
 import { useI18n } from "vue-i18n";
 

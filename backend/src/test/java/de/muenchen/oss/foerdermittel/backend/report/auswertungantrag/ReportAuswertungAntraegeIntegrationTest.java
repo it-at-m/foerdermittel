@@ -25,6 +25,7 @@ import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittRepository;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -103,7 +104,7 @@ public class ReportAuswertungAntraegeIntegrationTest {
                     false, false);
             foerderbereichRepository.save(foerderbereich);
 
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test");
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test", new ArrayList<>());
             stadtbezirkRepository.save(stadtbezirk);
 
             final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("ha", "bz2");
@@ -177,7 +178,9 @@ public class ReportAuswertungAntraegeIntegrationTest {
 
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
-                            .path(FORM_CONTEXT_PATH)
+                            .path(REPORT_PATH)
+                            .queryParam("sort", VALID_SORT)
+                            .queryParam("type", VALID_TYPE)
                             .build())
                     .header(
                             HttpHeaders.AUTHORIZATION,

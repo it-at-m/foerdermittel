@@ -49,14 +49,14 @@ import type {
   GetReportBewilligungAuszahlungProjektRequest,
   ReportBewilligungAuszahlungProjektFormContext,
   ReportBewilligungAuszahlungProjektFormContextDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportBewilligungAuszahlungProjektDTOPropertyValidationAttributesMap } from "@/api/generated/foerdermittel-backend";
+import { ReportBewilligungAuszahlungProjektDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmTextField from "@/components/common/FmTextField.vue";

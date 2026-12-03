@@ -1,8 +1,8 @@
 import { useRouteQuery } from "@vueuse/router";
 import { computed, ref, toRaw, watch } from "vue";
 
-import { writeToUrlParam, writeUrlParamToObject } from "@/util/url-helper";
-import { deepEqualTrimmed } from "@/util/validation";
+import { writeToUrlParam, writeUrlParamToObject } from "@/utils/url-helper";
+import { deepEqualTrimmed } from "@/utils/validation";
 
 type FilterRecord = Record<string, unknown>;
 

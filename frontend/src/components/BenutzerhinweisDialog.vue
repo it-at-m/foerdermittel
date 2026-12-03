@@ -30,7 +30,7 @@
 </template>
 
 <script setup lang="ts">
-import type { BenutzerhinweisResponseDTO } from "@/api/generated/foerdermittel-backend";
+import type { BenutzerhinweisResponseDTO } from "@/apis/generated/foerdermittel-backend";
 
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";

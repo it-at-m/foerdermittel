@@ -1,6 +1,7 @@
 <template>
   <v-number-input
     v-if="displayMode !== InputDisplayMode.READ"
+    ref="inputRef"
     v-model="model"
     :readonly="canNotEdit"
     :rules="allRules"
@@ -38,7 +39,7 @@
     K extends keyof M & string
   "
 >
-import type { ValidationAttributes } from "@/util/validation";
+import type { ValidationAttributes } from "@/utils/validation";
 import type { ValidationRule } from "vuetify/framework";
 
 import { useI18n } from "vue-i18n";
@@ -67,7 +68,7 @@ const {
 const { required, allRules, canNotEdit } = useInputValidation(
   displayMode,
   disableEdit,
-  additionalRules,
+  () => additionalRules,
   validationAttributeMap,
   validationAttributeKey,
   false,

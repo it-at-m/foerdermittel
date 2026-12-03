@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GetReportProjektuebersichtMsRequest } from "@/api/generated/foerdermittel-backend";
+import type { GetReportProjektuebersichtMsRequest } from "@/apis/generated/foerdermittel-backend";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";

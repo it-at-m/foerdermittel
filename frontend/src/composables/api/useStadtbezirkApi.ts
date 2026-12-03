@@ -6,14 +6,14 @@ import type {
   StadtbezirkFormContext,
   StadtbezirkResponseDTO,
   UpdateStadtbezirkRequest,
-} from "@/api/generated/foerdermittel-backend";
-import type { ApiComposables } from "@/util/composable-helper";
+} from "@/apis/generated/foerdermittel-backend";
+import type { ApiComposables } from "@/utils/composable-helper";
 
-import { StadtbezirkControllerApi } from "@/api/generated/foerdermittel-backend";
+import { StadtbezirkControllerApi } from "@/apis/generated/foerdermittel-backend";
 import {
   createAPIComposables,
   requireComposables,
-} from "@/util/composable-helper";
+} from "@/utils/composable-helper";
 
 export const {
   useCreate: useCreateStadtbezirk,

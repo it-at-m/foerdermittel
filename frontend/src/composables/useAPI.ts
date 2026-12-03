@@ -1,4 +1,4 @@
-import type { RequestOpts } from "@/api/generated/foerdermittel-backend";
+import type { RequestOpts } from "@/apis/generated/foerdermittel-backend";
 import type { Ref } from "vue";
 
 import { readonly, ref } from "vue";

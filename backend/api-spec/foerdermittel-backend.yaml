@@ -2023,6 +2023,9 @@ paths:
           type: array
           items:
             type: string
+          default:
+          - "projekt.projnr,DESC"
+          - "aenderungsdatum,DESC"
       responses:
         "200":
           description: OK
@@ -2441,41 +2444,6 @@ paths:
                 $ref: "#/components/schemas/ReportBewilligungAuszahlungProjektFormContext"
       security:
       - bearerAuth: []
-  /report/auswertungtermine/form-context:
-    get:
-      tags:
-      - report-auswertung-termine-controller
-      operationId: getReportAuswertungTermineFormContext
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ReportAuswertungTermineFormContext"
-      security:
-      - bearerAuth: []
-  /report/auswertungtermine/:
-    get:
-      tags:
-      - report-auswertung-termine-controller
-      operationId: getReportAuswertungTermine
-      parameters:
-      - name: parameters
-        in: query
-        required: true
-        schema:
-          $ref: "#/components/schemas/ReportAuswertungTermineDTO"
-      responses:
-        "200":
-          description: OK
-          content:
-            application/pdf:
-              schema:
-                type: string
-                format: binary
-      security:
-      - bearerAuth: []
   /report/auswertungprojekte/form-context:
     get:
       tags:
@@ -2510,6 +2478,80 @@ paths:
                 type: string
                 format: binary
             application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
+  /report/auswertungbewilligungen/form-context:
+    get:
+      tags:
+      - report-auswertung-bewilligungen-controller
+      operationId: getReportAuswertungBewilligungenFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAuswertungBewilligungenFormContext"
+      security:
+      - bearerAuth: []
+  /report/auswertungbewilligungen/:
+    get:
+      tags:
+      - report-auswertung-bewilligungen-controller
+      operationId: getReportAuswertungBewilligungen
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAuswertungBewilligungenDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
+  /report/auswertungarchiv/form-context:
+    get:
+      tags:
+      - report-auswertung-archiv-controller
+      operationId: getReportAuswertungArchivFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAuswertungArchivFormContext"
+      security:
+      - bearerAuth: []
+  /report/auswertungarchiv/:
+    get:
+      tags:
+      - report-auswertung-archiv-controller
+      operationId: getReportAuswertungArchiv
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAuswertungArchivDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
               schema:
                 type: string
                 format: binary
@@ -2718,6 +2760,11 @@ paths:
       - hhplan-controller
       operationId: getHhplan
       parameters:
+      - name: hhjahr
+        in: query
+        required: true
+        schema:
+          type: number
       - name: page
         in: query
         description: Zero-based page index (0..N)
@@ -2766,6 +2813,48 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HhplanFormContext"
+      security:
+      - bearerAuth: []
+  /hhjahre:
+    get:
+      tags:
+      - hhjahr-controller
+      operationId: getHhjahre
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          minimum: 0
+          type: integer
+          default: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+          default: 10
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+          default:
+          - "hhjahr,ASC"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagedModelHhjahrResponseDTO"
       security:
       - bearerAuth: []
   /hauptabschnitte/form-context:
@@ -3278,12 +3367,12 @@ components:
         krnKrhname:
           maxLength: 1
           minLength: 0
-          pattern: "^[A-Z]*$"
+          pattern: "^[A-ZÄÖÜ]*$"
           type: string
         kurKurzbez:
           maxLength: 3
           minLength: 0
-          pattern: "^[A-Z0-9]+$"
+          pattern: "^[A-ZÄÖÜ0-9]+$"
           type: string
         sgtSiedlungsgebiet:
           maximum: 99
@@ -4023,7 +4112,7 @@ components:
         kurKurzbez:
           maxLength: 3
           minLength: 1
-          pattern: "^[A-Z0-9]+$"
+          pattern: "^[A-ZÄÖÜ0-9]+$"
           type: string
         uasUa:
           maxLength: 2
@@ -4052,7 +4141,7 @@ components:
         krnKrhname:
           maxLength: 1
           minLength: 0
-          pattern: "^[A-Z]*$"
+          pattern: "^[A-ZÄÖÜ]*$"
           type: string
         sgtSiedlungsgebiet:
           maximum: 99
@@ -4635,11 +4724,15 @@ components:
       type: object
       properties:
         jahrVon:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         jahrBis:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         pname:
           maxLength: 40
           minLength: 0
@@ -4880,13 +4973,15 @@ components:
           type: boolean
     HhplanFormContextDTO:
       required:
-      - fipo
       - hhjJahr
+      - proProjnr
       type: object
       properties:
         hhjJahr:
           type: number
           description: ""
+        proProjnr:
+          type: string
         fipo:
           type: string
           description: ""
@@ -5007,11 +5102,15 @@ components:
       type: object
       properties:
         jahrVon:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         jahrBis:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         inhalt:
           maxLength: 40
           minLength: 0
@@ -5036,7 +5135,6 @@ components:
       properties:
         projnr:
           minLength: 1
-          pattern: \S
           type: string
         erfolgt:
           type: boolean
@@ -5062,77 +5160,6 @@ components:
           type: string
         pname:
           type: string
-    ReportAuswertungTermineFormContext:
-      required:
-      - bezs
-      - fbs
-      - kurzs
-      - sbls
-      - uas
-      type: object
-      properties:
-        sbls:
-          type: array
-          items:
-            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
-        bezs:
-          type: array
-          items:
-            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
-        fbs:
-          type: array
-          items:
-            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
-        uas:
-          type: array
-          items:
-            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
-        kurzs:
-          type: array
-          items:
-            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
-    ReportAuswertungTermineDTO:
-      required:
-      - sort
-      type: object
-      properties:
-        jahr:
-          maximum: 2100
-          minimum: 1970
-          type: integer
-          format: int32
-        monat:
-          maximum: 12
-          minimum: 1
-          type: integer
-          format: int32
-        bez:
-          type: string
-        fb:
-          type: string
-        ua:
-          type: string
-        kurz:
-          type: string
-        pstrasse:
-          maxLength: 30
-          minLength: 0
-          type: string
-        pname:
-          maxLength: 30
-          minLength: 0
-          type: string
-        sbl:
-          type: string
-        zukunft:
-          type: boolean
-        ueb:
-          type: boolean
-        sort:
-          type: string
-          enum:
-          - PROJEKTNUMMER
-          - TERMINE
     ReportAuswertungProjektFormContext:
       required:
       - bezs
@@ -5271,6 +5298,282 @@ components:
           - FOERDERBEREICH_PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungBewilligungFormContextDTO:
+      required:
+      - projnr
+      type: object
+      properties:
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+    ReportAuswertungBewilligungenFormContext:
+      required:
+      - bezs
+      - bpgs
+      - fbs
+      - krisofps
+      - kurzs
+      - projs
+      - sbls
+      - sgts
+      - uas
+      - zuwendungen
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReportAuswertungBewilligungFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+        zuwendungen:
+          type: array
+          items:
+            type: string
+            enum:
+            - G
+            - R
+            - T
+            - V
+        sgts:
+          type: array
+          items:
+            $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
+        bpgs:
+          type: array
+          items:
+            $ref: "#/components/schemas/BauprogrammFormContextDTO"
+    ReportAuswertungBewilligungenDTO:
+      required:
+      - sort
+      - type
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        monat:
+          pattern: "^([1-9]|1[0-2])$"
+          type: string
+        bdatum:
+          type: string
+          format: date
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        sgt:
+          type: string
+        sbl:
+          type: string
+        bpg:
+          type: string
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        bzuwart:
+          type: string
+          enum:
+          - G
+          - R
+          - T
+          - V
+        fag:
+          type: string
+        erfolgt:
+          type: string
+        notizen:
+          type: string
+        sort:
+          type: string
+          enum:
+          - FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM
+          - FOERDERBEREICH_STRASSE_PROJEKTNUMMER
+          - PROJEKTNUMMER_BEWILLIGTAM
+          - PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM
+          - BEWILLIGTAM
+        type:
+          $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungArchivFormContext:
+      required:
+      - bezs
+      - fbs
+      - krisofps
+      - kurzs
+      - projs
+      - uas
+      type: object
+      properties:
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ReportAuswertungArchivFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+    ReportAuswertungArchivFormContextDTO:
+      required:
+      - pname
+      - projnr
+      - pstrasse
+      type: object
+      properties:
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+    ReportAuswertungArchivDTO:
+      required:
+      - sort
+      type: object
+      properties:
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        film:
+          type: boolean
+        filmohne:
+          type: boolean
+        offen:
+          type: boolean
+        planab:
+          type: string
+          format: date
+        spseit:
+          type: string
+          format: date
+        op:
+          type: boolean
+        mp:
+          type: boolean
+        sort:
+          type: string
+          enum:
+          - STRASSE_PROJEKTNUMMER
+          - FOERDERBEREICH_STRASSE
+          - PROJEKTNUMMER
+          - NOTIZ
     ReportAuswertungAntraegeFormContext:
       required:
       - antraege
@@ -5360,11 +5663,15 @@ components:
       type: object
       properties:
         jahrVon:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         jahrBis:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         bez:
           type: string
         fb:
@@ -5524,17 +5831,25 @@ components:
       type: object
       properties:
         jahrAbrufVon:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         jahrAbrufBis:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         jahrErhaltVon:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         jahrErhaltBis:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         bez:
           type: string
         fb:
@@ -5606,7 +5921,6 @@ components:
       properties:
         projnr:
           minLength: 1
-          pattern: \S
           type: string
     ReportAnnahmeAnordnungSapFormContext:
       required:
@@ -5822,15 +6136,62 @@ components:
     HhplanResponseDTO:
       required:
       - fipo
+      - fobFb
       - hhjJahr
       - id
+      - pname
+      - proProjnr
+      - pstrasse
+      - stadtbezirk
       type: object
       properties:
         id:
           type: string
+        proProjnr:
+          type: string
         hhjJahr:
           type: number
         fipo:
+          type: string
+        notizen:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        fobFb:
+          type: number
+        mitteleinplanung:
+          type: number
+        bewilligungVoj:
+          type: number
+        bewilligungHhj:
+          type: number
+        erhaltenVoj:
+          type: number
+        erhaltenHhj:
+          type: number
+        baustandaktuell:
+          type: number
+        an:
+          type: number
+        n1:
+          type: number
+        n2:
+          type: number
+        stadtbezirk:
+          type: number
+        listenname:
+          type: string
+        anlagedatum:
+          type: string
+          format: date-time
+        anlagevon:
+          type: string
+        aenderungsdatum:
+          type: string
+          format: date-time
+        aenderungvon:
           type: string
     PagedModelHhplanResponseDTO:
       required:
@@ -5853,6 +6214,38 @@ components:
           type: array
           items:
             type: number
+    HhjahrResponseDTO:
+      required:
+      - assignedProProjnr
+      - hhbezeichnung
+      - hhjahr
+      - id
+      type: object
+      properties:
+        id:
+          type: string
+        hhjahr:
+          type: number
+        hhbezeichnung:
+          type: string
+        notizen:
+          type: string
+        assignedProProjnr:
+          type: array
+          items:
+            $ref: "#/components/schemas/HhplanResponseDTO"
+    PagedModelHhjahrResponseDTO:
+      required:
+      - content
+      - page
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/HhjahrResponseDTO"
+        page:
+          $ref: "#/components/schemas/PageMetadata"
     PagedModelHauptabschnittResponseDTO:
       required:
       - content

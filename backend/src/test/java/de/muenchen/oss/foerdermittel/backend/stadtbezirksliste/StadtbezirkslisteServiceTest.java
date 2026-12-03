@@ -90,7 +90,7 @@ class StadtbezirkslisteServiceTest {
         @Test
         void givenListenname_thenInsertEntity() {
             // Given
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk");
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk", new ArrayList<>());
             final Stadtbezirksliste assignment = new Stadtbezirksliste(null, null, stadtbezirk, "Test");
 
             final Listenname entity = new Listenname(KURZBEZ, BEZEICHNUNG, new ArrayList<>(List.of(assignment)));
@@ -115,7 +115,7 @@ class StadtbezirkslisteServiceTest {
         @Test
         void givenEntityExists_thenUpdateEntity() {
             // Given
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk");
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk", new ArrayList<>());
 
             final Stadtbezirksliste oldAssignment = new Stadtbezirksliste(null, null, stadtbezirk, "old");
 
@@ -224,7 +224,7 @@ class StadtbezirkslisteServiceTest {
                     Mockito.mock(ListennameStadtbezirkslisteFormContextDTO.class),
                     Mockito.mock(ListennameStadtbezirkslisteFormContextDTO.class));
 
-            when(listennameRepository.findAll()).thenReturn(entities);
+            when(listennameRepository.findAllByOrderByKurzbezAsc()).thenReturn(entities);
             when(listennameStadtbezirkslisteMapper.toFormContext(entities))
                     .thenReturn(expectedDTOs);
 
@@ -232,7 +232,7 @@ class StadtbezirkslisteServiceTest {
             final List<ListennameStadtbezirkslisteFormContextDTO> result = unitUnderTest.getlistennameStadtbezirkslisteFormContextDTOs();
 
             // Then
-            verify(listennameRepository, times(1)).findAll();
+            verify(listennameRepository, times(1)).findAllByOrderByKurzbezAsc();
             verify(listennameStadtbezirkslisteMapper, times(1))
                     .toFormContext(entities);
             assertThat(result).isEqualTo(expectedDTOs);

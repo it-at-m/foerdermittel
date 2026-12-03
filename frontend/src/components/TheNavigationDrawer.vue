@@ -86,7 +86,7 @@ import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import { VAutocomplete } from "vuetify/components";
 
-import { getAvatarHref } from "@/api/ad2imageavatar-client";
+import { getAvatarHref } from "@/apis/ad2imageavatar-client";
 import ThemeToggleBtn from "@/components/common/ThemeToggleBtn.vue";
 import useHasAnyRole from "@/composables/useHasAnyRole";
 import { useUserInfoStore } from "@/stores/userinfo";
@@ -160,10 +160,10 @@ const navigationItems: NavigationItem[] = [
         },
       },
       {
-        title: t("model.haushaltsjahr.modelName", 2),
-      },
-      {
         title: t("model.haushaltsplanung.modelName", 2),
+        props: {
+          to: "/haushaltsplanung",
+        },
       },
     ],
   },
@@ -277,6 +277,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("model.bewilligung.modelName", 2),
+        props: {
+          to: "/report/auswertungbewilligungen",
+        },
       },
       {
         title: t("model.abruf.modelName", 2),
@@ -298,6 +301,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("model.archiv.modelName"),
+        props: {
+          to: "/report/auswertungarchiv",
+        },
       },
       {
         title: t("domain.report.unbedenklichkeitsAntrag", 2),
