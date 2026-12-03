@@ -135,8 +135,8 @@
           validation-attribute-key="sbl"
           :label="t('domain.report.common.sbl')"
           density="comfortable"
-          @update:model-value="delete modelValue.parameters!.bez"
           clearable
+          @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
 
@@ -157,8 +157,8 @@
           validation-attribute-key="bez"
           :label="t('domain.report.common.bez')"
           density="comfortable"
-          @update:model-value="delete modelValue.parameters!.sbl"
           clearable
+          @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
 
@@ -244,6 +244,7 @@
           validation-attribute-key="sgt"
           :label="t('domain.report.common.sgt')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
