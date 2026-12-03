@@ -18,9 +18,11 @@ import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormCont
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietService;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkService;
@@ -220,14 +222,17 @@ class ProjektServiceTest {
     class CreateProjekt {
 
         @Test
-        void givenProjekt_thenInsertsAndReturnsProjekt() {
+        void givenProjektDTO_thenInsertsAndReturnsProjekt() {
+            final ProjektCreateDTO dto = mock(ProjektCreateDTO.class);
             final Projekt projekt = new Projekt();
             final Projekt insertedProjekt = new Projekt();
 
+            when(projektMapper.toEntity(dto)).thenReturn(projekt);
             when(projektRepository.insert(projekt)).thenReturn(insertedProjekt);
 
-            final Projekt result = unitUnderTest.createProjekt(projekt);
+            final Projekt result = unitUnderTest.createProjekt(dto);
 
+            verify(projektMapper).toEntity(dto);
             verify(projektRepository).insert(projekt);
             assertThat(result).isSameAs(insertedProjekt);
         }
@@ -237,17 +242,20 @@ class ProjektServiceTest {
     class UpdateProjekt {
 
         @Test
-        void givenProjekt_thenUpdatesExistingProjekt() {
+        void givenProjektDTO_thenUpdatesExistingProjekt() {
+            final ProjektUpdateDTO dto = mock(ProjektUpdateDTO.class);
             final Projekt source = new Projekt();
             source.setPname("Neuer Projektname");
             final Projekt projekt = new Projekt();
             final Projekt updatedProjekt = new Projekt();
 
+            when(projektMapper.toEntity(dto)).thenReturn(source);
             when(projektRepository.findById("1234567")).thenReturn(Optional.of(projekt));
             when(projektRepository.update(projekt)).thenReturn(updatedProjekt);
 
-            final Projekt result = unitUnderTest.updateProjekt(source, "1234567");
+            final Projekt result = unitUnderTest.updateProjekt(dto, "1234567");
 
+            verify(projektMapper).toEntity(dto);
             verify(projektRepository).findById("1234567");
             verify(projektMapper).update(source, projekt);
             verify(projektRepository).update(projekt);
@@ -257,14 +265,15 @@ class ProjektServiceTest {
         @Test
         void givenProjektNotExists_thenThrowNotFoundException() {
             final String id = "MISSING";
-            final Projekt source = new Projekt();
+            final ProjektUpdateDTO dto = mock(ProjektUpdateDTO.class);
 
             when(projektRepository.findById(id)).thenReturn(Optional.empty());
 
-            assertThatThrownBy(() -> unitUnderTest.updateProjekt(source, id))
+            assertThatThrownBy(() -> unitUnderTest.updateProjekt(dto, id))
                     .isInstanceOf(NotFoundException.class)
                     .hasMessage("The Projekt with ID MISSING was not found.");
 
+            verify(projektMapper).toEntity(dto);
             verify(projektRepository).findById(id);
             verify(projektMapper, never()).update(Mockito.any(), Mockito.any());
             verify(projektRepository, never()).update(Mockito.any(Projekt.class));
