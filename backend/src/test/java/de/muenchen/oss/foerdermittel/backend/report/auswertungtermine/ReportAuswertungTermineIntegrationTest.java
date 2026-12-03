@@ -89,7 +89,7 @@ public class ReportAuswertungTermineIntegrationTest {
     private SiedlungsgebietRepository siedlungsgebietRepository;
 
     @Autowired
-    private BauprogrammRepository bauprogrammRepository;;
+    private BauprogrammRepository bauprogrammRepository;
 
     @Nested
     class GetReportAuswertungtermine {
@@ -102,7 +102,7 @@ public class ReportAuswertungTermineIntegrationTest {
                     false, false);
             foerderbereichRepository.save(foerderbereich);
 
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test");
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test", null);
             stadtbezirkRepository.save(stadtbezirk);
 
             final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("ha", "bz2");
