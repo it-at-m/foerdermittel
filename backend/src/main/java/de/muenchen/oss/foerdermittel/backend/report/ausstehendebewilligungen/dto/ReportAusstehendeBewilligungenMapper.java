@@ -23,7 +23,7 @@ public class ReportAusstehendeBewilligungenMapper {
         parameters.put("P_KURZ", ReportControllerUtil.toTrimmedStringOrNull(dto.kurz()));
         parameters.put("P_PSTRASSE", ReportControllerUtil.toLikeParameter(dto.pstrasse()));
         parameters.put("P_PNAME", ReportControllerUtil.toLikeParameter(dto.pname()));
-        parameters.put("P_PROJNR", ReportControllerUtil.toTrimmedStringOrNull(dto.ua()));
+        parameters.put("P_PROJNR", ReportControllerUtil.toTrimmedStringOrNull(dto.projnr()));
         parameters.put(
                 "P_KRISOFP",
                 dto.krisofp() != null

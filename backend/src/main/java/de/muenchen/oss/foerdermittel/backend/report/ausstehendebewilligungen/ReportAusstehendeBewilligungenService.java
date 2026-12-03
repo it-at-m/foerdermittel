@@ -31,6 +31,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ReportAusstehendeBewilligungenService {
 
+    static final String SORT = "order by v_fob_fb asc, v_pro_projnr asc";
+
     private final FoerderbereichService foerderbereichService;
     private final ListennameStadtbezirkslisteService listennameStadtbezirkslisteService;
     private final StadtbezirkService stadtbezirkService;
@@ -61,7 +63,7 @@ public class ReportAusstehendeBewilligungenService {
                 reportMapper.toJasperParameters(parameters),
                 ReportType.FMW_ANTRAEGE3,
                 ReportFormat.PDF,
-                "order by v_fob_fb asc, v_pro_projnr asc");
+                SORT);
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)

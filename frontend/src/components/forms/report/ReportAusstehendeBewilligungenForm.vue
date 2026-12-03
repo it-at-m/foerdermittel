@@ -17,7 +17,7 @@
           "
           validation-attribute-key="jahrVon"
           :additional-rules="jahrVonAdditionalRules"
-          :label="t('domain.report.common.jahrVon')"
+          :label="t('domain.report.ausstehendeBewilligungen.jahrVon')"
           density="comfortable"
           control-variant="hidden"
           clearable
@@ -35,7 +35,7 @@
           "
           validation-attribute-key="jahrBis"
           :additional-rules="jahrBisAdditionalRules"
-          :label="t('domain.report.common.jahrBis')"
+          :label="t('domain.report.ausstehendeBewilligungen.jahrBis')"
           density="comfortable"
           control-variant="hidden"
           clearable
@@ -205,7 +205,7 @@
             ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="krisofp"
-          :label="t('model.projekt.krisofp')"
+          :label="t('domain.report.common.krisofp')"
           density="comfortable"
           clearable
         />
