@@ -26,4 +26,10 @@ public interface AntragMapper {
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
     void update(Antrag source, @MappingTarget Antrag target);
+
+    @Mapping(source = "projekt.projnr", target = "projnr")
+    @Mapping(source = "projekt.pname", target = "pname")
+    @Mapping(source = "projekt.pstrasse", target = "pstrasse")
+    @Mapping(source = "projekt.fobFb.fb", target = "fobFb")
+    AntragProjektFormContextDTO toProjektFormContextDTO(Antrag antrag);
 }
