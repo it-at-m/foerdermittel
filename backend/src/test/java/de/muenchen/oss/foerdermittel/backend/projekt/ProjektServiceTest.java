@@ -2,7 +2,6 @@ package de.muenchen.oss.foerdermittel.backend.projekt;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -12,28 +11,22 @@ import static org.mockito.Mockito.when;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
-import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichService;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.KrankenhausService;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietService;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkService;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittService;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittFormContextDTO;
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Nested;
@@ -227,35 +220,16 @@ class ProjektServiceTest {
     class CreateProjekt {
 
         @Test
-        void givenValidCreateDTO_thenCreatesProjekt() {
-            final ProjektCreateDTO dto = new ProjektCreateDTO("1234567", 1, "ABC", "UA", 26, 0, 1, null, null, null,
-                    "Projektname", "Musterstraße 1", "Neubau", null, null, null, null, null, null, null, null, null);
+        void givenProjekt_thenInsertsAndReturnsProjekt() {
             final Projekt projekt = new Projekt();
-            final Foerderbereich foerderbereich = mock(Foerderbereich.class);
-            final Kurzbezeichnung kurzbezeichnung = mock(Kurzbezeichnung.class);
-            final Unterabschnitt unterabschnitt = mock(Unterabschnitt.class);
+            final Projekt insertedProjekt = new Projekt();
 
-            when(projektMapper.toEntity(dto)).thenReturn(projekt);
-            when(foerderbereichService.getFoerderbereich(BigDecimal.ONE)).thenReturn(foerderbereich);
-            when(kurzbezeichnungService.getKurzbezeichnung("ABC")).thenReturn(kurzbezeichnung);
-            when(unterabschnittService.getUnterabschnitt("UA")).thenReturn(unterabschnitt);
+            when(projektRepository.insert(projekt)).thenReturn(insertedProjekt);
 
-            final Projekt result = unitUnderTest.createProjekt(dto);
+            final Projekt result = unitUnderTest.createProjekt(projekt);
 
-            verify(projektMapper).toEntity(dto);
-            verify(foerderbereichService).getFoerderbereich(BigDecimal.ONE);
-            verify(kurzbezeichnungService).getKurzbezeichnung("ABC");
-            verify(unterabschnittService).getUnterabschnitt("UA");
-            verify(stadtbezirkService, never()).getStadtbezirk(Mockito.any());
-            verify(krankenhausService, never()).getKrankenhaus(Mockito.any());
-            verify(siedlungsgebietService, never()).getSiedlungsgebiet(Mockito.any());
-            verify(bauprogrammService, never()).getBauprogramm(Mockito.any());
-            assertThat(result).isSameAs(projekt);
-            assertThat(projekt.getFobFb()).isSameAs(foerderbereich);
-            assertThat(projekt.getKurKurzbez()).isSameAs(kurzbezeichnung);
-            assertThat(projekt.getUasUa()).isSameAs(unterabschnitt);
-            assertThat(projekt.getKauf()).isFalse();
-            assertThat(projekt.getRefinanzierbar()).isTrue();
+            verify(projektRepository).insert(projekt);
+            assertThat(result).isSameAs(insertedProjekt);
         }
     }
 
@@ -263,70 +237,35 @@ class ProjektServiceTest {
     class UpdateProjekt {
 
         @Test
-        void givenUpdateDTO_thenUpdatesProjekt() {
-            final ProjektUpdateDTO dto = new ProjektUpdateDTO(
-                    "Neuer Projektname", null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null);
+        void givenProjekt_thenUpdatesExistingProjekt() {
+            final Projekt source = new Projekt();
+            source.setPname("Neuer Projektname");
             final Projekt projekt = new Projekt();
-            projekt.setProjnr("1234567");
-            projekt.setJahr("26");
-            projekt.setLfdnr1("0");
-            projekt.setLfdnr2("1");
-            final Unterabschnitt unterabschnitt = mock(Unterabschnitt.class);
-            final Foerderbereich foerderbereich = mock(Foerderbereich.class);
-            final Kurzbezeichnung kurzbezeichnung = mock(Kurzbezeichnung.class);
-            projekt.setUasUa(unterabschnitt);
-            projekt.setFobFb(foerderbereich);
-            projekt.setKurKurzbez(kurzbezeichnung);
-            final Projekt mappedProjekt = new Projekt();
-            mappedProjekt.setPname("Neuer Projektname");
+            final Projekt updatedProjekt = new Projekt();
 
             when(projektRepository.findById("1234567")).thenReturn(Optional.of(projekt));
-            when(projektMapper.toEntity(dto)).thenReturn(mappedProjekt);
-            doAnswer(invocation -> {
-                projekt.setPname(mappedProjekt.getPname());
-                return null;
-            }).when(projektMapper).update(mappedProjekt, projekt);
-            when(projektRepository.update(projekt)).thenReturn(projekt);
+            when(projektRepository.update(projekt)).thenReturn(updatedProjekt);
 
-            final Projekt result = unitUnderTest.updateProjekt(dto, "1234567");
+            final Projekt result = unitUnderTest.updateProjekt(source, "1234567");
 
             verify(projektRepository).findById("1234567");
-            verify(projektMapper).toEntity(dto);
-            verify(projektMapper).update(mappedProjekt, projekt);
-            verify(foerderbereichService, never()).getFoerderbereich(Mockito.any());
-            verify(kurzbezeichnungService, never()).getKurzbezeichnung(Mockito.any());
-            verify(stadtbezirkService, never()).getStadtbezirk(Mockito.any());
-            verify(krankenhausService, never()).getKrankenhaus(Mockito.any());
-            verify(siedlungsgebietService, never()).getSiedlungsgebiet(Mockito.any());
-            verify(bauprogrammService, never()).getBauprogramm(Mockito.any());
+            verify(projektMapper).update(source, projekt);
             verify(projektRepository).update(projekt);
-            assertThat(result).isSameAs(projekt);
-            assertThat(projekt.getPname()).isEqualTo("Neuer Projektname");
-            assertThat(projekt.getProjnr()).isEqualTo("1234567");
-            assertThat(projekt.getJahr()).isEqualTo("26");
-            assertThat(projekt.getLfdnr1()).isEqualTo("0");
-            assertThat(projekt.getLfdnr2()).isEqualTo("1");
-            assertThat(projekt.getUasUa()).isSameAs(unterabschnitt);
-            assertThat(projekt.getFobFb()).isSameAs(foerderbereich);
-            assertThat(projekt.getKurKurzbez()).isSameAs(kurzbezeichnung);
+            assertThat(result).isSameAs(updatedProjekt);
         }
 
         @Test
         void givenProjektNotExists_thenThrowNotFoundException() {
             final String id = "MISSING";
-            final ProjektUpdateDTO dto = new ProjektUpdateDTO(
-                    null, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null);
+            final Projekt source = new Projekt();
 
             when(projektRepository.findById(id)).thenReturn(Optional.empty());
 
-            assertThatThrownBy(() -> unitUnderTest.updateProjekt(dto, id))
+            assertThatThrownBy(() -> unitUnderTest.updateProjekt(source, id))
                     .isInstanceOf(NotFoundException.class)
                     .hasMessage("The Projekt with ID MISSING was not found.");
 
             verify(projektRepository).findById(id);
-            verify(projektMapper, never()).toEntity(dto);
             verify(projektMapper, never()).update(Mockito.any(), Mockito.any());
             verify(projektRepository, never()).update(Mockito.any(Projekt.class));
         }

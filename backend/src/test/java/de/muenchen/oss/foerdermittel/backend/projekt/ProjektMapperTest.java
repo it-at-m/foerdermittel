@@ -4,8 +4,10 @@ package de.muenchen.oss.foerdermittel.backend.projekt;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
+import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
@@ -24,11 +26,20 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+@ExtendWith(MockitoExtension.class)
 class ProjektMapperTest {
 
-    private final ProjektMapper projektMapper = Mappers.getMapper(ProjektMapper.class);
+    @Mock
+    private ReferenceMapper referenceMapper;
+
+    @InjectMocks
+    private ProjektMapper projektMapper = Mappers.getMapper(ProjektMapper.class);
 
     private Projekt createProjekt() {
         final Projekt projekt = new Projekt();
@@ -178,6 +189,37 @@ class ProjektMapperTest {
             assertThat(entity.getJahr()).isNull();
             assertThat(entity.getLfdnr1()).isNull();
             assertThat(entity.getLfdnr2()).isNull();
+        }
+    }
+
+    @Nested
+    class Update {
+
+        @Test
+        void givenSource_thenUpdatesFieldsButPreservesImmutableFields() {
+            final Projekt target = createProjekt();
+            final Unterabschnitt unterabschnitt = target.getUasUa();
+            final List<Hhplan> hhplaene = new ArrayList<>(List.of(new Hhplan()));
+            target.setHhplaene(hhplaene);
+
+            final Projekt source = new Projekt();
+            source.setProjnr("7654321");
+            source.setJahr("2027");
+            source.setLfdnr1("9");
+            source.setLfdnr2("99");
+            source.setUasUa(new Unterabschnitt());
+            source.setHhplaene(new ArrayList<>());
+            source.setPname("Neuer Projektname");
+
+            projektMapper.update(source, target);
+
+            assertThat(target.getPname()).isEqualTo("Neuer Projektname");
+            assertThat(target.getProjnr()).isEqualTo("1124101");
+            assertThat(target.getJahr()).isEqualTo("2026");
+            assertThat(target.getLfdnr1()).isEqualTo("0");
+            assertThat(target.getLfdnr2()).isEqualTo("01");
+            assertThat(target.getUasUa()).isSameAs(unterabschnitt);
+            assertThat(target.getHhplaene()).isSameAs(hhplaene);
         }
     }
 
