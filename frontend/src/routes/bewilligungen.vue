@@ -1,28 +1,27 @@
-
 <template>
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-          :empty-item-template="EMPTY_ITEM_TEMPLATE"
-          :loading="baseViewLoading"
-          :table-headers="headers"
-          :api="bewilligungApi"
-          :domain-key="domainKey"
-          :enable-actions="true"
-          :should-load-form-context="true"
-          :handle-create="handleCreate"
-          :handle-update="handleUpdate"
-          :handle-delete="handleDelete"
-          :form-ref="bewilligungFormRef"
-          :expandable="true"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
+        :loading="baseViewLoading"
+        :table-headers="headers"
+        :api="bewilligungApi"
+        :domain-key="domainKey"
+        :enable-actions="true"
+        :should-load-form-context="true"
+        :handle-create="handleCreate"
+        :handle-update="handleUpdate"
+        :handle-delete="handleDelete"
+        :form-ref="bewilligungFormRef"
+        :expandable="true"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <bewilligung-form
-              v-if="bewilligungFormContext"
-              ref="bewilligungForm"
-              :model-value="item"
-              :display-mode="inputDisplayMode"
-              @is-valid="updateValidity"
+            v-if="bewilligungFormContext"
+            ref="bewilligungForm"
+            :model-value="item"
+            :display-mode="inputDisplayMode"
+            @is-valid="updateValidity"
           />
         </template>
 
@@ -33,8 +32,8 @@
             </div>
 
             <div
-                class="text-body-2"
-                style="white-space: pre-wrap"
+              class="text-body-2"
+              style="white-space: pre-wrap"
             >
               {{ item.notizen || "—" }}
             </div>
@@ -46,11 +45,11 @@
 </template>
 
 <script setup lang="ts">
-import { mdiCheck } from "@mdi/js";
+import type { BewilligungResponseDTO } from "@/apis/generated/foerdermittel-backend";
+import type { DataTableHeader } from "vuetify/framework";
+
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
-import type { DataTableHeader } from "vuetify/framework";
-import type { BewilligungResponseDTO } from "@/apis/generated/foerdermittel-backend";
 
 import BaseView from "@/components/common/BaseView.vue";
 import CrudCard from "@/components/common/CrudCard.vue";
@@ -71,12 +70,6 @@ definePage({
 });
 
 const { t } = useI18n();
-
-const formatAmount = (value?: number) =>
-    value === undefined ? "" : value.toLocaleString("de-DE");
-
-const formatDate = (value?: Date | string) =>
-    value ? new Date(value).toLocaleDateString("de-DE") : "";
 
 const headers: DataTableHeader<Partial<BewilligungResponseDTO>>[] = [
   {
@@ -151,15 +144,15 @@ const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
 const bewilligungApi = useBewilligungApi();
 
 const bewilligungFormContext = computed(
-    () => bewilligungApi.context?.data.value,
+  () => bewilligungApi.context?.data.value
 );
 
 type BewilligungFormType = InstanceType<typeof BewilligungForm>;
 const bewilligungFormRef =
-    useTemplateRef<BewilligungFormType>("bewilligungForm");
+  useTemplateRef<BewilligungFormType>("bewilligungForm");
 
 const handleCreate = async (
-    bewilligungCreateDTO: Partial<BewilligungResponseDTO>,
+  bewilligungCreateDTO: Partial<BewilligungResponseDTO>
 ) => {
   const model = bewilligungCreateDTO as BewilligungResponseDTO;
 
@@ -169,7 +162,7 @@ const handleCreate = async (
 };
 
 const handleUpdate = async (
-    bewilligungUpdateDTO: Partial<BewilligungResponseDTO>,
+  bewilligungUpdateDTO: Partial<BewilligungResponseDTO>
 ) => {
   const model = bewilligungUpdateDTO as BewilligungResponseDTO;
 

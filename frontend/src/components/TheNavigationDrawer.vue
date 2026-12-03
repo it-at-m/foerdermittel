@@ -138,7 +138,7 @@ const navigationItems: NavigationItem[] = [
       {
         title: t("model.bewilligung.modelName", 2),
         props: {
-          to: "/bewilligung",
+          to: "/bewilligungen",
         },
       },
       {
