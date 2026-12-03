@@ -63,7 +63,7 @@ public class TerminController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public TerminResponseDTO createTermin(@Valid @RequestBody final TerminCreateDTO terminCreateDTO) {
-        return terminMapper.toDTO(terminService.createTermin(terminCreateDTO));
+        return terminService.createTermin(terminCreateDTO);
     }
 
     @PutMapping("/{id}")
@@ -71,8 +71,8 @@ public class TerminController {
     public TerminResponseDTO updateTermin(
             @Valid @RequestBody final TerminUpdateDTO terminUpdateDTO,
             @PathVariable("id") final String terminID) {
-        return terminMapper.toDTO(terminService.updateTermin(terminUpdateDTO,
-                ControllerUtils.convertStringToLong(terminID)));
+        return terminService.updateTermin(terminUpdateDTO,
+                ControllerUtils.convertStringToLong(terminID));
     }
 
     @DeleteMapping("/{id}")

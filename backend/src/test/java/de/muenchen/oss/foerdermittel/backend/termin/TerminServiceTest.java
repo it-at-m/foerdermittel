@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.same;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -14,6 +15,7 @@ import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminMapper;
+import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminUpdateDTO;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -138,19 +140,22 @@ public class TerminServiceTest {
 
             final Termin expectedTermin = createTermin(TERMIN_ID, PROJNR);
             expectedTermin.setProjekt(projekt);
+            final TerminResponseDTO expected = mock(TerminResponseDTO.class);
 
             when(terminMapper.toEntity(dto)).thenReturn(termin);
             when(terminRepository.insert(termin)).thenReturn(expectedTermin);
+            when(terminMapper.toDTO(same(expectedTermin))).thenReturn(expected);
 
             // When
-            final Termin result = unitUnderTest.createTermin(dto);
+            final TerminResponseDTO result = unitUnderTest.createTermin(dto);
 
             // Then
             verify(terminMapper, times(1)).toEntity(dto);
             verify(terminRepository, times(1)).insert(termin);
+            verify(terminMapper, times(1)).toDTO(same(expectedTermin));
 
             assertThat(termin.getProjekt()).isSameAs(projekt);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedTermin);
+            assertThat(result).isSameAs(expected);
         }
 
     }
@@ -172,6 +177,7 @@ public class TerminServiceTest {
 
             final Termin expectedTermin = createTermin(TERMIN_ID, PROJNR);
             expectedTermin.setProjekt(existingProjekt);
+            final TerminResponseDTO expected = mock(TerminResponseDTO.class);
 
             when(terminRepository.findById(TERMIN_ID))
                     .thenReturn(Optional.of(foundTermin));
@@ -179,9 +185,10 @@ public class TerminServiceTest {
             when(terminMapper.toEntity(dto)).thenReturn(terminToUpdate);
             when(terminRepository.update(foundTermin))
                     .thenReturn(expectedTermin);
+            when(terminMapper.toDTO(same(expectedTermin))).thenReturn(expected);
 
             // When
-            final Termin result = unitUnderTest.updateTermin(
+            final TerminResponseDTO result = unitUnderTest.updateTermin(
                     dto,
                     TERMIN_ID);
 
@@ -191,6 +198,7 @@ public class TerminServiceTest {
             verify(terminMapper, times(1)).update(terminToUpdate, foundTermin);
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, times(1)).update(foundTermin);
+            verify(terminMapper, times(1)).toDTO(same(expectedTermin));
 
             assertThat(foundTermin.getZustaendig()).isEqualTo(terminToUpdate.getZustaendig());
             assertThat(foundTermin.getUeberwachung()).isEqualTo(terminToUpdate.getUeberwachung());
@@ -198,7 +206,7 @@ public class TerminServiceTest {
             assertThat(foundTermin.getTermin()).isEqualTo(terminToUpdate.getTermin());
             assertThat(foundTermin.getNotizen()).isEqualTo(terminToUpdate.getNotizen());
             assertThat(foundTermin.getProjekt()).isSameAs(existingProjekt);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedTermin);
+            assertThat(result).isSameAs(expected);
         }
 
         @Test
@@ -221,6 +229,7 @@ public class TerminServiceTest {
             verify(terminMapper, never()).update(any(), any());
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, never()).update(any(Termin.class));
+            verify(terminMapper, never()).toDTO(any(Termin.class));
 
             assertThat(exception.getMessage()).isEqualTo("The Termin with ID " + TERMIN_ID + " was not found.");
         }
@@ -236,15 +245,17 @@ public class TerminServiceTest {
             foundTermin.setProjekt(existingProjekt);
 
             final Termin terminToUpdate = createTermin(null, null);
+            final TerminResponseDTO expected = mock(TerminResponseDTO.class);
 
             terminToUpdate.setProjekt(null);
 
             when(terminRepository.findById(TERMIN_ID)).thenReturn(Optional.of(foundTermin));
             when(terminMapper.toEntity(dto)).thenReturn(terminToUpdate);
             when(terminRepository.update(foundTermin)).thenReturn(foundTermin);
+            when(terminMapper.toDTO(same(foundTermin))).thenReturn(expected);
 
             // When
-            final Termin result = unitUnderTest.updateTermin(dto, TERMIN_ID);
+            final TerminResponseDTO result = unitUnderTest.updateTermin(dto, TERMIN_ID);
 
             // Then
             verify(terminRepository, times(1)).findById(TERMIN_ID);
@@ -252,9 +263,10 @@ public class TerminServiceTest {
             verify(terminMapper, times(1)).update(terminToUpdate, foundTermin);
             verify(projektService, never()).getProjekt(any());
             verify(terminRepository, times(1)).update(foundTermin);
+            verify(terminMapper, times(1)).toDTO(same(foundTermin));
 
             assertThat(foundTermin.getProjekt()).isSameAs(existingProjekt);
-            assertThat(result).isSameAs(foundTermin);
+            assertThat(result).isSameAs(expected);
         }
     }
 
