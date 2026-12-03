@@ -108,10 +108,7 @@ public class ProjektService {
 
         final Projekt mappedProjekt = projektMapper.toEntity(projektUpdateDTO);
 
-        foundProjekt.setPname(mappedProjekt.getPname());
-        foundProjekt.setPstrasse(mappedProjekt.getPstrasse());
-        foundProjekt.setProjart(mappedProjekt.getProjart());
-        foundProjekt.setNotizen(mappedProjekt.getNotizen());
+        projektMapper.update(mappedProjekt, foundProjekt);
 
         if (projektUpdateDTO.fobFb() != null) {
             foundProjekt.setFobFb(
@@ -130,14 +127,6 @@ public class ProjektService {
                 projektUpdateDTO.krnKrhname(),
                 projektUpdateDTO.sgtSiedlungsgebiet(),
                 projektUpdateDTO.bpgBauprogramm());
-
-        if (projektUpdateDTO.kauf() != null) {
-            foundProjekt.setKauf(projektUpdateDTO.kauf());
-        }
-
-        if (projektUpdateDTO.refinanzierbar() != null) {
-            foundProjekt.setRefinanzierbar(projektUpdateDTO.refinanzierbar());
-        }
 
         log.debug("Update Projekt {}", foundProjekt);
         return projektRepository.update(foundProjekt);

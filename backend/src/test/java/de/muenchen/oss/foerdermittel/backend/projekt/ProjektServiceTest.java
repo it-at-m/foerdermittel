@@ -2,6 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.projekt;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -282,12 +283,17 @@ class ProjektServiceTest {
 
             when(projektRepository.findById("1234567")).thenReturn(Optional.of(projekt));
             when(projektMapper.toEntity(dto)).thenReturn(mappedProjekt);
+            doAnswer(invocation -> {
+                projekt.setPname(mappedProjekt.getPname());
+                return null;
+            }).when(projektMapper).update(mappedProjekt, projekt);
             when(projektRepository.update(projekt)).thenReturn(projekt);
 
             final Projekt result = unitUnderTest.updateProjekt(dto, "1234567");
 
             verify(projektRepository).findById("1234567");
             verify(projektMapper).toEntity(dto);
+            verify(projektMapper).update(mappedProjekt, projekt);
             verify(foerderbereichService, never()).getFoerderbereich(Mockito.any());
             verify(kurzbezeichnungService, never()).getKurzbezeichnung(Mockito.any());
             verify(stadtbezirkService, never()).getStadtbezirk(Mockito.any());
@@ -321,6 +327,7 @@ class ProjektServiceTest {
 
             verify(projektRepository).findById(id);
             verify(projektMapper, never()).toEntity(dto);
+            verify(projektMapper, never()).update(Mockito.any(), Mockito.any());
             verify(projektRepository, never()).update(Mockito.any(Projekt.class));
         }
     }
