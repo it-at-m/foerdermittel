@@ -17,6 +17,8 @@
           validation-attribute-key="jahr"
           :label="t('domain.report.auswertungVerwendungsnachweis.jahr')"
           density="comfortable"
+          control-variant="hidden"
+          clearable
         />
       </v-col>
       <v-col
@@ -31,6 +33,8 @@
           validation-attribute-key="monat"
           :label="t('domain.report.auswertungVerwendungsnachweis.monat')"
           density="comfortable"
+          control-variant="hidden"
+          clearable
       /></v-col>
     </v-row>
     <v-row>
@@ -47,6 +51,7 @@
           validation-attribute-key="pname"
           :label="t('domain.report.common.pname')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -63,6 +68,7 @@
           validation-attribute-key="pstrasse"
           :label="t('domain.report.common.pstrasse')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
@@ -130,6 +136,7 @@
           :label="t('domain.report.common.sbl')"
           density="comfortable"
           @update:model-value="delete modelValue.parameters!.bez"
+          clearable
         />
       </v-col>
 
@@ -151,6 +158,7 @@
           :label="t('domain.report.common.bez')"
           density="comfortable"
           @update:model-value="delete modelValue.parameters!.sbl"
+          clearable
         />
       </v-col>
 
@@ -171,6 +179,7 @@
           validation-attribute-key="fb"
           :label="t('domain.report.common.fb')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -191,6 +200,7 @@
           validation-attribute-key="ua"
           :label="t('domain.report.common.ua')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
@@ -213,6 +223,7 @@
           validation-attribute-key="kurz"
           :label="t('domain.report.common.kurz')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -253,6 +264,7 @@
           validation-attribute-key="bpg"
           :label="t('domain.report.common.bpg')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -273,6 +285,7 @@
           validation-attribute-key="krh"
           :label="t('domain.report.auswertungVerwendungsnachweis.krh')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
@@ -322,6 +335,7 @@
           item-title="title"
           :label="t('domain.report.common.reportSort')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
