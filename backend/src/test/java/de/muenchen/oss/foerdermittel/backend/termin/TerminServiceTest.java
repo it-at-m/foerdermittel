@@ -12,7 +12,6 @@ import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminMapper;
-import jakarta.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -125,55 +124,29 @@ public class TerminServiceTest {
     class CreateTermin {
 
         @Test
-        void givenTerminAndExistingProjekt_thenInsertTermin() {
+        void givenTerminWithProjekt_thenInsertTermin() {
             // Given
             final Projekt projekt = new Projekt();
             projekt.setProjnr(PROJNR);
 
-            final Termin termin = createTermin(null, null);
+            final Termin termin = createTermin(null, PROJNR);
+            termin.setProjekt(projekt);
 
             final Termin expectedTermin = createTermin(TERMIN_ID, PROJNR);
             expectedTermin.setProjekt(projekt);
 
-            when(projektService.getProjekt(PROJNR)).thenReturn(projekt);
             when(terminRepository.insert(termin)).thenReturn(expectedTermin);
 
             // When
-            final Termin result = unitUnderTest.createTermin(termin, PROJNR);
+            final Termin result = unitUnderTest.createTermin(termin);
 
             // Then
-            verify(projektService, times(1)).getProjekt(PROJNR);
             verify(terminRepository, times(1)).insert(termin);
 
             assertThat(termin.getProjekt()).isSameAs(projekt);
             assertThat(result).usingRecursiveComparison().isEqualTo(expectedTermin);
         }
 
-        @Test
-        void givenProjektDoesNotExist_thenThrowEntityNotFoundException() {
-            // Given
-            final Termin termin = createTermin(null, null);
-
-            final EntityNotFoundException exception = new EntityNotFoundException(
-                    "Projekt mit Projektnummer "
-                            + PROJNR
-                            + " wurde nicht gefunden");
-
-            when(projektService.getProjekt(PROJNR)).thenThrow(exception);
-
-            // When
-            final EntityNotFoundException result = Assertions.assertThrows(
-                    EntityNotFoundException.class,
-                    () -> unitUnderTest.createTermin(
-                            termin,
-                            PROJNR));
-
-            // Then
-            verify(projektService, times(1)).getProjekt(PROJNR);
-            verify(terminRepository, never()).insert(any(Termin.class));
-
-            assertThat(result.getMessage()).isEqualTo("Projekt mit Projektnummer " + PROJNR + " wurde nicht gefunden");
-        }
     }
 
     @Nested

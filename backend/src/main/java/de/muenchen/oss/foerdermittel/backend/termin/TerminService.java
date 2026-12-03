@@ -1,6 +1,5 @@
 package de.muenchen.oss.foerdermittel.backend.termin;
 
-import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminMapper;
@@ -41,10 +40,7 @@ public class TerminService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Termin createTermin(final Termin termin, final String projnr) {
-        final Projekt projekt = projektService.getProjekt(projnr);
-        termin.setProjekt(projekt);
-
+    public Termin createTermin(final Termin termin) {
         log.debug("Create Termin: {}", termin);
         return terminRepository.insert(termin);
     }
@@ -52,9 +48,7 @@ public class TerminService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Termin updateTermin(final Termin termin, final Long terminID) {
         final Termin foundTermin = ServiceUtils.getEntityOrThrowNotFoundException(terminID, terminRepository, Termin.class);
-
         terminMapper.update(termin, foundTermin);
-
         log.debug("Update Termin: {}", foundTermin);
         return terminRepository.update(foundTermin);
     }
