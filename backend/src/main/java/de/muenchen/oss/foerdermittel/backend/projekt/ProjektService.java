@@ -9,6 +9,7 @@ import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietService;
@@ -77,20 +78,22 @@ public class ProjektService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Projekt createProjekt(final ProjektCreateDTO projektCreateDTO) {
+    public ProjektResponseDTO createProjekt(final ProjektCreateDTO projektCreateDTO) {
         final Projekt projekt = projektMapper.toEntity(projektCreateDTO);
         log.debug("Create Projekt {}", projekt);
-        return projektRepository.insert(projekt);
+        final Projekt saved = projektRepository.insert(projekt);
+        return projektMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Projekt updateProjekt(final ProjektUpdateDTO projektUpdateDTO, final String projektId) {
+    public ProjektResponseDTO updateProjekt(final ProjektUpdateDTO projektUpdateDTO, final String projektId) {
         final Projekt foundProjekt = ServiceUtils.getEntityOrThrowNotFoundException(
                 projektId, projektRepository, Projekt.class);
         final Projekt projekt = projektMapper.toEntity(projektUpdateDTO);
         projektMapper.update(projekt, foundProjekt);
         log.debug("Update Projekt {}", foundProjekt);
-        return projektRepository.update(foundProjekt);
+        final Projekt saved = projektRepository.update(foundProjekt);
+        return projektMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
