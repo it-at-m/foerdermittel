@@ -223,14 +223,14 @@ import type {
   ReportAuswertungTermineFormContext,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
-} from "@/api/generated/foerdermittel-backend";
+} from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungTermineDTOPropertyValidationAttributesMap } from "@/api/generated/foerdermittel-backend";
+import { ReportAuswertungTermineDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
