@@ -16,9 +16,7 @@ function flattenQuery(obj: Record<string, unknown>): Record<string, string> {
     } else if (typeof value === "object" && !Array.isArray(value)) {
       Object.assign(result, flattenQuery(value as Record<string, unknown>));
     } else {
-      if (value !== null && value !== undefined) {
-        result[key] = String(value);
-      }
+      result[key] = String(value);
     }
   }
 
