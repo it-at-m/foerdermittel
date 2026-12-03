@@ -85,9 +85,9 @@ public class ProjektService {
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public Projekt updateProjekt(final ProjektUpdateDTO projektUpdateDTO, final String projektId) {
-        final Projekt projekt = projektMapper.toEntity(projektUpdateDTO);
         final Projekt foundProjekt = ServiceUtils.getEntityOrThrowNotFoundException(
                 projektId, projektRepository, Projekt.class);
+        final Projekt projekt = projektMapper.toEntity(projektUpdateDTO);
         projektMapper.update(projekt, foundProjekt);
         log.debug("Update Projekt {}", foundProjekt);
         return projektRepository.update(foundProjekt);
