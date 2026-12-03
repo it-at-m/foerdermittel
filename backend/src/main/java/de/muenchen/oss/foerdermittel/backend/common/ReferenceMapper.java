@@ -23,7 +23,15 @@ public class ReferenceMapper {
      */
     @Named(RESOLVE_DATABASE)
     public <T> T resolve(final Object primaryKey, @TargetType final Class<T> entityClass) {
-        return primaryKey == null ? null : entityManager.getReference(entityClass, primaryKey);
+        if (primaryKey == null) {
+            return null;
+        }
+
+        final T entity = entityManager.find(entityClass, primaryKey);
+        if (entity == null) {
+            throw new NotFoundException(entityClass, primaryKey);
+        }
+        return entity;
     }
 
 }
