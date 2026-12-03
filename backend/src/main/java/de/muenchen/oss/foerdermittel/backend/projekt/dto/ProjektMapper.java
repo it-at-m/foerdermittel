@@ -33,13 +33,13 @@ public abstract class ProjektMapper {
     public abstract ProjektResponseDTO toDTO(Projekt projekt);
 
     @Mapping(target = HH_PLAENE, ignore = true)
-    @Mapping(target = FOB_FB, source = FOB_FB, qualifiedByName = "resolveDatabase")
-    @Mapping(target = UAS_UA, source = UAS_UA, qualifiedByName = "resolveDatabase")
-    @Mapping(target = KUR_KURZBEZ, source = KUR_KURZBEZ, qualifiedByName = "resolveDatabase")
-    @Mapping(target = KRN_KRHNAME, source = KRN_KRHNAME, qualifiedByName = "resolveDatabase")
-    @Mapping(target = BEZ_STADTBEZIRK, source = BEZ_STADTBEZIRK, qualifiedByName = "resolveDatabase")
-    @Mapping(target = SGT_SIEDLUNGSGEBIET, source = SGT_SIEDLUNGSGEBIET, qualifiedByName = "resolveDatabase")
-    @Mapping(target = BPG_BAUPROGRAMM, source = BPG_BAUPROGRAMM, qualifiedByName = "resolveDatabase")
+    @Mapping(target = FOB_FB, source = FOB_FB, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = UAS_UA, source = UAS_UA, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = KUR_KURZBEZ, source = KUR_KURZBEZ, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = KRN_KRHNAME, source = KRN_KRHNAME, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = BEZ_STADTBEZIRK, source = BEZ_STADTBEZIRK, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = SGT_SIEDLUNGSGEBIET, source = SGT_SIEDLUNGSGEBIET, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = BPG_BAUPROGRAMM, source = BPG_BAUPROGRAMM, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
     public abstract Projekt toEntity(ProjektCreateDTO projektCreateDTO);
 
     @Mapping(target = "projnr", ignore = true)
@@ -48,12 +48,12 @@ public abstract class ProjektMapper {
     @Mapping(target = "lfdnr2", ignore = true)
     @Mapping(target = HH_PLAENE, ignore = true)
     @Mapping(target = UAS_UA, ignore = true)
-    @Mapping(target = FOB_FB, source = FOB_FB, qualifiedByName = "resolveDatabase")
-    @Mapping(target = KUR_KURZBEZ, source = KUR_KURZBEZ, qualifiedByName = "resolveDatabase")
-    @Mapping(target = KRN_KRHNAME, source = KRN_KRHNAME, qualifiedByName = "resolveDatabase")
-    @Mapping(target = BEZ_STADTBEZIRK, source = BEZ_STADTBEZIRK, qualifiedByName = "resolveDatabase")
-    @Mapping(target = SGT_SIEDLUNGSGEBIET, source = SGT_SIEDLUNGSGEBIET, qualifiedByName = "resolveDatabase")
-    @Mapping(target = BPG_BAUPROGRAMM, source = BPG_BAUPROGRAMM, qualifiedByName = "resolveDatabase")
+    @Mapping(target = FOB_FB, source = FOB_FB, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = KUR_KURZBEZ, source = KUR_KURZBEZ, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = KRN_KRHNAME, source = KRN_KRHNAME, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = BEZ_STADTBEZIRK, source = BEZ_STADTBEZIRK, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = SGT_SIEDLUNGSGEBIET, source = SGT_SIEDLUNGSGEBIET, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = BPG_BAUPROGRAMM, source = BPG_BAUPROGRAMM, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
     public abstract Projekt toEntity(ProjektUpdateDTO projektUpdateDTO);
 
     @Mapping(target = "projnr", ignore = true)

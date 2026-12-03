@@ -9,6 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class ReferenceMapper {
 
+    public static final String RESOLVE_DATABASE = "resolveDatabase";
+
     @PersistenceContext
     private EntityManager entityManager;
 
@@ -19,7 +21,7 @@ public class ReferenceMapper {
      * @param entityClass class which should be referenced
      * @return the reference of the entity of the given class
      */
-    @Named("resolveDatabase")
+    @Named(RESOLVE_DATABASE)
     public <T> T resolve(final Object primaryKey, @TargetType final Class<T> entityClass) {
         return primaryKey == null ? null : entityManager.getReference(entityClass, primaryKey);
     }
