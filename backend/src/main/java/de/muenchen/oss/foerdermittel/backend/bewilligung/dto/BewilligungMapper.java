@@ -22,7 +22,7 @@ public interface BewilligungMapper {
     @Mapping(source = "antrag.unbeddat", target = "unbeddat")
     BewilligungResponseDTO toDTO(Bewilligung bewilligung);
 
-    @Mapping(source = "projekt", target = "projekt.projnr")
+    @Mapping(source = "projnr", target = "projekt.projnr")
     @Mapping(source = "antId", target = "antrag.id")
     @Mapping(target = "id", ignore = true)
     Bewilligung toEntity(BewilligungCreateDTO bewilligungCreateDTO);
