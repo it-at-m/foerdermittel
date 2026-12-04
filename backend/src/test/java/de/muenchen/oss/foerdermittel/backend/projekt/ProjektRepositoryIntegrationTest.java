@@ -16,7 +16,7 @@ import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.HauptabschnittReposi
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungRepository;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.AuswertungProjektDAO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.BasicProjektDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietRepository;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
@@ -134,10 +134,10 @@ class ProjektRepositoryIntegrationTest {
 
     @Test
     void givenProjects_thenReturnsBasicProjektDAOs() {
-        final List<BasicProjektDAO> result = projektRepository.findAllAsBasic();
+        final List<ProjektBasicDAO> result = projektRepository.findAllBasic();
 
         assertThat(result)
-                .contains(new BasicProjektDAO(EXISTING_PROJNR, "Projektname", "Projektstraße 1"));
+                .contains(new ProjektBasicDAO(EXISTING_PROJNR, "Projektname", "Projektstraße 1"));
     }
 
     @Test
