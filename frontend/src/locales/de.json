@@ -443,6 +443,12 @@
           "notiz": "Notiz"
         }
       },
+      "ausstehendeBewilligungen": {
+        "modelName": "Ausstehende Bewilligungen nach Projekt",
+        "notiz": "Ausgabe Notiz",
+        "jahrVon": "Antragsjahr von",
+        "jahrBis": "bis"
+      },
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",

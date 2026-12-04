@@ -2635,6 +2635,41 @@ paths:
                 format: binary
       security:
       - bearerAuth: []
+  /report/ausstehendeBewilligungen/form-context:
+    get:
+      tags:
+      - report-ausstehende-bewilligungen-controller
+      operationId: getReportAusstehendeBewilligungenFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAusstehendeBewilligungenFormContext"
+      security:
+      - bearerAuth: []
+  /report/ausstehendeBewilligungen/:
+    get:
+      tags:
+      - report-ausstehende-bewilligungen-controller
+      operationId: getReportAusstehendeBewilligungen
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAusstehendeBewilligungenDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/annahmeAnordnungSap:
     get:
       tags:
@@ -5914,6 +5949,135 @@ components:
           - PROJEKTSTRASSE
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ProjektBasicFormContextDTO:
+      required:
+      - pname
+      - projnr
+      - pstrasse
+      type: object
+      properties:
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+    ReportAusstehendeBewilligungenFormContext:
+      required:
+      - antraege
+      - bezs
+      - fbs
+      - krisofps
+      - kurzs
+      - sbls
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+        antraege:
+          type: array
+          items:
+            type: string
+            enum:
+            - E
+            - V
+            - A
+            - F
+            - U
+    ReportAusstehendeBewilligungenDTO:
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        fag:
+          type: boolean
+        notiz:
+          type: boolean
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        antragstyp:
+          type: string
+          enum:
+          - E
+          - V
+          - A
+          - F
+          - U
     ReportAnnahmeAnordnungSapDTO:
       required:
       - projnr
