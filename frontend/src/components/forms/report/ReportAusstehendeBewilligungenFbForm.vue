@@ -225,9 +225,9 @@ import type {
   FoerderbereichFormContextDTO,
   GetReportAusstehendeBewilligungenFbRequest,
   KurzbezeichnungFormContextDTO,
+  ProjektBasicFormContextDTO,
   ReportAusstehendeBewilligungenFbFormContext,
   ReportAusstehendeBewilligungenFbFormContextKrisofpsEnum,
-  ReportAuswertungAntragFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -290,7 +290,7 @@ function getKrisofpValue(
   return item;
 }
 
-function getProjektTitle(item: ReportAuswertungAntragFormContextDTO) {
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 
