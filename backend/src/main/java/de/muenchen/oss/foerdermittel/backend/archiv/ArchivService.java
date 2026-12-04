@@ -1,7 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.archiv;
 
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivMapper;
-import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
@@ -41,22 +43,21 @@ public class ArchivService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Archiv createArchiv(final Archiv archiv, final String projnr) {
-        final Projekt projekt = projektService.getProjekt(projnr);
-        archiv.setProjekt(projekt);
-
+    public ArchivResponseDTO createArchiv(final ArchivCreateDTO archivCreateDTO) {
+        final Archiv archiv = archivMapper.toEntity(archivCreateDTO);
         log.debug("Create Archiv {}", archiv);
-        return archivRepository.insert(archiv);
+        final Archiv saved = archivRepository.insert(archiv);
+        return archivMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Archiv updateArchiv(final Archiv archiv, final Long archivId) {
+    public ArchivResponseDTO updateArchiv(final ArchivUpdateDTO archivUpdateDTO, final Long archivId) {
         final Archiv foundArchiv = ServiceUtils.getEntityOrThrowNotFoundException(archivId, archivRepository, Archiv.class);
-
+        final Archiv archiv = archivMapper.toEntity(archivUpdateDTO);
         archivMapper.update(archiv, foundArchiv);
-
         log.debug("Update Archiv {}", foundArchiv);
-        return archivRepository.update(foundArchiv);
+        final Archiv saved = archivRepository.update(foundArchiv);
+        return archivMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

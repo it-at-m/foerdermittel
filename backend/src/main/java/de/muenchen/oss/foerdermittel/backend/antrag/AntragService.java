@@ -72,7 +72,6 @@ public class AntragService {
     public AntragResponseDTO createAntrag(final AntragCreateDTO antragCreateDTO) {
         final Antrag antrag = antragMapper.toEntity(antragCreateDTO);
         checkAntragstypUnique(antrag.getProjekt().getProjnr(), antrag.getAntragstyp(), null);
-
         log.debug("Create Antrag: {}", antrag);
         final Antrag saved = antragRepository.insert(antrag);
         return antragMapper.toDTO(saved);
@@ -83,9 +82,7 @@ public class AntragService {
         final Antrag foundAntrag = ServiceUtils.getEntityOrThrowNotFoundException(antragID, antragRepository, Antrag.class);
         final Antrag antrag = antragMapper.toEntity(antragUpdateDTO);
         checkAntragstypUnique(foundAntrag.getProjekt().getProjnr(), antrag.getAntragstyp(), antragID);
-
         antragMapper.update(antrag, foundAntrag);
-
         log.debug("Update Antrag: {}", foundAntrag);
         final Antrag saved = antragRepository.update(foundAntrag);
         return antragMapper.toDTO(saved);
