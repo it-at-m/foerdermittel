@@ -97,17 +97,24 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
     class GetReportAusstehendeBewilligungenFb {
 
         @Test
-        void givenMissingSortThenReturnBadRequest() {
+        void givenMissingSortThenReturnPdf() {
             restTestClient.get()
-                    .uri(REPORT_PATH)
+                    .uri(uriBuilder -> uriBuilder
+                            .path(REPORT_PATH)
+                            .queryParam("fag", true)
+                            .queryParam("notiz", true)
+                            .queryParam("offen", true)
+                            .build())
                     .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
                     .exchange()
                     .expectStatus()
-                    .isBadRequest();
+                    .isOk()
+                    .expectHeader()
+                    .contentType(MediaType.APPLICATION_PDF);
         }
 
         @Test
-        void givenInvalidNumericSearchParameterThenReturnBadRequest() {
+        void givenInvalidNumericSearchParameter_ThenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
@@ -121,7 +128,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
         }
 
         @Test
-        void givenTooLongProjectNameThenReturnBadRequest() {
+        void givenTooLongProjectName_ThenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
@@ -167,7 +174,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
 
         @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
         @MethodSource("authorizationMappings")
-        void givenRole_whenGetReportThenReturnExpectedStatus(
+        void givenRole_whenGetReport_ThenReturnExpectedStatus(
                 final String role,
                 final HttpStatus httpStatus) {
 
@@ -198,7 +205,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
     class GetReportAusstehendeBewilligungenFbFormContext {
 
         @Test
-        void givenRequest_whenGetFormContextThenReturnExpectedData() {
+        void givenRequest_thenReturnExpectedData() {
             createTestData();
 
             final ReportAusstehendeBewilligungenFbFormContext result = restTestClient.get()
@@ -230,7 +237,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
 
         @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
         @MethodSource("authorizationMappings")
-        void givenRole_whenGetFormContextThenReturnExpectedStatus(
+        void givenRole_thenReturnExpectedStatus(
                 final String role,
                 final HttpStatus httpStatus) {
 
