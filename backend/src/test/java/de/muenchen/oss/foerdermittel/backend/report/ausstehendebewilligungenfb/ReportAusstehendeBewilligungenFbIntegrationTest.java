@@ -97,7 +97,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
     class GetReportAusstehendeBewilligungenFb {
 
         @Test
-        void givenMissingSortThenReturnPdf() {
+        void givenMissingSort_thenReturnPdf() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
@@ -142,7 +142,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
         }
 
         @Test
-        void givenMissingSort_thenReturnPdf() {
+        void  givenValidParameters_thenReturnPdf() {
             createTestData();
 
             final byte[] responseBody = restTestClient.get()
