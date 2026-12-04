@@ -10,8 +10,11 @@ import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.HauptabschnittService;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittMapper;
+import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittUpdateDTO;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -110,77 +113,86 @@ class UnterabschnittServiceTest {
     @Nested
     class CreateUnterabschnitt {
         @Test
-        void givenUnterabschnitt_thenCallInsertEntity() {
+        void givenCreateDTO_thenInsertEntityAndReturnResponseDTO() {
             // Given
             final Hauptabschnitt testHa = new Hauptabschnitt("H3", BEZEICHNUNG);
-            final String ha = testHa.getHa();
+            final UnterabschnittCreateDTO dto = new UnterabschnittCreateDTO("K", BEZEICHNUNG, testHa.getHa());
             final Unterabschnitt entityToInsert = new Unterabschnitt("K", BEZEICHNUNG, testHa);
-            final Unterabschnitt expectedEntity = new Unterabschnitt("K", BEZEICHNUNG, testHa);
+            final Unterabschnitt savedEntity = new Unterabschnitt("K", "saved", testHa);
+            final UnterabschnittResponseDTO expectedDTO = new UnterabschnittResponseDTO("K", "K", "saved", "H3", BEZEICHNUNG);
 
-            when(hauptabschnittService.getHauptabschnitt(ha)).thenReturn(testHa);
-            when(unterabschnittRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            when(unterabschnittMapper.toEntity(dto)).thenReturn(entityToInsert);
+            when(unterabschnittRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(unterabschnittMapper.toDTO(savedEntity)).thenReturn(expectedDTO);
 
             // When
-            final Unterabschnitt result = unitUnderTest.createUnterabschnitt(entityToInsert, ha);
+            final UnterabschnittResponseDTO result = unitUnderTest.createUnterabschnitt(dto);
 
             // Then
-            verify(hauptabschnittService).getHauptabschnitt(ha);
+            verify(unterabschnittMapper).toEntity(dto);
             verify(unterabschnittRepository).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(unterabschnittMapper).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedDTO);
         }
     }
 
     @Test
     void givenHaNotExists_thenThrowNotFoundException() {
         final String ha = "H99";
-        final Unterabschnitt entityToInsert = new Unterabschnitt("K", BEZEICHNUNG, null);
+        final UnterabschnittCreateDTO dto = new UnterabschnittCreateDTO("K", BEZEICHNUNG, ha);
 
-        when(hauptabschnittService.getHauptabschnitt(ha)).thenThrow(NotFoundException.class);
+        when(unterabschnittMapper.toEntity(dto)).thenThrow(new NotFoundException(Hauptabschnitt.class, ha));
 
-        Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.createUnterabschnitt(entityToInsert, ha));
+        Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.createUnterabschnitt(dto));
+        verify(unterabschnittRepository, never()).insert(Mockito.any(Unterabschnitt.class));
     }
 
     @Nested
     class UpdateUnterabschnitt {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateAndReturnResponseDTO() {
             // Given
             final String id = "K";
             final String ha = "H4";
             final Hauptabschnitt storedHa = new Hauptabschnitt(ha, BEZEICHNUNG);
-            final Unterabschnitt entityToUpdate = new Unterabschnitt(id, "updated", null);
+            final UnterabschnittUpdateDTO dto = new UnterabschnittUpdateDTO("updated");
+            final Unterabschnitt entityToUpdate = new Unterabschnitt(null, "updated", null);
             final Unterabschnitt foundEntity = new Unterabschnitt(id, BEZEICHNUNG, storedHa);
-            final Unterabschnitt expectedEntity = new Unterabschnitt(id, "updated", storedHa);
+            final Unterabschnitt savedEntity = new Unterabschnitt(id, "updated", storedHa);
+            final UnterabschnittResponseDTO expectedDTO = new UnterabschnittResponseDTO(id, id, "updated", ha, BEZEICHNUNG);
 
             when(unterabschnittRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(unterabschnittRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(unterabschnittMapper.toEntity(dto)).thenReturn(entityToUpdate);
+            when(unterabschnittRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(unterabschnittMapper.toDTO(savedEntity)).thenReturn(expectedDTO);
 
             // When
-            final Unterabschnitt result = unitUnderTest.updateUnterabschnitt(entityToUpdate, id);
+            final UnterabschnittResponseDTO result = unitUnderTest.updateUnterabschnitt(dto, id);
 
             // Then
             verify(unterabschnittRepository).findById(id);
+            verify(unterabschnittMapper).toEntity(dto);
+            verify(unterabschnittMapper).update(entityToUpdate, foundEntity);
             verify(unterabschnittRepository).update(foundEntity);
+            verify(unterabschnittMapper).toDTO(savedEntity);
 
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            assertThat(result).isSameAs(expectedDTO);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "K";
-            final String ha = "H5";
-
-            final Hauptabschnitt testHa = new Hauptabschnitt(ha, BEZEICHNUNG);
-            final Unterabschnitt entityToUpdate = new Unterabschnitt(id, BEZEICHNUNG, testHa);
+            final UnterabschnittUpdateDTO dto = new UnterabschnittUpdateDTO(BEZEICHNUNG);
 
             when(unterabschnittRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateUnterabschnitt(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateUnterabschnitt(dto, id));
 
             // Then
             verify(unterabschnittRepository, times(1)).findById(id);
+            verify(unterabschnittMapper, never()).toEntity(dto);
             verify(unterabschnittRepository, never()).update(Mockito.any(Unterabschnitt.class));
             verify(hauptabschnittService, never()).getHauptabschnitt(Mockito.anyString());
 

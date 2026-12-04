@@ -1,10 +1,12 @@
 package de.muenchen.oss.foerdermittel.backend.unterabschnitt;
 
-import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.HauptabschnittService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
+import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittMapper;
+import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -51,21 +53,21 @@ public class UnterabschnittService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Unterabschnitt createUnterabschnitt(final Unterabschnitt unterabschnitt, final String ha) {
-        final Hauptabschnitt hauptabschnitt = hauptabschnittService.getHauptabschnitt(ha);
-        unterabschnitt.setHasHa(hauptabschnitt);
+    public UnterabschnittResponseDTO createUnterabschnitt(final UnterabschnittCreateDTO unterabschnittCreateDTO) {
+        final Unterabschnitt unterabschnitt = unterabschnittMapper.toEntity(unterabschnittCreateDTO);
         log.debug("Create Unterabschnitt {}", unterabschnitt);
-        return unterabschnittRepository.insert(unterabschnitt);
+        final Unterabschnitt saved = unterabschnittRepository.insert(unterabschnitt);
+        return unterabschnittMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Unterabschnitt updateUnterabschnitt(final Unterabschnitt unterabschnitt, final String ua) {
+    public UnterabschnittResponseDTO updateUnterabschnitt(final UnterabschnittUpdateDTO unterabschnittUpdateDTO, final String ua) {
         final Unterabschnitt foundUnterabschnitt = ServiceUtils.getEntityOrThrowNotFoundException(ua, unterabschnittRepository, Unterabschnitt.class);
-
+        final Unterabschnitt unterabschnitt = unterabschnittMapper.toEntity(unterabschnittUpdateDTO);
         unterabschnittMapper.update(unterabschnitt, foundUnterabschnitt);
-
         log.debug("Update Unterabschnitt {}", foundUnterabschnitt);
-        return unterabschnittRepository.update(foundUnterabschnitt);
+        final Unterabschnitt saved = unterabschnittRepository.update(foundUnterabschnitt);
+        return unterabschnittMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
