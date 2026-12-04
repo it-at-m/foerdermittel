@@ -250,5 +250,6 @@ class ProjektMapperTest {
                     new ReportBewilligungAuszahlungProjektFormContextDTO(
                             "P-123", "Projektstraße 1", "Projektname"));
         }
+
     }
 }

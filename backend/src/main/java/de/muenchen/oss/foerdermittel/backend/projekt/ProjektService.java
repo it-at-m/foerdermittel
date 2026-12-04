@@ -9,6 +9,7 @@ import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungAntragF
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungArchivFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungBewilligungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungVerwendungsnachweisFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportBewilligungAuszahlungProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportProjektuebersichtFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.tabs.allgemein.ProjektAllgemeinService;
@@ -129,6 +130,13 @@ public class ProjektService {
     @Transactional(readOnly = true)
     public List<ReportAuswertungBewilligungFormContextDTO> getReportAuswertungBewilligungFormContextDTOs() {
         return projektMapper.toReportAuswertungBewilligungFormContext(projektRepository.findAllAsBasic());
+
+    }
+
+    @PreAuthorize(Authorities.HAS_ANY_ROLE)
+    @Transactional(readOnly = true)
+    public List<ReportAuswertungVerwendungsnachweisFormContextDTO> getReportAuswertungVerwendungsnachweisFormContextDTOs() {
+        return projektMapper.toReportAuswertungVerwendungsnachweisFormContext(projektRepository.findAllAsBasic());
 
     }
 }
