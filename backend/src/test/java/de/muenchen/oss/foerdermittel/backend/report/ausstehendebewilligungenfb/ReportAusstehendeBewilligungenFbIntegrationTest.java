@@ -114,7 +114,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
         }
 
         @Test
-        void givenInvalidNumericSearchParameter_ThenReturnBadRequest() {
+        void givenInvalidNumericSearchParameter_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
@@ -128,7 +128,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
         }
 
         @Test
-        void givenTooLongProjectName_ThenReturnBadRequest() {
+        void givenTooLongProjectName_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
@@ -142,7 +142,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
         }
 
         @Test
-        void givenValidParameters_whenGetReportThenReturnPdf() {
+        void givenMissingSort_thenReturnPdf() {
             createTestData();
 
             final byte[] responseBody = restTestClient.get()
@@ -174,7 +174,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
 
         @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
         @MethodSource("authorizationMappings")
-        void givenRole_whenGetReport_ThenReturnExpectedStatus(
+        void givenRole_thenReturnExpectedStatus(
                 final String role,
                 final HttpStatus httpStatus) {
 
