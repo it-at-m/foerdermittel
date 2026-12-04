@@ -1,3 +1,4 @@
+
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungCreateDTO;
@@ -32,26 +33,48 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping(value = "/bewilligungen", produces = MediaType.APPLICATION_JSON_VALUE)
-@SecurityRequirement(name = OpenAPIDocumentationConfiguration.SECURITY_SCHEME_NAME)
+@RequestMapping(
+        value = "/bewilligungen",
+        produces = MediaType.APPLICATION_JSON_VALUE
+)
+@SecurityRequirement(
+        name = OpenAPIDocumentationConfiguration.SECURITY_SCHEME_NAME
+)
 public class BewilligungController {
+
     private final BewilligungService bewilligungService;
     private final BewilligungMapper bewilligungMapper;
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<BewilligungResponseDTO> getBewilligung(
-            @ParameterObject @PageableDefault(sort = { "projekt.projnr", "antrag.antId", "aenderungsdatum" }, direction = Sort.Direction.DESC) final Pageable pageable) {
-        final Page<Bewilligung> pageWithBewilligungen = bewilligungService.getBewilligungen(pageable);
+            @ParameterObject
+            @PageableDefault(
+                    sort = "id",
+                    direction = Sort.Direction.DESC
+            )
+            final Pageable pageable) {
 
-        final List<BewilligungResponseDTO> bewilligungResponseDTOList = pageWithBewilligungen.getContent().stream()
-                .map(bewilligungMapper::toDTO)
-                .toList();
+        final Page<Bewilligung> pageWithBewilligungen =
+                bewilligungService.getBewilligungen(pageable);
+
+        log.info(
+                "Bewilligungen gefunden: {}, Seite: {}, Seitengröße: {}",
+                pageWithBewilligungen.getTotalElements(),
+                pageWithBewilligungen.getNumber(),
+                pageWithBewilligungen.getSize()
+        );
+
+        final List<BewilligungResponseDTO> bewilligungResponseDTOList =
+                pageWithBewilligungen.getContent().stream()
+                        .map(bewilligungMapper::toDTO)
+                        .toList();
 
         return new PageImpl<>(
                 bewilligungResponseDTOList,
                 pageWithBewilligungen.getPageable(),
-                pageWithBewilligungen.getTotalElements());
+                pageWithBewilligungen.getTotalElements()
+        );
     }
 
     @GetMapping("/form-context")
@@ -62,27 +85,45 @@ public class BewilligungController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BewilligungResponseDTO createBewilligung(@Valid @RequestBody final BewilligungCreateDTO bewilligungCreateDTO) {
-        final Bewilligung bewilligung = bewilligungMapper.toEntity(bewilligungCreateDTO);
+    public BewilligungResponseDTO createBewilligung(
+            @Valid @RequestBody final BewilligungCreateDTO bewilligungCreateDTO) {
 
-        return bewilligungMapper.toDTO(bewilligungService.createBewilligung(bewilligung, bewilligungCreateDTO.projnr(), bewilligungCreateDTO.antId()));
+        final Bewilligung bewilligung =
+                bewilligungMapper.toEntity(bewilligungCreateDTO);
+
+        return bewilligungMapper.toDTO(
+                bewilligungService.createBewilligung(
+                        bewilligung,
+                        bewilligungCreateDTO.projnr(),
+                        bewilligungCreateDTO.antId()
+                )
+        );
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public BewilligungResponseDTO updateAntrag(
+    public BewilligungResponseDTO updateBewilligung(
             @Valid @RequestBody final BewilligungUpdateDTO bewilligungUpdateDTO,
             @PathVariable("id") final String bewilligungID) {
-        final Bewilligung bewilligung = bewilligungMapper.toEntity(bewilligungUpdateDTO);
 
-        return bewilligungMapper.toDTO(bewilligungService.updateBewilligung(bewilligung,
-                ControllerUtils.convertStringToLong(bewilligungID)));
+        final Bewilligung bewilligung =
+                bewilligungMapper.toEntity(bewilligungUpdateDTO);
+
+        return bewilligungMapper.toDTO(
+                bewilligungService.updateBewilligung(
+                        bewilligung,
+                        ControllerUtils.convertStringToLong(bewilligungID)
+                )
+        );
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public void deleteBewilligung(@PathVariable("id") final String Bewilligung) {
-        bewilligungService.deleteBewilligung(ControllerUtils.convertStringToLong(Bewilligung));
-    }
+    public void deleteBewilligung(
+            @PathVariable("id") final String bewilligungID) {
 
+        bewilligungService.deleteBewilligung(
+                ControllerUtils.convertStringToLong(bewilligungID)
+        );
+    }
 }

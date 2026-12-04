@@ -4,6 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragMapper;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.BewilligungRepository;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungAntragFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.ConflictException;
 import de.muenchen.oss.foerdermittel.backend.common.DeleteNotAllowedException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
@@ -116,9 +117,9 @@ public class AntragService {
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
-    public List<AntragProjektFormContextDTO> getAntragProjektFormContextDTOs() {
+    public List<BewilligungAntragFormContextDTO> getBewilligungAntragFormContextDTOs() {
         return antragRepository.findAll().stream()
-                .map(antragMapper::toProjektFormContextDTO)
+                .map(antragMapper::toBewilligungAntragFormContextDTO)
                 .toList();
     }
 

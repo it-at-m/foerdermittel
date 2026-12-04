@@ -1,6 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.antrag.dto;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungAntragFormContextDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -32,4 +33,9 @@ public interface AntragMapper {
     @Mapping(source = "projekt.pstrasse", target = "pstrasse")
     @Mapping(source = "projekt.fobFb.fb", target = "fobFb")
     AntragProjektFormContextDTO toProjektFormContextDTO(Antrag antrag);
+
+    @Mapping(source = "id", target = "antId")
+    @Mapping(source = "projekt.projnr", target = "projnr")
+    @Mapping(source = "projekt.pname", target = "pname")
+    BewilligungAntragFormContextDTO toBewilligungAntragFormContextDTO(Antrag antrag);
 }

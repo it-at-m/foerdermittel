@@ -3,7 +3,7 @@ import type {
   BewilligungResponseDTO,
   CreateBewilligungRequest,
   DeleteBewilligungRequest,
-  GetBewilligungenRequest,
+  GetBewilligungRequest,
   PagedModelBewilligungResponseDTO,
   UpdateBewilligungRequest,
 } from "@/apis/generated/foerdermittel-backend";
@@ -24,7 +24,7 @@ export const {
   UpdateBewilligungRequest,
   never,
   DeleteBewilligungRequest,
-  GetBewilligungenRequest,
+  GetBewilligungRequest,
   BewilligungResponseDTO,
   PagedModelBewilligungResponseDTO,
   BewilligungFormContext

@@ -46,9 +46,13 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ant_id", referencedColumnName = "id")
-    private Antrag antrag;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(
+            name = "ant_id",
+            referencedColumnName = "id",
+            nullable = false
+    )
+    @NotNull private Antrag antrag;
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(

@@ -1,15 +1,18 @@
+
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
 import de.muenchen.oss.foerdermittel.backend.antrag.AntragService;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungAntragFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 
-import java.math.BigDecimal;
 import java.util.List;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -40,15 +43,28 @@ public class BewilligungService {
     @Transactional(readOnly = true)
     public BewilligungFormContext getBewilligungFormContext() {
         log.info("Get Bewilligung form context");
+
+        final List<BewilligungFormContextDTO> bewilligungen = bewilligungRepository
+                .findAll()
+                .stream()
+                .map(bewilligungMapper::toFormContextDTO)
+                .toList();
+
+        final List<BewilligungAntragFormContextDTO> antraege = antragService.getBewilligungAntragFormContextDTOs();
+
         return new BewilligungFormContext(
+                bewilligungen,
                 projektService.getProjektFormContextDTOs(),
-                antragService.getAntragProjektFormContextDTOs(),
+                antraege,
                 List.of(Krw.values()),
                 List.of(Bzuwart.values()));
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    public Bewilligung createBewilligung(final Bewilligung bewilligung, final String projnr, final Long antID) {
+    public Bewilligung createBewilligung(
+            final Bewilligung bewilligung,
+            final String projnr,
+            final Long antID) {
         final Projekt projekt = projektService.getProjekt(projnr);
         bewilligung.setProjekt(projekt);
 
@@ -60,7 +76,9 @@ public class BewilligungService {
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    public Bewilligung updateBewilligung(final Bewilligung bewilligung, final Long bewilligungID) {
+    public Bewilligung updateBewilligung(
+            final Bewilligung bewilligung,
+            final Long bewilligungID) {
         final Bewilligung foundBewilligung = ServiceUtils.getEntityOrThrowNotFoundException(
                 bewilligungID, bewilligungRepository, Bewilligung.class);
 

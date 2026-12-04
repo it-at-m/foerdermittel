@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -36,4 +37,15 @@ public interface BewilligungMapper {
     @Mapping(target = "antrag", ignore = true)
     @Mapping(target = "id", ignore = true)
     void update(Bewilligung source, @MappingTarget Bewilligung target);
+
+    @Mapping(source = "id", target = "id")
+    @Mapping(source = "antrag.id", target = "antId")
+    @Mapping(source = "projekt.projnr", target = "projnr")
+    BewilligungFormContextDTO toFormContextDTO(Bewilligung bewilligung);
+
+    default Long getAntId(AntragProjektFormContextDTO dto) {
+        return dto.erstantragId() != null
+                ? dto.erstantragId()
+                : dto.unbedenklichkeitsantragId();
+    }
 }

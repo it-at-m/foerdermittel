@@ -1,7 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.InsertAndUpdateRepository;
-import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.ListCrudRepository;
@@ -14,13 +14,16 @@ public interface BewilligungRepository extends PagingAndSortingRepository<Bewill
 
     boolean existsByAntragId(Long antragId);
 
+    List<Bewilligung> findAllByOrderByIdAsc();
+
     @Query("""
-            SELECT b.id
+            SELECT
+                b.id AS id,
+                b.antrag.id AS antId,
+                b.projekt.projnr AS projnr
             FROM Bewilligung b
-            JOIN b.antrag a
-            JOIN b.projekt p
             ORDER BY b.id
             """)
-    List<BigDecimal> findAllByOrderByBewilligungAsc();
+    List<BewilligungFormContextDTO> findAllByOrderByBewilligungAsc();
 
 }

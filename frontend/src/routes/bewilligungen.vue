@@ -1,27 +1,30 @@
+
 <template>
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
-        :api="bewilligungApi"
-        :domain-key="domainKey"
-        :enable-actions="true"
-        :should-load-form-context="true"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
-        :form-ref="bewilligungFormRef"
-        :expandable="true"
+          :empty-item-template="EMPTY_ITEM_TEMPLATE"
+          :loading="baseViewLoading"
+          :table-headers="headers"
+          :api="bewilligungApi"
+          :domain-key="domainKey"
+          :enable-actions="true"
+          :should-load-form-context="true"
+          :handle-create="handleCreate"
+          :handle-update="handleUpdate"
+          :handle-delete="handleDelete"
+          :form-ref="bewilligungFormRef"
+          :expandable="true"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <bewilligung-form
-            v-if="bewilligungFormContext"
-            ref="bewilligungForm"
-            :model-value="item"
-            :display-mode="inputDisplayMode"
-            @is-valid="updateValidity"
+              v-if="bewilligungFormContext"
+              ref="bewilligungForm"
+              :model-value="item"
+              :bewilligung-form-context="bewilligungFormContext"
+              :display-mode="inputDisplayMode"
+              @update:model-value="Object.assign(item, $event)"
+              @is-valid="updateValidity"
           />
         </template>
 
@@ -31,10 +34,7 @@
               {{ t("model.bewilligung.notizen") }}
             </div>
 
-            <div
-              class="text-body-2"
-              style="white-space: pre-wrap"
-            >
+            <div class="text-body-2" style="white-space: pre-wrap">
               {{ item.notizen || "—" }}
             </div>
           </div>
@@ -45,7 +45,9 @@
 </template>
 
 <script setup lang="ts">
-import type { BewilligungResponseDTO } from "@/apis/generated/foerdermittel-backend";
+import type {
+  BewilligungResponseDTO,
+} from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
 
 import { computed, useTemplateRef } from "vue";
@@ -75,6 +77,11 @@ const headers: DataTableHeader<Partial<BewilligungResponseDTO>>[] = [
   {
     title: t("model.bewilligung.projnr"),
     value: "projnr",
+    width: 90,
+  },
+  {
+    title: t("model.bewilligung.antId"),
+    value: "antId",
     width: 90,
   },
   {
@@ -126,6 +133,7 @@ const headers: DataTableHeader<Partial<BewilligungResponseDTO>>[] = [
 
 const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
   projnr: undefined,
+  antId: undefined,
   afsatz: 0,
   bfsatz: 0,
   bzwfkosten: 0,
@@ -144,15 +152,16 @@ const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
 const bewilligungApi = useBewilligungApi();
 
 const bewilligungFormContext = computed(
-  () => bewilligungApi.context?.data.value
+    () => bewilligungApi.context?.data.value
 );
 
 type BewilligungFormType = InstanceType<typeof BewilligungForm>;
+
 const bewilligungFormRef =
-  useTemplateRef<BewilligungFormType>("bewilligungForm");
+    useTemplateRef<BewilligungFormType>("bewilligungForm");
 
 const handleCreate = async (
-  bewilligungCreateDTO: Partial<BewilligungResponseDTO>
+    bewilligungCreateDTO: Partial<BewilligungResponseDTO>
 ) => {
   const model = bewilligungCreateDTO as BewilligungResponseDTO;
 
@@ -162,7 +171,7 @@ const handleCreate = async (
 };
 
 const handleUpdate = async (
-  bewilligungUpdateDTO: Partial<BewilligungResponseDTO>
+    bewilligungUpdateDTO: Partial<BewilligungResponseDTO>
 ) => {
   const model = bewilligungUpdateDTO as BewilligungResponseDTO;
 
