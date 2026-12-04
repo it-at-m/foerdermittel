@@ -1,12 +1,13 @@
 package de.muenchen.oss.foerdermittel.backend.istkosten.dto;
 
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.istkosten.Istkosten;
 import de.muenchen.oss.foerdermittel.backend.istkosten.IstkostenPrimaryKey;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-@Mapper(uses = { IstkostenPrimaryKey.class })
+@Mapper(uses = { IstkostenPrimaryKey.class, ReferenceMapper.class })
 public abstract class IstkostenMapper {
 
     @Mapping(source = "id.projnr", target = "projnr")
@@ -21,7 +22,7 @@ public abstract class IstkostenMapper {
     @Mapping(source = "projnr", target = "id.projnr")
     @Mapping(source = "monat", target = "id.monat")
     @Mapping(source = "jahr", target = "id.jahr")
-    @Mapping(source = "projnr", target = "projekt.projnr")
+    @Mapping(source = "projnr", target = "projekt", qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
     public abstract Istkosten toEntity(IstkostenCreateDTO istkostenCreateDTO);
 
     @Mapping(target = "projekt", ignore = true)

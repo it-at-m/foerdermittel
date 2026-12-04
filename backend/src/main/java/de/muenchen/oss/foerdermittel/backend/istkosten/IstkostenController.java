@@ -65,16 +65,14 @@ public class IstkostenController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public IstkostenResponseDTO createIstkosten(@Valid @RequestBody final IstkostenCreateDTO istkostenCreateDTO) {
-        return istkostenMapper.toDTO(istkostenService.createIstkosten(istkostenMapper.toEntity(istkostenCreateDTO),
-                istkostenCreateDTO.projnr()));
+        return istkostenService.createIstkosten(istkostenCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public IstkostenResponseDTO updateIstkosten(@Valid @RequestBody final IstkostenUpdateDTO istkostenUpdateDTO,
             @PathVariable("id") @Pattern(regexp = IstkostenPrimaryKey.PRIMARYKEY_REGEX) final String istkostenId) {
-        return istkostenMapper
-                .toDTO(istkostenService.updateIstkosten(istkostenMapper.toEntity(istkostenUpdateDTO), IstkostenPrimaryKey.deserialize(istkostenId)));
+        return istkostenService.updateIstkosten(istkostenUpdateDTO, IstkostenPrimaryKey.deserialize(istkostenId));
     }
 
     @DeleteMapping("/{id}")

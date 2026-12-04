@@ -1,7 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.istkosten;
 
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenMapper;
-import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
@@ -44,22 +46,21 @@ public class IstkostenService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Istkosten createIstkosten(final Istkosten istkosten, final String projnr) {
-        final Projekt projekt = projektService.getProjekt(projnr);
-        istkosten.setProjekt(projekt);
-
+    public IstkostenResponseDTO createIstkosten(final IstkostenCreateDTO istkostenCreateDTO) {
+        final Istkosten istkosten = istkostenMapper.toEntity(istkostenCreateDTO);
         log.debug("Create Istkosteneintrag {}", istkosten);
-        return istkostenRepository.insert(istkosten);
+        final Istkosten saved = istkostenRepository.insert(istkosten);
+        return istkostenMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Istkosten updateIstkosten(final Istkosten istkosten, final IstkostenPrimaryKey istkostenId) {
+    public IstkostenResponseDTO updateIstkosten(final IstkostenUpdateDTO istkostenUpdateDTO, final IstkostenPrimaryKey istkostenId) {
         final Istkosten foundIstkosten = ServiceUtils.getEntityOrThrowNotFoundException(istkostenId, istkostenRepository, Istkosten.class);
-
+        final Istkosten istkosten = istkostenMapper.toEntity(istkostenUpdateDTO);
         istkostenMapper.update(istkosten, foundIstkosten);
-
         log.debug("Update Istkosteneintrag {}", foundIstkosten);
-        return istkostenRepository.update(foundIstkosten);
+        final Istkosten saved = istkostenRepository.update(foundIstkosten);
+        return istkostenMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

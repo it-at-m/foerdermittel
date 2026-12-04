@@ -1,7 +1,12 @@
 package de.muenchen.oss.foerdermittel.backend.istkosten;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenMapper;
@@ -11,11 +16,20 @@ import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+@ExtendWith(MockitoExtension.class)
 class IstkostenMapperTest {
 
-    private final IstkostenMapper istkostenMapper = Mappers.getMapper(IstkostenMapper.class);
+    @Mock
+    private ReferenceMapper referenceMapper;
+
+    @InjectMocks
+    private IstkostenMapper istkostenMapper = Mappers.getMapper(IstkostenMapper.class);
 
     @Nested
     class ToDTO {
@@ -55,15 +69,27 @@ class IstkostenMapperTest {
         @Test
         void givenCreateDTO_thenReturnsCorrectEntity() {
             final IstkostenCreateDTO dto = new IstkostenCreateDTO("1124101", new BigDecimal(2026), new BigDecimal(1), new BigDecimal(5000));
+            final Projekt projekt = new Projekt();
+            projekt.setProjnr(dto.projnr());
+            when(referenceMapper.resolve(dto.projnr(), Projekt.class)).thenReturn(projekt);
 
             final Istkosten entity = istkostenMapper.toEntity(dto);
 
             assertThat(entity).isNotNull();
+            assertThat(entity.getId().getProjnr()).isEqualTo(dto.projnr());
             assertThat(entity.getId().getJahr()).isEqualByComparingTo(dto.jahr());
             assertThat(entity.getId().getMonat()).isEqualByComparingTo(dto.monat());
             assertThat(entity.getIstkosten()).isEqualByComparingTo(dto.istkosten());
-            assertThat(entity.getProjekt()).isNotNull();
-            assertThat(entity.getProjekt().getProjnr()).isEqualTo(dto.projnr());
+            assertThat(entity.getProjekt()).isSameAs(projekt);
+            verify(referenceMapper).resolve(dto.projnr(), Projekt.class);
+        }
+
+        @Test
+        void givenUnknownProjekt_thenThrowNotFoundException() {
+            final IstkostenCreateDTO dto = new IstkostenCreateDTO("1124101", new BigDecimal(2026), new BigDecimal(1), new BigDecimal(5000));
+            when(referenceMapper.resolve(dto.projnr(), Projekt.class)).thenThrow(new NotFoundException(Projekt.class, dto.projnr()));
+
+            assertThatThrownBy(() -> istkostenMapper.toEntity(dto)).isInstanceOf(NotFoundException.class);
         }
 
         @Test
@@ -78,20 +104,21 @@ class IstkostenMapperTest {
             assertThat(entity.getIstkosten()).isEqualByComparingTo(dto.istkosten());
         }
 
-        //        @Test
-        //        void givenString_thenReturnsCorrectPrimaryKey() {
-        //            final String pn = "1124101";
-        //            final String jahr = "2026";
-        //            final String monat = "10";
-        //            final String id = pn + "-" + jahr + "-" + monat;
-        //
-        //            final IstkostenPrimaryKey result = istkostenMapper.mapStringToPrimaryKey(id);
-        //
-        //            assertThat(result).isNotNull();
-        //            assertThat(result.getProjnr()).isEqualTo(pn);
-        //            assertThat(result.getJahr()).isEqualTo(new BigDecimal(jahr));
-        //            assertThat(result.getMonat()).isEqualTo(new BigDecimal(monat));
-        //
-        //        }
+    }
+
+    @Test
+    void givenUpdateSource_thenPreservesCompositeIdAndProjekt() {
+        final IstkostenPrimaryKey id = new IstkostenPrimaryKey("1124101", new BigDecimal(2026), new BigDecimal(1));
+        final Projekt projekt = new Projekt();
+        projekt.setProjnr(id.getProjnr());
+        final Istkosten target = new Istkosten(id, projekt, new BigDecimal(5000));
+        final Istkosten source = new Istkosten(new IstkostenPrimaryKey("3325101", new BigDecimal(2025), new BigDecimal(2)),
+                new Projekt(), new BigDecimal(11000));
+
+        istkostenMapper.update(source, target);
+
+        assertThat(target.getId()).isSameAs(id);
+        assertThat(target.getProjekt()).isSameAs(projekt);
+        assertThat(target.getIstkosten()).isEqualByComparingTo(source.getIstkosten());
     }
 }
