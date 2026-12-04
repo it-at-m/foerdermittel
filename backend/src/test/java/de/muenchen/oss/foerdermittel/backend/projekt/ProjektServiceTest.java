@@ -2,6 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.projekt;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -119,13 +120,13 @@ class ProjektServiceTest {
             final Page<Projekt> expectedPage = new PageImpl<>(entities, pageable, entities.size());
 
             when(projektRepository.findAll(
-                    Mockito.<Specification<Projekt>>any(), Mockito.eq(pageable)))
+                    Mockito.<Specification<Projekt>>any(), eq(pageable)))
                     .thenReturn(expectedPage);
 
             final Page<Projekt> result = unitUnderTest.getProjekte(filter, pageable);
 
             verify(projektRepository, times(1)).findAll(
-                    Mockito.<Specification<Projekt>>any(), Mockito.eq(pageable));
+                    Mockito.<Specification<Projekt>>any(), eq(pageable));
             assertThat(result).isEqualTo(expectedPage);
         }
     }
@@ -230,13 +231,13 @@ class ProjektServiceTest {
             final ProjektResponseDTO expected = mock(ProjektResponseDTO.class);
 
             when(projektMapper.toEntity(dto)).thenReturn(projekt);
-            when(projektRepository.insert(projekt)).thenReturn(insertedProjekt);
+            when(projektRepository.insert(projekt, true)).thenReturn(insertedProjekt);
             when(projektMapper.toDTO(Mockito.same(insertedProjekt))).thenReturn(expected);
 
             final ProjektResponseDTO result = unitUnderTest.createProjekt(dto);
 
             verify(projektMapper).toEntity(dto);
-            verify(projektRepository).insert(projekt);
+            verify(projektRepository).insert(projekt, true);
             verify(projektMapper).toDTO(Mockito.same(insertedProjekt));
             assertThat(result).isSameAs(expected);
         }
@@ -256,7 +257,7 @@ class ProjektServiceTest {
 
             when(projektMapper.toEntity(dto)).thenReturn(source);
             when(projektRepository.findById("1234567")).thenReturn(Optional.of(projekt));
-            when(projektRepository.update(projekt)).thenReturn(updatedProjekt);
+            when(projektRepository.update(projekt, true)).thenReturn(updatedProjekt);
             when(projektMapper.toDTO(Mockito.same(updatedProjekt))).thenReturn(expected);
 
             final ProjektResponseDTO result = unitUnderTest.updateProjekt(dto, "1234567");
@@ -264,7 +265,7 @@ class ProjektServiceTest {
             verify(projektMapper).toEntity(dto);
             verify(projektRepository).findById("1234567");
             verify(projektMapper).update(source, projekt);
-            verify(projektRepository).update(projekt);
+            verify(projektRepository).update(projekt, true);
             verify(projektMapper).toDTO(Mockito.same(updatedProjekt));
             assertThat(result).isSameAs(expected);
         }
@@ -283,7 +284,7 @@ class ProjektServiceTest {
             verify(projektMapper, never()).toEntity(dto);
             verify(projektRepository).findById(id);
             verify(projektMapper, never()).update(Mockito.any(), Mockito.any());
-            verify(projektRepository, never()).update(Mockito.any(Projekt.class));
+            verify(projektRepository, never()).update(Mockito.any(Projekt.class), eq(true));
             verify(projektMapper, never()).toDTO(Mockito.any(Projekt.class));
         }
     }

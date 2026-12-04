@@ -3,6 +3,7 @@ package de.muenchen.oss.foerdermittel.backend.antrag;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -126,7 +127,7 @@ public class AntragServiceTest {
 
             assertThatThrownBy(() -> unitUnderTest.createAntrag(dto))
                     .isInstanceOf(ConflictException.class);
-            verify(antragRepository, never()).insert(any());
+            verify(antragRepository, never()).insert(any(), eq(true));
         }
 
         @Test
@@ -137,13 +138,13 @@ public class AntragServiceTest {
             saved.setId(ANTRAG_ID);
             final AntragResponseDTO response = Mockito.mock(AntragResponseDTO.class);
             when(antragMapper.toEntity(dto)).thenReturn(antrag);
-            when(antragRepository.insert(antrag)).thenReturn(saved);
+            when(antragRepository.insert(antrag, true)).thenReturn(saved);
             when(antragMapper.toDTO(saved)).thenReturn(response);
 
             assertThat(unitUnderTest.createAntrag(dto)).isSameAs(response);
             verify(antragRepository, never()).existsOtherAntrag(any(), any(), any());
             verify(antragMapper).toEntity(dto);
-            verify(antragRepository).insert(antrag);
+            verify(antragRepository).insert(antrag, true);
             verify(antragMapper).toDTO(saved);
         }
 
@@ -152,12 +153,12 @@ public class AntragServiceTest {
             final AntragCreateDTO dto = createDTO(Antragstyp.E);
             final Antrag antrag = antrag(Antragstyp.E);
             when(antragMapper.toEntity(dto)).thenReturn(antrag);
-            when(antragRepository.insert(antrag)).thenReturn(antrag);
+            when(antragRepository.insert(antrag, true)).thenReturn(antrag);
 
             unitUnderTest.createAntrag(dto);
 
             verify(antragRepository).existsOtherAntrag(PROJNR, Antragstyp.E, null);
-            verify(antragRepository).insert(antrag);
+            verify(antragRepository).insert(antrag, true);
         }
 
         @Test
@@ -166,7 +167,7 @@ public class AntragServiceTest {
             when(antragMapper.toEntity(dto)).thenThrow(new NotFoundException(Projekt.class, PROJNR));
 
             assertThatThrownBy(() -> unitUnderTest.createAntrag(dto)).isInstanceOf(NotFoundException.class);
-            verify(antragRepository, never()).insert(any());
+            verify(antragRepository, never()).insert(any(), eq(true));
         }
     }
 
@@ -182,7 +183,7 @@ public class AntragServiceTest {
 
             assertThatThrownBy(() -> unitUnderTest.updateAntrag(dto, ANTRAG_ID))
                     .isInstanceOf(ConflictException.class);
-            verify(antragRepository, never()).update(any());
+            verify(antragRepository, never()).update(any(), eq(true));
         }
 
         @Test
@@ -195,14 +196,14 @@ public class AntragServiceTest {
             final AntragResponseDTO response = Mockito.mock(AntragResponseDTO.class);
             when(antragRepository.findById(ANTRAG_ID)).thenReturn(Optional.of(found));
             when(antragMapper.toEntity(dto)).thenReturn(source);
-            when(antragRepository.update(found)).thenReturn(saved);
+            when(antragRepository.update(found, true)).thenReturn(saved);
             when(antragMapper.toDTO(saved)).thenReturn(response);
 
             assertThat(unitUnderTest.updateAntrag(dto, ANTRAG_ID)).isSameAs(response);
 
             verify(antragRepository).existsOtherAntrag(PROJNR, Antragstyp.E, ANTRAG_ID);
             verify(antragMapper).update(source, found);
-            verify(antragRepository).update(found);
+            verify(antragRepository).update(found, true);
             verify(antragMapper).toDTO(saved);
         }
 
@@ -213,7 +214,7 @@ public class AntragServiceTest {
 
             assertThatThrownBy(() -> unitUnderTest.updateAntrag(dto, ANTRAG_ID)).isInstanceOf(NotFoundException.class);
             verify(antragMapper, never()).toEntity(dto);
-            verify(antragRepository, never()).update(any());
+            verify(antragRepository, never()).update(any(), eq(true));
         }
     }
 
