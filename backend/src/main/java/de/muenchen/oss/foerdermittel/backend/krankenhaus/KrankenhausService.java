@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.krankenhaus;
 
+import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausMapper;
+import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
@@ -45,19 +48,21 @@ public class KrankenhausService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Krankenhaus createKrankenhaus(final Krankenhaus krankenhaus) {
+    public KrankenhausResponseDTO createKrankenhaus(final KrankenhausCreateDTO krankenhausCreateDTO) {
+        final Krankenhaus krankenhaus = krankenhausMapper.toEntity(krankenhausCreateDTO);
         log.debug("Create Krankenhaus {}", krankenhaus);
-        return krankenhausRepository.insert(krankenhaus);
+        final Krankenhaus saved = krankenhausRepository.insert(krankenhaus);
+        return krankenhausMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Krankenhaus updateKrankenhaus(final Krankenhaus krankenhaus, final String krhName) {
+    public KrankenhausResponseDTO updateKrankenhaus(final KrankenhausUpdateDTO krankenhausUpdateDTO, final String krhName) {
         final Krankenhaus foundKrankenhaus = ServiceUtils.getEntityOrThrowNotFoundException(krhName, krankenhausRepository, Krankenhaus.class);
-
+        final Krankenhaus krankenhaus = krankenhausMapper.toEntity(krankenhausUpdateDTO);
         krankenhausMapper.update(krankenhaus, foundKrankenhaus);
-
         log.debug("Update Krankenhaus {}", foundKrankenhaus);
-        return krankenhausRepository.update(foundKrankenhaus);
+        final Krankenhaus saved = krankenhausRepository.update(foundKrankenhaus);
+        return krankenhausMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

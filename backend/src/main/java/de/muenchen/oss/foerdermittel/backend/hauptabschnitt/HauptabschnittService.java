@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.hauptabschnitt;
 
+import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittMapper;
+import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
@@ -50,19 +53,21 @@ public class HauptabschnittService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Hauptabschnitt createHauptabschnitt(final Hauptabschnitt hauptabschnitt) {
+    public HauptabschnittResponseDTO createHauptabschnitt(final HauptabschnittCreateDTO hauptabschnittCreateDTO) {
+        final Hauptabschnitt hauptabschnitt = hauptabschnittMapper.toEntity(hauptabschnittCreateDTO);
         log.debug("Create Hauptabschnitt {}", hauptabschnitt);
-        return hauptabschnittRepository.insert(hauptabschnitt);
+        final Hauptabschnitt saved = hauptabschnittRepository.insert(hauptabschnitt);
+        return hauptabschnittMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Hauptabschnitt updateHauptabschnitt(final Hauptabschnitt hauptabschnitt, final String ha) {
+    public HauptabschnittResponseDTO updateHauptabschnitt(final HauptabschnittUpdateDTO hauptabschnittUpdateDTO, final String ha) {
         final Hauptabschnitt foundHauptabschnitt = ServiceUtils.getEntityOrThrowNotFoundException(ha, hauptabschnittRepository, Hauptabschnitt.class);
-
+        final Hauptabschnitt hauptabschnitt = hauptabschnittMapper.toEntity(hauptabschnittUpdateDTO);
         hauptabschnittMapper.update(hauptabschnitt, foundHauptabschnitt);
-
         log.debug("Update Hauptabschnitt {}", foundHauptabschnitt);
-        return hauptabschnittRepository.update(foundHauptabschnitt);
+        final Hauptabschnitt saved = hauptabschnittRepository.update(foundHauptabschnitt);
+        return hauptabschnittMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

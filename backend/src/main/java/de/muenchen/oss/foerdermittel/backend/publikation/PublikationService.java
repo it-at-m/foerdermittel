@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.publikation;
 
+import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationMapper;
+import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
@@ -43,19 +46,21 @@ public class PublikationService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Publikation createPublikation(final Publikation publikation) {
+    public PublikationResponseDTO createPublikation(final PublikationCreateDTO publikationCreateDTO) {
+        final Publikation publikation = publikationMapper.toEntity(publikationCreateDTO);
         log.debug("Create Publikation {}", publikation);
-        return publikationRepository.insert(publikation);
+        final Publikation saved = publikationRepository.insert(publikation);
+        return publikationMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Publikation updatePublikation(final Publikation publikation, final String kurzform) {
+    public PublikationResponseDTO updatePublikation(final PublikationUpdateDTO publikationUpdateDTO, final String kurzform) {
         final Publikation foundPublikation = ServiceUtils.getEntityOrThrowNotFoundException(kurzform, publikationRepository, Publikation.class);
-
+        final Publikation publikation = publikationMapper.toEntity(publikationUpdateDTO);
         publikationMapper.update(publikation, foundPublikation);
-
         log.debug("Update Publikation {}", foundPublikation);
-        return publikationRepository.update(foundPublikation);
+        final Publikation saved = publikationRepository.update(foundPublikation);
+        return publikationMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

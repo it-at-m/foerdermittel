@@ -59,16 +59,14 @@ public class BauprogrammController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BauprogrammResponseDTO createBauprogramm(@Valid @RequestBody final BauprogrammCreateDTO bauprogrammCreateDTO) {
-        return bauprogrammMapper.toDTO(bauprogrammService.createBauprogramm(bauprogrammMapper.toEntity(bauprogrammCreateDTO)));
+        return bauprogrammService.createBauprogramm(bauprogrammCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public BauprogrammResponseDTO updateBauprogramm(@Valid @RequestBody final BauprogrammUpdateDTO bauprogrammUpdateDTO,
             @PathVariable("id") final String bauprogrammId) {
-        return bauprogrammMapper
-                .toDTO(bauprogrammService.updateBauprogramm(bauprogrammMapper.toEntity(bauprogrammUpdateDTO),
-                        ControllerUtils.convertStringToBigDecimal(bauprogrammId)));
+        return bauprogrammService.updateBauprogramm(bauprogrammUpdateDTO, ControllerUtils.convertStringToBigDecimal(bauprogrammId));
     }
 
     @DeleteMapping("/{id}")

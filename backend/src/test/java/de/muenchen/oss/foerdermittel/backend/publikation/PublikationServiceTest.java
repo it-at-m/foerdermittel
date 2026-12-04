@@ -2,14 +2,19 @@
 package de.muenchen.oss.foerdermittel.backend.publikation;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationMapper;
+import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.publikation.dto.PublikationUpdateDTO;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -70,18 +75,24 @@ class PublikationServiceTest {
     class CreatePublikation {
 
         @Test
-        void givenPublikation_thenCallInsertEntity() {
+        void givenPublikation_thenInsertEntityAndReturnResponse() {
             // Given
+            final PublikationCreateDTO createDTO = new PublikationCreateDTO("K", BEZEICHNUNG);
             final Publikation entityToInsert = new Publikation("K", BEZEICHNUNG);
-            final Publikation expectedEntity = new Publikation("K", BEZEICHNUNG);
-            when(publikationRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Publikation savedEntity = new Publikation("K", BEZEICHNUNG);
+            final PublikationResponseDTO expectedResponse = new PublikationResponseDTO("K", "K", BEZEICHNUNG);
+            when(publikationMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(publikationRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(publikationMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Publikation result = unitUnderTest.createPublikation(entityToInsert);
+            final PublikationResponseDTO result = unitUnderTest.createPublikation(createDTO);
 
             // Then
+            verify(publikationMapper, times(1)).toEntity(createDTO);
             verify(publikationRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(publikationMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
@@ -89,41 +100,48 @@ class PublikationServiceTest {
     class UpdatePublikation {
 
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final String id = "K";
-            final Publikation entityToUpdate = new Publikation(id, "updated");
+            final PublikationUpdateDTO updateDTO = new PublikationUpdateDTO("updated");
+            final Publikation entityToUpdate = new Publikation(null, "updated");
             final Publikation foundEntity = new Publikation(id, BEZEICHNUNG);
-            final Publikation expectedEntity = new Publikation(id, "updated");
+            final Publikation savedEntity = new Publikation(id, "updated");
+            final PublikationResponseDTO expectedResponse = new PublikationResponseDTO(id, id, "updated");
 
             when(publikationRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(publikationRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(publikationMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(publikationRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(publikationMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Publikation result = unitUnderTest.updatePublikation(entityToUpdate, id);
+            final PublikationResponseDTO result = unitUnderTest.updatePublikation(updateDTO, id);
 
             // Then
             verify(publikationRepository, times(1)).findById(id);
+            verify(publikationMapper, times(1)).toEntity(updateDTO);
             verify(publikationMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(publikationRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(publikationMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "K";
-            final Publikation entityToUpdate = new Publikation(id, BEZEICHNUNG);
+            final PublikationUpdateDTO updateDTO = new PublikationUpdateDTO(BEZEICHNUNG);
             when(publikationRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
             final Exception exception = Assertions.assertThrows(
                     NotFoundException.class,
-                    () -> unitUnderTest.updatePublikation(entityToUpdate, id));
+                    () -> unitUnderTest.updatePublikation(updateDTO, id));
 
             // Then
             verify(publikationRepository, times(1)).findById(id);
-            verify(publikationRepository, never()).update(entityToUpdate);
+            verify(publikationRepository, never()).update(any());
+            verifyNoInteractions(publikationMapper);
             assertThat(exception.getMessage()).isEqualTo(
                     String.format(
                             "The %s with ID %s was not found.",

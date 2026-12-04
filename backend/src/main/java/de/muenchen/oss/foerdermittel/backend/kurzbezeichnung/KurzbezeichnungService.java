@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.kurzbezeichnung;
 
+import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungMapper;
+import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
@@ -45,19 +48,21 @@ public class KurzbezeichnungService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Kurzbezeichnung createKurzbezeichnung(final Kurzbezeichnung kurzbezeichnung) {
+    public KurzbezeichnungResponseDTO createKurzbezeichnung(final KurzbezeichnungCreateDTO kurzbezeichnungCreateDTO) {
+        final Kurzbezeichnung kurzbezeichnung = kurzbezeichnungMapper.toEntity(kurzbezeichnungCreateDTO);
         log.debug("Create Kurzbezeichnung {}", kurzbezeichnung);
-        return kurzbezeichnungRepository.insert(kurzbezeichnung);
+        final Kurzbezeichnung saved = kurzbezeichnungRepository.insert(kurzbezeichnung);
+        return kurzbezeichnungMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Kurzbezeichnung updateKurzbezeichnung(final Kurzbezeichnung kurzbezeichnung, final String kurzBez) {
+    public KurzbezeichnungResponseDTO updateKurzbezeichnung(final KurzbezeichnungUpdateDTO kurzbezeichnungUpdateDTO, final String kurzBez) {
         final Kurzbezeichnung foundKurzbezeichnung = ServiceUtils.getEntityOrThrowNotFoundException(kurzBez, kurzbezeichnungRepository, Kurzbezeichnung.class);
-
+        final Kurzbezeichnung kurzbezeichnung = kurzbezeichnungMapper.toEntity(kurzbezeichnungUpdateDTO);
         kurzbezeichnungMapper.update(kurzbezeichnung, foundKurzbezeichnung);
-
         log.debug("Update Kurzbezeichnung {}", foundKurzbezeichnung);
-        return kurzbezeichnungRepository.update(foundKurzbezeichnung);
+        final Kurzbezeichnung saved = kurzbezeichnungRepository.update(foundKurzbezeichnung);
+        return kurzbezeichnungMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

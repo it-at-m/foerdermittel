@@ -1,14 +1,19 @@
 package de.muenchen.oss.foerdermittel.backend.krankenhaus;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausMapper;
+import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausUpdateDTO;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -103,55 +108,69 @@ class KrankenhausServiceTest {
     @Nested
     class CreateKrankenhaus {
         @Test
-        void givenKrankenhaus_thenCallInsertEntity() {
+        void givenKrankenhaus_thenInsertEntityAndReturnResponse() {
             // Given
+            final KrankenhausCreateDTO createDTO = new KrankenhausCreateDTO("K", BEZEICHNUNG);
             final Krankenhaus entityToInsert = new Krankenhaus("K", BEZEICHNUNG);
-            final Krankenhaus expectedEntity = new Krankenhaus("K", BEZEICHNUNG);
-            when(krankenhausRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Krankenhaus savedEntity = new Krankenhaus("K", BEZEICHNUNG);
+            final KrankenhausResponseDTO expectedResponse = new KrankenhausResponseDTO("K", "K", BEZEICHNUNG);
+            when(krankenhausMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(krankenhausRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(krankenhausMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Krankenhaus result = unitUnderTest.createKrankenhaus(entityToInsert);
+            final KrankenhausResponseDTO result = unitUnderTest.createKrankenhaus(createDTO);
 
             // Then
+            verify(krankenhausMapper, times(1)).toEntity(createDTO);
             verify(krankenhausRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(krankenhausMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateKrankenhaus {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final String id = "K";
-            final Krankenhaus entityToUpdate = new Krankenhaus(id, "updated");
+            final KrankenhausUpdateDTO updateDTO = new KrankenhausUpdateDTO("updated");
+            final Krankenhaus entityToUpdate = new Krankenhaus(null, "updated");
             final Krankenhaus foundEntity = new Krankenhaus(id, BEZEICHNUNG);
-            final Krankenhaus expectedEntity = new Krankenhaus(id, "updated");
+            final Krankenhaus savedEntity = new Krankenhaus(id, "updated");
+            final KrankenhausResponseDTO expectedResponse = new KrankenhausResponseDTO(id, id, "updated");
             when(krankenhausRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(krankenhausRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(krankenhausMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(krankenhausRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(krankenhausMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Krankenhaus result = unitUnderTest.updateKrankenhaus(entityToUpdate, id);
+            final KrankenhausResponseDTO result = unitUnderTest.updateKrankenhaus(updateDTO, id);
 
             // Then
             verify(krankenhausRepository, times(1)).findById(id);
+            verify(krankenhausMapper, times(1)).toEntity(updateDTO);
+            verify(krankenhausMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(krankenhausRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(krankenhausMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "K";
-            final Krankenhaus entityToUpdate = new Krankenhaus(id, BEZEICHNUNG);
+            final KrankenhausUpdateDTO updateDTO = new KrankenhausUpdateDTO(BEZEICHNUNG);
             when(krankenhausRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateKrankenhaus(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateKrankenhaus(updateDTO, id));
 
             // Then
             verify(krankenhausRepository, times(1)).findById(id);
-            verify(krankenhausRepository, never()).update(entityToUpdate);
+            verify(krankenhausRepository, never()).update(any());
+            verifyNoInteractions(krankenhausMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Krankenhaus.class.getSimpleName(), id));
         }
     }

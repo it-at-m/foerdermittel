@@ -1,6 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.bauleitung;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungMapper;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import lombok.RequiredArgsConstructor;
@@ -35,19 +38,21 @@ public class BauleitungService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Bauleitung createBauleitung(final Bauleitung bauleitung) {
+    public BauleitungResponseDTO createBauleitung(final BauleitungCreateDTO bauleitungCreateDTO) {
+        final Bauleitung bauleitung = bauleitungMapper.toEntity(bauleitungCreateDTO);
         log.debug("Create Bauleitung {}", bauleitung);
-        return bauleitungRepository.insert(bauleitung);
+        final Bauleitung saved = bauleitungRepository.insert(bauleitung);
+        return bauleitungMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Bauleitung updateBauleitung(final Bauleitung bauleitung, final String bauleitungId) {
+    public BauleitungResponseDTO updateBauleitung(final BauleitungUpdateDTO bauleitungUpdateDTO, final String bauleitungId) {
         final Bauleitung foundBauleitung = ServiceUtils.getEntityOrThrowNotFoundException(bauleitungId, bauleitungRepository, Bauleitung.class);
-
+        final Bauleitung bauleitung = bauleitungMapper.toEntity(bauleitungUpdateDTO);
         bauleitungMapper.update(bauleitung, foundBauleitung);
-
         log.debug("Update Bauleitung {}", foundBauleitung);
-        return bauleitungRepository.update(foundBauleitung);
+        final Bauleitung saved = bauleitungRepository.update(foundBauleitung);
+        return bauleitungMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

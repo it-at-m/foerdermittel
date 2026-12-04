@@ -1,6 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.benutzerhinweis;
 
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisMapper;
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import lombok.RequiredArgsConstructor;
@@ -26,19 +29,21 @@ public class BenutzerhinweisService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Benutzerhinweis createBenutzerhinweis(final Benutzerhinweis benutzerhinweis) {
+    public BenutzerhinweisResponseDTO createBenutzerhinweis(final BenutzerhinweisCreateDTO benutzerhinweisCreateDTO) {
+        final Benutzerhinweis benutzerhinweis = benutzerhinweisMapper.toEntity(benutzerhinweisCreateDTO);
         log.debug("Create Benutzerhinweis {}", benutzerhinweis);
-        return benutzerhinweisRepository.insert(benutzerhinweis);
+        final Benutzerhinweis saved = benutzerhinweisRepository.insert(benutzerhinweis);
+        return benutzerhinweisMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Benutzerhinweis updateBenutzerhinweis(final Benutzerhinweis benutzerhinweis, final String viewId) {
+    public BenutzerhinweisResponseDTO updateBenutzerhinweis(final BenutzerhinweisUpdateDTO benutzerhinweisUpdateDTO, final String viewId) {
         final Benutzerhinweis foundBenutzerhinweis = ServiceUtils.getEntityOrThrowNotFoundException(viewId, benutzerhinweisRepository, Benutzerhinweis.class);
-
+        final Benutzerhinweis benutzerhinweis = benutzerhinweisMapper.toEntity(benutzerhinweisUpdateDTO);
         benutzerhinweisMapper.update(benutzerhinweis, foundBenutzerhinweis);
-
         log.debug("Update Benutzerhinweis {}", foundBenutzerhinweis);
-        return benutzerhinweisRepository.update(foundBenutzerhinweis);
+        final Benutzerhinweis saved = benutzerhinweisRepository.update(foundBenutzerhinweis);
+        return benutzerhinweisMapper.toDTO(saved);
     }
 
 }

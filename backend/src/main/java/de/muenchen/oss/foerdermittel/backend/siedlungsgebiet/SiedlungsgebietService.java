@@ -1,8 +1,11 @@
 package de.muenchen.oss.foerdermittel.backend.siedlungsgebiet;
 
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
+import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietMapper;
+import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.math.BigDecimal;
 import java.util.List;
@@ -47,20 +50,22 @@ public class SiedlungsgebietService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Siedlungsgebiet createSiedlungsgebiet(final Siedlungsgebiet siedlungsgebiet) {
+    public SiedlungsgebietResponseDTO createSiedlungsgebiet(final SiedlungsgebietCreateDTO siedlungsgebietCreateDTO) {
+        final Siedlungsgebiet siedlungsgebiet = siedlungsgebietMapper.toEntity(siedlungsgebietCreateDTO);
         log.debug("Create Siedlungsgebiet {}", siedlungsgebiet);
-        return siedlungsgebietRepository.insert(siedlungsgebiet);
+        final Siedlungsgebiet saved = siedlungsgebietRepository.insert(siedlungsgebiet);
+        return siedlungsgebietMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Siedlungsgebiet updateSiedlungsgebiet(final Siedlungsgebiet siedlungsgebiet, final BigDecimal siedlungsgebietId) {
+    public SiedlungsgebietResponseDTO updateSiedlungsgebiet(final SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO, final BigDecimal siedlungsgebietId) {
         final Siedlungsgebiet foundSiedlungsgebiet = ServiceUtils.getEntityOrThrowNotFoundException(
                 siedlungsgebietId, siedlungsgebietRepository, Siedlungsgebiet.class);
-
+        final Siedlungsgebiet siedlungsgebiet = siedlungsgebietMapper.toEntity(siedlungsgebietUpdateDTO);
         siedlungsgebietMapper.update(siedlungsgebiet, foundSiedlungsgebiet);
-
         log.debug("Update Siedlungsgebiet {}", foundSiedlungsgebiet);
-        return siedlungsgebietRepository.update(foundSiedlungsgebiet);
+        final Siedlungsgebiet saved = siedlungsgebietRepository.update(foundSiedlungsgebiet);
+        return siedlungsgebietMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
