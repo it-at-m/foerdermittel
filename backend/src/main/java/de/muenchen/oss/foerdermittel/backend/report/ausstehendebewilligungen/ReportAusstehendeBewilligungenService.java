@@ -32,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class ReportAusstehendeBewilligungenService {
 
+    /* default */
     static final String SORT = "order by v_fob_fb asc, v_pro_projnr asc";
 
     private final FoerderbereichService foerderbereichService;
