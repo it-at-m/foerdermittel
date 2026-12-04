@@ -2,8 +2,9 @@ package de.muenchen.oss.foerdermittel.backend.projekt.dto;
 
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.AuswertungProjektDAO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.BasicProjektDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
 import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -57,23 +58,26 @@ public interface ProjektMapper {
     List<ProjektFormContextDTO> toFormContext(List<Projekt> projektList);
 
     List<ReportProjektuebersichtFormContextDTO> toReportProjektuebersichtFormContext(
-            List<BasicProjektDAO> projekte);
+            List<ProjektBasicDAO> projekte);
 
     List<ReportAuswertungProjektFormContextDTO> toReportAuswertungProjektFormContext(
             List<AuswertungProjektDAO> projekte);
 
     List<ReportBewilligungAuszahlungProjektFormContextDTO> toReportBewilligungAuszahlungProjektFormContext(
-            List<BasicProjektDAO> projekte);
+            List<ProjektBasicDAO> projekte);
 
     List<ReportAnnahmeAnordnungSapFormContextDTO> toReportAnnahmeAnordnungSapFormContext(
-            List<BasicProjektDAO> projekte);
+            List<ProjektBasicDAO> projekte);
 
     List<ReportAuswertungAntragFormContextDTO> toReportAuswertungAntragFormContext(
-            List<BasicProjektDAO> projekte);
+            List<ProjektBasicDAO> projekte);
 
     List<ReportAuswertungBewilligungFormContextDTO> toReportAuswertungBewilligungFormContext(
-            List<BasicProjektDAO> projekte);
+            List<ProjektBasicDAO> projekte);
 
     List<ReportAuswertungArchivFormContextDTO> toReportAuswertungArchivFormContext(
-            List<BasicProjektDAO> projekte);
+            List<ProjektBasicDAO> projekte);
+
+    List<ProjektBasicFormContextDTO> toBasicFormContext(
+            List<ProjektBasicDAO> projekte);
 }

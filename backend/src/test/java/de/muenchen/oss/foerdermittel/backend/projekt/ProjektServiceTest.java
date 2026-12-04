@@ -138,13 +138,13 @@ class ProjektServiceTest {
         void givenProjects_thenReturnReportFormContextDTOs() {
             final List<ReportProjektuebersichtFormContextDTO> expected = List.of(mock(ReportProjektuebersichtFormContextDTO.class));
 
-            when(projektRepository.findAllAsBasic()).thenReturn(List.of());
+            when(projektRepository.findAllBasic()).thenReturn(List.of());
             when(projektMapper.toReportProjektuebersichtFormContext(List.of()))
                     .thenReturn(expected);
 
             final List<ReportProjektuebersichtFormContextDTO> result = unitUnderTest.getReportProjektuebersichtFormContextDTOs();
 
-            verify(projektRepository, times(1)).findAllAsBasic();
+            verify(projektRepository, times(1)).findAllBasic();
             verify(projektMapper, times(1))
                     .toReportProjektuebersichtFormContext(List.of());
             assertThat(result).isEqualTo(expected);
@@ -269,13 +269,13 @@ class ProjektServiceTest {
         void givenProjects_thenReturnReportFormContextDTOs() {
             final List<ReportBewilligungAuszahlungProjektFormContextDTO> expected = List.of(mock(ReportBewilligungAuszahlungProjektFormContextDTO.class));
 
-            when(projektRepository.findAllAsBasic()).thenReturn(List.of());
+            when(projektRepository.findAllBasic()).thenReturn(List.of());
             when(projektMapper.toReportBewilligungAuszahlungProjektFormContext(List.of()))
                     .thenReturn(expected);
 
             final List<ReportBewilligungAuszahlungProjektFormContextDTO> result = unitUnderTest.getReportBewilligungAuszahlungProjektFormContextDTOs();
 
-            verify(projektRepository, times(1)).findAllAsBasic();
+            verify(projektRepository, times(1)).findAllBasic();
             verify(projektMapper, times(1))
                     .toReportBewilligungAuszahlungProjektFormContext(List.of());
             assertThat(result).isEqualTo(expected);
@@ -286,13 +286,13 @@ class ProjektServiceTest {
     void givenProjects_thenMapsTheirReportFormContext() {
         final List<ReportProjektuebersichtFormContextDTO> expected = List.of(mock(ReportProjektuebersichtFormContextDTO.class));
 
-        when(projektRepository.findAllAsBasic()).thenReturn(List.of());
+        when(projektRepository.findAllBasic()).thenReturn(List.of());
         when(projektMapper.toReportProjektuebersichtFormContext(List.of())).thenReturn(expected);
 
         final var result = unitUnderTest.getReportProjektuebersichtFormContextDTOs();
 
         assertThat(result).isEqualTo(expected);
-        verify(projektRepository).findAllAsBasic();
+        verify(projektRepository).findAllBasic();
         verify(projektMapper).toReportProjektuebersichtFormContext(List.of());
     }
 

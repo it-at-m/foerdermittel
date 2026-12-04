@@ -310,6 +310,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.report.ausstBewilligungFoerderbereich"),
+        props: {
+          to: "/report/ausstehendebewilligungenfb",
+        },
       },
       {
         title: t("domain.report.ausstGenehmigungVorzBeginn"),
