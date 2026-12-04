@@ -142,7 +142,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
         }
 
         @Test
-        void  givenValidParameters_thenReturnPdf() {
+        void givenValidParameters_thenReturnPdf() {
             createTestData();
 
             final byte[] responseBody = restTestClient.get()
