@@ -19,10 +19,10 @@ public abstract class IstkostenMapper {
     @Mapping(source = "projekt.fobFb.fb", target = "fob_fb")
     public abstract IstkostenResponseDTO toDTO(Istkosten istkosten);
 
-    @Mapping(source = "projnr", target = "id.projnr")
-    @Mapping(source = "monat", target = "id.monat")
-    @Mapping(source = "jahr", target = "id.jahr")
-    @Mapping(source = "projnr", target = "projekt", qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = "id.projnr", source = "projnr")
+    @Mapping(target = "id.monat", source = "monat")
+    @Mapping(target = "id.jahr", source = "jahr")
+    @Mapping(target = "projekt", source = "projnr", qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
     public abstract Istkosten toEntity(IstkostenCreateDTO istkostenCreateDTO);
 
     @Mapping(target = "projekt", ignore = true)
