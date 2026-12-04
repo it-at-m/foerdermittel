@@ -97,13 +97,19 @@ class ReportAusstehendeBewilligungenIntegrationTest {
     class GetReportAusstehendeBewilligungen {
 
         @Test
-        void givenMissingSortThenReturnBadRequest() {
+        void givenMissingSortThenReturnPdf() {
             restTestClient.get()
-                    .uri(REPORT_PATH)
+                    .uri(uriBuilder -> uriBuilder
+                            .path(REPORT_PATH)
+                            .queryParam("fag", true)
+                            .queryParam("notiz", true)
+                            .build())
                     .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
                     .exchange()
                     .expectStatus()
-                    .isBadRequest();
+                    .isOk()
+                    .expectHeader()
+                    .contentType(MediaType.APPLICATION_PDF);
         }
 
         @Test

@@ -12,6 +12,7 @@ import de.muenchen.oss.foerdermittel.backend.report.ReportType;
 import de.muenchen.oss.foerdermittel.backend.report.ausstehendebewilligungen.dto.ReportAusstehendeBewilligungenDTO;
 import de.muenchen.oss.foerdermittel.backend.report.ausstehendebewilligungen.dto.ReportAusstehendeBewilligungenMapper;
 import de.muenchen.oss.foerdermittel.backend.report.ausstehendebewilligungen.formcontext.ReportAusstehendeBewilligungenFormContext;
+import de.muenchen.oss.foerdermittel.backend.report.util.ReportControllerUtil;
 import de.muenchen.oss.foerdermittel.backend.report.validation.CommonSearchParameters;
 import de.muenchen.oss.foerdermittel.backend.report.validation.ReportSearchParameterValidator;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
@@ -51,12 +52,12 @@ public class ReportAusstehendeBewilligungenService {
 
         reportSearchParameterValidator.validateCommonSearchParameters(
                 new CommonSearchParameters(
-                        parameters.fb(),
-                        parameters.sbl(),
-                        parameters.bez(),
-                        parameters.ua(),
+                        ReportControllerUtil.toTrimmedStringOrNull(parameters.fb()),
+                        ReportControllerUtil.toTrimmedStringOrNull(parameters.sbl()),
+                        ReportControllerUtil.toTrimmedStringOrNull(parameters.bez()),
+                        ReportControllerUtil.toTrimmedStringOrNull(parameters.ua()),
                         null,
-                        parameters.kurz(),
+                        ReportControllerUtil.toTrimmedStringOrNull(parameters.kurz()),
                         null));
 
         return reportService.generateReport(

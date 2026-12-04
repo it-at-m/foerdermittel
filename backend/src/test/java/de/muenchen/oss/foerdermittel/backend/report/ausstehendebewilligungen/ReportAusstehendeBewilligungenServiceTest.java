@@ -24,6 +24,8 @@ import de.muenchen.oss.foerdermittel.backend.report.validation.CommonSearchParam
 import de.muenchen.oss.foerdermittel.backend.report.validation.ReportSearchParameterValidator;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkService;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.ListennameStadtbezirkslisteService;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittService;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittFormContextDTO;
 import java.util.HashMap;
@@ -39,6 +41,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
 class ReportAusstehendeBewilligungenServiceTest {
+
+    @Mock
+    private ListennameStadtbezirkslisteService listennameStadtbezirkslisteService;
 
     @Mock
     private StadtbezirkService stadtbezirkService;
@@ -202,7 +207,7 @@ class ReportAusstehendeBewilligungenServiceTest {
             // Then
             verify(searchParameterValidator).validateCommonSearchParameters(
                     new CommonSearchParameters(
-                            "", null, "", "", null, "", null));
+                            null, null, null, null, null, null, null));
         }
 
     }
@@ -219,6 +224,9 @@ class ReportAusstehendeBewilligungenServiceTest {
 
             final List<StadtbezirkFormContextDTO> stadtbezirkContext = List.of(mock(StadtbezirkFormContextDTO.class));
 
+            final List<ListennameStadtbezirkslisteFormContextDTO> listennameStadtbezirkslisteContext = List
+                    .of(mock(ListennameStadtbezirkslisteFormContextDTO.class));
+
             final List<UnterabschnittFormContextDTO> unterabschnittContext = List.of(mock(UnterabschnittFormContextDTO.class));
 
             final List<KurzbezeichnungFormContextDTO> kurzbezeichnungContext = List.of(mock(KurzbezeichnungFormContextDTO.class));
@@ -231,6 +239,9 @@ class ReportAusstehendeBewilligungenServiceTest {
 
             when(stadtbezirkService.getStadtbezirkFormContextDTOs())
                     .thenReturn(stadtbezirkContext);
+
+            when(listennameStadtbezirkslisteService.getlistennameStadtbezirkslisteFormContextDTOs())
+                    .thenReturn(listennameStadtbezirkslisteContext);
 
             when(unterabschnittService.getUnterabschnittFormContextDTOs())
                     .thenReturn(unterabschnittContext);
@@ -245,6 +256,7 @@ class ReportAusstehendeBewilligungenServiceTest {
             verify(projektService).getReportAuswertungArchivFormContextDTOs();
             verify(foerderbereichService).getFoerderbereichFormContextDTOs();
             verify(stadtbezirkService).getStadtbezirkFormContextDTOs();
+            verify(listennameStadtbezirkslisteService).getlistennameStadtbezirkslisteFormContextDTOs();
             verify(unterabschnittService).getUnterabschnittFormContextDTOs();
             verify(kurzbezeichnungService).getKurzbezeichnungFormContextDTOs();
 
