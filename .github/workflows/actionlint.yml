@@ -12,4 +12,4 @@ jobs:
       # needed to annotate the files in a pull request with comments
       pull-requests: write
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-actionlint@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-actionlint@e09379ce5903563b0b9e30dde43a359119c1cf3a # v1.8.0
