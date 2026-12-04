@@ -39,7 +39,7 @@ public abstract class ListennameStadtbezirkslisteMapper {
     public abstract void update(Listenname source, @MappingTarget Listenname target);
 
     @AfterMapping
-    protected void linkAssignments(Listenname source, @MappingTarget Listenname target) {
+    protected void linkAssignments(final Listenname source, @MappingTarget final Listenname target) {
         if (target.getStadtbezirkslisten() == null) {
             return;
         }
