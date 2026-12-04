@@ -73,7 +73,7 @@ public class AntragService {
         final Antrag antrag = antragMapper.toEntity(antragCreateDTO);
         checkAntragstypUnique(antrag.getProjekt().getProjnr(), antrag.getAntragstyp(), null);
         log.debug("Create Antrag: {}", antrag);
-        final Antrag saved = antragRepository.insert(antrag);
+        final Antrag saved = antragRepository.insert(antrag, true); // Immediate flushing required to return populated auditable fields
         return antragMapper.toDTO(saved);
     }
 
@@ -84,7 +84,7 @@ public class AntragService {
         checkAntragstypUnique(foundAntrag.getProjekt().getProjnr(), antrag.getAntragstyp(), antragID);
         antragMapper.update(antrag, foundAntrag);
         log.debug("Update Antrag: {}", foundAntrag);
-        final Antrag saved = antragRepository.update(foundAntrag);
+        final Antrag saved = antragRepository.update(foundAntrag, true); // Immediate flushing required to return populated auditable fields
         return antragMapper.toDTO(saved);
     }
 

@@ -81,7 +81,7 @@ public class ProjektService {
     public ProjektResponseDTO createProjekt(final ProjektCreateDTO projektCreateDTO) {
         final Projekt projekt = projektMapper.toEntity(projektCreateDTO);
         log.debug("Create Projekt {}", projekt);
-        final Projekt saved = projektRepository.insert(projekt);
+        final Projekt saved = projektRepository.insert(projekt, true); // Immediate flushing required to return populated auditable fields
         return projektMapper.toDTO(saved);
     }
 
@@ -92,7 +92,7 @@ public class ProjektService {
         final Projekt projekt = projektMapper.toEntity(projektUpdateDTO);
         projektMapper.update(projekt, foundProjekt);
         log.debug("Update Projekt {}", foundProjekt);
-        final Projekt saved = projektRepository.update(foundProjekt);
+        final Projekt saved = projektRepository.update(foundProjekt, true); // Immediate flushing required to return populated auditable fields
         return projektMapper.toDTO(saved);
     }
 
