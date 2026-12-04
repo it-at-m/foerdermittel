@@ -7,10 +7,15 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragMapper;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.BewilligungRepository;
 import de.muenchen.oss.foerdermittel.backend.common.ConflictException;
 import de.muenchen.oss.foerdermittel.backend.common.DeleteNotAllowedException;
+import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
@@ -23,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -33,6 +39,9 @@ public class AntragServiceTest {
 
     @Mock
     private AntragRepository antragRepository;
+
+    @Mock
+    private AntragMapper antragMapper;
 
     @Mock
     private ProjektService projektService;
@@ -54,6 +63,16 @@ public class AntragServiceTest {
         antrag.setAntragstyp(antragstyp);
         antrag.setProjekt(projekt());
         return antrag;
+    }
+
+    private static AntragCreateDTO createDTO(final Antragstyp typ) {
+        return new AntragCreateDTO(PROJNR, typ, null, BigDecimal.ONE, BigDecimal.ONE, false, null, null, null, null,
+                BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, "notiz");
+    }
+
+    private static AntragUpdateDTO updateDTO(final Antragstyp typ) {
+        return new AntragUpdateDTO(typ, null, BigDecimal.ONE, BigDecimal.ONE, false, null, null, null, null,
+                BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, "notiz");
     }
 
     @Nested
@@ -101,22 +120,53 @@ public class AntragServiceTest {
 
         @Test
         void givenDuplicateUniqueTyp_thenThrowConflict() {
-            when(projektService.getProjekt(PROJNR)).thenReturn(projekt());
+            final AntragCreateDTO dto = createDTO(Antragstyp.U);
+            when(antragMapper.toEntity(dto)).thenReturn(antrag(Antragstyp.U));
             when(antragRepository.existsOtherAntrag(PROJNR, Antragstyp.U, null)).thenReturn(true);
 
-            assertThatThrownBy(() -> unitUnderTest.createAntrag(antrag(Antragstyp.U), PROJNR))
+            assertThatThrownBy(() -> unitUnderTest.createAntrag(dto))
                     .isInstanceOf(ConflictException.class);
             verify(antragRepository, never()).insert(any());
         }
 
         @Test
         void givenNonUniqueTyp_thenSkipDuplicateCheckAndInsert() {
+            final AntragCreateDTO dto = createDTO(Antragstyp.F);
             final Antrag antrag = antrag(Antragstyp.F);
-            when(projektService.getProjekt(PROJNR)).thenReturn(projekt());
+            final Antrag saved = antrag(Antragstyp.F);
+            saved.setId(ANTRAG_ID);
+            final AntragResponseDTO response = Mockito.mock(AntragResponseDTO.class);
+            when(antragMapper.toEntity(dto)).thenReturn(antrag);
+            when(antragRepository.insert(antrag)).thenReturn(saved);
+            when(antragMapper.toDTO(saved)).thenReturn(response);
+
+            assertThat(unitUnderTest.createAntrag(dto)).isSameAs(response);
+            verify(antragRepository, never()).existsOtherAntrag(any(), any(), any());
+            verify(antragMapper).toEntity(dto);
+            verify(antragRepository).insert(antrag);
+            verify(antragMapper).toDTO(saved);
+        }
+
+        @Test
+        void givenUniqueTypWithoutDuplicate_thenInsert() {
+            final AntragCreateDTO dto = createDTO(Antragstyp.E);
+            final Antrag antrag = antrag(Antragstyp.E);
+            when(antragMapper.toEntity(dto)).thenReturn(antrag);
             when(antragRepository.insert(antrag)).thenReturn(antrag);
 
-            assertThat(unitUnderTest.createAntrag(antrag, PROJNR)).isEqualTo(antrag);
-            verify(antragRepository, never()).existsOtherAntrag(any(), any(), any());
+            unitUnderTest.createAntrag(dto);
+
+            verify(antragRepository).existsOtherAntrag(PROJNR, Antragstyp.E, null);
+            verify(antragRepository).insert(antrag);
+        }
+
+        @Test
+        void givenUnknownProjekt_thenPropagateNotFoundWithoutInsert() {
+            final AntragCreateDTO dto = createDTO(Antragstyp.F);
+            when(antragMapper.toEntity(dto)).thenThrow(new NotFoundException(Projekt.class, PROJNR));
+
+            assertThatThrownBy(() -> unitUnderTest.createAntrag(dto)).isInstanceOf(NotFoundException.class);
+            verify(antragRepository, never()).insert(any());
         }
     }
 
@@ -125,11 +175,44 @@ public class AntragServiceTest {
 
         @Test
         void givenDuplicateUniqueTyp_thenExcludeOwnIdAndThrowConflict() {
+            final AntragUpdateDTO dto = updateDTO(Antragstyp.E);
             when(antragRepository.findById(ANTRAG_ID)).thenReturn(Optional.of(antrag(Antragstyp.F)));
+            when(antragMapper.toEntity(dto)).thenReturn(antrag(Antragstyp.E));
             when(antragRepository.existsOtherAntrag(PROJNR, Antragstyp.E, ANTRAG_ID)).thenReturn(true);
 
-            assertThatThrownBy(() -> unitUnderTest.updateAntrag(antrag(Antragstyp.E), ANTRAG_ID))
+            assertThatThrownBy(() -> unitUnderTest.updateAntrag(dto, ANTRAG_ID))
                     .isInstanceOf(ConflictException.class);
+            verify(antragRepository, never()).update(any());
+        }
+
+        @Test
+        void givenExistingAntrag_thenUpdateAndReturnResponse() {
+            final AntragUpdateDTO dto = updateDTO(Antragstyp.E);
+            final Antrag found = antrag(Antragstyp.F);
+            final Antrag source = antrag(Antragstyp.E);
+            final Antrag saved = antrag(Antragstyp.E);
+            saved.setId(ANTRAG_ID);
+            final AntragResponseDTO response = Mockito.mock(AntragResponseDTO.class);
+            when(antragRepository.findById(ANTRAG_ID)).thenReturn(Optional.of(found));
+            when(antragMapper.toEntity(dto)).thenReturn(source);
+            when(antragRepository.update(found)).thenReturn(saved);
+            when(antragMapper.toDTO(saved)).thenReturn(response);
+
+            assertThat(unitUnderTest.updateAntrag(dto, ANTRAG_ID)).isSameAs(response);
+
+            verify(antragRepository).existsOtherAntrag(PROJNR, Antragstyp.E, ANTRAG_ID);
+            verify(antragMapper).update(source, found);
+            verify(antragRepository).update(found);
+            verify(antragMapper).toDTO(saved);
+        }
+
+        @Test
+        void givenMissingAntrag_thenThrowNotFoundWithoutMappingOrUpdate() {
+            final AntragUpdateDTO dto = updateDTO(Antragstyp.F);
+            when(antragRepository.findById(ANTRAG_ID)).thenReturn(Optional.empty());
+
+            assertThatThrownBy(() -> unitUnderTest.updateAntrag(dto, ANTRAG_ID)).isInstanceOf(NotFoundException.class);
+            verify(antragMapper, never()).toEntity(dto);
             verify(antragRepository, never()).update(any());
         }
     }

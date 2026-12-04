@@ -1,11 +1,12 @@
 package de.muenchen.oss.foerdermittel.backend.antrag.dto;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-@Mapper
+@Mapper(uses = { ReferenceMapper.class })
 public abstract class AntragMapper {
 
     @Mapping(source = "projekt.projnr", target = "projnr")
@@ -15,16 +16,16 @@ public abstract class AntragMapper {
     @Mapping(source = "projekt.bezStadtbezirk.stadtbezirk", target = "bezStadtbezirk")
     public abstract AntragResponseDTO toDTO(Antrag antrag);
 
-    @Mapping(source = "projnr", target = "projekt.projnr")
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "projekt", source = "projnr", qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
     public abstract Antrag toEntity(AntragCreateDTO antragCreateDTO);
 
-    @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "projekt", ignore = true)
     public abstract Antrag toEntity(AntragUpdateDTO antragUpdateDTO);
 
-    @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "projekt", ignore = true)
     public abstract void update(Antrag source, @MappingTarget Antrag target);
 
 }
