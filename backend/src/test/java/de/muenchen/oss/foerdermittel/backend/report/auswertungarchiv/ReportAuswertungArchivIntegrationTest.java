@@ -97,7 +97,7 @@ class ReportAuswertungArchivIntegrationTest {
     class GetReportAuswertungarchiv {
 
         @Test
-        void givenMissingSortThenReturnBadRequest() {
+        void givenMissingSort_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(REPORT_PATH)
                     .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
@@ -107,7 +107,7 @@ class ReportAuswertungArchivIntegrationTest {
         }
 
         @Test
-        void givenInvalidNumericSearchParameterThenReturnBadRequest() {
+        void givenInvalidNumericSearchParameter_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
@@ -121,7 +121,7 @@ class ReportAuswertungArchivIntegrationTest {
         }
 
         @Test
-        void givenTooLongProjectNameThenReturnBadRequest() {
+        void givenTooLongProjectName_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
@@ -135,7 +135,7 @@ class ReportAuswertungArchivIntegrationTest {
         }
 
         @Test
-        void givenValidParameters_whenGetReportThenReturnPdf() {
+        void givenValidParameters_thenReturnPdf() {
             createTestData();
 
             final byte[] responseBody = restTestClient.get()
@@ -169,7 +169,7 @@ class ReportAuswertungArchivIntegrationTest {
 
         @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
         @MethodSource("authorizationMappings")
-        void givenRole_whenGetReportThenReturnExpectedStatus(
+        void givenRole_thenReturnExpectedStatus(
                 final String role,
                 final HttpStatus httpStatus) {
 
@@ -202,7 +202,7 @@ class ReportAuswertungArchivIntegrationTest {
     class GetReportAuswertungarchivFormContext {
 
         @Test
-        void givenRequest_whenGetFormContextThenReturnExpectedData() {
+        void givenRequest_thenReturnExpectedData() {
             createTestData();
 
             final ReportAuswertungArchivFormContext result = restTestClient.get()
@@ -234,7 +234,7 @@ class ReportAuswertungArchivIntegrationTest {
 
         @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
         @MethodSource("authorizationMappings")
-        void givenRole_whenGetFormContextThenReturnExpectedStatus(
+        void givenRole_thenReturnExpectedStatus(
                 final String role,
                 final HttpStatus httpStatus) {
 
