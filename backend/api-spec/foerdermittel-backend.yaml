@@ -5949,6 +5949,19 @@ components:
           - PROJEKTSTRASSE
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ProjektBasicFormContextDTO:
+      required:
+      - pname
+      - projnr
+      - pstrasse
+      type: object
+      properties:
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
     ReportAusstehendeBewilligungenFormContext:
       required:
       - antraege
@@ -5956,7 +5969,6 @@ components:
       - fbs
       - krisofps
       - kurzs
-      - projs
       - sbls
       - uas
       type: object
@@ -5984,7 +5996,7 @@ components:
         projs:
           type: array
           items:
-            $ref: "#/components/schemas/ReportAuswertungArchivFormContextDTO"
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
         krisofps:
           type: array
           items:

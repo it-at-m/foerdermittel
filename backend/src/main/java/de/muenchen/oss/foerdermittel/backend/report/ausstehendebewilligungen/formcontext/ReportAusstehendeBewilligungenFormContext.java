@@ -4,12 +4,11 @@ import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFo
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.Antragstyp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungArchivFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittFormContextDTO;
 import jakarta.validation.constraints.NotNull;
-
 import java.util.List;
 
 public record ReportAusstehendeBewilligungenFormContext(
@@ -18,7 +17,7 @@ public record ReportAusstehendeBewilligungenFormContext(
         @NotNull List<FoerderbereichFormContextDTO> fbs,
         @NotNull List<UnterabschnittFormContextDTO> uas,
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
-        @NotNull List<ReportAuswertungArchivFormContextDTO> projs,
+        List<ProjektBasicFormContextDTO> projs,
         @NotNull List<Krisofp> krisofps,
         @NotNull List<Antragstyp> antraege) {
 

@@ -259,10 +259,10 @@ import type {
   GetReportAusstehendeBewilligungenRequest,
   KurzbezeichnungFormContextDTO,
   ListennameStadtbezirkslisteFormContextDTO,
+  ProjektBasicFormContextDTO,
   ReportAusstehendeBewilligungenFormContext,
   ReportAusstehendeBewilligungenFormContextAntraegeEnum,
   ReportAusstehendeBewilligungenFormContextKrisofpsEnum,
-  ReportAuswertungAntragFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -338,7 +338,7 @@ function getAntraegeValue(
   return item;
 }
 
-function getProjektTitle(item: ReportAuswertungAntragFormContextDTO) {
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 

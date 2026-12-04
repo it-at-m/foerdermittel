@@ -8,7 +8,7 @@ import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.AuswertungProjektDAO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.BasicProjektDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
@@ -218,7 +218,7 @@ class ProjektMapperTest {
         @Test
         void givenBasicProjektDAOList_thenReturnsProjektuebersichtFormContextList() {
 
-            final BasicProjektDAO projekt = new BasicProjektDAO("P-123", "Projektname", "Projektstraße 1");
+            final ProjektBasicDAO projekt = new ProjektBasicDAO("P-123", "Projektname", "Projektstraße 1");
 
             final List<ReportProjektuebersichtFormContextDTO> result = projektMapper.toReportProjektuebersichtFormContext(List.of(projekt));
 
@@ -241,7 +241,7 @@ class ProjektMapperTest {
         @Test
         void givenBasicProjektDAOList_thenReturnsBewilligungAuszahlungFormContextList() {
 
-            final BasicProjektDAO projekt = new BasicProjektDAO("P-123", "Projektname", "Projektstraße 1");
+            final ProjektBasicDAO projekt = new ProjektBasicDAO("P-123", "Projektname", "Projektstraße 1");
 
             final List<ReportBewilligungAuszahlungProjektFormContextDTO> result = projektMapper
                     .toReportBewilligungAuszahlungProjektFormContext(List.of(projekt));

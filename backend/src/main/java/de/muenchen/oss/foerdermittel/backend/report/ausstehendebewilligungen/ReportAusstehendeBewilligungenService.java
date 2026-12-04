@@ -79,7 +79,7 @@ public class ReportAusstehendeBewilligungenService {
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
-                projektService.getReportAuswertungArchivFormContextDTOs(),
+                projektService.getProjektBasicFormContextDTOs(),
                 List.of(Krisofp.values()),
                 List.of(Antragstyp.values()));
 
