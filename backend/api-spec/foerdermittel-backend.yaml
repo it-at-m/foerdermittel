@@ -5353,8 +5353,10 @@ components:
       type: object
       properties:
         jahr:
-          pattern: "^(\\d{4})?$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         bez:
           type: string
         fb:
@@ -5389,11 +5391,11 @@ components:
           - "Y"
           - Z
         kauf:
-          type: string
+          type: boolean
         offen:
-          type: string
+          type: boolean
         relevant:
-          type: string
+          type: boolean
         sort:
           type: string
           enum:

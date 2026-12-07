@@ -8,17 +8,17 @@
         cols="12"
         md="2"
       >
-        <fm-autocomplete
+        <fm-number-input
           v-model="modelValue.parameters!.jahr"
-          :items="jahrOptions"
-          item-title="title"
-          item-value="value"
+          :display-mode="InputDisplayMode.EDIT"
           :validation-attribute-map="
             ReportAuswertungProjekteDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="jahr"
-          :label="t('domain.report.auswertungProjekt.jahr')"
+          :label="t('domain.report.common.jahr')"
           density="comfortable"
+          control-variant="hidden"
+          clearable
         />
       </v-col>
 
@@ -80,6 +80,7 @@
           validation-attribute-key="sbl"
           :label="t('domain.report.common.sbl')"
           density="comfortable"
+          clearable
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -99,6 +100,8 @@
           validation-attribute-key="bez"
           :label="t('domain.report.common.bez')"
           density="comfortable"
+          t
+          clearable
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -118,6 +121,7 @@
           validation-attribute-key="fb"
           :label="t('domain.report.common.fb')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -136,6 +140,7 @@
           validation-attribute-key="ua"
           :label="t('domain.report.common.ua')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
@@ -156,6 +161,7 @@
           validation-attribute-key="kurz"
           :label="t('domain.report.common.kurz')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -174,6 +180,7 @@
           validation-attribute-key="sgt"
           :label="t('domain.report.common.sgt')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -192,6 +199,7 @@
           validation-attribute-key="bpg"
           :label="t('domain.report.common.bpg')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -229,6 +237,7 @@
           validation-attribute-key="pname"
           :label="t('domain.report.common.pname')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -245,25 +254,12 @@
           validation-attribute-key="pstrasse"
           :label="t('domain.report.common.pstrasse')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
 
     <v-row>
-      <v-col
-        cols="12"
-        md="3"
-      >
-        <fm-autocomplete
-          v-model="modelValue.parameters!.sort"
-          :items="sortOptions"
-          item-value="value"
-          item-title="title"
-          :label="t('domain.report.auswertungProjekt.sortierung')"
-          density="comfortable"
-        />
-      </v-col>
-
       <v-col
         cols="12"
         md="3"
@@ -274,6 +270,19 @@
           item-value="value"
           label="Format"
           variant="outlined"
+          density="comfortable"
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.sort"
+          :items="sortOptions"
+          item-value="value"
+          item-title="title"
+          :label="t('domain.report.auswertungProjekt.sortierung')"
           density="comfortable"
         />
       </v-col>
@@ -305,6 +314,7 @@ import {
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
+import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { getKrisofpTitle } from "@/utils/krisofpUtils.ts";
@@ -337,24 +347,6 @@ async function validate() {
 
 defineExpose({
   validate,
-});
-
-const jahrOptions = computed(() => {
-  const projekte = props.reportAuswertungProjektFormContext?.projekte ?? [];
-
-  return [
-    ...new Set(
-      projekte
-        .map((projekt) => projekt.jahr)
-        .filter((jahr): jahr is string => !!jahr)
-        .map((jahr) => (jahr.length === 2 ? `20${jahr}` : jahr))
-    ),
-  ]
-    .sort((a, b) => Number(b) - Number(a))
-    .map((jahr) => ({
-      title: jahr,
-      value: jahr,
-    }));
 });
 
 function getKrisofpValue(
