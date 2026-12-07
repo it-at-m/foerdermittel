@@ -467,8 +467,8 @@
         "publikation": "Publikation",
         "referat": "Referat",
         "inhalt": "Inhalt",
-        "jahrVon": "Jahr von",
-        "jahrBis": "Jahr bis",
+        "jahrVon": "Erscheinungsjahr von",
+        "jahrBis": "bis",
         "sortEnum": {
           "publikation": "Publikation, Inhalt",
           "jahr": "Erscheinungsjahr, Publikation, Inhalt",
@@ -517,8 +517,8 @@
       "staedtebaufoerderung": {
         "notizen": "Ausgabe Notizen",
         "pname": "Projektname",
-        "jahrVon": "Jahr von",
-        "jahrBis": "Jahr bis",
+        "jahrVon": "Bewilligung im Jahr von",
+        "jahrBis": "bis",
         "traeger": "Träger"
       },
       "projektUebersichtMs": {
