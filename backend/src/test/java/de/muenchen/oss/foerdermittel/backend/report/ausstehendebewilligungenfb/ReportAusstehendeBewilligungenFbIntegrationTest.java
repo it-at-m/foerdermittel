@@ -268,7 +268,7 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
                 false);
         foerderbereichRepository.save(foerderbereich);
 
-        final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test", null);
+        final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test");
         stadtbezirkRepository.save(stadtbezirk);
 
         final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("ha", "bz2");
