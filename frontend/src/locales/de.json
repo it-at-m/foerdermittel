@@ -324,6 +324,7 @@
         "jahrVon": "Jahr von",
         "krisofp": "Sonderförderprogramm",
         "kurz": "Kurzbezeichnung",
+        "monat": "Monat",
         "offen": "Nur offene Projekte",
         "pname": "Projektname",
         "pstrasse": "Projektstraße",
@@ -452,6 +453,16 @@
           "strasseProjektnummer": "Projektstraße, Projektnummer",
           "fbStrasse": "Förderbereich, Projektstraße",
           "projektnummer": "Projektnummer"
+        }
+      },
+      "auswertungTermine": {
+        "modelName": "Auswertung Termine",
+        "jahr": "Termin im Jahr",
+        "ueb": "Nur Termine in Überwachung",
+        "zukunft": "Nur Termine in der Zukunft",
+        "sortEnum": {
+          "projektnummer": "Projektnummer",
+          "termine": "Termine (Datum)"
         }
       },
       "fortsetzungsAntrag": {
