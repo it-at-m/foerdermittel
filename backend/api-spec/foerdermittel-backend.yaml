@@ -2444,6 +2444,41 @@ paths:
                 $ref: "#/components/schemas/ReportBewilligungAuszahlungProjektFormContext"
       security:
       - bearerAuth: []
+  /report/auswertungtermine/form-context:
+    get:
+      tags:
+      - report-auswertung-termine-controller
+      operationId: getReportAuswertungTermineFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAuswertungTermineFormContext"
+      security:
+      - bearerAuth: []
+  /report/auswertungtermine/:
+    get:
+      tags:
+      - report-auswertung-termine-controller
+      operationId: getReportAuswertungTermine
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAuswertungTermineDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/auswertungprojekte/form-context:
     get:
       tags:
@@ -2635,31 +2670,31 @@ paths:
                 format: binary
       security:
       - bearerAuth: []
-  /report/ausstehendeBewilligungenFb/form-context:
+  /report/ausstehendeBewilligungen/form-context:
     get:
       tags:
-      - report-ausstehende-bewilligungen-fb-controller
-      operationId: getReportAusstehendeBewilligungenFbFormContext
+      - report-ausstehende-bewilligungen-controller
+      operationId: getReportAusstehendeBewilligungenFormContext
       responses:
         "200":
           description: OK
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ReportAusstehendeBewilligungenFbFormContext"
+                $ref: "#/components/schemas/ReportAusstehendeBewilligungenFormContext"
       security:
       - bearerAuth: []
-  /report/ausstehendeBewilligungenFb/:
+  /report/ausstehendeBewilligungen/:
     get:
       tags:
-      - report-ausstehende-bewilligungen-fb-controller
-      operationId: getReportAusstehendeBewilligungenFb
+      - report-ausstehende-bewilligungen-controller
+      operationId: getReportAusstehendeBewilligungen
       parameters:
       - name: parameters
         in: query
         required: true
         schema:
-          $ref: "#/components/schemas/ReportAusstehendeBewilligungenFbDTO"
+          $ref: "#/components/schemas/ReportAusstehendeBewilligungenDTO"
       responses:
         "200":
           description: OK
@@ -5195,6 +5230,77 @@ components:
           type: string
         pname:
           type: string
+    ReportAuswertungTermineFormContext:
+      required:
+      - bezs
+      - fbs
+      - kurzs
+      - sbls
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+    ReportAuswertungTermineDTO:
+      required:
+      - sort
+      type: object
+      properties:
+        jahr:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        monat:
+          maximum: 12
+          minimum: 1
+          type: integer
+          format: int32
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        sbl:
+          type: string
+        zukunft:
+          type: boolean
+        ueb:
+          type: boolean
+        sort:
+          type: string
+          enum:
+          - PROJEKTNUMMER
+          - TERMINE
     ReportAuswertungProjektFormContext:
       required:
       - bezs
@@ -5962,16 +6068,21 @@ components:
           type: string
         pstrasse:
           type: string
-    ReportAusstehendeBewilligungenFbFormContext:
+    ReportAusstehendeBewilligungenFormContext:
       required:
+      - antraege
       - bezs
       - fbs
       - krisofps
       - kurzs
-      - projs
+      - sbls
       - uas
       type: object
       properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
         bezs:
           type: array
           items:
@@ -6005,7 +6116,17 @@ components:
             - X
             - "Y"
             - Z
-    ReportAusstehendeBewilligungenFbDTO:
+        antraege:
+          type: array
+          items:
+            type: string
+            enum:
+            - E
+            - V
+            - A
+            - F
+            - U
+    ReportAusstehendeBewilligungenDTO:
       type: object
       properties:
         jahrVon:
@@ -6018,6 +6139,8 @@ components:
           minimum: 1970
           type: integer
           format: int32
+        sbl:
+          type: string
         bez:
           type: string
         fb:
@@ -6038,6 +6161,10 @@ components:
           maxLength: 7
           minLength: 0
           type: string
+        fag:
+          type: boolean
+        notiz:
+          type: boolean
         krisofp:
           type: string
           enum:
@@ -6049,12 +6176,14 @@ components:
           - X
           - "Y"
           - Z
-        fag:
-          type: boolean
-        notiz:
-          type: boolean
-        offen:
-          type: boolean
+        antragstyp:
+          type: string
+          enum:
+          - E
+          - V
+          - A
+          - F
+          - U
     ReportAnnahmeAnordnungSapDTO:
       required:
       - projnr
@@ -6322,8 +6451,6 @@ components:
           type: number
         stadtbezirk:
           type: number
-        listenname:
-          type: string
         anlagedatum:
           type: string
           format: date-time
