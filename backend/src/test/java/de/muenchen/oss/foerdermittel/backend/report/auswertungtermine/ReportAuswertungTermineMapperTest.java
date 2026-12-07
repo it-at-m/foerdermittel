@@ -7,6 +7,8 @@ import de.muenchen.oss.foerdermittel.backend.report.auswertungtermine.dto.Report
 import de.muenchen.oss.foerdermittel.backend.report.auswertungtermine.dto.ReportAuswertungTermineMapper;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class ReportAuswertungTermineMapperTest {
     private final ReportAuswertungTermineMapper reportAuswertungTermineMapper = new ReportAuswertungTermineMapper();
@@ -45,5 +47,33 @@ public class ReportAuswertungTermineMapperTest {
                 .containsEntry("P_ZUKUNFT", "1")
                 .containsEntry("P_UEB", "1");
 
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 })
+    void givenMonth_whenMappingToJasperParameters_thenMonthIsFormattedCorrectly(int month) {
+        // Given
+        final ReportAuswertungTermineDTO dto = new ReportAuswertungTermineDTO(
+                2023,
+                month,
+                "1",
+                "1",
+                "11",
+                "KB1",
+                "Projektstraße 1",
+                "Projekt 1",
+                "1",
+                true,
+                true,
+                PROJEKTNUMMER);
+
+        // When
+        final Map<String, Object> parameters = reportAuswertungTermineMapper.toJasperParameters(dto);
+
+        // Then
+        final String expectedMonth = String.format("%02d", month);
+
+        assertThat(parameters)
+                .containsEntry("P_MONAT", expectedMonth);
     }
 }
