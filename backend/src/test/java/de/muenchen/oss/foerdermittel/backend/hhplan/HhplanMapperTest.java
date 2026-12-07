@@ -87,7 +87,6 @@ class HhplanMapperTest {
             assertThat(dto.fobFb()).isNull();
             assertThat(dto.stadtbezirk())
                     .isEqualTo(entity.getProProjnr().getBezStadtbezirk().getStadtbezirk());
-            assertThat(dto.listenname()).isNull();
             assertThat(dto.mitteleinplanung()).isEqualTo(entity.getMitteleinplanung());
             assertThat(dto.bewilligungVoj()).isEqualTo(entity.getBewilligungVoj());
             assertThat(dto.bewilligungHhj()).isEqualTo(entity.getBewilligungHhj());
@@ -100,7 +99,7 @@ class HhplanMapperTest {
         }
 
         @Test
-        void givenEntityWithoutStadtbezirk_thenReturnsDTOWithNullStadtbezirkAndListenname() {
+        void givenEntityWithoutStadtbezirk_thenReturnsDTOWithNullStadtbezirk() {
             Hhplan entity = createHhplan();
             entity.getProProjnr().setBezStadtbezirk(null);
 
@@ -108,7 +107,6 @@ class HhplanMapperTest {
 
             assertThat(dto).isNotNull();
             assertThat(dto.stadtbezirk()).isNull();
-            assertThat(dto.listenname()).isNull();
         }
 
         @Test
@@ -162,8 +160,7 @@ class HhplanMapperTest {
 
         Stadtbezirk stadtbezirk = new Stadtbezirk(
                 BigDecimal.ONE,
-                "Testbezirk",
-                new ArrayList<>());
+                "Testbezirk");
 
         Projekt projekt = new Projekt();
         projekt.setProjnr("3003000");
@@ -213,7 +210,6 @@ class HhplanMapperTest {
                 BigDecimal.valueOf(700),
                 BigDecimal.valueOf(800),
                 BigDecimal.ONE,
-                "Testliste",
                 null,
                 "test",
                 null,
