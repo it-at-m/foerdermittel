@@ -344,7 +344,7 @@ function getKrisofpValue(
 }
 
 function getProjektTitle(item: ReportAuswertungAntragFormContextDTO) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 
 const formRef = useTemplateRef<VForm>("form");

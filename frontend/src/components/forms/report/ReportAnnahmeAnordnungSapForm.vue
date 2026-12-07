@@ -90,6 +90,6 @@ defineExpose({
 });
 
 function getProjektTitle(item: ReportAnnahmeAnordnungSapFormContextDTO) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 </script>

@@ -101,6 +101,6 @@ defineExpose({
 function getProjektTitle(
   item: ReportBewilligungAuszahlungProjektFormContextDTO
 ) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 </script>
