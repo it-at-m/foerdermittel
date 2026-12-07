@@ -26,7 +26,6 @@ import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittReposi
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.stream.Stream;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -53,19 +52,22 @@ import org.testcontainers.utility.DockerImageName;
 @AutoConfigureRestTestClient
 @ActiveProfiles(profiles = { SPRING_TEST_PROFILE })
 @Import(TestSecurityConfiguration.class)
-public class ReportAuswertungArchivIntegrationTest {
+class ReportAuswertungArchivIntegrationTest {
 
     private static final String REPORT_PATH = "/report/auswertungarchiv/";
     private static final String FORM_CONTEXT_PATH = "/report/auswertungarchiv/form-context";
 
-    @Autowired
-    private RestTestClient restTestClient;
+    private static final String VALID_SORT = "PROJEKTNUMMER";
 
     @Container
     @ServiceConnection
     @SuppressWarnings("unused")
     private static final PostgreSQLContainer POSTGRE_SQL_CONTAINER = new PostgreSQLContainer(
-            DockerImageName.parse(TestUtils.getImageFromDockerCompose("postgres")));
+            DockerImageName.parse(
+                    TestUtils.getImageFromDockerCompose("postgres")));
+
+    @Autowired
+    private RestTestClient restTestClient;
 
     @Autowired
     private ProjektRepository projektRepository;
@@ -89,102 +91,99 @@ public class ReportAuswertungArchivIntegrationTest {
     private SiedlungsgebietRepository siedlungsgebietRepository;
 
     @Autowired
-    private BauprogrammRepository bauprogrammRepository;;
+    private BauprogrammRepository bauprogrammRepository;
 
     @Nested
     class GetReportAuswertungarchiv {
 
-        private static final String VALID_SORT = "PROJEKTNUMMER";
-        private static final String VALID_TYPE = "PDF";
-
-        @BeforeEach
-        void setUp() {
-            final Foerderbereich foerderbereich = new Foerderbereich(BigDecimal.valueOf(99), "Test", false, false,
-                    false, false);
-            foerderbereichRepository.save(foerderbereich);
-
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test");
-            stadtbezirkRepository.save(stadtbezirk);
-
-            final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("ha", "bz2");
-            hauptabschnittRepository.save(hauptabschnitt);
-
-            final Unterabschnitt unterabschnitt = new Unterabschnitt("L", "Test", hauptabschnitt);
-            unterabschnittRepository.save(unterabschnitt);
-
-            final Kurzbezeichnung kurzbezeichnung = new Kurzbezeichnung("KB1", "Test");
-            kurzbezeichnungRepository.save(kurzbezeichnung);
-
-            final Siedlungsgebiet siedlungsgebiet = new Siedlungsgebiet(BigDecimal.ONE, "Test");
-            siedlungsgebietRepository.save(siedlungsgebiet);
-
-            final Bauprogramm bauprogramm = new Bauprogramm(BigDecimal.ONE, "Test");
-            bauprogrammRepository.save(bauprogramm);
-
-            final Projekt projekt = new Projekt();
-            projekt.setProjnr("1234567");
-            projekt.setJahr("01");
-            projekt.setLfdnr1("0");
-            projekt.setLfdnr2("01");
-            projekt.setPname("Test");
-            projekt.setPstrasse("Testsrasse");
-            projekt.setFobFb(foerderbereich);
-            projekt.setBezStadtbezirk(stadtbezirk);
-            projekt.setUasUa(unterabschnitt);
-            projekt.setKurKurzbez(kurzbezeichnung);
-            projekt.setSgtSiedlungsgebiet(siedlungsgebiet);
-            projekt.setBpgBauprogramm(bauprogramm);
-            projekt.setKrisofp(Krisofp.K);
-            projekt.setKauf(false);
-            projekt.setRefinanzierbar(true);
-
-            ReflectionTestUtils.setField(projekt, "anlagevon", "test");
-            ReflectionTestUtils.setField(projekt, "anlagedatum", LocalDateTime.now());
-
-            projektRepository.save(projekt);
-        }
-
         @Test
-        void givenMissingArguments_thenReturnBadRequest() {
+        void givenMissingSort_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(REPORT_PATH)
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer sachbearbeitung")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
                     .exchange()
                     .expectStatus()
                     .isBadRequest();
         }
 
         @Test
-        void givenInvalidParameters_thenReturnBadRequest() {
+        void givenInvalidNumericSearchParameter_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
-                            .queryParam("fb", "NOTFOUND")
-                            .queryParam("ua", "NOTFOUND")
-                            .queryParam("kurz", "NOTFOUND")
-                            .queryParam("bez", "NOTFOUND")
+                            .queryParam("fb", "NOT_A_NUMBER")
                             .queryParam("sort", VALID_SORT)
-                            .queryParam("type", VALID_TYPE)
                             .build())
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer sachbearbeitung")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
                     .exchange()
                     .expectStatus()
                     .isBadRequest();
+        }
+
+        @Test
+        void givenTooLongProjectName_thenReturnBadRequest() {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path(REPORT_PATH)
+                            .queryParam("pname", "A".repeat(31))
+                            .queryParam("sort", VALID_SORT)
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange()
+                    .expectStatus()
+                    .isBadRequest();
+        }
+
+        @Test
+        void givenValidParameters_thenReturnPdf() {
+            createTestData();
+
+            final byte[] responseBody = restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder
+                            .path(REPORT_PATH)
+                            .queryParam("sort", VALID_SORT)
+                            .queryParam("film", true)
+                            .queryParam("filmohne", true)
+                            .queryParam("offen", true)
+                            .queryParam("op", true)
+                            .queryParam("mp", true)
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange()
+                    .expectStatus()
+                    .isOk()
+                    .expectHeader()
+                    .contentType(MediaType.APPLICATION_PDF)
+                    .expectBody(byte[].class)
+                    .returnResult()
+                    .getResponseBody();
+
+            assertThat(responseBody).isNotNull();
+            assertThat(responseBody.length).isGreaterThan(5);
+            assertThat(responseBody[0]).isEqualTo((byte) '%');
+            assertThat(responseBody[1]).isEqualTo((byte) 'P');
+            assertThat(responseBody[2]).isEqualTo((byte) 'D');
+            assertThat(responseBody[3]).isEqualTo((byte) 'F');
+            assertThat(responseBody[4]).isEqualTo((byte) '-');
         }
 
         @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
         @MethodSource("authorizationMappings")
-        void givenRole_thenReturnStatus(
+        void givenRole_thenReturnExpectedStatus(
                 final String role,
                 final HttpStatus httpStatus) {
 
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
-                            .path(FORM_CONTEXT_PATH)
+                            .path(REPORT_PATH)
+                            .queryParam("sort", VALID_SORT)
+                            .queryParam("film", true)
+                            .queryParam("filmohne", true)
+                            .queryParam("offen", true)
+                            .queryParam("op", true)
+                            .queryParam("mp", true)
                             .build())
-                    .header(
-                            HttpHeaders.AUTHORIZATION,
-                            String.format("Bearer %s", role))
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + role)
                     .exchange()
                     .expectStatus()
                     .isEqualTo(httpStatus);
@@ -197,60 +196,54 @@ public class ReportAuswertungArchivIntegrationTest {
                     Arguments.of("sachbearbeitunghaushalt", HttpStatus.OK),
                     Arguments.of("no-role", HttpStatus.FORBIDDEN));
         }
-
-        private static Stream<Arguments> invalidInputRequests() {
-            return Stream.of(
-                    Arguments.of(
-                            null,
-                            VALID_TYPE));
-        }
-
-        @ParameterizedTest(name = "{0}")
-        @MethodSource("invalidInputRequests")
-        void givenInvalidInput_thenReturnBadRequest(
-                final String sort,
-                final String type) {
-
-            restTestClient.get()
-                    .uri(uriBuilder -> {
-                        uriBuilder.path(REPORT_PATH);
-
-                        if (sort != null) {
-                            uriBuilder.queryParam("sort", sort);
-                        }
-                        if (type != null) {
-                            uriBuilder.queryParam("type", type);
-                        }
-
-                        return uriBuilder.build();
-                    })
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
-                    .exchange()
-                    .expectStatus()
-                    .isBadRequest();
-        }
     }
 
     @Nested
     class GetReportAuswertungarchivFormContext {
 
         @Test
-        void givenRequest_thenReturnFormContext() {
-            // When
+        void givenRequest_thenReturnExpectedData() {
+            createTestData();
+
             final ReportAuswertungArchivFormContext result = restTestClient.get()
-                    .uri(uriBuilder -> uriBuilder
-                            .path(FORM_CONTEXT_PATH)
-                            .build())
+                    .uri(FORM_CONTEXT_PATH)
                     .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
                     .exchange()
-                    .expectStatus().isOk()
-                    .expectHeader().contentType(MediaType.APPLICATION_JSON)
+                    .expectStatus()
+                    .isOk()
+                    .expectHeader()
+                    .contentType(MediaType.APPLICATION_JSON)
                     .expectBody(ReportAuswertungArchivFormContext.class)
                     .returnResult()
                     .getResponseBody();
 
-            // Then
             assertThat(result).isNotNull();
+
+            assertThat(result.bezs()).isNotEmpty();
+            assertThat(result.fbs()).isNotEmpty();
+            assertThat(result.uas()).isNotEmpty();
+            assertThat(result.kurzs()).isNotEmpty();
+
+            assertThat(result.projs())
+                    .extracting("projnr")
+                    .contains("1234567");
+
+            assertThat(result.krisofps())
+                    .contains(Krisofp.K);
+        }
+
+        @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
+        @MethodSource("authorizationMappings")
+        void givenRole_thenReturnExpectedStatus(
+                final String role,
+                final HttpStatus httpStatus) {
+
+            restTestClient.get()
+                    .uri(FORM_CONTEXT_PATH)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + role)
+                    .exchange()
+                    .expectStatus()
+                    .isEqualTo(httpStatus);
         }
 
         private static Stream<Arguments> authorizationMappings() {
@@ -260,18 +253,57 @@ public class ReportAuswertungArchivIntegrationTest {
                     Arguments.of("sachbearbeitunghaushalt", HttpStatus.OK),
                     Arguments.of("no-role", HttpStatus.FORBIDDEN));
         }
+    }
 
-        @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
-        @MethodSource("authorizationMappings")
-        void givenRole_thenReturnStatus(final String role, final HttpStatus httpStatus) {
-            restTestClient.get()
-                    .uri(uriBuilder -> uriBuilder
-                            .path(FORM_CONTEXT_PATH)
-                            .build())
-                    .header(HttpHeaders.AUTHORIZATION, String.format("Bearer %s", role))
-                    .exchange()
-                    .expectStatus().isEqualTo(httpStatus);
-        }
+    private void createTestData() {
+        final Foerderbereich foerderbereich = new Foerderbereich(
+                BigDecimal.valueOf(99),
+                "Test",
+                false,
+                false,
+                false,
+                false);
+        foerderbereichRepository.save(foerderbereich);
 
+        final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "test");
+        stadtbezirkRepository.save(stadtbezirk);
+
+        final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("ha", "bz2");
+        hauptabschnittRepository.save(hauptabschnitt);
+
+        final Unterabschnitt unterabschnitt = new Unterabschnitt("L", "Test", hauptabschnitt);
+        unterabschnittRepository.save(unterabschnitt);
+
+        final Kurzbezeichnung kurzbezeichnung = new Kurzbezeichnung("KB1", "Test");
+        kurzbezeichnungRepository.save(kurzbezeichnung);
+
+        final Siedlungsgebiet siedlungsgebiet = new Siedlungsgebiet(BigDecimal.ONE, "Test");
+        siedlungsgebietRepository.save(siedlungsgebiet);
+
+        final Bauprogramm bauprogramm = new Bauprogramm(BigDecimal.ONE, "Test");
+        bauprogrammRepository.save(bauprogramm);
+
+        final Projekt projekt = new Projekt();
+        projekt.setProjnr("1234567");
+        projekt.setJahr("01");
+        projekt.setLfdnr1("0");
+        projekt.setLfdnr2("01");
+        projekt.setPname("Test");
+        projekt.setPstrasse("Teststrasse");
+        projekt.setFobFb(foerderbereich);
+        projekt.setBezStadtbezirk(stadtbezirk);
+        projekt.setUasUa(unterabschnitt);
+        projekt.setKurKurzbez(kurzbezeichnung);
+        projekt.setSgtSiedlungsgebiet(siedlungsgebiet);
+        projekt.setBpgBauprogramm(bauprogramm);
+        projekt.setKrisofp(Krisofp.K);
+        projekt.setKauf(false);
+        projekt.setRefinanzierbar(true);
+
+        ReflectionTestUtils.setField(projekt, "anlagevon", "test");
+        ReflectionTestUtils.setField(
+                projekt, "anlagedatum", LocalDateTime.now());
+
+        projektRepository.save(projekt);
     }
 }
