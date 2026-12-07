@@ -197,7 +197,6 @@
       "aenderungvon": "von",
       "aenderungdatum": "Letzte Änderung am",
       "stadtbezirk": "Bez",
-      "listenname": "Liste",
       "details": "Weitere Details"
     },
     "staedtebaufoerderung": {
@@ -464,6 +463,12 @@
           "projektnummer": "Projektnummer",
           "termine": "Termine (Datum)"
         }
+      },
+      "ausstehendeBewilligungen": {
+        "modelName": "Ausstehende Bewilligungen nach Projekt",
+        "notiz": "Ausgabe Notiz",
+        "jahrVon": "Antragsjahr von",
+        "jahrBis": "bis"
       },
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
