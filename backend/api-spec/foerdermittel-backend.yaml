@@ -5486,6 +5486,19 @@ components:
         bezeichnung:
           type: string
           description: ""
+    ProjektBasicFormContextDTO:
+      required:
+      - pname
+      - projnr
+      - pstrasse
+      type: object
+      properties:
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
     ReportAuswertungIstausgabenFormContext:
       required:
       - bezs
@@ -5521,7 +5534,7 @@ components:
         projs:
           type: array
           items:
-            $ref: "#/components/schemas/ReportAuswertungIstausgabenFormContextDTO"
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
         krisofps:
           type: array
           items:
@@ -5539,19 +5552,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
-    ReportAuswertungIstausgabenFormContextDTO:
-      required:
-      - pname
-      - projnr
-      - pstrasse
-      type: object
-      properties:
-        projnr:
-          type: string
-        pname:
-          type: string
-        pstrasse:
-          type: string
     ReportAuswertungIstausgabenDTO:
       required:
       - sort
@@ -6211,19 +6211,6 @@ components:
           - PROJEKTSTRASSE
         type:
           $ref: "#/components/schemas/ReportFormat"
-    ProjektBasicFormContextDTO:
-      required:
-      - pname
-      - projnr
-      - pstrasse
-      type: object
-      properties:
-        projnr:
-          type: string
-        pname:
-          type: string
-        pstrasse:
-          type: string
     ReportAusstehendeBewilligungenFormContext:
       required:
       - antraege

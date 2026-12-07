@@ -4,7 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFo
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungIstausgabenFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto.UnterabschnittFormContextDTO;
@@ -18,7 +18,7 @@ public record ReportAuswertungIstausgabenFormContext(
         @NotNull List<FoerderbereichFormContextDTO> fbs,
         @NotNull List<UnterabschnittFormContextDTO> uas,
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
-        @NotNull List<ReportAuswertungIstausgabenFormContextDTO> projs,
+        @NotNull List<ProjektBasicFormContextDTO> projs,
         @NotNull List<Krisofp> krisofps,
         @NotNull List<KrankenhausFormContextDTO> krhs) {
 

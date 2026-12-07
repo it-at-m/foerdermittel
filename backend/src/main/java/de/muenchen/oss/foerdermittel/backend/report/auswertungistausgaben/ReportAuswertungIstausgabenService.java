@@ -77,7 +77,7 @@ public class ReportAuswertungIstausgabenService {
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
-                projektService.getReportAuswertungIstausgabenFormContextDTOs(),
+                projektService.getProjektBasicFormContextDTOs(),
                 List.of(Krisofp.values()),
                 krankenhausService.getKrankenhausFormContextDTOs());
 
