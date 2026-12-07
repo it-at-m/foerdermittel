@@ -52,12 +52,8 @@ const title = t("common.generics.reportTitle", [
 const EMPTY_FORM_TEMPLATE: Partial<GetReportHaushaltsplanungRequest> = {
   parameters: {
     haushaltsjahr: "",
-    fb: "",
-    fipo: "",
-    sbl: "",
-    bez: "",
-    hh: "0",
-    sort: "PROJEKTNUMMER",
+    hh: false,
+    sort: "FB_PROJEKTNUMMER",
     type: "PDF",
   },
 };

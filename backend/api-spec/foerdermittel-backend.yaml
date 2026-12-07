@@ -5064,7 +5064,7 @@ components:
         bez:
           type: string
         hh:
-          type: string
+          type: boolean
         sort:
           type: string
           enum:
