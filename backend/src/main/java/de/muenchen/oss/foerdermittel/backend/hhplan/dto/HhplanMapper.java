@@ -21,11 +21,6 @@ public abstract class HhplanMapper {
     @Mapping(source = "proProjnr.bezStadtbezirk", target = "listenname")
     public abstract HhplanResponseDTO toDTO(Hhplan hhplan);
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "hhjJahr", ignore = true)
-    @Mapping(target = "proProjnr", ignore = true)
-    public abstract Hhplan toEntity(HhplanResponseDTO dto);
-
     public abstract List<HhplanFormContextDTO> toFormContext(List<HhplanDAO> hhplanList);
 
     protected String mapStadtbezirkToListenname(final Stadtbezirk stadtbezirk) {

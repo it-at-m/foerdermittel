@@ -75,40 +75,6 @@ class HhplanMapperTest {
     }
 
     @Nested
-    class ToEntity {
-
-        @Test
-        void givenResponseDTO_thenReturnsCorrectEntity() {
-            HhplanResponseDTO dto = createHhplanResponseDTO();
-
-            Hhplan entity = hhplanMapper.toEntity(dto);
-
-            assertThat(entity).isNotNull();
-            assertThat(entity.getFipo()).isEqualTo(dto.fipo());
-            assertThat(entity.getNotizen()).isEqualTo(dto.notizen());
-            assertThat(entity.getMitteleinplanung()).isEqualTo(dto.mitteleinplanung());
-            assertThat(entity.getBewilligungVoj()).isEqualTo(dto.bewilligungVoj());
-            assertThat(entity.getBewilligungHhj()).isEqualTo(dto.bewilligungHhj());
-            assertThat(entity.getErhaltenVoj()).isEqualTo(dto.erhaltenVoj());
-            assertThat(entity.getErhaltenHhj()).isEqualTo(dto.erhaltenHhj());
-            assertThat(entity.getBaustandaktuell()).isEqualTo(dto.baustandaktuell());
-            assertThat(entity.getAn()).isEqualTo(dto.an());
-            assertThat(entity.getN1()).isEqualTo(dto.n1());
-            assertThat(entity.getN2()).isEqualTo(dto.n2());
-            assertThat(entity.getId()).isNull();
-            assertThat(entity.getHhjJahr()).isNull();
-            assertThat(entity.getProProjnr()).isNull();
-        }
-
-        @Test
-        void givenNull_thenReturnsNull() {
-            Hhplan entity = hhplanMapper.toEntity(null);
-
-            assertThat(entity).isNull();
-        }
-    }
-
-    @Nested
     class ToFormContext {
 
         @Test
