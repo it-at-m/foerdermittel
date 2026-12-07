@@ -51,7 +51,7 @@ public class ReportAuswertungTermineMapperTest {
 
     @ParameterizedTest
     @ValueSource(ints = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 })
-    void givenMonth_whenMappingToJasperParameters_thenMonthIsFormattedCorrectly(int month) {
+    void givenMonth_thenMonthIsFormattedCorrectly(int month) {
         // Given
         final ReportAuswertungTermineDTO dto = new ReportAuswertungTermineDTO(
                 2023,
