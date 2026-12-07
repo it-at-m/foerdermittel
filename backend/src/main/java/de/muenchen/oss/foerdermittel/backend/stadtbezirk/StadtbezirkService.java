@@ -53,7 +53,6 @@ public class StadtbezirkService {
     public StadtbezirkFormContext getStadtbezirkFormContext() {
         log.info("Get Stadtbezirk form context");
         return new StadtbezirkFormContext(stadtbezirkRepository.findAllStadtbezirke());
-
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

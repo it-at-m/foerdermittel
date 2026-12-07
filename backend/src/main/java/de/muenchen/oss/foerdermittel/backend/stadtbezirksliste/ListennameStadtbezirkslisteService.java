@@ -3,8 +3,11 @@ package de.muenchen.oss.foerdermittel.backend.stadtbezirksliste;
 import de.muenchen.oss.foerdermittel.backend.common.DeleteNotAllowedException;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteMapper;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameUpdateDTO;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.StadtbezirkslisteResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -40,45 +43,39 @@ public class ListennameStadtbezirkslisteService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Listenname createListenname(final Listenname listenname) {
+    public StadtbezirkslisteResponseDTO createListenname(final ListennameCreateDTO listennameCreateDTO) {
+        final Listenname listenname = listennameStadtbezirkslisteMapper.toEntity(listennameCreateDTO);
         listenname.getStadtbezirkslisten().forEach(assignment -> {
             assignment.setListenName(listenname);
             assignment.setId(new StadtbezirkslistePrimaryKey(
                     listenname.getKurzbez(),
                     assignment.getStadtbezirk().getStadtbezirk()));
         });
-
-        log.debug(
-                "Create Listenname with kurzBez '{}' and bezeichnung '{}'",
-                listenname.getKurzbez(),
-                listenname.getBezeichnung());
-        return listennameRepository.insert(listenname);
+        log.debug("Create Listenname with ID {}", listenname.getKurzbez());
+        final Listenname saved = listennameRepository.insert(listenname);
+        return listennameStadtbezirkslisteMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Listenname updateListenname(final Listenname listenname, final String kurzBez) {
+    public StadtbezirkslisteResponseDTO updateListenname(final ListennameUpdateDTO listennameUpdateDTO, final String kurzBez) {
         final Listenname foundListenname = ServiceUtils.getEntityOrThrowNotFoundException(
                 kurzBez, listennameRepository, Listenname.class);
-
+        final Listenname listenname = listennameStadtbezirkslisteMapper.toEntity(listennameUpdateDTO);
         listennameStadtbezirkslisteMapper.update(listenname, foundListenname);
-
-        return listennameRepository.update(foundListenname);
+        final Listenname saved = listennameRepository.update(foundListenname);
+        return listennameStadtbezirkslisteMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public void deleteListenname(final String kurzBez) {
-
-        log.debug("Delete Listenname with ID {}", kurzBez);
-
         if (stadtbezirkslisteRepository.existsByListenNameKurzbez(kurzBez)) {
             throw new DeleteNotAllowedException(
                     Listenname.class, Stadtbezirk.class);
         }
-
         final Listenname listenname = ServiceUtils.getEntityOrThrowNotFoundException(
                 kurzBez,
                 listennameRepository, Listenname.class);
-
+        log.debug("Delete Listenname with ID {}", kurzBez);
         listennameRepository.delete(listenname);
     }
 
