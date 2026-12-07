@@ -83,7 +83,7 @@ public class ReportAuswertungVerwendungsnachweisService {
         log.info("Get ReportAuswertungVerwendungsnachweis form context");
 
         return new ReportAuswertungVerwendungsnachweisFormContext(
-                projektService.getReportAuswertungVerwendungsnachweisFormContextDTOs(),
+                projektService.getProjektBasicFormContextDTOs(),
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 listennameStadtbezirkslisteService.getlistennameStadtbezirkslisteFormContextDTOs(),
                 stadtbezirkService.getStadtbezirkFormContextDTOs(),
