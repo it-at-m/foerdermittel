@@ -25,6 +25,7 @@ CVE-2026-112366
 
 # cross-spawn: command arguments are statically defined in the scripts; build is unaffected
 CVE-2026-137199
+CVE-2026-137198
 
 
 
