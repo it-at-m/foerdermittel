@@ -224,15 +224,9 @@ const headers = computed<DataTableHeader<HhplanResponseDTO>[]>(() => [
     sortable: false,
   },
   {
-    title: t("model.haushaltsplanung.listenname"),
-    key: "listenname",
-    width: 80,
-    sortable: false,
-  },
-  {
     title: t("model.haushaltsplanung.mitteleinplanung"),
     key: "mitteleinplanung",
-    width: 130,
+    width: 150,
     sortable: false,
   },
   {
@@ -244,25 +238,25 @@ const headers = computed<DataTableHeader<HhplanResponseDTO>[]>(() => [
   {
     title: t("model.haushaltsplanung.bewilligungHhj"),
     key: "bewilligungHhj",
-    width: 120,
+    width: 150,
     sortable: false,
   },
   {
     title: t("model.haushaltsplanung.erhaltenVoj"),
     key: "erhaltenVoj",
-    width: 120,
+    width: 150,
     sortable: false,
   },
   {
     title: t("model.haushaltsplanung.erhaltenHhj"),
     key: "erhaltenHhj",
-    width: 120,
+    width: 150,
     sortable: false,
   },
   {
     title: t("model.haushaltsplanung.baustandaktuell"),
     key: "baustandaktuell",
-    width: 120,
+    width: 150,
     sortable: false,
   },
 ]);

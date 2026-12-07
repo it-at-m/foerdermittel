@@ -2444,31 +2444,31 @@ paths:
                 $ref: "#/components/schemas/ReportBewilligungAuszahlungProjektFormContext"
       security:
       - bearerAuth: []
-  /report/auswertungverwendungsnachweis/form-context:
+  /report/auswertungtermine/form-context:
     get:
       tags:
-      - report-auswertung-verwendungsnachweis-controller
-      operationId: getReportAuswertungVerwendungsnachweisFormContext
+      - report-auswertung-termine-controller
+      operationId: getReportAuswertungTermineFormContext
       responses:
         "200":
           description: OK
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisFormContext"
+                $ref: "#/components/schemas/ReportAuswertungTermineFormContext"
       security:
       - bearerAuth: []
-  /report/auswertungverwendungsnachweis/:
+  /report/auswertungtermine/:
     get:
       tags:
-      - report-auswertung-verwendungsnachweis-controller
-      operationId: getReportAuswertungVerwendungsnachweis
+      - report-auswertung-termine-controller
+      operationId: getReportAuswertungTermine
       parameters:
       - name: parameters
         in: query
         required: true
         schema:
-          $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisDTO"
+          $ref: "#/components/schemas/ReportAuswertungTermineDTO"
       responses:
         "200":
           description: OK
@@ -2665,6 +2665,41 @@ paths:
                 type: string
                 format: binary
             application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
+  /report/ausstehendeBewilligungen/form-context:
+    get:
+      tags:
+      - report-ausstehende-bewilligungen-controller
+      operationId: getReportAusstehendeBewilligungenFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAusstehendeBewilligungenFormContext"
+      security:
+      - bearerAuth: []
+  /report/ausstehendeBewilligungen/:
+    get:
+      tags:
+      - report-ausstehende-bewilligungen-controller
+      operationId: getReportAusstehendeBewilligungen
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAusstehendeBewilligungenDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
               schema:
                 type: string
                 format: binary
@@ -5195,40 +5230,15 @@ components:
           type: string
         pname:
           type: string
-    KrankenhausFormContextDTO:
-      required:
-      - bezeichnung
-      - krhname
-      type: object
-      properties:
-        krhname:
-          type: string
-          description: ""
-        bezeichnung:
-          type: string
-          description: ""
-    ReportAuswertungVerwendungsnachweisFormContext:
+    ReportAuswertungTermineFormContext:
       required:
       - bezs
-      - bpgs
       - fbs
-      - krhs
-      - krisofps
       - kurzs
-      - projekte
       - sbls
-      - sgts
       - uas
       type: object
       properties:
-        projekte:
-          type: array
-          items:
-            $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisFormContextDTO"
-        fbs:
-          type: array
-          items:
-            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
         sbls:
           type: array
           items:
@@ -5237,6 +5247,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
         uas:
           type: array
           items:
@@ -5245,55 +5259,9 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
-        bpgs:
-          type: array
-          items:
-            $ref: "#/components/schemas/BauprogrammFormContextDTO"
-        sgts:
-          type: array
-          items:
-            $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
-        krhs:
-          type: array
-          items:
-            $ref: "#/components/schemas/KrankenhausFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
-    ReportAuswertungVerwendungsnachweisFormContextDTO:
-      type: object
-      properties:
-        vndat:
-          type: string
-          format: date
-        pstrasse:
-          type: string
-        pname:
-          type: string
-        krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
-    ReportAuswertungVerwendungsnachweisDTO:
+    ReportAuswertungTermineDTO:
       required:
-      - type
+      - sort
       type: object
       properties:
         jahr:
@@ -5306,58 +5274,33 @@ components:
           minimum: 1
           type: integer
           format: int32
-        sbl:
-          type: string
         bez:
-          pattern: ^\d*$
           type: string
         fb:
-          pattern: ^\d*$
           type: string
         ua:
           type: string
-        krh:
-          type: string
-        pname:
-          type: string
-        pstrasse:
-          type: string
         kurz:
           type: string
-        ohneschluss:
-          type: boolean
-        notizen:
-          type: boolean
-        fag:
-          type: boolean
-        win:
-          type: boolean
-        krisofp:
+        pstrasse:
+          maxLength: 30
+          minLength: 0
           type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
-        sgt:
-          pattern: ^\d*$
+        pname:
+          maxLength: 30
+          minLength: 0
           type: string
-        bpg:
-          pattern: ^\d*$
+        sbl:
           type: string
-        type:
-          $ref: "#/components/schemas/ReportFormat"
+        zukunft:
+          type: boolean
+        ueb:
+          type: boolean
         sort:
           type: string
           enum:
-          - FOERDERBEREICH_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTSTRASSE_PROJEKTNUMMER
           - PROJEKTNUMMER
+          - TERMINE
     ReportAuswertungProjektFormContext:
       required:
       - bezs
@@ -5930,6 +5873,18 @@ components:
           - PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
+    KrankenhausFormContextDTO:
+      required:
+      - bezeichnung
+      - krhname
+      type: object
+      properties:
+        krhname:
+          type: string
+          description: ""
+        bezeichnung:
+          type: string
+          description: ""
     ReferatFormContextDTO:
       required:
       - bezeichnung
@@ -6100,6 +6055,135 @@ components:
           - PROJEKTSTRASSE
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ProjektBasicFormContextDTO:
+      required:
+      - pname
+      - projnr
+      - pstrasse
+      type: object
+      properties:
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+    ReportAusstehendeBewilligungenFormContext:
+      required:
+      - antraege
+      - bezs
+      - fbs
+      - krisofps
+      - kurzs
+      - sbls
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+        antraege:
+          type: array
+          items:
+            type: string
+            enum:
+            - E
+            - V
+            - A
+            - F
+            - U
+    ReportAusstehendeBewilligungenDTO:
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        fag:
+          type: boolean
+        notiz:
+          type: boolean
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        antragstyp:
+          type: string
+          enum:
+          - E
+          - V
+          - A
+          - F
+          - U
     ReportAnnahmeAnordnungSapDTO:
       required:
       - projnr
@@ -6367,8 +6451,6 @@ components:
           type: number
         stadtbezirk:
           type: number
-        listenname:
-          type: string
         anlagedatum:
           type: string
           format: date-time
