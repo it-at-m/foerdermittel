@@ -122,6 +122,43 @@ class StadtbezirkslisteIntegrationTest {
     class CreateStadtbezirksliste {
 
         @Test
+        void givenAssignments_thenPersistLinkedAssignmentsAndReturnDistrictName() {
+            final BigDecimal districtId = BigDecimal.valueOf(94);
+            final Stadtbezirk district = stadtbezirkRepository.findById(districtId)
+                    .orElseGet(() -> stadtbezirkRepository.save(new Stadtbezirk(districtId, "Testbezirk 94")));
+            final ListennameCreateDTO request = new ListennameCreateDTO(NON_EXISTING_ID, "Test", List.of(
+                    new StadtbezirkslisteAssignmentResponseDTO(districtId, "Ignored", "Assignment")));
+
+            restTestClient.post()
+                    .uri("/stadtbezirkslisten")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(request)
+                    .exchange()
+                    .expectStatus().isCreated()
+                    .expectBody(StadtbezirkslisteResponseDTO.class)
+                    .value(response -> assertThat(response.assignedStadtbezirke()).containsExactly(
+                            new StadtbezirkslisteAssignmentResponseDTO(districtId, district.getBezeichnung(), "Assignment")));
+
+            assertThat(stadtbezirkslisteRepository.findById(new StadtbezirkslistePrimaryKey(NON_EXISTING_ID, districtId))).get()
+                    .extracting(Stadtbezirksliste::getBezeichnung).isEqualTo("Assignment");
+        }
+
+        @Test
+        void givenUnknownDistrict_thenReturnNotFoundWithoutCreatingListenname() {
+            final ListennameCreateDTO request = new ListennameCreateDTO(NON_EXISTING_ID, "Test", List.of(
+                    new StadtbezirkslisteAssignmentResponseDTO(BigDecimal.valueOf(999), null, "Assignment")));
+
+            restTestClient.post()
+                    .uri("/stadtbezirkslisten")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(request)
+                    .exchange()
+                    .expectStatus().isNotFound();
+
+            assertThat(listennameRepository.findById(NON_EXISTING_ID)).isEmpty();
+        }
+
+        @Test
         void givenEntityNotExists_thenEntityIsSaved() {
             final ListennameCreateDTO requestDTO = new ListennameCreateDTO(NON_EXISTING_ID, "Test", List.of());
 
@@ -219,6 +256,22 @@ class StadtbezirkslisteIntegrationTest {
 
     @Nested
     class UpdateStadtbezirksliste {
+
+        @Test
+        void givenUnknownDistrict_thenReturnNotFoundWithoutUpdatingListenname() {
+            final ListennameUpdateDTO request = new ListennameUpdateDTO("Changed", List.of(
+                    new StadtbezirkslisteAssignmentResponseDTO(BigDecimal.valueOf(999), null, "Assignment")));
+
+            restTestClient.put()
+                    .uri("/stadtbezirkslisten/{id}", EXISTING_ID)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(request)
+                    .exchange()
+                    .expectStatus().isNotFound();
+
+            assertThat(listennameRepository.findById(EXISTING_ID)).get()
+                    .extracting(Listenname::getBezeichnung).isEqualTo("test");
+        }
 
         @Test
         void givenAssignmentsChanged_thenPersistAddedUpdatedAndRemovedAssignments() {

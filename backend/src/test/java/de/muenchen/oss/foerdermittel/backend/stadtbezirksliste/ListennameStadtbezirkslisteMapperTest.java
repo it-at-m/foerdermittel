@@ -1,7 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.stadtbezirksliste;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteFormContextDTO;
@@ -14,10 +16,19 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+@ExtendWith(MockitoExtension.class)
 public class ListennameStadtbezirkslisteMapperTest {
 
+    @Mock
+    private ReferenceMapper referenceMapper;
+
+    @InjectMocks
     private final ListennameStadtbezirkslisteMapper mapper = Mappers.getMapper(ListennameStadtbezirkslisteMapper.class);
 
     @Nested
@@ -54,6 +65,8 @@ public class ListennameStadtbezirkslisteMapperTest {
                     BigDecimal.ONE,
                     "Altstadt",
                     "Test");
+            Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Database name");
+            when(referenceMapper.resolve(BigDecimal.ONE, Stadtbezirk.class)).thenReturn(stadtbezirk);
 
             // when
             Stadtbezirksliste entity = mapper.toEntity(dto);
@@ -62,8 +75,7 @@ public class ListennameStadtbezirkslisteMapperTest {
             assertThat(entity).isNotNull();
             assertThat(entity.getId()).isNull();
             assertThat(entity.getListenName()).isNull();
-            assertThat(entity.getStadtbezirk().getStadtbezirk())
-                    .isEqualTo(BigDecimal.ONE);
+            assertThat(entity.getStadtbezirk()).isSameAs(stadtbezirk);
             assertThat(entity.getBezeichnung()).isEqualTo("Test");
         }
     }
@@ -83,9 +95,11 @@ public class ListennameStadtbezirkslisteMapperTest {
     }
 
     @Test
-    void givenCreateDTO_thenMapsAssignmentsWithoutLinkingThem() {
+    void givenCreateDTO_thenMapsAndLinksAssignments() {
         StadtbezirkslisteAssignmentResponseDTO assignmentDTO = new StadtbezirkslisteAssignmentResponseDTO(BigDecimal.ONE, "Altstadt", "Test");
         ListennameCreateDTO dto = new ListennameCreateDTO("SL1", "Liste", List.of(assignmentDTO));
+        Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Database name");
+        when(referenceMapper.resolve(BigDecimal.ONE, Stadtbezirk.class)).thenReturn(stadtbezirk);
 
         Listenname entity = mapper.toEntity(dto);
 
@@ -93,10 +107,11 @@ public class ListennameStadtbezirkslisteMapperTest {
         assertThat(entity.getBezeichnung()).isEqualTo("Liste");
         assertThat(entity.getStadtbezirkslisten().size()).isEqualTo(1);
         Stadtbezirksliste assignment = entity.getStadtbezirkslisten().getFirst();
-        assertThat(assignment.getId()).isNull();
-        assertThat(assignment.getListenName()).isNull();
-        assertThat(assignment.getStadtbezirk().getStadtbezirk()).isEqualTo(BigDecimal.ONE);
+        assertThat(assignment.getId()).isEqualTo(new StadtbezirkslistePrimaryKey("SL1", BigDecimal.ONE));
+        assertThat(assignment.getListenName()).isSameAs(entity);
+        assertThat(assignment.getStadtbezirk()).isSameAs(stadtbezirk);
         assertThat(assignment.getBezeichnung()).isEqualTo("Test");
+        assertThat(mapper.toDTO(entity).assignedStadtbezirke().getFirst().stadtbezirkBezeichnung()).isEqualTo("Database name");
     }
 
     @Test
@@ -104,6 +119,8 @@ public class ListennameStadtbezirkslisteMapperTest {
         StadtbezirkslisteAssignmentResponseDTO assignmentDTO = new StadtbezirkslisteAssignmentResponseDTO(BigDecimal.ONE, "Altstadt", "Test");
         ListennameUpdateDTO dto = new ListennameUpdateDTO("Neue Liste", List.of(assignmentDTO));
         Listenname target = new Listenname("SL1", "Alte Liste", new ArrayList<>());
+        Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Database name");
+        when(referenceMapper.resolve(BigDecimal.ONE, Stadtbezirk.class)).thenReturn(stadtbezirk);
 
         Listenname source = mapper.toEntity(dto);
         mapper.update(source, target);
@@ -115,7 +132,7 @@ public class ListennameStadtbezirkslisteMapperTest {
         Stadtbezirksliste assignment = target.getStadtbezirkslisten().getFirst();
         assertThat(assignment.getListenName()).isSameAs(target);
         assertThat(assignment.getId()).isEqualTo(new StadtbezirkslistePrimaryKey("SL1", BigDecimal.ONE));
-        assertThat(assignment.getStadtbezirk().getStadtbezirk()).isEqualTo(BigDecimal.ONE);
+        assertThat(assignment.getStadtbezirk()).isSameAs(stadtbezirk);
         assertThat(assignment.getBezeichnung()).isEqualTo("Test");
     }
 

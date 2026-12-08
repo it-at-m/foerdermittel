@@ -45,12 +45,6 @@ public class ListennameStadtbezirkslisteService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public StadtbezirkslisteResponseDTO createListenname(final ListennameCreateDTO listennameCreateDTO) {
         final Listenname listenname = listennameStadtbezirkslisteMapper.toEntity(listennameCreateDTO);
-        listenname.getStadtbezirkslisten().forEach(assignment -> {
-            assignment.setListenName(listenname);
-            assignment.setId(new StadtbezirkslistePrimaryKey(
-                    listenname.getKurzbez(),
-                    assignment.getStadtbezirk().getStadtbezirk()));
-        });
         log.debug("Create Listenname with ID {}", listenname.getKurzbez());
         final Listenname saved = listennameRepository.insert(listenname);
         return listennameStadtbezirkslisteMapper.toDTO(saved);

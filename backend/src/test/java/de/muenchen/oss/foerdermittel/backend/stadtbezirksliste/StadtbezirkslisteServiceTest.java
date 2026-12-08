@@ -105,11 +105,7 @@ class StadtbezirkslisteServiceTest {
             final StadtbezirkslisteResponseDTO expected = new StadtbezirkslisteResponseDTO(KURZBEZ, KURZBEZ, BEZEICHNUNG, List.of(assignmentDTO));
 
             when(listennameStadtbezirkslisteMapper.toEntity(createDTO)).thenReturn(entity);
-            when(listennameRepository.insert(entity)).thenAnswer(_ -> {
-                assertThat(assignment.getListenName()).isSameAs(entity);
-                assertThat(assignment.getId()).isEqualTo(new StadtbezirkslistePrimaryKey(KURZBEZ, BigDecimal.ONE));
-                return savedEntity;
-            });
+            when(listennameRepository.insert(entity)).thenReturn(savedEntity);
             when(listennameStadtbezirkslisteMapper.toDTO(savedEntity)).thenReturn(expected);
 
             // When
