@@ -336,7 +336,6 @@
           item-title="title"
           :label="t('domain.report.common.reportSort')"
           density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
