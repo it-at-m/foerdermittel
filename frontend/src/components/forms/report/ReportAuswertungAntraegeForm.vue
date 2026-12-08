@@ -242,7 +242,7 @@
             ReportAuswertungAntraegeDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="krisofp"
-          :label="t('model.projekt.krisofp')"
+          :label="t('domain.report.common.krisofp')"
           density="comfortable"
           clearable
         />
