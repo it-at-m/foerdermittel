@@ -1,11 +1,11 @@
-package de.muenchen.oss.foerdermittel.backend.projekt.dto;
+package de.muenchen.oss.foerdermittel.backend.projekt.dao;
 
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import jakarta.validation.constraints.NotNull;
 
-public record ReportAuswertungProjektFormContextDTO(
+public record ProjektKrisofpDAO(
         @NotNull String jahr,
-        String pstrasse,
         String pname,
+        String pstrasse,
         Krisofp krisofp) {
 }

@@ -5,22 +5,24 @@ import de.muenchen.oss.foerdermittel.backend.referat.Referat;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface ReferatMapper {
+public abstract class ReferatMapper {
 
     @Mapping(source = "refnr", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "refnr", target = "refnr")
-    ReferatResponseDTO toDTO(Referat referat);
+    public abstract ReferatResponseDTO toDTO(Referat referat);
 
-    Referat toEntity(ReferatCreateDTO referatCreateDTO);
+    public abstract Referat toEntity(ReferatCreateDTO referatCreateDTO);
 
     @Mapping(target = "refnr", ignore = true)
-    Referat toEntity(ReferatUpdateDTO referatUpdateDTO);
+    public abstract Referat toEntity(ReferatUpdateDTO referatUpdateDTO);
 
-    ReferatFormContextDTO toFormContext(Referat referat);
+    @Mapping(target = "refnr", ignore = true)
+    public abstract void update(Referat source, @MappingTarget Referat target);
 
-    List<ReferatFormContextDTO> toFormContext(List<Referat> referatList);
+    public abstract List<ReferatFormContextDTO> toFormContext(List<Referat> referatList);
 
 }

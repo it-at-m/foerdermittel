@@ -64,9 +64,7 @@ public class AntragController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AntragResponseDTO createAntrag(@Valid @RequestBody final AntragCreateDTO antragCreateDTO) {
-        final Antrag antrag = antragMapper.toEntity(antragCreateDTO);
-
-        return antragMapper.toDTO(antragService.createAntrag(antrag, antragCreateDTO.projnr()));
+        return antragService.createAntrag(antragCreateDTO);
     }
 
     @PutMapping("/{id}")
@@ -74,10 +72,7 @@ public class AntragController {
     public AntragResponseDTO updateAntrag(
             @Valid @RequestBody final AntragUpdateDTO antragUpdateDTO,
             @PathVariable("id") final String antragID) {
-        final Antrag antrag = antragMapper.toEntity(antragUpdateDTO);
-
-        return antragMapper.toDTO(antragService.updateAntrag(antrag,
-                ControllerUtils.convertStringToLong(antragID)));
+        return antragService.updateAntrag(antragUpdateDTO, ControllerUtils.convertStringToLong(antragID));
     }
 
     @DeleteMapping("/{id}")

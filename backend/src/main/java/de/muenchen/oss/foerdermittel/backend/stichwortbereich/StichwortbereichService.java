@@ -1,8 +1,11 @@
 package de.muenchen.oss.foerdermittel.backend.stichwortbereich;
 
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
+import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichMapper;
+import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -43,18 +46,22 @@ public class StichwortbereichService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Stichwortbereich createStichwortbereich(final Stichwortbereich stichwortbereich) {
+    public StichwortbereichResponseDTO createStichwortbereich(final StichwortbereichCreateDTO stichwortbereichCreateDTO) {
+        final Stichwortbereich stichwortbereich = stichwortbereichMapper.toEntity(stichwortbereichCreateDTO);
         log.debug("Create Stichwortbereich {}", stichwortbereich);
-        return stichwortbereichRepository.insert(stichwortbereich);
+        final Stichwortbereich saved = stichwortbereichRepository.insert(stichwortbereich);
+        return stichwortbereichMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Stichwortbereich updateStichwortbereich(final Stichwortbereich stichwortbereich, final String bereich) {
+    public StichwortbereichResponseDTO updateStichwortbereich(final StichwortbereichUpdateDTO stichwortbereichUpdateDTO, final String bereich) {
         final Stichwortbereich foundStichwortbereich = ServiceUtils.getEntityOrThrowNotFoundException(bereich, stichwortbereichRepository,
                 Stichwortbereich.class);
-        foundStichwortbereich.setBezeichnung(stichwortbereich.getBezeichnung());
+        final Stichwortbereich stichwortbereich = stichwortbereichMapper.toEntity(stichwortbereichUpdateDTO);
+        stichwortbereichMapper.update(stichwortbereich, foundStichwortbereich);
         log.debug("Update Stichwortbereich {}", foundStichwortbereich);
-        return stichwortbereichRepository.update(foundStichwortbereich);
+        final Stichwortbereich saved = stichwortbereichRepository.update(foundStichwortbereich);
+        return stichwortbereichMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

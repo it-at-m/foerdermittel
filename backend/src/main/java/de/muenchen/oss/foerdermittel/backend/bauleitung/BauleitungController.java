@@ -58,15 +58,14 @@ public class BauleitungController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BauleitungResponseDTO createBauleitung(@Valid @RequestBody final BauleitungCreateDTO bauleitungCreateDTO) {
-        return bauleitungMapper.toDTO(bauleitungService.createBauleitung(bauleitungMapper.toEntity(bauleitungCreateDTO)));
+        return bauleitungService.createBauleitung(bauleitungCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public BauleitungResponseDTO updateBauleitung(@Valid @RequestBody final BauleitungUpdateDTO bauleitungUpdateDTO,
             @PathVariable("id") final String bauleitungId) {
-        return bauleitungMapper
-                .toDTO(bauleitungService.updateBauleitung(bauleitungMapper.toEntity(bauleitungUpdateDTO), bauleitungId));
+        return bauleitungService.updateBauleitung(bauleitungUpdateDTO, bauleitungId);
     }
 
     @DeleteMapping("/{id}")

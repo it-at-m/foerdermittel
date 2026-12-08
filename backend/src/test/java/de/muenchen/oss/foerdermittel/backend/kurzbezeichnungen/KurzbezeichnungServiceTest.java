@@ -1,9 +1,11 @@
 package de.muenchen.oss.foerdermittel.backend.kurzbezeichnungen;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
@@ -11,8 +13,11 @@ import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungFormContext;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungRepository;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
+import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungMapper;
+import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungUpdateDTO;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -107,55 +112,69 @@ public class KurzbezeichnungServiceTest {
     @Nested
     class CreateKurzbezeichnung {
         @Test
-        void givenKurzbezeichnung_thenCallInsertEntity() {
+        void givenKurzbezeichnung_thenInsertEntityAndReturnResponse() {
             // Given
+            final KurzbezeichnungCreateDTO createDTO = new KurzbezeichnungCreateDTO("K", BEZEICHNUNG);
             final Kurzbezeichnung entityToInsert = new Kurzbezeichnung("K", BEZEICHNUNG);
-            final Kurzbezeichnung expectedEntity = new Kurzbezeichnung("K", BEZEICHNUNG);
-            when(kurzbezeichnungRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Kurzbezeichnung savedEntity = new Kurzbezeichnung("K", BEZEICHNUNG);
+            final KurzbezeichnungResponseDTO expectedResponse = new KurzbezeichnungResponseDTO("K", "K", BEZEICHNUNG);
+            when(kurzbezeichnungMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(kurzbezeichnungRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(kurzbezeichnungMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Kurzbezeichnung result = unitUnderTest.createKurzbezeichnung(entityToInsert);
+            final KurzbezeichnungResponseDTO result = unitUnderTest.createKurzbezeichnung(createDTO);
 
             // Then
+            verify(kurzbezeichnungMapper, times(1)).toEntity(createDTO);
             verify(kurzbezeichnungRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(kurzbezeichnungMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateKurzbezeichnung {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final String id = "K";
-            final Kurzbezeichnung entityToUpdate = new Kurzbezeichnung(id, "updated");
+            final KurzbezeichnungUpdateDTO updateDTO = new KurzbezeichnungUpdateDTO("updated");
+            final Kurzbezeichnung entityToUpdate = new Kurzbezeichnung(null, "updated");
             final Kurzbezeichnung foundEntity = new Kurzbezeichnung(id, BEZEICHNUNG);
-            final Kurzbezeichnung expectedEntity = new Kurzbezeichnung(id, "updated");
+            final Kurzbezeichnung savedEntity = new Kurzbezeichnung(id, "updated");
+            final KurzbezeichnungResponseDTO expectedResponse = new KurzbezeichnungResponseDTO(id, id, "updated");
             when(kurzbezeichnungRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(kurzbezeichnungRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(kurzbezeichnungMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(kurzbezeichnungRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(kurzbezeichnungMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Kurzbezeichnung result = unitUnderTest.updateKurzbezeichnung(entityToUpdate, id);
+            final KurzbezeichnungResponseDTO result = unitUnderTest.updateKurzbezeichnung(updateDTO, id);
 
             // Then
             verify(kurzbezeichnungRepository, times(1)).findById(id);
+            verify(kurzbezeichnungMapper, times(1)).toEntity(updateDTO);
+            verify(kurzbezeichnungMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(kurzbezeichnungRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(kurzbezeichnungMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "K";
-            final Kurzbezeichnung entityToUpdate = new Kurzbezeichnung(id, BEZEICHNUNG);
+            final KurzbezeichnungUpdateDTO updateDTO = new KurzbezeichnungUpdateDTO(BEZEICHNUNG);
             when(kurzbezeichnungRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateKurzbezeichnung(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateKurzbezeichnung(updateDTO, id));
 
             // Then
             verify(kurzbezeichnungRepository, times(1)).findById(id);
-            verify(kurzbezeichnungRepository, never()).update(entityToUpdate);
+            verify(kurzbezeichnungRepository, never()).update(any());
+            verifyNoInteractions(kurzbezeichnungMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Kurzbezeichnung.class.getSimpleName(), id));
         }
     }

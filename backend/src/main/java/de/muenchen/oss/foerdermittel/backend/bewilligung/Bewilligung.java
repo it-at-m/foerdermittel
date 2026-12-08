@@ -21,10 +21,12 @@ import java.time.LocalDate;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = true)
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "bewilligungen")
@@ -67,8 +69,8 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Column(name = "bdatum")
     private LocalDate bdatum;
 
-    //    The reference on projnr as well as this method to extract the projnr from antrag is necessary to mirror the database's schema since
-    //    the table bewilligungen has an extra column for projnr. Changes to the schema would also make changes to a number of database views necessary.
+    // The reference on projnr as well as this method to extract the projnr from antrag is necessary to mirror the database's schema since
+    // the table bewilligungen has an extra column for projnr. Changes to the schema would also make changes to a number of database views necessary.
     @PrePersist
     @PreUpdate
     private void setProjnrFromAntrag() {
