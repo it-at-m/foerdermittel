@@ -1,22 +1,36 @@
 package de.muenchen.oss.foerdermittel.backend.archiv;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivMapper;
 import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivUpdateDTO;
+import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+@ExtendWith(MockitoExtension.class)
 class ArchivMapperTest {
 
-    private final ArchivMapper archivMapper = Mappers.getMapper(ArchivMapper.class);
+    @Mock
+    private ReferenceMapper referenceMapper;
+
+    @InjectMocks
+    private ArchivMapper archivMapper = Mappers.getMapper(ArchivMapper.class);
 
     @Nested
     class ToDTO {
@@ -72,6 +86,9 @@ class ArchivMapperTest {
                     LocalDate.of(2024, 9, 18),
                     "Test 1",
                     "1124101");
+            final Projekt projekt = new Projekt();
+            projekt.setProjnr(dto.projnr());
+            when(referenceMapper.resolve(dto.projnr(), Projekt.class)).thenReturn(projekt);
 
             final Archiv entity = archivMapper.toEntity(dto);
 
@@ -83,8 +100,16 @@ class ArchivMapperTest {
             assertThat(entity.getMikroDatPlan()).isEqualTo(LocalDate.of(2024, 9, 16));
             assertThat(entity.getMikroDat()).isEqualTo(LocalDate.of(2024, 9, 18));
             assertThat(entity.getNotizen()).isEqualTo(dto.notizen());
-            assertThat(entity.getProjekt()).isNotNull();
-            assertThat(entity.getProjekt().getProjnr()).isEqualTo(dto.projnr());
+            assertThat(entity.getProjekt()).isSameAs(projekt);
+            verify(referenceMapper).resolve(dto.projnr(), Projekt.class);
+        }
+
+        @Test
+        void givenUnknownProjekt_thenThrowNotFoundException() {
+            final ArchivCreateDTO dto = new ArchivCreateDTO(null, true, false, null, null, "Test", "1124101");
+            when(referenceMapper.resolve(dto.projnr(), Projekt.class)).thenThrow(new NotFoundException(Projekt.class, dto.projnr()));
+
+            assertThatThrownBy(() -> archivMapper.toEntity(dto)).isInstanceOf(NotFoundException.class);
         }
 
         @Test
@@ -109,5 +134,25 @@ class ArchivMapperTest {
             assertThat(entity.getMikroDat()).isEqualTo(LocalDate.of(2024, 9, 18));
             assertThat(entity.getNotizen()).isEqualTo(dto.notizen());
         }
+    }
+
+    @Test
+    void givenUpdateSource_thenPreservesIdAndProjekt() {
+        final Projekt projekt = new Projekt();
+        projekt.setProjnr("1124101");
+        final Archiv target = new Archiv(1L, projekt, null, false, false, null, null, "Original");
+        final Archiv source = new Archiv(2L, new Projekt(), LocalDate.of(2024, 9, 14), true, true,
+                LocalDate.of(2024, 9, 16), LocalDate.of(2024, 9, 18), "Updated");
+
+        archivMapper.update(source, target);
+
+        assertThat(target.getId()).isEqualTo(1L);
+        assertThat(target.getProjekt()).isSameAs(projekt);
+        assertThat(target.getSpeicherDatum()).isEqualTo(source.getSpeicherDatum());
+        assertThat(target.getSpeicherAkt()).isEqualTo(source.getSpeicherAkt());
+        assertThat(target.getSpeicherRechnungen()).isEqualTo(source.getSpeicherRechnungen());
+        assertThat(target.getMikroDatPlan()).isEqualTo(source.getMikroDatPlan());
+        assertThat(target.getMikroDat()).isEqualTo(source.getMikroDat());
+        assertThat(target.getNotizen()).isEqualTo(source.getNotizen());
     }
 }

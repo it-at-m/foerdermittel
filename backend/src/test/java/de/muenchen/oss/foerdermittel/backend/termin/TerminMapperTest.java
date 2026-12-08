@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.termin;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
@@ -13,10 +16,19 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+@ExtendWith(MockitoExtension.class)
 public class TerminMapperTest {
 
+    @Mock
+    private ReferenceMapper referenceMapper;
+
+    @InjectMocks
     private final TerminMapper terminMapper = Mappers.getMapper(TerminMapper.class);
 
     @Nested
@@ -75,6 +87,10 @@ public class TerminMapperTest {
                     "Test 1",
                     "1124101");
 
+            final Projekt projekt = new Projekt();
+            projekt.setProjnr(dto.projnr());
+            when(referenceMapper.resolve(dto.projnr(), Projekt.class)).thenReturn(projekt);
+
             final Termin entity = terminMapper.toEntity(dto);
 
             assertThat(entity).isNotNull();
@@ -84,8 +100,8 @@ public class TerminMapperTest {
             assertThat(entity.getTelefon()).isEqualTo(dto.telefon());
             assertThat(entity.getUeberwachung()).isEqualTo(dto.ueberwachung());
             assertThat(entity.getNotizen()).isEqualTo(dto.notizen());
-            assertThat(entity.getProjekt()).isNotNull();
-            assertThat(entity.getProjekt().getProjnr()).isEqualTo(dto.projnr());
+            assertThat(entity.getProjekt()).isSameAs(projekt);
+            verify(referenceMapper).resolve(dto.projnr(), Projekt.class);
         }
 
         @Test
@@ -107,5 +123,33 @@ public class TerminMapperTest {
             assertThat(entity.getTelefon()).isEqualTo(dto.telefon());
             assertThat(entity.getNotizen()).isEqualTo(dto.notizen());
         }
+    }
+
+    @Test
+    void givenUpdateSource_thenPreservesIdAndProjekt() {
+        final Projekt existingProjekt = new Projekt();
+        existingProjekt.setProjnr("1124101");
+        final Termin target = new Termin();
+        target.setId(1L);
+        target.setProjekt(existingProjekt);
+
+        final Termin source = new Termin();
+        source.setId(2L);
+        source.setProjekt(new Projekt());
+        source.setTermin(LocalDate.of(2024, 9, 16));
+        source.setUeberwachung(true);
+        source.setZustaendig("Max Mustermann");
+        source.setTelefon("12345678");
+        source.setNotizen("Updated");
+
+        terminMapper.update(source, target);
+
+        assertThat(target.getId()).isEqualTo(1L);
+        assertThat(target.getProjekt()).isSameAs(existingProjekt);
+        assertThat(target.getTermin()).isEqualTo(source.getTermin());
+        assertThat(target.getUeberwachung()).isEqualTo(source.getUeberwachung());
+        assertThat(target.getZustaendig()).isEqualTo(source.getZustaendig());
+        assertThat(target.getTelefon()).isEqualTo(source.getTelefon());
+        assertThat(target.getNotizen()).isEqualTo(source.getNotizen());
     }
 }

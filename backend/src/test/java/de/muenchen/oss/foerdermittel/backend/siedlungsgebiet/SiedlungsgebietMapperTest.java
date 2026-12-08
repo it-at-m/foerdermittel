@@ -74,21 +74,6 @@ public class SiedlungsgebietMapperTest {
     class ToFormContext {
 
         @Test
-        void givenEntity_thenReturnsCorrectFormContextDTO() {
-            // given
-            Siedlungsgebiet entity = new Siedlungsgebiet(BigDecimal.valueOf(1), "Test");
-
-            // when
-            SiedlungsgebietFormContextDTO dto = siedlungsgebietMapper.toFormContext(entity);
-
-            // then
-            assertThat(dto).isNotNull();
-            assertThat(dto.siedlungsgebiet()).isEqualTo(entity.getSiedlungsgebiet().intValueExact());
-            assertThat(dto.bezeichnung()).isEqualTo(entity.getBezeichnung());
-
-        }
-
-        @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
             // given
             Siedlungsgebiet entity1 = new Siedlungsgebiet(BigDecimal.valueOf(1), "Test 1");
@@ -107,6 +92,7 @@ public class SiedlungsgebietMapperTest {
             assertThat(dtos.get(1).siedlungsgebiet()).isEqualTo(entity2.getSiedlungsgebiet().intValueExact());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

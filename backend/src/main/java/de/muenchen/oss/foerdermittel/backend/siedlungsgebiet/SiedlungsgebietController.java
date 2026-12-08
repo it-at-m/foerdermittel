@@ -59,16 +59,14 @@ public class SiedlungsgebietController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public SiedlungsgebietResponseDTO createSiedlungsgebiet(@Valid @RequestBody final SiedlungsgebietCreateDTO siedlungsgebietCreateDTO) {
-        return siedlungsgebietMapper.toDTO(siedlungsgebietService.createSiedlungsgebiet(siedlungsgebietMapper.toEntity(siedlungsgebietCreateDTO)));
+        return siedlungsgebietService.createSiedlungsgebiet(siedlungsgebietCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public SiedlungsgebietResponseDTO updateSiedlungsgebiet(@Valid @RequestBody final SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO,
             @PathVariable("id") final String siedlungsgebietId) {
-        return siedlungsgebietMapper
-                .toDTO(siedlungsgebietService.updateSiedlungsgebiet(siedlungsgebietMapper.toEntity(siedlungsgebietUpdateDTO),
-                        ControllerUtils.convertStringToBigDecimal(siedlungsgebietId)));
+        return siedlungsgebietService.updateSiedlungsgebiet(siedlungsgebietUpdateDTO, ControllerUtils.convertStringToBigDecimal(siedlungsgebietId));
     }
 
     @DeleteMapping("/{id}")

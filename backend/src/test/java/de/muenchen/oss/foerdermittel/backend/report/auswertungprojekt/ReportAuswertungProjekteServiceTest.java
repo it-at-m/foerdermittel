@@ -14,7 +14,7 @@ import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFo
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.report.GeneratedReport;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
 import de.muenchen.oss.foerdermittel.backend.report.ReportService;
@@ -239,7 +239,7 @@ class ReportAuswertungProjekteServiceTest {
         @Test
         void givenEntitiesExists_thenReturnCorrectFormContext() {
             // Given
-            final List<ReportAuswertungProjektFormContextDTO> projektContext = List.of(mock(ReportAuswertungProjektFormContextDTO.class));
+            final List<ProjektKrisofpFormContextDTO> projektContext = List.of(mock(ProjektKrisofpFormContextDTO.class));
 
             final List<FoerderbereichFormContextDTO> foerderbereichContext = List.of(mock(FoerderbereichFormContextDTO.class));
 
@@ -255,7 +255,7 @@ class ReportAuswertungProjekteServiceTest {
 
             final List<SiedlungsgebietFormContextDTO> siedlungsgebietContext = List.of(mock(SiedlungsgebietFormContextDTO.class));
 
-            when(projektService.getReportAuswertungProjektFormContextDTOs())
+            when(projektService.getProjektKrisofpFormContextDTOs())
                     .thenReturn(projektContext);
 
             when(foerderbereichService.getFoerderbereichFormContextDTOs())
@@ -284,7 +284,7 @@ class ReportAuswertungProjekteServiceTest {
             final ReportAuswertungProjektFormContext formContext = reportAuswertungProjekteService.getReportAuswertungProjektFormContext();
 
             // Then
-            verify(projektService).getReportAuswertungProjektFormContextDTOs();
+            verify(projektService).getProjektKrisofpFormContextDTOs();
             verify(foerderbereichService).getFoerderbereichFormContextDTOs();
 
             verify(listennameStadtbezirkslisteService)

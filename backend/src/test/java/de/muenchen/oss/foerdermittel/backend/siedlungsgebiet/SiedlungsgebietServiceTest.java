@@ -1,14 +1,19 @@
 package de.muenchen.oss.foerdermittel.backend.siedlungsgebiet;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietMapper;
+import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietUpdateDTO;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -105,18 +110,24 @@ class SiedlungsgebietServiceTest {
     @Nested
     class CreateSiedlungsgebiet {
         @Test
-        void givenSiedlungsgebiet_thenCallInsertEntity() {
+        void givenSiedlungsgebiet_thenInsertEntityAndReturnResponse() {
             // Given
+            final SiedlungsgebietCreateDTO createDTO = new SiedlungsgebietCreateDTO(1, BEZEICHNUNG);
             final Siedlungsgebiet entityToInsert = new Siedlungsgebiet(BigDecimal.valueOf(1), BEZEICHNUNG);
-            final Siedlungsgebiet expectedEntity = new Siedlungsgebiet(BigDecimal.valueOf(1), BEZEICHNUNG);
-            when(siedlungsgebietRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Siedlungsgebiet savedEntity = new Siedlungsgebiet(BigDecimal.valueOf(1), BEZEICHNUNG);
+            final SiedlungsgebietResponseDTO expectedResponse = new SiedlungsgebietResponseDTO("1", 1, BEZEICHNUNG);
+            when(siedlungsgebietMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(siedlungsgebietRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(siedlungsgebietMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Siedlungsgebiet result = unitUnderTest.createSiedlungsgebiet(entityToInsert);
+            final SiedlungsgebietResponseDTO result = unitUnderTest.createSiedlungsgebiet(createDTO);
 
             // Then
+            verify(siedlungsgebietMapper, times(1)).toEntity(createDTO);
             verify(siedlungsgebietRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(siedlungsgebietMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
     }
@@ -124,37 +135,45 @@ class SiedlungsgebietServiceTest {
     @Nested
     class UpdateSiedlungsgebiet {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Siedlungsgebiet entityToUpdate = new Siedlungsgebiet(id, "updated");
+            final SiedlungsgebietUpdateDTO updateDTO = new SiedlungsgebietUpdateDTO("updated");
+            final Siedlungsgebiet entityToUpdate = new Siedlungsgebiet(null, "updated");
             final Siedlungsgebiet foundEntity = new Siedlungsgebiet(id, BEZEICHNUNG);
-            final Siedlungsgebiet expectedEntity = new Siedlungsgebiet(id, "updated");
+            final Siedlungsgebiet savedEntity = new Siedlungsgebiet(id, "updated");
+            final SiedlungsgebietResponseDTO expectedResponse = new SiedlungsgebietResponseDTO("1", 1, "updated");
             when(siedlungsgebietRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(siedlungsgebietRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(siedlungsgebietMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(siedlungsgebietRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(siedlungsgebietMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Siedlungsgebiet result = unitUnderTest.updateSiedlungsgebiet(entityToUpdate, id);
+            final SiedlungsgebietResponseDTO result = unitUnderTest.updateSiedlungsgebiet(updateDTO, id);
 
             // Then
             verify(siedlungsgebietRepository, times(1)).findById(id);
+            verify(siedlungsgebietMapper, times(1)).toEntity(updateDTO);
+            verify(siedlungsgebietMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(siedlungsgebietRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(siedlungsgebietMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Siedlungsgebiet entityToUpdate = new Siedlungsgebiet(id, BEZEICHNUNG);
+            final SiedlungsgebietUpdateDTO updateDTO = new SiedlungsgebietUpdateDTO(BEZEICHNUNG);
             when(siedlungsgebietRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateSiedlungsgebiet(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateSiedlungsgebiet(updateDTO, id));
 
             // Then
             verify(siedlungsgebietRepository, times(1)).findById(id);
-            verify(siedlungsgebietRepository, never()).update(entityToUpdate);
+            verify(siedlungsgebietRepository, never()).update(any());
+            verifyNoInteractions(siedlungsgebietMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Siedlungsgebiet.class.getSimpleName(), id));
         }
     }

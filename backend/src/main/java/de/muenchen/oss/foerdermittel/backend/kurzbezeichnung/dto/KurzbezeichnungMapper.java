@@ -4,22 +4,24 @@ import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface KurzbezeichnungMapper {
+public abstract class KurzbezeichnungMapper {
 
     @Mapping(source = "kurzbez", target = "id")
     @Mapping(source = "kurzbez", target = "kurzbez")
-    KurzbezeichnungResponseDTO toDTO(Kurzbezeichnung kurzbezeichnung);
+    public abstract KurzbezeichnungResponseDTO toDTO(Kurzbezeichnung kurzbezeichnung);
 
-    Kurzbezeichnung toEntity(KurzbezeichnungCreateDTO kurzbezeichnungCreateDTO);
+    public abstract Kurzbezeichnung toEntity(KurzbezeichnungCreateDTO kurzbezeichnungCreateDTO);
 
     @Mapping(target = "kurzbez", ignore = true)
-    Kurzbezeichnung toEntity(KurzbezeichnungUpdateDTO kurzbezeichnungUpdateDTO);
+    public abstract Kurzbezeichnung toEntity(KurzbezeichnungUpdateDTO kurzbezeichnungUpdateDTO);
 
-    KurzbezeichnungFormContextDTO toFormContext(Kurzbezeichnung kurzbezeichnung);
+    @Mapping(target = "kurzbez", ignore = true)
+    public abstract void update(Kurzbezeichnung source, @MappingTarget Kurzbezeichnung target);
 
-    List<KurzbezeichnungFormContextDTO> toFormContext(List<Kurzbezeichnung> kurzbezeichnungList);
+    public abstract List<KurzbezeichnungFormContextDTO> toFormContext(List<Kurzbezeichnung> kurzbezeichnungList);
 
 }

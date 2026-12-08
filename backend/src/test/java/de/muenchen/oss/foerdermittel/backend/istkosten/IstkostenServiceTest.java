@@ -2,16 +2,20 @@ package de.muenchen.oss.foerdermittel.backend.istkosten;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenMapper;
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.istkosten.dto.IstkostenUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
-import jakarta.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
@@ -40,6 +44,9 @@ class IstkostenServiceTest {
 
     @Mock
     private IstkostenRepository istkostenRepository;
+
+    @Mock
+    private IstkostenMapper istkostenMapper;
 
     @Mock
     private ProjektService projektService;
@@ -126,54 +133,42 @@ class IstkostenServiceTest {
     class CreateIstkosten {
 
         @Test
-        void givenIstkostenAndExistingProjekt_thenInsertIstkosten() {
+        void givenCreateDTO_thenInsertIstkostenAndReturnResponse() {
             // Given
-            final Projekt projekt = new Projekt();
-            projekt.setProjnr(PROJNR);
+            final IstkostenCreateDTO dto = createDTO();
+            final Istkosten istkosten = createIstkosten(ISTKOSTEN_ID, PROJNR);
+            final Istkosten savedIstkosten = createIstkosten(ISTKOSTEN_ID, PROJNR);
+            savedIstkosten.setIstkosten(new BigDecimal(6000));
+            final IstkostenResponseDTO expectedDTO = mock(IstkostenResponseDTO.class);
 
-            final Istkosten istkosten = createIstkosten(null, null);
-
-            final Istkosten expectedIstkosten = createIstkosten(ISTKOSTEN_ID, PROJNR);
-            expectedIstkosten.setProjekt(projekt);
-
-            when(projektService.getProjekt(PROJNR)).thenReturn(projekt);
-            when(istkostenRepository.insert(istkosten)).thenReturn(expectedIstkosten);
+            when(istkostenMapper.toEntity(dto)).thenReturn(istkosten);
+            when(istkostenRepository.insert(istkosten)).thenReturn(savedIstkosten);
+            when(istkostenMapper.toDTO(savedIstkosten)).thenReturn(expectedDTO);
 
             // When
-            final Istkosten result = unitUnderTest.createIstkosten(istkosten, PROJNR);
+            final IstkostenResponseDTO result = unitUnderTest.createIstkosten(dto);
 
             // Then
-            verify(projektService, times(1)).getProjekt(PROJNR);
-            verify(istkostenRepository, times(1)).insert(istkosten);
-
-            assertThat(istkosten.getProjekt()).isSameAs(projekt);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedIstkosten);
+            verify(istkostenMapper).toEntity(dto);
+            verify(istkostenRepository).insert(istkosten);
+            verify(istkostenMapper).toDTO(savedIstkosten);
+            assertThat(result).isSameAs(expectedDTO);
         }
 
         @Test
-        void givenProjektDoesNotExist_thenThrowEntityNotFoundException() {
+        void givenProjektDoesNotExist_thenThrowNotFoundException() {
             // Given
-            final Istkosten istkosten = createIstkosten(null, null);
-
-            final EntityNotFoundException exception = new EntityNotFoundException(
-                    "Projekt mit Projektnummer "
-                            + PROJNR
-                            + " wurde nicht gefunden");
-
-            when(projektService.getProjekt(PROJNR)).thenThrow(exception);
+            final IstkostenCreateDTO dto = createDTO();
+            final NotFoundException exception = new NotFoundException(Projekt.class, PROJNR);
+            when(istkostenMapper.toEntity(dto)).thenThrow(exception);
 
             // When
-            final EntityNotFoundException result = Assertions.assertThrows(
-                    EntityNotFoundException.class,
-                    () -> unitUnderTest.createIstkosten(
-                            istkosten,
-                            PROJNR));
+            final NotFoundException result = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.createIstkosten(dto));
 
             // Then
-            verify(projektService, times(1)).getProjekt(PROJNR);
+            verify(istkostenMapper).toEntity(dto);
             verify(istkostenRepository, never()).insert(any(Istkosten.class));
-
-            assertThat(result.getMessage()).isEqualTo("Projekt mit Projektnummer " + PROJNR + " wurde nicht gefunden");
+            assertThat(result).isSameAs(exception);
         }
     }
 
@@ -181,53 +176,52 @@ class IstkostenServiceTest {
     class UpdateIstkosten {
 
         @Test
-        void givenIstkostenExists_thenReturnEntity() {
+        void givenIstkostenExists_thenUpdateAndReturnResponse() {
             // Given
-            final Projekt existingProjekt = new Projekt();
-            existingProjekt.setProjnr(PROJNR);
-
+            final IstkostenUpdateDTO dto = updateDTO();
             final Istkosten foundIstkosten = createIstkosten(ISTKOSTEN_ID, PROJNR);
-            foundIstkosten.setProjekt(existingProjekt);
-
             final Istkosten istkostenToUpdate = createIstkosten(null, null);
-
-            final Istkosten expectedIstkosten = createIstkosten(ISTKOSTEN_ID, PROJNR);
-            expectedIstkosten.setProjekt(existingProjekt);
+            istkostenToUpdate.setIstkosten(dto.istkosten());
+            final Istkosten savedIstkosten = createIstkosten(ISTKOSTEN_ID, PROJNR);
+            savedIstkosten.setIstkosten(dto.istkosten());
+            final IstkostenResponseDTO expectedDTO = mock(IstkostenResponseDTO.class);
 
             when(istkostenRepository.findById(ISTKOSTEN_ID))
                     .thenReturn(Optional.of(foundIstkosten));
-
+            when(istkostenMapper.toEntity(dto)).thenReturn(istkostenToUpdate);
             when(istkostenRepository.update(foundIstkosten))
-                    .thenReturn(expectedIstkosten);
+                    .thenReturn(savedIstkosten);
+            when(istkostenMapper.toDTO(savedIstkosten)).thenReturn(expectedDTO);
 
             // When
-            final Istkosten result = unitUnderTest.updateIstkosten(
-                    istkostenToUpdate,
-                    ISTKOSTEN_ID);
+            final IstkostenResponseDTO result = unitUnderTest.updateIstkosten(dto, ISTKOSTEN_ID);
 
             // Then
             verify(istkostenRepository, times(1)).findById(ISTKOSTEN_ID);
+            verify(istkostenMapper).toEntity(dto);
+            verify(istkostenMapper, times(1)).update(istkostenToUpdate, foundIstkosten);
             verify(projektService, never()).getProjekt(any());
             verify(istkostenRepository, times(1)).update(foundIstkosten);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedIstkosten);
+            verify(istkostenMapper).toDTO(savedIstkosten);
+            assertThat(result).isSameAs(expectedDTO);
         }
 
         @Test
         void givenIstkostenDoesNotExist_thenThrowNotFoundException() {
             // Given
-            final Istkosten istkosten = createIstkosten(null, null);
+            final IstkostenUpdateDTO dto = updateDTO();
 
             when(istkostenRepository.findById(ISTKOSTEN_ID)).thenReturn(Optional.empty());
 
             // When
             final Exception exception = Assertions.assertThrows(
                     NotFoundException.class,
-                    () -> unitUnderTest.updateIstkosten(
-                            istkosten,
-                            ISTKOSTEN_ID));
+                    () -> unitUnderTest.updateIstkosten(dto, ISTKOSTEN_ID));
 
             // Then
             verify(istkostenRepository, times(1)).findById(ISTKOSTEN_ID);
+            verify(istkostenMapper, never()).toEntity(dto);
+            verify(istkostenMapper, never()).update(any(), any());
             verify(projektService, never()).getProjekt(any());
             verify(istkostenRepository, never()).update(any(Istkosten.class));
 
@@ -235,31 +229,19 @@ class IstkostenServiceTest {
         }
 
         @Test
-        void givenIstkostenWithoutProjekt_thenUpdateWithoutChangingProjekt() {
+        void givenUpdateMappingFails_thenDoNotUpdateIstkosten() {
             // Given
-            final Projekt existingProjekt = new Projekt();
-            existingProjekt.setProjnr(PROJNR);
-
+            final IstkostenUpdateDTO dto = updateDTO();
             final Istkosten foundIstkosten = createIstkosten(ISTKOSTEN_ID, PROJNR);
-            foundIstkosten.setProjekt(existingProjekt);
-
-            final Istkosten istkostenToUpdate = createIstkosten(null, null);
-
-            istkostenToUpdate.setProjekt(null);
-
             when(istkostenRepository.findById(ISTKOSTEN_ID)).thenReturn(Optional.of(foundIstkosten));
-            when(istkostenRepository.update(foundIstkosten)).thenReturn(foundIstkosten);
+            when(istkostenMapper.toEntity(dto)).thenThrow(new IllegalArgumentException("Invalid update"));
 
             // When
-            final Istkosten result = unitUnderTest.updateIstkosten(istkostenToUpdate, ISTKOSTEN_ID);
+            Assertions.assertThrows(IllegalArgumentException.class, () -> unitUnderTest.updateIstkosten(dto, ISTKOSTEN_ID));
 
             // Then
-            verify(istkostenRepository, times(1)).findById(ISTKOSTEN_ID);
-            verify(projektService, never()).getProjekt(any());
-            verify(istkostenRepository, times(1)).update(foundIstkosten);
-
-            assertThat(foundIstkosten.getProjekt()).isSameAs(existingProjekt);
-            assertThat(result).isSameAs(foundIstkosten);
+            verify(istkostenMapper, never()).update(any(), any());
+            verify(istkostenRepository, never()).update(any(Istkosten.class));
         }
     }
 
@@ -298,6 +280,14 @@ class IstkostenServiceTest {
             assertThat(exception.getMessage())
                     .isEqualTo("The Istkosten with ID " + ISTKOSTEN_ID + " was not found.");
         }
+    }
+
+    private static IstkostenCreateDTO createDTO() {
+        return new IstkostenCreateDTO(PROJNR, ISTKOSTEN_JAHR, ISTKOSTEN_MONAT, new BigDecimal(5000));
+    }
+
+    private static IstkostenUpdateDTO updateDTO() {
+        return new IstkostenUpdateDTO(new BigDecimal(11000));
     }
 
     private static Istkosten createIstkosten(

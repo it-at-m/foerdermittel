@@ -74,20 +74,6 @@ public class KurzbezeichnungMapperTest {
     class ToFormContext {
 
         @Test
-        void givenEntity_thenReturnsCorrectFormContextDTO() {
-            // given
-            Kurzbezeichnung entity = new Kurzbezeichnung("K", "Test");
-
-            // when
-            KurzbezeichnungFormContextDTO dto = kurzbezeichnungMapper.toFormContext(entity);
-
-            // then
-            assertThat(dto).isNotNull();
-            assertThat(dto.kurzbez()).isEqualTo(entity.getKurzbez());
-            assertThat(dto.bezeichnung()).isEqualTo(entity.getBezeichnung());
-        }
-
-        @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
             // given
             Kurzbezeichnung entity1 = new Kurzbezeichnung("K", "Test 1");
@@ -107,5 +93,6 @@ public class KurzbezeichnungMapperTest {
             assertThat(dtos.get(1).kurzbez()).isEqualTo(entity2.getKurzbez());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 }

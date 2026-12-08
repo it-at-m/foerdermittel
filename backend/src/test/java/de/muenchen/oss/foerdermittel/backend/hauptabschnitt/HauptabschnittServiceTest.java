@@ -2,14 +2,19 @@ package de.muenchen.oss.foerdermittel.backend.hauptabschnitt;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittMapper;
+import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.dto.HauptabschnittUpdateDTO;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -104,55 +109,69 @@ class HauptabschnittServiceTest {
     @Nested
     class CreateHauptabschnitt {
         @Test
-        void givenHauptabschnitt_thenCallInsertEntity() {
+        void givenHauptabschnitt_thenInsertEntityAndReturnResponse() {
             // Given
+            final HauptabschnittCreateDTO createDTO = new HauptabschnittCreateDTO("K", BEZEICHNUNG);
             final Hauptabschnitt entityToInsert = new Hauptabschnitt("K", BEZEICHNUNG);
-            final Hauptabschnitt expectedEntity = new Hauptabschnitt("K", BEZEICHNUNG);
-            when(hauptabschnittRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Hauptabschnitt savedEntity = new Hauptabschnitt("K", BEZEICHNUNG);
+            final HauptabschnittResponseDTO expectedResponse = new HauptabschnittResponseDTO("K", "K", BEZEICHNUNG);
+            when(hauptabschnittMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(hauptabschnittRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(hauptabschnittMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Hauptabschnitt result = unitUnderTest.createHauptabschnitt(entityToInsert);
+            final HauptabschnittResponseDTO result = unitUnderTest.createHauptabschnitt(createDTO);
 
             // Then
+            verify(hauptabschnittMapper, times(1)).toEntity(createDTO);
             verify(hauptabschnittRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(hauptabschnittMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateHauptabschnitt {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final String id = "K";
-            final Hauptabschnitt entityToUpdate = new Hauptabschnitt(id, "updated");
+            final HauptabschnittUpdateDTO updateDTO = new HauptabschnittUpdateDTO("updated");
+            final Hauptabschnitt entityToUpdate = new Hauptabschnitt(null, "updated");
             final Hauptabschnitt foundEntity = new Hauptabschnitt(id, BEZEICHNUNG);
-            final Hauptabschnitt expectedEntity = new Hauptabschnitt(id, "updated");
+            final Hauptabschnitt savedEntity = new Hauptabschnitt(id, "updated");
+            final HauptabschnittResponseDTO expectedResponse = new HauptabschnittResponseDTO(id, id, "updated");
             when(hauptabschnittRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(hauptabschnittRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(hauptabschnittMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(hauptabschnittRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(hauptabschnittMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Hauptabschnitt result = unitUnderTest.updateHauptabschnitt(entityToUpdate, id);
+            final HauptabschnittResponseDTO result = unitUnderTest.updateHauptabschnitt(updateDTO, id);
 
             // Then
             verify(hauptabschnittRepository, times(1)).findById(id);
+            verify(hauptabschnittMapper, times(1)).toEntity(updateDTO);
+            verify(hauptabschnittMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(hauptabschnittRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(hauptabschnittMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "K";
-            final Hauptabschnitt entityToUpdate = new Hauptabschnitt(id, BEZEICHNUNG);
+            final HauptabschnittUpdateDTO updateDTO = new HauptabschnittUpdateDTO(BEZEICHNUNG);
             when(hauptabschnittRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateHauptabschnitt(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateHauptabschnitt(updateDTO, id));
 
             // Then
             verify(hauptabschnittRepository, times(1)).findById(id);
-            verify(hauptabschnittRepository, never()).update(entityToUpdate);
+            verify(hauptabschnittRepository, never()).update(any());
+            verifyNoInteractions(hauptabschnittMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Hauptabschnitt.class.getSimpleName(), id));
         }
     }

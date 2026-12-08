@@ -53,16 +53,4 @@ public class Listenname implements Serializable {
     )
     @OrderBy("id.stadtbezirk ASC")
     private List<Stadtbezirksliste> stadtbezirkslisten = new ArrayList<>();
-
-    public void updateStadtbezirke(final List<Stadtbezirksliste> listen, final String kurzBez) {
-        stadtbezirkslisten.clear();
-
-        listen.forEach(assignment -> {
-            assignment.setListenName(this);
-            assignment.setId(new StadtbezirkslistePrimaryKey(
-                    kurzBez,
-                    assignment.getStadtbezirk().getStadtbezirk()));
-            stadtbezirkslisten.add(assignment);
-        });
-    }
 }
