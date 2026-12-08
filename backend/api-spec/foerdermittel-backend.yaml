@@ -2444,6 +2444,41 @@ paths:
                 $ref: "#/components/schemas/ReportBewilligungAuszahlungProjektFormContext"
       security:
       - bearerAuth: []
+  /report/auswertungverwendungsnachweis/form-context:
+    get:
+      tags:
+      - report-auswertung-verwendungsnachweis-controller
+      operationId: getReportAuswertungVerwendungsnachweisFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisFormContext"
+      security:
+      - bearerAuth: []
+  /report/auswertungverwendungsnachweis/:
+    get:
+      tags:
+      - report-auswertung-verwendungsnachweis-controller
+      operationId: getReportAuswertungVerwendungsnachweis
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/auswertungtermine/form-context:
     get:
       tags:
@@ -5217,6 +5252,148 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+    KrankenhausFormContextDTO:
+      required:
+      - bezeichnung
+      - krhname
+      type: object
+      properties:
+        krhname:
+          type: string
+          description: ""
+        bezeichnung:
+          type: string
+          description: ""
+    ReportAuswertungVerwendungsnachweisFormContext:
+      required:
+      - bezs
+      - bpgs
+      - fbs
+      - krhs
+      - krisofps
+      - kurzs
+      - projekte
+      - sbls
+      - sgts
+      - uas
+      type: object
+      properties:
+        projekte:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        bpgs:
+          type: array
+          items:
+            $ref: "#/components/schemas/BauprogrammFormContextDTO"
+        sgts:
+          type: array
+          items:
+            $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
+        krhs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KrankenhausFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+    ReportAuswertungVerwendungsnachweisDTO:
+      required:
+      - type
+      type: object
+      properties:
+        jahr:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        monat:
+          maximum: 12
+          minimum: 1
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          pattern: ^\d*$
+          type: string
+        fb:
+          pattern: ^\d*$
+          type: string
+        ua:
+          type: string
+        krh:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        kurz:
+          type: string
+        ohneschluss:
+          type: boolean
+        notizen:
+          type: boolean
+        fag:
+          type: boolean
+        win:
+          type: boolean
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        sgt:
+          pattern: ^\d*$
+          type: string
+        bpg:
+          pattern: ^\d*$
+          type: string
+        type:
+          $ref: "#/components/schemas/ReportFormat"
+        sort:
+          type: string
+          enum:
+          - FOERDERBEREICH_PROJEKTNUMMER
+          - FOERDERBEREICH_STRASSE
+          - PROJEKTSTRASSE_PROJEKTNUMMER
+          - PROJEKTNUMMER
     ReportAuswertungTermineFormContext:
       required:
       - bezs
@@ -5826,18 +6003,6 @@ components:
           - PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
-    KrankenhausFormContextDTO:
-      required:
-      - bezeichnung
-      - krhname
-      type: object
-      properties:
-        krhname:
-          type: string
-          description: ""
-        bezeichnung:
-          type: string
-          description: ""
     ReferatFormContextDTO:
       required:
       - bezeichnung
