@@ -354,7 +354,6 @@
       "auswertungProjekt": {
         "modelName": "Projekte",
         "offen": "Nur offene Projekte",
-        "jahr": "Projektjahr",
         "kauf": "Nur Projekte mit Ankauf",
         "relevant": "Nur relevante FB",
         "sortierung": "Sortierung",
