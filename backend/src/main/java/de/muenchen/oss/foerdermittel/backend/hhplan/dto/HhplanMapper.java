@@ -18,18 +18,8 @@ public abstract class HhplanMapper {
     @Mapping(source = "proProjnr.pstrasse", target = "pstrasse")
     @Mapping(source = "proProjnr.fobFb.fb", target = "fobFb")
     @Mapping(source = "proProjnr.bezStadtbezirk.stadtbezirk", target = "stadtbezirk")
-    @Mapping(source = "proProjnr.bezStadtbezirk", target = "listenname")
     public abstract HhplanResponseDTO toDTO(Hhplan hhplan);
 
     public abstract List<HhplanFormContextDTO> toFormContext(List<HhplanDAO> hhplanList);
-
-    protected String mapStadtbezirkToListenname(final Stadtbezirk stadtbezirk) {
-        if (stadtbezirk == null || stadtbezirk.getStadtbezirkslisten() == null
-                || stadtbezirk.getStadtbezirkslisten().isEmpty()) {
-            return null;
-        }
-
-        return stadtbezirk.getStadtbezirkslisten().getFirst().getListenName().getKurzbez();
-    }
 
 }

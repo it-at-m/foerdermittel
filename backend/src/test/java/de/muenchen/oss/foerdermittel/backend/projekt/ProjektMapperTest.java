@@ -59,7 +59,7 @@ class ProjektMapperTest {
 
         projekt.setFobFb(new Foerderbereich(
                 BigDecimal.valueOf(12), "Test", false, false, false, false));
-        projekt.setBezStadtbezirk(new Stadtbezirk(BigDecimal.valueOf(13), "Test", new ArrayList<>()));
+        projekt.setBezStadtbezirk(new Stadtbezirk(BigDecimal.valueOf(13), "Test"));
 
         final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("HA", "Test");
         projekt.setUasUa(new Unterabschnitt("UA", "Test", hauptabschnitt));

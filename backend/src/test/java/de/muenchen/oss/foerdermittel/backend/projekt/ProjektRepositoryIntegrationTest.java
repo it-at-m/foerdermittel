@@ -92,7 +92,7 @@ class ProjektRepositoryIntegrationTest {
         final Foerderbereich foerderbereich = new Foerderbereich(BigDecimal.valueOf(99), "Test", false, false, false, false);
         foerderbereichRepository.save(foerderbereich);
 
-        final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test", new ArrayList<>());
+        final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.valueOf(99), "Test");
         stadtbezirkRepository.save(stadtbezirk);
 
         final Hauptabschnitt hauptabschnitt = new Hauptabschnitt("ha", "bz2");

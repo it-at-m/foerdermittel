@@ -98,7 +98,7 @@ class StadtbezirkslisteServiceTest {
             // Given
             final StadtbezirkslisteAssignmentResponseDTO assignmentDTO = new StadtbezirkslisteAssignmentResponseDTO(BigDecimal.ONE, "Bezirk", "Test");
             final ListennameCreateDTO createDTO = new ListennameCreateDTO(KURZBEZ, BEZEICHNUNG, List.of(assignmentDTO));
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk", new ArrayList<>());
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk");
             final Stadtbezirksliste assignment = new Stadtbezirksliste(null, null, stadtbezirk, "Test");
             final Listenname entity = new Listenname(KURZBEZ, BEZEICHNUNG, new ArrayList<>(List.of(assignment)));
             final Listenname savedEntity = new Listenname(KURZBEZ, BEZEICHNUNG, List.of(assignment));
@@ -129,7 +129,7 @@ class StadtbezirkslisteServiceTest {
         @Test
         void givenEntityExists_thenUpdateEntityAndReturnResponseDTO() {
             // Given
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk", new ArrayList<>());
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk");
             final Stadtbezirksliste oldAssignment = new Stadtbezirksliste(null, null, stadtbezirk, "old");
             final Listenname foundEntity = new Listenname(KURZBEZ, "old", new ArrayList<>(List.of(oldAssignment)));
             final Stadtbezirksliste newAssignment = new Stadtbezirksliste(null, null, stadtbezirk, "new");

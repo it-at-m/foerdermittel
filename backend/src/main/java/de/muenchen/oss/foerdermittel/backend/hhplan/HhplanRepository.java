@@ -32,8 +32,6 @@ public interface HhplanRepository extends
                 + "JOIN FETCH h.proProjnr p "
                 + "LEFT JOIN FETCH p.fobFb "
                 + "LEFT JOIN FETCH p.bezStadtbezirk b "
-                + "LEFT JOIN FETCH b.stadtbezirkslisten s "
-                + "LEFT JOIN FETCH s.listenName "
                 + "WHERE h.id.hhjJahr IN :hhjahre"
     )
     List<Hhplan> findAllByHhjJahrIn(@Param("hhjahre") List<BigDecimal> hhjahre);
@@ -43,8 +41,6 @@ public interface HhplanRepository extends
                     "proProjnr",
                     "proProjnr.fobFb",
                     "proProjnr.bezStadtbezirk",
-                    "proProjnr.bezStadtbezirk.stadtbezirkslisten",
-                    "proProjnr.bezStadtbezirk.stadtbezirkslisten.listenName",
                     "hhjJahr"
             }
     )

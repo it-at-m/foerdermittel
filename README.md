@@ -1,8 +1,8 @@
 <!-- General project links -->
 [documentation]: https://it-at-m.github.io/foerdermittel/
 [itm-opensource]: https://opensource.muenchen.de/
-[license]: ../LICENSE
-[code-of-conduct]: ./CODE_OF_CONDUCT.md
+[license]: LICENSE
+[code-of-conduct]: CODE_OF_CONDUCT.md
 [refarch-templates]: https://refarch.oss.muenchen.de/templates/
 
 <!-- Project specific links -->
@@ -45,11 +45,11 @@ The repository is organized into several main directories:
 
 | Directory | Description |
 |---|---|
-| `backend/` | Application backend |
-| `frontend/` | Application frontend |
-| `docs/` | Project documentation |
-| `stack/` | Infrastructure and stack configuration |
-| `.github/` | GitHub configuration and workflows |
+| `backend` | Application backend |
+| `frontend` | Application frontend |
+| `docs` | Project documentation |
+| `stack` | Infrastructure and stack configuration |
+| `.github` | GitHub configuration and workflows |
 
 ## Requirements
 
@@ -109,11 +109,11 @@ Das Repository ist in mehrere Bereiche unterteilt:
 
 | Verzeichnis | Beschreibung |
 |---|---|
-| `backend/` | Backend der Anwendung |
-| `frontend/` | Frontend der Anwendung |
-| `docs/` | Projektdokumentation |
-| `stack/` | Infrastruktur- und Stack-Konfiguration |
-| `.github/` | GitHub-Konfigurationen und Workflows |
+| `backend` | Backend der Anwendung |
+| `frontend` | Frontend der Anwendung |
+| `docs` | Projektdokumentation |
+| `stack` | Infrastruktur- und Stack-Konfiguration |
+| `.github` | GitHub-Konfigurationen und Workflows |
 
 ## Voraussetzungen
 

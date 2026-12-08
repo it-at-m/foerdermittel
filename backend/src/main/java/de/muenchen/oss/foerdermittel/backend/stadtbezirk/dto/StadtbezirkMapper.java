@@ -15,15 +15,12 @@ public abstract class StadtbezirkMapper {
     @Mapping(source = "stadtbezirk", target = "stadtbezirk")
     public abstract StadtbezirkResponseDTO toDTO(Stadtbezirk stadtbezirk);
 
-    @Mapping(target = "stadtbezirkslisten", ignore = true)
     public abstract Stadtbezirk toEntity(StadtbezirkCreateDTO stadtbezirkCreateDTO);
 
     @Mapping(target = "stadtbezirk", ignore = true)
-    @Mapping(target = "stadtbezirkslisten", ignore = true)
     public abstract Stadtbezirk toEntity(StadtbezirkUpdateDTO stadtbezirkUpdateDTO);
 
     @Mapping(target = "stadtbezirk", ignore = true)
-    @Mapping(target = "stadtbezirkslisten", ignore = true)
     public abstract void update(Stadtbezirk source, @MappingTarget Stadtbezirk target);
 
     public abstract List<StadtbezirkFormContextDTO> toFormContext(List<Stadtbezirk> stadtbezirkList);
