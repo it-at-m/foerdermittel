@@ -5217,31 +5217,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
-    ProjektKrisofpFormContextDTO:
-      required:
-      - jahr
-      - krisofp
-      - pname
-      - pstrasse
-      type: object
-      properties:
-        jahr:
-          type: string
-        pstrasse:
-          type: string
-        pname:
-          type: string
-        krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
     ReportAuswertungTermineFormContext:
       required:
       - bezs
@@ -5313,6 +5288,31 @@ components:
           enum:
           - PROJEKTNUMMER
           - TERMINE
+    ProjektKrisofpFormContextDTO:
+      required:
+      - jahr
+      - krisofp
+      - pname
+      - pstrasse
+      type: object
+      properties:
+        jahr:
+          type: string
+        pstrasse:
+          type: string
+        pname:
+          type: string
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
     ReportAuswertungProjektFormContext:
       required:
       - bezs
@@ -6008,19 +6008,6 @@ components:
           - PROJEKTSTRASSE
         type:
           $ref: "#/components/schemas/ReportFormat"
-    ProjektBasicFormContextDTO:
-      required:
-      - pname
-      - projnr
-      - pstrasse
-      type: object
-      properties:
-        projnr:
-          type: string
-        pname:
-          type: string
-        pstrasse:
-          type: string
     ReportAusstehendeBewilligungenFormContext:
       required:
       - antraege

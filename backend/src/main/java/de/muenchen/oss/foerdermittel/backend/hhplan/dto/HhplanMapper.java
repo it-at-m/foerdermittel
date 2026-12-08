@@ -4,7 +4,6 @@ package de.muenchen.oss.foerdermittel.backend.hhplan.dto;
 import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan;
 import de.muenchen.oss.foerdermittel.backend.hhplan.HhplanPrimaryKey;
 import de.muenchen.oss.foerdermittel.backend.hhplan.dao.HhplanDAO;
-import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

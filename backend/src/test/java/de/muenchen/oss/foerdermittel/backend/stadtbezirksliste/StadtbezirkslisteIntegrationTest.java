@@ -14,7 +14,6 @@ import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameUpd
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.StadtbezirkslisteAssignmentResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.StadtbezirkslisteResponseDTO;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -228,7 +227,7 @@ class StadtbezirkslisteIntegrationTest {
             final BigDecimal third = BigDecimal.valueOf(93);
             for (final BigDecimal id : List.of(first, second, third)) {
                 if (!stadtbezirkRepository.existsById(id)) {
-                    stadtbezirkRepository.save(new Stadtbezirk(id, "Testbezirk " + id, new ArrayList<>()));
+                    stadtbezirkRepository.save(new Stadtbezirk(id, "Testbezirk " + id));
                 }
             }
 

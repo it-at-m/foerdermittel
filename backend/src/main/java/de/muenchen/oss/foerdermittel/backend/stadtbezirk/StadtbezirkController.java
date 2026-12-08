@@ -67,7 +67,7 @@ public class StadtbezirkController {
     public StadtbezirkResponseDTO updateStadtbezirk(@Valid @RequestBody final StadtbezirkUpdateDTO stadtbezirkUpdateDTO,
             @PathVariable("id") final String stadtbezirkId) {
         return stadtbezirkService.updateStadtbezirk(stadtbezirkUpdateDTO,
-                        ControllerUtils.convertStringToBigDecimal(stadtbezirkId));
+                ControllerUtils.convertStringToBigDecimal(stadtbezirkId));
     }
 
     @DeleteMapping("/{id}")

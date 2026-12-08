@@ -26,7 +26,7 @@ public class ListennameStadtbezirkslisteMapperTest {
         @Test
         void givenEntity_thenReturnsCorrectDTO() {
             // given
-            Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Altstadt", new ArrayList<>());
+            Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Altstadt");
 
             Stadtbezirksliste entity = new Stadtbezirksliste();
             entity.setId(new StadtbezirkslistePrimaryKey("SL1", BigDecimal.ONE));
@@ -70,7 +70,7 @@ public class ListennameStadtbezirkslisteMapperTest {
 
     @Test
     void givenListenname_thenMapsAssignmentsToResponse() {
-        Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Altstadt", new ArrayList<>());
+        Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Altstadt");
         Stadtbezirksliste assignment = new Stadtbezirksliste(new StadtbezirkslistePrimaryKey("SL1", BigDecimal.ONE), null, stadtbezirk, "Test");
         Listenname entity = new Listenname("SL1", "Liste", List.of(assignment));
 
