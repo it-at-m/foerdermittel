@@ -76,7 +76,7 @@ public class ReportAusstehendeBewilligungenFbService {
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
                 projektService.getProjektBasicFormContextDTOs(),
-                //getProjektBasicFormContextDTOs getReportAuswertungAntragFormContextDTOs
+                
                 List.of(Krisofp.values()));
 
     }
