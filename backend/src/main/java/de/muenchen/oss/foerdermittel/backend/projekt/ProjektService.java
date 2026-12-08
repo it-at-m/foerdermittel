@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.projekt;
 
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
@@ -66,7 +67,7 @@ public class ProjektService {
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public List<ReportProjektuebersichtFormContextDTO> getReportProjektuebersichtFormContextDTOs() {
-        return projektMapper.toReportProjektuebersichtFormContext(projektRepository.findAllAsBasic());
+        return projektMapper.toReportProjektuebersichtFormContext(projektRepository.findAllBasic());
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
@@ -102,33 +103,39 @@ public class ProjektService {
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public List<ReportBewilligungAuszahlungProjektFormContextDTO> getReportBewilligungAuszahlungProjektFormContextDTOs() {
-        return projektMapper.toReportBewilligungAuszahlungProjektFormContext(projektRepository.findAllAsBasic());
+        return projektMapper.toReportBewilligungAuszahlungProjektFormContext(projektRepository.findAllBasic());
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public List<ReportAnnahmeAnordnungSapFormContextDTO> getReportAnnahmeAnordnungSapFormContextDTOs() {
-        return projektMapper.toReportAnnahmeAnordnungSapFormContext(projektRepository.findAllAsBasic());
+        return projektMapper.toReportAnnahmeAnordnungSapFormContext(projektRepository.findAllBasic());
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public List<ReportAuswertungAntragFormContextDTO> getReportAuswertungAntragFormContextDTOs() {
-        return projektMapper.toReportAuswertungAntragFormContext(projektRepository.findAllAsBasic());
+        return projektMapper.toReportAuswertungAntragFormContext(projektRepository.findAllBasic());
 
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public List<ReportAuswertungArchivFormContextDTO> getReportAuswertungArchivFormContextDTOs() {
-        return projektMapper.toReportAuswertungArchivFormContext(projektRepository.findAllAsBasic());
+        return projektMapper.toReportAuswertungArchivFormContext(projektRepository.findAllBasic());
 
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public List<ReportAuswertungBewilligungFormContextDTO> getReportAuswertungBewilligungFormContextDTOs() {
-        return projektMapper.toReportAuswertungBewilligungFormContext(projektRepository.findAllAsBasic());
+        return projektMapper.toReportAuswertungBewilligungFormContext(projektRepository.findAllBasic());
 
+    }
+
+    @PreAuthorize(Authorities.HAS_ANY_ROLE)
+    @Transactional(readOnly = true)
+    public List<ProjektBasicFormContextDTO> getProjektBasicFormContextDTOs() {
+        return projektMapper.toBasicFormContext(projektRepository.findAllBasic());
     }
 }

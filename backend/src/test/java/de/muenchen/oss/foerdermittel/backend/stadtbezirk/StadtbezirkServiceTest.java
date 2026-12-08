@@ -11,7 +11,6 @@ import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkMapper;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -43,7 +42,7 @@ class StadtbezirkServiceTest {
     private StadtbezirkService unitUnderTest;
 
     private Stadtbezirk createStadtbezirk(BigDecimal id, String bezeichnung) {
-        return new Stadtbezirk(id, bezeichnung, new ArrayList<>());
+        return new Stadtbezirk(id, bezeichnung);
     }
 
     @Nested
