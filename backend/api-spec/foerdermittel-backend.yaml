@@ -5678,18 +5678,6 @@ components:
           - FOERDERBEREICH_PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
-    KrankenhausFormContextDTO:
-      required:
-      - bezeichnung
-      - krhname
-      type: object
-      properties:
-        krhname:
-          type: string
-          description: ""
-        bezeichnung:
-          type: string
-          description: ""
     ReportAuswertungIstausgabenFormContext:
       required:
       - bezs
