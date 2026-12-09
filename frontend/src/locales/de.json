@@ -458,6 +458,13 @@
         "jahrVon": "Antragsjahr von",
         "jahrBis": "bis"
       },
+      "ausstehendeBewilligungenFb": {
+        "modelName": "Ausstehende Bewilligungen nach Förderbereichen",
+        "jahrVon": "Antragsjahr von",
+        "jahrBis": "bis",
+        "bez": "Stadtbezirk",
+        "notiz": "Ausgabe Notizen"
+      },
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",
