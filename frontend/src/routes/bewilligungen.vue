@@ -33,15 +33,66 @@
 
         <template #expanded="{ item }">
           <div class="pa-4">
-            <div class="text-subtitle-2 mb-2">
-              {{ t("model.bewilligung.notizen") }}
-            </div>
+            <v-row>
+              <v-col
+                v-for="field in expandedFields"
+                :key="field"
+                cols="12"
+                md="2"
+              >
+                <div class="text-subtitle-2 mb-2">
+                  {{ t(`model.bewilligung.${field}`) }}
+                </div>
+                <div>
+                  {{
+                    ["antragsdatum", "unbeddat"].includes(field)
+                      ? formatDate(item[field])
+                      : (item[field] ?? "—")
+                  }}
+                </div>
+              </v-col>
+            </v-row>
 
-            <div
-              class="text-body-2"
-              style="white-space: pre-wrap"
-            >
-              {{ item.notizen || "—" }}
+            <v-row>
+              <v-divider />
+              <v-col cols="12">
+                <div class="text-subtitle-2 mb-2">
+                  {{ t("model.bewilligung.notizen") }}
+                </div>
+                <div style="white-space: pre-wrap">
+                  {{ item.notizen || "—" }}
+                </div>
+              </v-col>
+            </v-row>
+
+            <v-divider class="my-2" />
+
+            <div class="text-caption text-medium-emphasis">
+              <div v-if="item.anlagedatum || item.anlagevon">
+                {{ t("model.bewilligung.anlagedatum") }}
+                {{ item.anlagedatum ? formatDate(item.anlagedatum) : "" }}
+                {{
+                  item.anlagevon
+                    ? t("model.haushaltsplanung.anlagevon") +
+                      " " +
+                      item.anlagevon
+                    : ""
+                }}
+              </div>
+
+              <div v-if="item.aenderungsdatum || item.aenderungvon">
+                {{ t("model.bewilligung.aenderungdatum") }}
+                {{
+                  item.aenderungsdatum ? formatDate(item.aenderungsdatum) : ""
+                }}
+                {{
+                  item.aenderungvon
+                    ? t("model.bewilligung.aenderungvon") +
+                      " " +
+                      item.aenderungvon
+                    : ""
+                }}
+              </div>
             </div>
           </div>
         </template>
@@ -66,144 +117,127 @@ import BewilligungForm from "@/components/forms/BewilligungForm.vue";
 import { useBewilligungApi } from "@/composables/api/useBewilligungApi";
 import { Role } from "@/types/Role";
 
+const { t } = useI18n();
+
 const domainKey = "model.bewilligung.modelName";
 
 definePage({
   meta: {
-    hasAnyRole: [
-      Role.SACHBEARBEITUNG,
-      Role.SACHBEARBEITUNG_HAUSHALT,
-      Role.ADMIN,
-    ],
+    roles: [Role.SACHBEARBEITUNG, Role.SACHBEARBEITUNG_HAUSHALT, Role.ADMIN],
   },
 });
 
-const { t } = useI18n();
-
-const headers: DataTableHeader<Partial<BewilligungResponseDTO>>[] = [
-  {
-    title: t("model.bewilligung.projnr"),
-    value: "projnr",
-    width: 90,
-  },
+const headers: DataTableHeader[] = [
   {
     title: t("model.bewilligung.antId"),
-    value: "antId",
-    width: 90,
+    key: "antId",
   },
   {
-    title: t("model.bewilligung.fobFb"),
-    value: "fobFb",
-    width: 50,
-  },
-  {
-    title: t("model.bewilligung.pname"),
-    value: "pname",
-    width: 180,
-  },
-  {
-    title: t("model.bewilligung.bdatum"),
-    value: "bdatum",
-    width: 110,
+    title: t("model.bewilligung.projnr"),
+    key: "projnr",
   },
   {
     title: t("model.bewilligung.afsatz"),
-    value: "afsatz",
-    width: 110,
+    key: "afsatz",
   },
   {
     title: t("model.bewilligung.bfsatz"),
-    value: "bfsatz",
-    width: 110,
+    key: "bfsatz",
   },
   {
     title: t("model.bewilligung.bzwfkosten"),
-    value: "bzwfkosten",
-    width: 130,
+    key: "bzwfkosten",
   },
   {
     title: t("model.bewilligung.bzuwendungZ"),
-    value: "bzuwendungZ",
-    width: 130,
+    key: "bzuwendungZ",
   },
   {
     title: t("model.bewilligung.bzuwendungD"),
-    value: "bzuwendungD",
-    width: 130,
+    key: "bzuwendungD",
   },
   {
     title: t("model.bewilligung.bzuwendungK"),
-    value: "bzuwendungK",
-    width: 130,
+    key: "bzuwendungK",
+  },
+  {
+    title: t("model.bewilligung.bdatum"),
+    key: "bdatum",
+  },
+  {
+    title: t("model.bewilligung.bzuwart"),
+    key: "bzuwart",
+  },
+  {
+    title: t("model.bewilligung.krw"),
+    key: "krw",
+  },
+  {
+    title: t("model.bewilligung.baktenzeichen"),
+    key: "baktenzeichen",
   },
 ];
 
+const expandedFields = [
+  "antragsdatum",
+  "antragstyp",
+  "zwfkosten",
+  "asuZ",
+  "asuD",
+  "asuK",
+  "geskosten",
+  "unbeddat",
+  "pname",
+  "pstrasse",
+  "fobFb",
+] as const;
+
 const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
-  projnr: undefined,
   antId: undefined,
-  afsatz: 0,
-  bfsatz: 0,
-  bzwfkosten: 0,
-  bzuwendungZ: 0,
-  bzuwendungD: 0,
-  bzuwendungK: 0,
-  geszuwendungen: 0,
-  geskonnex: 0,
-  baktenzeichen: undefined,
-  notizen: undefined,
+  projnr: "",
+  afsatz: undefined,
+  bfsatz: undefined,
+  bzwfkosten: undefined,
+  bzuwendungZ: undefined,
+  bzuwendungD: undefined,
+  bzuwendungK: undefined,
   bdatum: undefined,
   bzuwart: undefined,
   krw: undefined,
+  baktenzeichen: "",
+  notizen: "",
 };
 
 const bewilligungApi = useBewilligungApi();
 
-const bewilligungFormContext = computed<BewilligungFormContext | undefined>(
-  () => bewilligungApi.context?.data.value
+const bewilligungFormContext = computed(
+  () => bewilligungApi.context?.data.value as BewilligungFormContext | undefined
 );
 
 const antraege = computed(
   () => bewilligungFormContext.value?.bewilligungen ?? []
 );
 
-type BewilligungFormType = InstanceType<typeof BewilligungForm>;
+const bewilligungFormRef = useTemplateRef("bewilligungForm");
 
-const bewilligungFormRef =
-  useTemplateRef<BewilligungFormType>("bewilligungForm");
+const handleCreate = (item: BewilligungResponseDTO) =>
+  bewilligungApi.create?.call(bewilligungApi, item);
 
-const handleCreate = async (
-  bewilligungCreateDTO: Partial<BewilligungResponseDTO>
-) => {
-  const model = bewilligungCreateDTO as BewilligungResponseDTO;
+const handleUpdate = (item: BewilligungResponseDTO) =>
+  bewilligungApi.update?.call(bewilligungApi, item);
 
-  await bewilligungApi.create?.call({
-    bewilligungCreateDTO: model,
-  });
-};
+const handleDelete = (item: BewilligungResponseDTO) =>
+  bewilligungApi.delete?.call(bewilligungApi, item.id);
 
-const handleUpdate = async (
-  bewilligungUpdateDTO: Partial<BewilligungResponseDTO>
-) => {
-  const model = bewilligungUpdateDTO as BewilligungResponseDTO;
-
-  await bewilligungApi.update?.call({
-    id: model.id,
-    bewilligungUpdateDTO: model,
-  });
-};
-
-const handleDelete = async (id: string) => {
-  await bewilligungApi.delete?.call({
-    id,
-  });
-};
-
-const formatDate = (value?: Date | null) =>
+const formatDate = (value?: Date | string | null) =>
   value
-    ? value.toLocaleDateString("de-DE", {
+    ? new Date(value).toLocaleDateString("de-DE", {
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
       })
     : "";
+
+const formatDateTime = (value?: Date | string | null) =>
+  value ? new Date(value).toLocaleString("de-DE") : "";
 </script>
