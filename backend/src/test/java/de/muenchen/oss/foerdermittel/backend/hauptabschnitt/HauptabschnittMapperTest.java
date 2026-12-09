@@ -71,21 +71,7 @@ public class HauptabschnittMapperTest {
     }
 
     @Nested
-    class ToFormContextDTO {
-
-        @Test
-        void givenEntity_thenReturnsCorrectDTO() {
-            // given
-            final Hauptabschnitt entity = new Hauptabschnitt("K", "test");
-
-            // when
-            final HauptabschnittFormContextDTO dto = hauptabschnittMapper.toFormContext(entity);
-
-            // then
-            assertThat(dto).isNotNull();
-            assertThat(dto.ha()).isEqualTo(entity.getHa());
-            assertThat(dto.bezeichnung()).isEqualTo(entity.getBezeichnung());
-        }
+    class ToFormContext {
 
         @Test
         void givenList_thenReturnsCorrectDTO() {

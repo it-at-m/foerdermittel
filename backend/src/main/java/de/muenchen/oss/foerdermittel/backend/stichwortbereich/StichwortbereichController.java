@@ -58,15 +58,14 @@ public class StichwortbereichController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public StichwortbereichResponseDTO createStichwortbereich(@Valid @RequestBody final StichwortbereichCreateDTO stichwortbereichCreateDTO) {
-        return stichwortbereichMapper.toDTO(stichwortbereichService.createStichwortbereich(stichwortbereichMapper.toEntity(stichwortbereichCreateDTO)));
+        return stichwortbereichService.createStichwortbereich(stichwortbereichCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public StichwortbereichResponseDTO updateStichwortbereich(@Valid @RequestBody final StichwortbereichUpdateDTO stichwortbereichUpdateDTO,
             @PathVariable("id") final String stichwortbereichId) {
-        return stichwortbereichMapper
-                .toDTO(stichwortbereichService.updateStichwortbereich(stichwortbereichMapper.toEntity(stichwortbereichUpdateDTO), stichwortbereichId));
+        return stichwortbereichService.updateStichwortbereich(stichwortbereichUpdateDTO, stichwortbereichId);
     }
 
     @DeleteMapping("/{id}")

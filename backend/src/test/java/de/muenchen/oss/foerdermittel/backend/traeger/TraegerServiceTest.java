@@ -1,14 +1,19 @@
 package de.muenchen.oss.foerdermittel.backend.traeger;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerMapper;
+import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerUpdateDTO;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -67,55 +72,69 @@ class TraegerServiceTest {
     @Nested
     class CreateTraeger {
         @Test
-        void givenTraeger_thenCallInsertEntity() {
+        void givenTraeger_thenInsertEntityAndReturnResponse() {
             // Given
+            final TraegerCreateDTO createDTO = new TraegerCreateDTO(1, BEZEICHNUNG);
             final Traeger entityToInsert = new Traeger(BigDecimal.valueOf(1), BEZEICHNUNG);
-            final Traeger expectedEntity = new Traeger(BigDecimal.valueOf(1), BEZEICHNUNG);
-            when(traegerRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Traeger savedEntity = new Traeger(BigDecimal.valueOf(1), BEZEICHNUNG);
+            final TraegerResponseDTO expectedResponse = new TraegerResponseDTO("1", 1, BEZEICHNUNG);
+            when(traegerMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(traegerRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(traegerMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Traeger result = unitUnderTest.createTraeger(entityToInsert);
+            final TraegerResponseDTO result = unitUnderTest.createTraeger(createDTO);
 
             // Then
+            verify(traegerMapper, times(1)).toEntity(createDTO);
             verify(traegerRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(traegerMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateTraeger {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Traeger entityToUpdate = new Traeger(id, "updated");
+            final TraegerUpdateDTO updateDTO = new TraegerUpdateDTO("updated");
+            final Traeger entityToUpdate = new Traeger(null, "updated");
             final Traeger foundEntity = new Traeger(id, BEZEICHNUNG);
-            final Traeger expectedEntity = new Traeger(id, "updated");
+            final Traeger savedEntity = new Traeger(id, "updated");
+            final TraegerResponseDTO expectedResponse = new TraegerResponseDTO("1", 1, "updated");
             when(traegerRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(traegerRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(traegerMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(traegerRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(traegerMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Traeger result = unitUnderTest.updateTraeger(entityToUpdate, id);
+            final TraegerResponseDTO result = unitUnderTest.updateTraeger(updateDTO, id);
 
             // Then
             verify(traegerRepository, times(1)).findById(id);
+            verify(traegerMapper, times(1)).toEntity(updateDTO);
+            verify(traegerMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(traegerRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(traegerMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Traeger entityToUpdate = new Traeger(id, BEZEICHNUNG);
+            final TraegerUpdateDTO updateDTO = new TraegerUpdateDTO(BEZEICHNUNG);
             when(traegerRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateTraeger(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateTraeger(updateDTO, id));
 
             // Then
             verify(traegerRepository, times(1)).findById(id);
-            verify(traegerRepository, never()).update(entityToUpdate);
+            verify(traegerRepository, never()).update(any());
+            verifyNoInteractions(traegerMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Traeger.class.getSimpleName(), id));
         }
     }

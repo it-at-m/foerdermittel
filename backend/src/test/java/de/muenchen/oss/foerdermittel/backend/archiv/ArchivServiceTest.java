@@ -2,16 +2,20 @@ package de.muenchen.oss.foerdermittel.backend.archiv;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivMapper;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
-import jakarta.persistence.EntityNotFoundException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -37,6 +41,9 @@ class ArchivServiceTest {
 
     @Mock
     private ArchivRepository archivRepository;
+
+    @Mock
+    private ArchivMapper archivMapper;
 
     @Mock
     private ProjektService projektService;
@@ -65,7 +72,7 @@ class ArchivServiceTest {
                     .thenReturn(expectedPage);
 
             // When
-            final Page<Archiv> result = unitUnderTest.getArchiveintraege(pageable);
+            final Page<Archiv> result = unitUnderTest.getArchive(pageable);
 
             // Then
             verify(archivRepository, times(1))
@@ -121,54 +128,40 @@ class ArchivServiceTest {
     class CreateArchiv {
 
         @Test
-        void givenArchivAndExistingProjekt_thenInsertArchiv() {
+        void givenCreateDTO_thenInsertArchivAndReturnResponse() {
             // Given
-            final Projekt projekt = new Projekt();
-            projekt.setProjnr(PROJNR);
-
-            final Archiv archiv = createArchiv(null, null);
-
-            final Archiv expectedArchiv = createArchiv(ARCHIV_ID, PROJNR);
-            expectedArchiv.setProjekt(projekt);
-
-            when(projektService.getProjekt(PROJNR)).thenReturn(projekt);
-            when(archivRepository.insert(archiv)).thenReturn(expectedArchiv);
+            final ArchivCreateDTO dto = createDTO();
+            final Archiv archiv = createArchiv(null, PROJNR);
+            final Archiv savedArchiv = createArchiv(ARCHIV_ID, PROJNR);
+            final ArchivResponseDTO expectedDTO = mock(ArchivResponseDTO.class);
+            when(archivMapper.toEntity(dto)).thenReturn(archiv);
+            when(archivRepository.insert(archiv)).thenReturn(savedArchiv);
+            when(archivMapper.toDTO(savedArchiv)).thenReturn(expectedDTO);
 
             // When
-            final Archiv result = unitUnderTest.createArchiv(archiv, PROJNR);
+            final ArchivResponseDTO result = unitUnderTest.createArchiv(dto);
 
             // Then
-            verify(projektService, times(1)).getProjekt(PROJNR);
-            verify(archivRepository, times(1)).insert(archiv);
-
-            assertThat(archiv.getProjekt()).isSameAs(projekt);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedArchiv);
+            verify(archivMapper).toEntity(dto);
+            verify(archivRepository).insert(archiv);
+            verify(archivMapper).toDTO(savedArchiv);
+            assertThat(result).isSameAs(expectedDTO);
         }
 
         @Test
-        void givenProjektDoesNotExist_thenThrowEntityNotFoundException() {
+        void givenProjektDoesNotExist_thenThrowNotFoundException() {
             // Given
-            final Archiv archiv = createArchiv(null, null);
-
-            final EntityNotFoundException exception = new EntityNotFoundException(
-                    "Projekt mit Projektnummer "
-                            + PROJNR
-                            + " wurde nicht gefunden");
-
-            when(projektService.getProjekt(PROJNR)).thenThrow(exception);
+            final ArchivCreateDTO dto = createDTO();
+            final NotFoundException exception = new NotFoundException(Projekt.class, PROJNR);
+            when(archivMapper.toEntity(dto)).thenThrow(exception);
 
             // When
-            final EntityNotFoundException result = Assertions.assertThrows(
-                    EntityNotFoundException.class,
-                    () -> unitUnderTest.createArchiv(
-                            archiv,
-                            PROJNR));
+            final NotFoundException result = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.createArchiv(dto));
 
             // Then
-            verify(projektService, times(1)).getProjekt(PROJNR);
+            verify(archivMapper).toEntity(dto);
             verify(archivRepository, never()).insert(any(Archiv.class));
-
-            assertThat(result.getMessage()).isEqualTo("Projekt mit Projektnummer " + PROJNR + " wurde nicht gefunden");
+            assertThat(result).isSameAs(exception);
         }
     }
 
@@ -178,59 +171,49 @@ class ArchivServiceTest {
         @Test
         void givenArchivExists_thenUpdateArchiv() {
             // Given
-            final Projekt existingProjekt = new Projekt();
-            existingProjekt.setProjnr(PROJNR);
-
+            final ArchivUpdateDTO dto = updateDTO();
             final Archiv foundArchiv = createArchiv(ARCHIV_ID, PROJNR);
-            foundArchiv.setProjekt(existingProjekt);
-
             final Archiv archivToUpdate = createArchiv(null, null);
-
-            final Archiv expectedArchiv = createArchiv(ARCHIV_ID, PROJNR);
-            expectedArchiv.setProjekt(existingProjekt);
+            final Archiv savedArchiv = createArchiv(ARCHIV_ID, PROJNR);
+            savedArchiv.setNotizen("Saved");
+            final ArchivResponseDTO expectedDTO = mock(ArchivResponseDTO.class);
 
             when(archivRepository.findById(ARCHIV_ID))
                     .thenReturn(Optional.of(foundArchiv));
-
+            when(archivMapper.toEntity(dto)).thenReturn(archivToUpdate);
             when(archivRepository.update(foundArchiv))
-                    .thenReturn(expectedArchiv);
+                    .thenReturn(savedArchiv);
+            when(archivMapper.toDTO(savedArchiv)).thenReturn(expectedDTO);
 
             // When
-            final Archiv result = unitUnderTest.updateArchiv(
-                    archivToUpdate,
-                    ARCHIV_ID);
+            final ArchivResponseDTO result = unitUnderTest.updateArchiv(dto, ARCHIV_ID);
 
             // Then
-            verify(archivRepository, times(1)).findById(ARCHIV_ID);
+            verify(archivRepository).findById(ARCHIV_ID);
+            verify(archivMapper).toEntity(dto);
+            verify(archivMapper).update(archivToUpdate, foundArchiv);
+            verify(archivRepository).update(foundArchiv);
+            verify(archivMapper).toDTO(savedArchiv);
             verify(projektService, never()).getProjekt(any());
-            verify(archivRepository, times(1)).update(foundArchiv);
-
-            assertThat(foundArchiv.getSpeicherDatum()).isEqualTo(archivToUpdate.getSpeicherDatum());
-            assertThat(foundArchiv.getSpeicherAkt()).isEqualTo(archivToUpdate.getSpeicherAkt());
-            assertThat(foundArchiv.getSpeicherRechnungen()).isEqualTo(archivToUpdate.getSpeicherRechnungen());
-            assertThat(foundArchiv.getMikroDatPlan()).isEqualTo(archivToUpdate.getMikroDatPlan());
-            assertThat(foundArchiv.getMikroDat()).isEqualTo(archivToUpdate.getMikroDat());
-            assertThat(foundArchiv.getNotizen()).isEqualTo(archivToUpdate.getNotizen());
-            assertThat(foundArchiv.getProjekt()).isSameAs(existingProjekt);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedArchiv);
+            assertThat(result).isSameAs(expectedDTO);
         }
 
         @Test
         void givenArchivDoesNotExist_thenThrowNotFoundException() {
             // Given
-            final Archiv archiv = createArchiv(null, null);
+            final ArchivUpdateDTO dto = updateDTO();
 
             when(archivRepository.findById(ARCHIV_ID)).thenReturn(Optional.empty());
 
             // When
             final Exception exception = Assertions.assertThrows(
                     NotFoundException.class,
-                    () -> unitUnderTest.updateArchiv(
-                            archiv,
-                            ARCHIV_ID));
+                    () -> unitUnderTest.updateArchiv(dto, ARCHIV_ID));
 
             // Then
             verify(archivRepository, times(1)).findById(ARCHIV_ID);
+            verify(archivMapper, never()).toEntity(dto);
+            verify(archivMapper, never()).update(any(), any());
             verify(projektService, never()).getProjekt(any());
             verify(archivRepository, never()).update(any(Archiv.class));
 
@@ -238,31 +221,19 @@ class ArchivServiceTest {
         }
 
         @Test
-        void givenArchivWithoutProjekt_thenUpdateWithoutChangingProjekt() {
+        void givenUpdateMappingFails_thenDoNotUpdateArchiv() {
             // Given
-            final Projekt existingProjekt = new Projekt();
-            existingProjekt.setProjnr(PROJNR);
-
+            final ArchivUpdateDTO dto = updateDTO();
             final Archiv foundArchiv = createArchiv(ARCHIV_ID, PROJNR);
-            foundArchiv.setProjekt(existingProjekt);
-
-            final Archiv archivToUpdate = createArchiv(null, null);
-
-            archivToUpdate.setProjekt(null);
-
             when(archivRepository.findById(ARCHIV_ID)).thenReturn(Optional.of(foundArchiv));
-            when(archivRepository.update(foundArchiv)).thenReturn(foundArchiv);
+            when(archivMapper.toEntity(dto)).thenThrow(new IllegalArgumentException("Invalid update"));
 
             // When
-            final Archiv result = unitUnderTest.updateArchiv(archivToUpdate, ARCHIV_ID);
+            Assertions.assertThrows(IllegalArgumentException.class, () -> unitUnderTest.updateArchiv(dto, ARCHIV_ID));
 
             // Then
-            verify(archivRepository, times(1)).findById(ARCHIV_ID);
-            verify(projektService, never()).getProjekt(any());
-            verify(archivRepository, times(1)).update(foundArchiv);
-
-            assertThat(foundArchiv.getProjekt()).isSameAs(existingProjekt);
-            assertThat(result).isSameAs(foundArchiv);
+            verify(archivMapper, never()).update(any(), any());
+            verify(archivRepository, never()).update(any(Archiv.class));
         }
     }
 
@@ -301,6 +272,16 @@ class ArchivServiceTest {
             assertThat(exception.getMessage())
                     .isEqualTo("The Archiv with ID " + ARCHIV_ID + " was not found.");
         }
+    }
+
+    private static ArchivCreateDTO createDTO() {
+        return new ArchivCreateDTO(LocalDate.of(2026, 1, 10), true, false, LocalDate.of(2026, 2, 10),
+                LocalDate.of(2026, 3, 10), "Archiv Test", PROJNR);
+    }
+
+    private static ArchivUpdateDTO updateDTO() {
+        return new ArchivUpdateDTO(LocalDate.of(2026, 1, 10), true, false, LocalDate.of(2026, 2, 10),
+                LocalDate.of(2026, 3, 10), "Archiv Test");
     }
 
     private static Archiv createArchiv(

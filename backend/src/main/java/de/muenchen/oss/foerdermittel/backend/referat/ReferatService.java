@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.referat;
 
+import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatMapper;
+import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.math.BigDecimal;
@@ -39,17 +42,21 @@ public class ReferatService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Referat createReferat(final Referat referat) {
+    public ReferatResponseDTO createReferat(final ReferatCreateDTO referatCreateDTO) {
+        final Referat referat = referatMapper.toEntity(referatCreateDTO);
         log.debug("Create Referat {}", referat);
-        return referatRepository.insert(referat);
+        final Referat saved = referatRepository.insert(referat);
+        return referatMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Referat updateReferat(final Referat referat, final BigDecimal referatId) {
+    public ReferatResponseDTO updateReferat(final ReferatUpdateDTO referatUpdateDTO, final BigDecimal referatId) {
         final Referat foundReferat = ServiceUtils.getEntityOrThrowNotFoundException(referatId, referatRepository, Referat.class);
-        foundReferat.setBezeichnung(referat.getBezeichnung());
+        final Referat referat = referatMapper.toEntity(referatUpdateDTO);
+        referatMapper.update(referat, foundReferat);
         log.debug("Update Referat {}", foundReferat);
-        return referatRepository.update(foundReferat);
+        final Referat saved = referatRepository.update(foundReferat);
+        return referatMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

@@ -41,8 +41,8 @@
 <script setup lang="ts">
 import type {
   GetReportAnnahmeAnordnungSapRequest,
+  ProjektBasicFormContextDTO,
   ReportAnnahmeAnordnungSapFormContext,
-  ReportAnnahmeAnordnungSapFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
@@ -89,7 +89,7 @@ defineExpose({
   validate,
 });
 
-function getProjektTitle(item: ReportAnnahmeAnordnungSapFormContextDTO) {
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname})` : "";
 }
 </script>

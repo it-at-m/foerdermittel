@@ -5,6 +5,7 @@ import jakarta.persistence.Embeddable;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -23,4 +24,16 @@ public class HhplanPrimaryKey implements Serializable {
 
     @Column(name = "pro_projnr")
     private String proProjnr;
+
+    public static String serialize(final HhplanPrimaryKey key) {
+        if (key.hhjJahr == null) {
+            throw new IllegalStateException("Haushaltsjahr darf nicht null sein");
+        }
+        if (key.proProjnr == null) {
+            throw new IllegalStateException("Projektnummer darf nicht null sein");
+        }
+
+        return String.format("%s-%s", key.hhjJahr.toPlainString(), key.proProjnr);
+    }
+
 }

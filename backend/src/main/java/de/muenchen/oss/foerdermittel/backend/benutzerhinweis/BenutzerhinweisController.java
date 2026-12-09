@@ -39,15 +39,14 @@ public class BenutzerhinweisController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BenutzerhinweisResponseDTO createBenutzerhinweis(@Valid @RequestBody final BenutzerhinweisCreateDTO benutzerhinweisCreateDTO) {
-        return benutzerhinweisMapper.toDTO(benutzerhinweisService.createBenutzerhinweis(benutzerhinweisMapper.toEntity(benutzerhinweisCreateDTO)));
+        return benutzerhinweisService.createBenutzerhinweis(benutzerhinweisCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public BenutzerhinweisResponseDTO updateBenutzerhinweis(@Valid @RequestBody final BenutzerhinweisUpdateDTO benutzerhinweisUpdateDTO,
             @PathVariable("id") final String viewId) {
-        return benutzerhinweisMapper
-                .toDTO(benutzerhinweisService.updateBenutzerhinweis(benutzerhinweisMapper.toEntity(benutzerhinweisUpdateDTO), viewId));
+        return benutzerhinweisService.updateBenutzerhinweis(benutzerhinweisUpdateDTO, viewId);
     }
 
 }
