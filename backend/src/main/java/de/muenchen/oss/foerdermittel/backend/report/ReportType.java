@@ -21,6 +21,7 @@ public enum ReportType {
     FMW_ABRUFE1(Set.of(ReportFormat.PDF, ReportFormat.PDF_FLAT, ReportFormat.EXCEL)),
     FMW_ARCHIV(Set.of(ReportFormat.PDF)),
     FMW_BEWILL1(Set.of(ReportFormat.PDF, ReportFormat.PDF_FLAT, ReportFormat.EXCEL)),
+    FMW_BEWILL5(Set.of(ReportFormat.PDF)),
     FMW_ANTRAEGE3(Set.of(ReportFormat.PDF)),
     FMW_TERMINE(Set.of(ReportFormat.PDF));
 
