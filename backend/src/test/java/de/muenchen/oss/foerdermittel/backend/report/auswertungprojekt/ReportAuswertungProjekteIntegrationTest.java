@@ -181,6 +181,9 @@ public class ReportAuswertungProjekteIntegrationTest {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
+                            .queryParam("kauf", false)
+                            .queryParam("offen", false)
+                            .queryParam("relevant", false)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
                             .build())

@@ -56,6 +56,7 @@ class ReportHaushaltsplanungIntegrationTest {
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
                             .queryParam("haushaltsjahr", "2026")
+                            .queryParam("hh", false)
                             .queryParam("sort", "PROJEKTNUMMER")
                             .queryParam("type", "PDF")
                             .build())

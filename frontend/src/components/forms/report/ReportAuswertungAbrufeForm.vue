@@ -513,7 +513,7 @@ function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
 }
 
 function getProjektTitle(item: ProjektBasicFormContextDTO) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 
 function getBauprogrammTitle(item: BauprogrammFormContextDTO) {
