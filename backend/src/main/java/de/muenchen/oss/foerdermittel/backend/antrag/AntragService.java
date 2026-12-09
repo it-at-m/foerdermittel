@@ -7,14 +7,12 @@ import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.BewilligungRepository;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungAntragFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.ConflictException;
 import de.muenchen.oss.foerdermittel.backend.common.DeleteNotAllowedException;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -114,14 +112,6 @@ public class AntragService {
         if (UNIQUE_ANTRAGSTYPEN.contains(antragstyp) && antragRepository.existsOtherAntrag(projnr, antragstyp, antragID)) {
             throw new ConflictException(String.format("Projekt %s already has an Antrag of type %s", projnr, antragstyp));
         }
-    }
-
-    @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    @Transactional(readOnly = true)
-    public List<BewilligungAntragFormContextDTO> getBewilligungAntragFormContextDTOs() {
-        return antragRepository.findAll().stream()
-                .map(antragMapper::toBewilligungAntragFormContextDTO)
-                .toList();
     }
 
 }
