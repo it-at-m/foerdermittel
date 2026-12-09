@@ -5,24 +5,24 @@ import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface StadtbezirkMapper {
+public abstract class StadtbezirkMapper {
 
     @Mapping(source = "stadtbezirk", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "stadtbezirk", target = "stadtbezirk")
-    StadtbezirkResponseDTO toDTO(Stadtbezirk stadtbezirk);
+    public abstract StadtbezirkResponseDTO toDTO(Stadtbezirk stadtbezirk);
 
-    @Mapping(target = "stadtbezirkslisten", ignore = true)
-    Stadtbezirk toEntity(StadtbezirkCreateDTO stadtbezirkCreateDTO);
+    public abstract Stadtbezirk toEntity(StadtbezirkCreateDTO stadtbezirkCreateDTO);
 
     @Mapping(target = "stadtbezirk", ignore = true)
-    @Mapping(target = "stadtbezirkslisten", ignore = true)
-    Stadtbezirk toEntity(StadtbezirkUpdateDTO stadtbezirkUpdateDTO);
+    public abstract Stadtbezirk toEntity(StadtbezirkUpdateDTO stadtbezirkUpdateDTO);
 
-    StadtbezirkFormContextDTO toFormContext(Stadtbezirk stadtbezirk);
+    @Mapping(target = "stadtbezirk", ignore = true)
+    public abstract void update(Stadtbezirk source, @MappingTarget Stadtbezirk target);
 
-    List<StadtbezirkFormContextDTO> toFormContext(List<Stadtbezirk> stadtbezirkList);
+    public abstract List<StadtbezirkFormContextDTO> toFormContext(List<Stadtbezirk> stadtbezirkList);
 
 }

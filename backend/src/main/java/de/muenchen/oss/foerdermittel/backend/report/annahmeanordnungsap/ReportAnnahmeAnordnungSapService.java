@@ -41,6 +41,6 @@ public class ReportAnnahmeAnordnungSapService {
     @Transactional(readOnly = true)
     public ReportAnnahmeAnordnungSapFormContext getReportAnnahmeAnordnungSap() {
         log.info("Get ReportAnnahmeAnordnungSap form context");
-        return new ReportAnnahmeAnordnungSapFormContext(projektService.getReportAnnahmeAnordnungSapFormContextDTOs());
+        return new ReportAnnahmeAnordnungSapFormContext(projektService.getProjektBasicFormContextDTOs());
     }
 }

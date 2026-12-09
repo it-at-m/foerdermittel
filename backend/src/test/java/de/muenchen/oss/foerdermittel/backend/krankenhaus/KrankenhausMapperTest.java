@@ -73,19 +73,6 @@ public class KrankenhausMapperTest {
     class ToFormContext {
 
         @Test
-        void givenEntity_thenReturnsCorrectFormContextDTO() {
-            Krankenhaus entity = new Krankenhaus(
-                    "K1",
-                    "Test");
-
-            KrankenhausFormContextDTO dto = krankenhausMapper.toFormContext(entity);
-
-            assertThat(dto).isNotNull();
-            assertThat(dto.krhname()).isEqualTo(entity.getKrhname());
-            assertThat(dto.bezeichnung()).isEqualTo(entity.getBezeichnung());
-        }
-
-        @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
             Krankenhaus entity1 = new Krankenhaus(
                     "K1",
@@ -107,6 +94,7 @@ public class KrankenhausMapperTest {
             assertThat(dtos.get(1).krhname()).isEqualTo(entity2.getKrhname());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

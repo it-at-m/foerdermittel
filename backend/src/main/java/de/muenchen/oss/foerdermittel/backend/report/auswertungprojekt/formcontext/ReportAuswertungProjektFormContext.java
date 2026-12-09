@@ -4,7 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormCont
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteFormContextDTO;
@@ -14,7 +14,7 @@ import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public record ReportAuswertungProjektFormContext(
-        @NotNull List<ReportAuswertungProjektFormContextDTO> projekte,
+        @NotNull List<ProjektKrisofpFormContextDTO> projekte,
         @NotNull List<FoerderbereichFormContextDTO> fbs,
         @NotNull List<ListennameStadtbezirkslisteFormContextDTO> sbls,
         @NotNull List<StadtbezirkFormContextDTO> bezs,

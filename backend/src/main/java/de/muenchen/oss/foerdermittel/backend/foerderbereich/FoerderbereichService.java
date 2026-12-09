@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.foerderbereich;
 
+import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichMapper;
+import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.math.BigDecimal;
@@ -53,22 +56,22 @@ public class FoerderbereichService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Foerderbereich createFoerderbereich(final Foerderbereich foerderbereich) {
+    public FoerderbereichResponseDTO createFoerderbereich(final FoerderbereichCreateDTO foerderbereichCreateDTO) {
+        final Foerderbereich foerderbereich = foerderbereichMapper.toEntity(foerderbereichCreateDTO);
         log.debug("Create Foerderbereich {}", foerderbereich);
-        return foerderbereichRepository.insert(foerderbereich);
+        final Foerderbereich saved = foerderbereichRepository.insert(foerderbereich);
+        return foerderbereichMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Foerderbereich updateFoerderbereich(final Foerderbereich foerderbereich, final BigDecimal foerderbereichId) {
+    public FoerderbereichResponseDTO updateFoerderbereich(final FoerderbereichUpdateDTO foerderbereichUpdateDTO, final BigDecimal foerderbereichId) {
         final Foerderbereich foundFoerderbereich = ServiceUtils.getEntityOrThrowNotFoundException(foerderbereichId, foerderbereichRepository,
                 Foerderbereich.class);
-        foundFoerderbereich.setBezeichnung(foerderbereich.getBezeichnung());
-        foundFoerderbereich.setFinanzausgleich(foerderbereich.getFinanzausgleich());
-        foundFoerderbereich.setJahresstatistik(foerderbereich.getJahresstatistik());
-        foundFoerderbereich.setKindergarten(foerderbereich.getKindergarten());
-        foundFoerderbereich.setNichtRelevant(foerderbereich.getNichtRelevant());
+        final Foerderbereich foerderbereich = foerderbereichMapper.toEntity(foerderbereichUpdateDTO);
+        foerderbereichMapper.update(foerderbereich, foundFoerderbereich);
         log.debug("Update Foerderbereich {}", foundFoerderbereich);
-        return foerderbereichRepository.update(foundFoerderbereich);
+        final Foerderbereich saved = foerderbereichRepository.update(foundFoerderbereich);
+        return foerderbereichMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

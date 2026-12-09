@@ -283,7 +283,7 @@ import type {
   FoerderbereichFormContextDTO,
   GetReportAuswertungArchivRequest,
   KurzbezeichnungFormContextDTO,
-  ReportAuswertungAntragFormContextDTO,
+  ProjektBasicFormContextDTO,
   ReportAuswertungArchivFormContext,
   ReportAuswertungArchivFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
@@ -343,7 +343,7 @@ function getKrisofpValue(
   return item;
 }
 
-function getProjektTitle(item: ReportAuswertungAntragFormContextDTO) {
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname})` : "";
 }
 

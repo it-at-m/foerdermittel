@@ -74,21 +74,6 @@ public class BauprogrammMapperTest {
     class ToFormContext {
 
         @Test
-        void givenEntity_thenReturnsCorrectFormContextDTO() {
-            // given
-            Bauprogramm entity = new Bauprogramm(BigDecimal.valueOf(1), "Test");
-
-            // when
-            BauprogrammFormContextDTO dto = bauprogrammMapper.toFormContext(entity);
-
-            // then
-            assertThat(dto).isNotNull();
-            assertThat(dto.bauprogramm())
-                    .isEqualTo(entity.getBauprogramm().intValueExact());
-            assertThat(dto.bezeichnung()).isEqualTo(entity.getBezeichnung());
-        }
-
-        @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
             // given
             Bauprogramm entity1 = new Bauprogramm(BigDecimal.valueOf(1), "Test 1");
@@ -110,6 +95,7 @@ public class BauprogrammMapperTest {
                     .isEqualTo(entity2.getBauprogramm().intValueExact());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

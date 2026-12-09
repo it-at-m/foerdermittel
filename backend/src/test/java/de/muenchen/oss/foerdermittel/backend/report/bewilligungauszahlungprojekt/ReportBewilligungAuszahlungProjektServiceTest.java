@@ -10,7 +10,7 @@ import static org.mockito.Mockito.when;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportBewilligungAuszahlungProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.report.GeneratedReport;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
 import de.muenchen.oss.foerdermittel.backend.report.ReportService;
@@ -157,11 +157,11 @@ class ReportBewilligungAuszahlungProjektServiceTest {
         @Test
         void givenProjectsExist_thenReturnsTheirFormContext() {
             // Given
-            final List<ReportBewilligungAuszahlungProjektFormContextDTO> projekte = List.of(
-                    new ReportBewilligungAuszahlungProjektFormContextDTO(
+            final List<ProjektBasicFormContextDTO> projekte = List.of(
+                    new ProjektBasicFormContextDTO(
                             "P-123", "Projektname", "Projektstraße 1"));
 
-            when(projektService.getReportBewilligungAuszahlungProjektFormContextDTOs())
+            when(projektService.getProjektBasicFormContextDTOs())
                     .thenReturn(projekte);
 
             // When
@@ -170,7 +170,7 @@ class ReportBewilligungAuszahlungProjektServiceTest {
             // Then
             assertThat(formContext.projekte()).isEqualTo(projekte);
             verify(projektService, times(1))
-                    .getReportBewilligungAuszahlungProjektFormContextDTOs();
+                    .getProjektBasicFormContextDTOs();
             verifyNoInteractions(reportService, reportBewilligungAuszahlungProjektMapper);
         }
     }

@@ -85,7 +85,7 @@ public class ReportAuswertungAbrufeService {
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
-                projektService.getReportAuswertungAntragFormContextDTOs(),
+                projektService.getProjektBasicFormContextDTOs(),
                 referatService.getReferatFormContextDTOs(),
                 krankenhausService.getKrankenhausFormContextDTOs(),
                 List.of(Krisofp.values()),

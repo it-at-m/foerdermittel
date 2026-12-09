@@ -5,21 +5,23 @@ import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
-public interface FoerderbereichMapper {
+public abstract class FoerderbereichMapper {
 
     @Mapping(source = "fb", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "fb", target = "fb")
-    FoerderbereichResponseDTO toDTO(Foerderbereich foerderbereich);
+    public abstract FoerderbereichResponseDTO toDTO(Foerderbereich foerderbereich);
 
-    Foerderbereich toEntity(FoerderbereichCreateDTO foerderbereichCreateDTO);
+    public abstract Foerderbereich toEntity(FoerderbereichCreateDTO foerderbereichCreateDTO);
 
     @Mapping(target = "fb", ignore = true)
-    Foerderbereich toEntity(FoerderbereichUpdateDTO foerderbereichUpdateDTO);
+    public abstract Foerderbereich toEntity(FoerderbereichUpdateDTO foerderbereichUpdateDTO);
 
-    FoerderbereichFormContextDTO toFormContext(Foerderbereich foerderbereich);
+    @Mapping(target = "fb", ignore = true)
+    public abstract void update(Foerderbereich source, @MappingTarget Foerderbereich target);
 
-    List<FoerderbereichFormContextDTO> toFormContext(List<Foerderbereich> foerderbereichList);
+    public abstract List<FoerderbereichFormContextDTO> toFormContext(List<Foerderbereich> foerderbereichList);
 
 }

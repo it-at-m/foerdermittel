@@ -295,6 +295,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("model.termin.modelName", 2),
+        props: {
+          to: "/report/auswertungtermine",
+        },
       },
       {
         title: t("model.istkosten.modelName"),
@@ -310,9 +313,15 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.report.ausstBewilligungProjekt"),
+        props: {
+          to: "/report/ausstehendebewilligungen",
+        },
       },
       {
         title: t("domain.report.ausstBewilligungFoerderbereich"),
+        props: {
+          to: "/report/ausstehendebewilligungenfb",
+        },
       },
       {
         title: t("domain.report.ausstGenehmigungVorzBeginn"),

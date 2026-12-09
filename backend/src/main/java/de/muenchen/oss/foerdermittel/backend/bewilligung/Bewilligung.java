@@ -23,12 +23,14 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 @Entity
 @Data
+@EqualsAndHashCode(callSuper = true)
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "bewilligungen")
@@ -98,6 +100,8 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Column(name = "bdatum")
     private LocalDate bdatum;
 
+    // The reference on projnr as well as this method to extract the projnr from antrag is necessary to mirror the database's schema since
+    // the table bewilligungen has an extra column for projnr. Changes to the schema would also make changes to a number of database views necessary.
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "bzuwart", columnDefinition = "bewilligungen_bzuwart")
@@ -120,7 +124,7 @@ public class Bewilligung extends AuditableEntity implements Serializable {
                     "Eine Bewilligung benötigt einen Antrag mit Projekt und Projektnummer");
         }
 
-        this.projekt = antrag.getProjekt();
         this.projnr = antrag.getProjekt().getProjnr();
     }
+
 }

@@ -1,9 +1,11 @@
 package de.muenchen.oss.foerdermittel.backend.referate;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
@@ -11,8 +13,11 @@ import de.muenchen.oss.foerdermittel.backend.referat.Referat;
 import de.muenchen.oss.foerdermittel.backend.referat.ReferatFormContext;
 import de.muenchen.oss.foerdermittel.backend.referat.ReferatRepository;
 import de.muenchen.oss.foerdermittel.backend.referat.ReferatService;
+import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatMapper;
+import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatUpdateDTO;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -71,55 +76,69 @@ class ReferatServiceTest {
     @Nested
     class CreateReferat {
         @Test
-        void givenReferat_thenCallInsertEntity() {
+        void givenReferat_thenInsertEntityAndReturnResponse() {
             // Given
+            final ReferatCreateDTO createDTO = new ReferatCreateDTO(1, BEZEICHNUNG);
             final Referat entityToInsert = new Referat(BigDecimal.valueOf(1), BEZEICHNUNG);
-            final Referat expectedEntity = new Referat(BigDecimal.valueOf(1), BEZEICHNUNG);
-            when(referatRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Referat savedEntity = new Referat(BigDecimal.valueOf(1), BEZEICHNUNG);
+            final ReferatResponseDTO expectedResponse = new ReferatResponseDTO("1", 1, BEZEICHNUNG);
+            when(referatMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(referatRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(referatMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Referat result = unitUnderTest.createReferat(entityToInsert);
+            final ReferatResponseDTO result = unitUnderTest.createReferat(createDTO);
 
             // Then
+            verify(referatMapper, times(1)).toEntity(createDTO);
             verify(referatRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(referatMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateReferat {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Referat entityToUpdate = new Referat(id, "updated");
+            final ReferatUpdateDTO updateDTO = new ReferatUpdateDTO("updated");
+            final Referat entityToUpdate = new Referat(null, "updated");
             final Referat foundEntity = new Referat(id, BEZEICHNUNG);
-            final Referat expectedEntity = new Referat(id, "updated");
+            final Referat savedEntity = new Referat(id, "updated");
+            final ReferatResponseDTO expectedResponse = new ReferatResponseDTO("1", 1, "updated");
             when(referatRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(referatRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(referatMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(referatRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(referatMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Referat result = unitUnderTest.updateReferat(entityToUpdate, id);
+            final ReferatResponseDTO result = unitUnderTest.updateReferat(updateDTO, id);
 
             // Then
             verify(referatRepository, times(1)).findById(id);
+            verify(referatMapper, times(1)).toEntity(updateDTO);
+            verify(referatMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(referatRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(referatMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Referat entityToUpdate = new Referat(id, BEZEICHNUNG);
+            final ReferatUpdateDTO updateDTO = new ReferatUpdateDTO(BEZEICHNUNG);
             when(referatRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateReferat(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateReferat(updateDTO, id));
 
             // Then
             verify(referatRepository, times(1)).findById(id);
-            verify(referatRepository, never()).update(entityToUpdate);
+            verify(referatRepository, never()).update(any());
+            verifyNoInteractions(referatMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Referat.class.getSimpleName(), id));
         }
     }

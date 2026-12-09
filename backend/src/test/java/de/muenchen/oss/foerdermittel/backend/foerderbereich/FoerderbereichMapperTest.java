@@ -86,23 +86,6 @@ public class FoerderbereichMapperTest {
     class ToFormContext {
 
         @Test
-        void givenEntity_thenReturnsCorrectFormContextDTO() {
-            Foerderbereich entity = new Foerderbereich(
-                    BigDecimal.valueOf(1),
-                    "Test",
-                    false,
-                    true,
-                    false,
-                    true);
-
-            FoerderbereichFormContextDTO dto = foerderbereichMapper.toFormContext(entity);
-
-            assertThat(dto).isNotNull();
-            assertThat(dto.fb()).isEqualTo(entity.getFb().intValueExact());
-            assertThat(dto.bezeichnung()).isEqualTo(entity.getBezeichnung());
-        }
-
-        @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
             Foerderbereich entity1 = new Foerderbereich(
                     BigDecimal.valueOf(1),
@@ -132,6 +115,7 @@ public class FoerderbereichMapperTest {
             assertThat(dtos.get(1).fb()).isEqualTo(entity2.getFb().intValueExact());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

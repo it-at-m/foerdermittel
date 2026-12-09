@@ -56,8 +56,7 @@ public class UnterabschnittController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public UnterabschnittResponseDTO createUnterabschnitt(@Valid @RequestBody final UnterabschnittCreateDTO unterabschnittCreateDTO) {
-        final Unterabschnitt unterabschnitt = unterabschnittMapper.toEntity(unterabschnittCreateDTO);
-        return unterabschnittMapper.toDTO(unterabschnittService.createUnterabschnitt(unterabschnitt, unterabschnittCreateDTO.hasHa()));
+        return unterabschnittService.createUnterabschnitt(unterabschnittCreateDTO);
     }
 
     @PutMapping("/{id}")
@@ -65,13 +64,9 @@ public class UnterabschnittController {
     public UnterabschnittResponseDTO updateUnterabschnitt(
             @Valid @RequestBody final UnterabschnittUpdateDTO unterabschnittUpdateDTO,
             @PathVariable("id") final String unterabschnittId) {
-
-        final Unterabschnitt unterabschnitt = unterabschnittMapper.toEntity(unterabschnittUpdateDTO);
-
-        return unterabschnittMapper.toDTO(
-                unterabschnittService.updateUnterabschnitt(
-                        unterabschnitt,
-                        unterabschnittId));
+        return unterabschnittService.updateUnterabschnitt(
+                unterabschnittUpdateDTO,
+                unterabschnittId);
     }
 
     @DeleteMapping("/{id}")

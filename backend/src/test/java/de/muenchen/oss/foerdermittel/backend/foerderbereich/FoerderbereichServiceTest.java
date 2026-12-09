@@ -1,14 +1,19 @@
 package de.muenchen.oss.foerdermittel.backend.foerderbereich;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichMapper;
+import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichUpdateDTO;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -104,55 +109,69 @@ class FoerderbereichServiceTest {
     @Nested
     class CreateFoerderbereich {
         @Test
-        void givenFoerderbereich_thenCallInsertEntity() {
+        void givenFoerderbereich_thenInsertEntityAndReturnResponse() {
             // Given
+            final FoerderbereichCreateDTO createDTO = new FoerderbereichCreateDTO(1, BEZEICHNUNG, false, true, false, true);
             final Foerderbereich entityToInsert = new Foerderbereich(BigDecimal.valueOf(1), BEZEICHNUNG, false, true, false, true);
-            final Foerderbereich expectedEntity = new Foerderbereich(BigDecimal.valueOf(1), BEZEICHNUNG, false, true, false, true);
-            when(foerderbereichRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Foerderbereich savedEntity = new Foerderbereich(BigDecimal.valueOf(1), BEZEICHNUNG, false, true, false, true);
+            final FoerderbereichResponseDTO expectedResponse = new FoerderbereichResponseDTO("1", 1, BEZEICHNUNG, false, true, false, true);
+            when(foerderbereichMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(foerderbereichRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(foerderbereichMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Foerderbereich result = unitUnderTest.createFoerderbereich(entityToInsert);
+            final FoerderbereichResponseDTO result = unitUnderTest.createFoerderbereich(createDTO);
 
             // Then
+            verify(foerderbereichMapper, times(1)).toEntity(createDTO);
             verify(foerderbereichRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(foerderbereichMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateFoerderbereich {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Foerderbereich entityToUpdate = new Foerderbereich(id, "updated", false, true, false, true);
+            final FoerderbereichUpdateDTO updateDTO = new FoerderbereichUpdateDTO("updated", true, false, true, false);
+            final Foerderbereich entityToUpdate = new Foerderbereich(null, "updated", true, false, true, false);
             final Foerderbereich foundEntity = new Foerderbereich(id, BEZEICHNUNG, false, true, false, true);
-            final Foerderbereich expectedEntity = new Foerderbereich(id, "updated", false, true, false, true);
+            final Foerderbereich savedEntity = new Foerderbereich(id, "updated", true, false, true, false);
+            final FoerderbereichResponseDTO expectedResponse = new FoerderbereichResponseDTO("1", 1, "updated", true, false, true, false);
             when(foerderbereichRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(foerderbereichRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(foerderbereichMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(foerderbereichRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(foerderbereichMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Foerderbereich result = unitUnderTest.updateFoerderbereich(entityToUpdate, id);
+            final FoerderbereichResponseDTO result = unitUnderTest.updateFoerderbereich(updateDTO, id);
 
             // Then
             verify(foerderbereichRepository, times(1)).findById(id);
+            verify(foerderbereichMapper, times(1)).toEntity(updateDTO);
+            verify(foerderbereichMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(foerderbereichRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(foerderbereichMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Foerderbereich entityToUpdate = new Foerderbereich(id, BEZEICHNUNG, false, true, false, true);
+            final FoerderbereichUpdateDTO updateDTO = new FoerderbereichUpdateDTO(BEZEICHNUNG, false, true, false, true);
             when(foerderbereichRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateFoerderbereich(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateFoerderbereich(updateDTO, id));
 
             // Then
             verify(foerderbereichRepository, times(1)).findById(id);
-            verify(foerderbereichRepository, never()).update(entityToUpdate);
+            verify(foerderbereichRepository, never()).update(any());
+            verifyNoInteractions(foerderbereichMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Foerderbereich.class.getSimpleName(), id));
         }
     }
@@ -216,7 +235,9 @@ class FoerderbereichServiceTest {
         void givenEntitiesExist_thenReturnFormContextDTOs() {
             // Given
             final Foerderbereich entity1 = new Foerderbereich();
+            entity1.setFb(new BigDecimal(1));
             final Foerderbereich entity2 = new Foerderbereich();
+            entity2.setFb(new BigDecimal(2));
             final List<Foerderbereich> entities = List.of(entity1, entity2);
 
             final List<FoerderbereichFormContextDTO> expectedDTOs = List.of(

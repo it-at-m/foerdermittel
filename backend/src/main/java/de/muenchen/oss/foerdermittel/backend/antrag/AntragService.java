@@ -1,13 +1,15 @@
 package de.muenchen.oss.foerdermittel.backend.antrag;
 
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragMapper;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.BewilligungRepository;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungAntragFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.ConflictException;
 import de.muenchen.oss.foerdermittel.backend.common.DeleteNotAllowedException;
-import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
@@ -77,24 +79,23 @@ public class AntragService {
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    public Antrag createAntrag(final Antrag antrag, final String projnr) {
-        final Projekt projekt = projektService.getProjekt(projnr);
-        antrag.setProjekt(projekt);
-        checkAntragstypUnique(projnr, antrag.getAntragstyp(), null);
-
+    public AntragResponseDTO createAntrag(final AntragCreateDTO antragCreateDTO) {
+        final Antrag antrag = antragMapper.toEntity(antragCreateDTO);
+        checkAntragstypUnique(antrag.getProjekt().getProjnr(), antrag.getAntragstyp(), null);
         log.debug("Create Antrag: {}", antrag);
-        return antragRepository.insert(antrag);
+        final Antrag saved = antragRepository.insert(antrag, true); // Immediate flushing required to return populated auditable fields
+        return antragMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    public Antrag updateAntrag(final Antrag antrag, final Long antragID) {
+    public AntragResponseDTO updateAntrag(final AntragUpdateDTO antragUpdateDTO, final Long antragID) {
         final Antrag foundAntrag = ServiceUtils.getEntityOrThrowNotFoundException(antragID, antragRepository, Antrag.class);
+        final Antrag antrag = antragMapper.toEntity(antragUpdateDTO);
         checkAntragstypUnique(foundAntrag.getProjekt().getProjnr(), antrag.getAntragstyp(), antragID);
-
         antragMapper.update(antrag, foundAntrag);
-
         log.debug("Update Antrag: {}", foundAntrag);
-        return antragRepository.update(foundAntrag);
+        final Antrag saved = antragRepository.update(foundAntrag, true); // Immediate flushing required to return populated auditable fields
+        return antragMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)

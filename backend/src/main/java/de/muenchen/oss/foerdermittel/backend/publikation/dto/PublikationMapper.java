@@ -4,21 +4,24 @@ import de.muenchen.oss.foerdermittel.backend.publikation.Publikation;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface PublikationMapper {
+public abstract class PublikationMapper {
 
     @Mapping(source = "kurzform", target = "id")
     @Mapping(source = "kurzform", target = "kurzform")
-    PublikationResponseDTO toDTO(Publikation publikation);
+    public abstract PublikationResponseDTO toDTO(Publikation publikation);
 
-    Publikation toEntity(PublikationCreateDTO publikationCreateDTO);
+    public abstract Publikation toEntity(PublikationCreateDTO publikationCreateDTO);
 
     @Mapping(target = "kurzform", ignore = true)
-    Publikation toEntity(PublikationUpdateDTO publikationUpdateDTO);
+    public abstract Publikation toEntity(PublikationUpdateDTO publikationUpdateDTO);
 
-    PublikationFormContextDTO toFormContext(Publikation publikation);
+    @Mapping(target = "kurzform", ignore = true)
+    public abstract void update(Publikation source, @MappingTarget Publikation target);
 
-    List<PublikationFormContextDTO> toFormContext(List<Publikation> publikationList);
+    public abstract List<PublikationFormContextDTO> toFormContext(List<Publikation> publikationList);
+
 }

@@ -43,7 +43,7 @@ public class ArchivController {
     public Page<ArchivResponseDTO> getArchiveintraege(
             @ParameterObject @PageableDefault(sort = { "projekt.projnr", "speicherDatum" }) final Pageable pageable) {
 
-        final Page<Archiv> pageWithArchiv = archivService.getArchiveintraege(pageable);
+        final Page<Archiv> pageWithArchiv = archivService.getArchive(pageable);
 
         final List<ArchivResponseDTO> archivResponseDTOList = pageWithArchiv.getContent().stream()
                 .map(archivMapper::toDTO)
@@ -64,10 +64,7 @@ public class ArchivController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ArchivResponseDTO createArchiv(@Valid @RequestBody final ArchivCreateDTO archivCreateDTO) {
-
-        final Archiv archiv = archivMapper.toEntity(archivCreateDTO);
-
-        return archivMapper.toDTO(archivService.createArchiv(archiv, archivCreateDTO.projnr()));
+        return archivService.createArchiv(archivCreateDTO);
     }
 
     @PutMapping("/{id}")
@@ -76,10 +73,7 @@ public class ArchivController {
             @Valid @RequestBody final ArchivUpdateDTO archivUpdateDTO,
             @PathVariable("id") final String archivId) {
 
-        final Archiv archiv = archivMapper.toEntity(archivUpdateDTO);
-
-        return archivMapper.toDTO(archivService.updateArchiv(archiv,
-                ControllerUtils.convertStringToLong(archivId)));
+        return archivService.updateArchiv(archivUpdateDTO, ControllerUtils.convertStringToLong(archivId));
     }
 
     @DeleteMapping("/{id}")
