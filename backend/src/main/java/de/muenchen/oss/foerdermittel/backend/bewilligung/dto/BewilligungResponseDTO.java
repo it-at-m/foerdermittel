@@ -6,6 +6,7 @@ import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record BewilligungResponseDTO(
         @NotNull String id,
@@ -34,5 +35,9 @@ public record BewilligungResponseDTO(
         String notizen,
         LocalDate bdatum,
         @NotNull Bzuwart bzuwart,
-        @NotNull Krw krw) {
+        @NotNull Krw krw,
+        @NotNull LocalDateTime anlagedatum,
+        @NotNull String anlagevon,
+        LocalDateTime aenderungsdatum,
+        String aenderungvon) {
 }

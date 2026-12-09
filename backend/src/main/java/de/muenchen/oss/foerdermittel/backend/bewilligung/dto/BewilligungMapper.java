@@ -1,13 +1,13 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 
-import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragProjektFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
-@Mapper
-public interface BewilligungMapper {
+@Mapper(uses = { ReferenceMapper.class })
+public abstract class BewilligungMapper {
 
     @Mapping(source = "projekt.projnr", target = "projnr")
     @Mapping(source = "projekt.pname", target = "pname")
@@ -16,36 +16,29 @@ public interface BewilligungMapper {
     @Mapping(source = "antrag.id", target = "antId")
     @Mapping(source = "antrag.antragsdatum", target = "antragsdatum")
     @Mapping(source = "antrag.antragstyp", target = "antragstyp")
+    @Mapping(source = "antrag.zwfkosten", target = "zwfkosten")
     @Mapping(source = "antrag.asuZ", target = "asuZ")
     @Mapping(source = "antrag.asuD", target = "asuD")
     @Mapping(source = "antrag.asuK", target = "asuK")
     @Mapping(source = "antrag.geskosten", target = "geskosten")
     @Mapping(source = "antrag.unbeddat", target = "unbeddat")
-    BewilligungResponseDTO toDTO(Bewilligung bewilligung);
+    public abstract BewilligungResponseDTO toDTO(Bewilligung bewilligung);
 
-    @Mapping(source = "projnr", target = "projekt.projnr")
-    @Mapping(source = "antId", target = "antrag.id")
     @Mapping(target = "id", ignore = true)
-    Bewilligung toEntity(BewilligungCreateDTO bewilligungCreateDTO);
+    @Mapping(target = "projekt", source = "projnr", qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = "antrag", source = "antId", qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    public abstract Bewilligung toEntity(BewilligungCreateDTO bewilligungCreateDTO);
 
+    @Mapping(target = "id", ignore = true)
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "antrag", ignore = true)
-    @Mapping(target = "id", ignore = true)
-    Bewilligung toEntity(BewilligungUpdateDTO bewilligungUpdateDTO);
+    @Mapping(target = "projnr", ignore = true)
+    public abstract Bewilligung toEntity(BewilligungUpdateDTO bewilligungUpdateDTO);
 
+    @Mapping(target = "id", ignore = true)
     @Mapping(target = "projekt", ignore = true)
     @Mapping(target = "antrag", ignore = true)
-    @Mapping(target = "id", ignore = true)
-    void update(Bewilligung source, @MappingTarget Bewilligung target);
+    public abstract void update(Bewilligung source, @MappingTarget Bewilligung target);
 
-    @Mapping(source = "id", target = "id")
-    @Mapping(source = "antrag.id", target = "antId")
-    @Mapping(source = "projekt.projnr", target = "projnr")
-    BewilligungFormContextDTO toFormContextDTO(Bewilligung bewilligung);
 
-    default Long getAntId(AntragProjektFormContextDTO dto) {
-        return dto.erstantragId() != null
-                ? dto.erstantragId()
-                : dto.unbedenklichkeitsantragId();
-    }
 }

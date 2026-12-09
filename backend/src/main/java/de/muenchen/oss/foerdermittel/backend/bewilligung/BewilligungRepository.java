@@ -18,12 +18,13 @@ public interface BewilligungRepository extends PagingAndSortingRepository<Bewill
 
     @Query("""
             SELECT
-                b.id AS id,
                 b.antrag.id AS antId,
-                b.projekt.projnr AS projnr
+                b.projekt.projnr AS projnr,
+                b.projekt.pname AS pname,
+                b.projekt.pstrasse AS pstrasse,
+                b.antrag.antragstyp AS antragstyp
             FROM Bewilligung b
-            ORDER BY b.id
+            ORDER BY b.id ASC
             """)
     List<BewilligungFormContextDTO> findAllByOrderByBewilligungAsc();
-
 }

@@ -1,18 +1,15 @@
 
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
-import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
 import de.muenchen.oss.foerdermittel.backend.antrag.AntragService;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungAntragFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungMapper;
-import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
-
 import java.util.List;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -34,9 +31,11 @@ public class BewilligungService {
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
-    public Page<Bewilligung> getBewilligungen(final Pageable pageable) {
+    public Page<BewilligungResponseDTO> getBewilligungen(final Pageable pageable) {
         log.info("Get Bewilligungen with Pageable {}", pageable);
-        return bewilligungRepository.findAll(pageable);
+
+        return bewilligungRepository.findAll(pageable)
+                .map(bewilligungMapper::toDTO);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
@@ -44,48 +43,30 @@ public class BewilligungService {
     public BewilligungFormContext getBewilligungFormContext() {
         log.info("Get Bewilligung form context");
 
-        final List<BewilligungFormContextDTO> bewilligungen = bewilligungRepository
-                .findAll()
-                .stream()
-                .map(bewilligungMapper::toFormContextDTO)
-                .toList();
-
-        final List<BewilligungAntragFormContextDTO> antraege = antragService.getBewilligungAntragFormContextDTOs();
-
         return new BewilligungFormContext(
-                bewilligungen,
-                projektService.getProjektFormContextDTOs(),
-                antraege,
+                bewilligungRepository.findAllByOrderByBewilligungAsc(),
                 List.of(Krw.values()),
                 List.of(Bzuwart.values()));
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    public Bewilligung createBewilligung(
-            final Bewilligung bewilligung,
-            final String projnr,
-            final Long antID) {
-        final Projekt projekt = projektService.getProjekt(projnr);
-        bewilligung.setProjekt(projekt);
-
-        final Antrag antrag = antragService.getAntrag(antID);
-        bewilligung.setAntrag(antrag);
-
+    public BewilligungResponseDTO createBewilligung(final BewilligungCreateDTO bewilligungCreateDTO) {
+        final Bewilligung bewilligung = bewilligungMapper.toEntity(bewilligungCreateDTO);
         log.debug("Create Bewilligung: {}", bewilligung);
-        return bewilligungRepository.insert(bewilligung);
+        final Bewilligung saved = bewilligungRepository.insert(bewilligung, true);
+        return bewilligungMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
-    public Bewilligung updateBewilligung(
-            final Bewilligung bewilligung,
-            final Long bewilligungID) {
+    public BewilligungResponseDTO updateBewilligung(
+            final BewilligungUpdateDTO bewilligungUpdateDTO, final Long bewilligungID) {
         final Bewilligung foundBewilligung = ServiceUtils.getEntityOrThrowNotFoundException(
                 bewilligungID, bewilligungRepository, Bewilligung.class);
-
+        final Bewilligung bewilligung = bewilligungMapper.toEntity(bewilligungUpdateDTO);
         bewilligungMapper.update(bewilligung, foundBewilligung);
-
-        log.debug("Update Bewilligung: {}", foundBewilligung);
-        return bewilligungRepository.update(foundBewilligung);
+        log.debug("Update Bewilligung {}", foundBewilligung);
+        final Bewilligung saved = bewilligungRepository.update(foundBewilligung, true);
+        return bewilligungMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
