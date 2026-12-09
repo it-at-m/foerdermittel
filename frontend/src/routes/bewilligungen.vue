@@ -1,31 +1,34 @@
-
 <template>
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-          :empty-item-template="EMPTY_ITEM_TEMPLATE"
-          :loading="baseViewLoading"
-          :table-headers="headers"
-          :api="bewilligungApi"
-          :domain-key="domainKey"
-          :enable-actions="true"
-          :should-load-form-context="true"
-          :handle-create="handleCreate"
-          :handle-update="handleUpdate"
-          :handle-delete="handleDelete"
-          :form-ref="bewilligungFormRef"
-          :expandable="true"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
+        :loading="baseViewLoading"
+        :table-headers="headers"
+        :api="bewilligungApi"
+        :domain-key="domainKey"
+        :enable-actions="true"
+        :should-load-form-context="true"
+        :handle-create="handleCreate"
+        :handle-update="handleUpdate"
+        :handle-delete="handleDelete"
+        :form-ref="bewilligungFormRef"
+        :expandable="true"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <bewilligung-form
-              v-if="bewilligungFormContext"
-              ref="bewilligungForm"
-              :model-value="item"
-              :bewilligung-form-context="bewilligungFormContext"
-              :display-mode="inputDisplayMode"
-              @update:model-value="Object.assign(item, $event)"
-              @is-valid="updateValidity"
+            v-if="bewilligungFormContext"
+            ref="bewilligungForm"
+            :model-value="item"
+            :bewilligung-form-context="bewilligungFormContext"
+            :antraege="antraege"
+            :display-mode="inputDisplayMode"
+            @is-valid="updateValidity"
           />
+        </template>
+
+        <template #[`item.bdatum`]="{ item }">
+          {{ formatDate(item.bdatum) }}
         </template>
 
         <template #expanded="{ item }">
@@ -34,7 +37,10 @@
               {{ t("model.bewilligung.notizen") }}
             </div>
 
-            <div class="text-body-2" style="white-space: pre-wrap">
+            <div
+              class="text-body-2"
+              style="white-space: pre-wrap"
+            >
               {{ item.notizen || "—" }}
             </div>
           </div>
@@ -46,6 +52,7 @@
 
 <script setup lang="ts">
 import type {
+  BewilligungFormContext,
   BewilligungResponseDTO,
 } from "@/apis/generated/foerdermittel-backend";
 import type { DataTableHeader } from "vuetify/framework";
@@ -151,17 +158,21 @@ const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
 
 const bewilligungApi = useBewilligungApi();
 
-const bewilligungFormContext = computed(
-    () => bewilligungApi.context?.data.value
+const bewilligungFormContext = computed<BewilligungFormContext | undefined>(
+  () => bewilligungApi.context?.data.value
+);
+
+const antraege = computed(
+  () => bewilligungFormContext.value?.bewilligungen ?? []
 );
 
 type BewilligungFormType = InstanceType<typeof BewilligungForm>;
 
 const bewilligungFormRef =
-    useTemplateRef<BewilligungFormType>("bewilligungForm");
+  useTemplateRef<BewilligungFormType>("bewilligungForm");
 
 const handleCreate = async (
-    bewilligungCreateDTO: Partial<BewilligungResponseDTO>
+  bewilligungCreateDTO: Partial<BewilligungResponseDTO>
 ) => {
   const model = bewilligungCreateDTO as BewilligungResponseDTO;
 
@@ -171,7 +182,7 @@ const handleCreate = async (
 };
 
 const handleUpdate = async (
-    bewilligungUpdateDTO: Partial<BewilligungResponseDTO>
+  bewilligungUpdateDTO: Partial<BewilligungResponseDTO>
 ) => {
   const model = bewilligungUpdateDTO as BewilligungResponseDTO;
 
@@ -186,4 +197,13 @@ const handleDelete = async (id: string) => {
     id,
   });
 };
+
+const formatDate = (value?: Date | null) =>
+  value
+    ? value.toLocaleDateString("de-DE", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      })
+    : "";
 </script>

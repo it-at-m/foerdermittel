@@ -3,7 +3,7 @@ import type {
   BewilligungResponseDTO,
   CreateBewilligungRequest,
   DeleteBewilligungRequest,
-  GetBewilligungRequest,
+  GetBewilligungenRequest,
   PagedModelBewilligungResponseDTO,
   UpdateBewilligungRequest,
 } from "@/apis/generated/foerdermittel-backend";
@@ -15,7 +15,7 @@ import { createAPIComposables } from "@/utils/composable-helper";
 export const {
   useCreate: useCreateBewilligung,
   useUpdate: useUpdateBewilligung,
-  useGetAll: useGetBewilligung,
+  useGetAll: useGetBewilligungen,
   useDelete: useDeleteBewilligung,
   useContext: useGetBewilligungFormContext,
 } = createAPIComposables<
@@ -24,14 +24,14 @@ export const {
   UpdateBewilligungRequest,
   never,
   DeleteBewilligungRequest,
-  GetBewilligungRequest,
+  GetBewilligungenRequest,
   BewilligungResponseDTO,
   PagedModelBewilligungResponseDTO,
   BewilligungFormContext
 >(BewilligungControllerApi, {
   create: (api, req) => api.createBewilligung(req),
   update: (api, req) => api.updateBewilligung(req),
-  getAll: (api, req) => api.getBewilligung(req),
+  getAll: (api, req) => api.getBewilligungen(req),
   delete: (api, req) => api.deleteBewilligung(req),
   context: (api) => api.getBewilligungFormContext(),
 });
@@ -46,7 +46,7 @@ export function useBewilligungApi(): ApiComposables<
   DeleteBewilligungRequest
 > {
   return {
-    getAll: useGetBewilligung?.(),
+    getAll: useGetBewilligungen?.(),
     context: useGetBewilligungFormContext?.(),
     create: useCreateBewilligung?.(),
     update: useUpdateBewilligung?.(),
