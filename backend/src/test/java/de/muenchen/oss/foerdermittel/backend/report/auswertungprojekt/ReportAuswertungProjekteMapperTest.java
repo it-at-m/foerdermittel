@@ -16,8 +16,8 @@ public class ReportAuswertungProjekteMapperTest {
     @Test
     void givenReportAuswertungProjekteDTO_thenReturnsCorrectParameters() {
         // Given
-        final ReportAuswertungProjekteDTO dto = new ReportAuswertungProjekteDTO("2025", "1", "1", "11", "KB1", "Projektstraße 1", "Projekt 1", "1", "SBL1",
-                "1", Krisofp.K, "0", "0", "0", PROJEKTNUMMER, ReportFormat.PDF);
+        final ReportAuswertungProjekteDTO dto = new ReportAuswertungProjekteDTO(2025, "1", "1", "11", "KB1", "Projektstraße 1", "Projekt 1", "1", "SBL1",
+                "1", Krisofp.K, false, false, false, PROJEKTNUMMER, ReportFormat.PDF);
 
         // When
         final Map<String, Object> parameters = reportAuswertungProjekteMapper.toJasperParameters(dto);
@@ -25,7 +25,7 @@ public class ReportAuswertungProjekteMapperTest {
         // Then
         assertThat(parameters)
                 .hasSize(14)
-                .containsEntry("P_JAHR", dto.jahr())
+                .containsEntry("P_JAHR", dto.jahr().toString())
                 .containsEntry("P_BEZ", "1")
                 .containsEntry("P_FB", "1")
                 .containsEntry("P_UA", "11")

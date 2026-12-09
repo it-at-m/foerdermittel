@@ -100,19 +100,6 @@
           v-model="modelValue.parameters!.hh"
           item-value="hh"
           :label="t('domain.report.haushaltsplanung.hh')"
-          true-value="1"
-          false-value="0"
-        />
-      </v-col>
-    </v-row>
-    <v-row>
-      <v-col cols="12">
-        <v-select
-          v-model="modelValue.parameters!.sort"
-          :items="sortOptions"
-          item-value="value"
-          :label="t('common.word.sort')"
-          variant="outlined"
         />
       </v-col>
     </v-row>
@@ -123,6 +110,17 @@
           :items="formatOptions"
           item-value="value"
           label="Format"
+          variant="outlined"
+        />
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col cols="12">
+        <v-select
+          v-model="modelValue.parameters!.sort"
+          :items="filteredSortOptions"
+          item-value="value"
+          :label="t('common.word.sort')"
           variant="outlined"
         />
       </v-col>
@@ -142,7 +140,7 @@ import type {
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
-import { computed, useTemplateRef } from "vue";
+import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { ReportHaushaltsplanungDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
@@ -214,6 +212,24 @@ const haushaltsjahre = computed(() => {
     new Map(fipos.map((item) => [item.hhjJahr, item])).values()
   );
 });
+
+const filteredSortOptions = computed(() => {
+  if (modelValue.value.parameters?.type === "PDF") {
+    return sortOptions.slice(3, 6);
+  }
+
+  return sortOptions;
+});
+watch(
+  () => modelValue.value.parameters?.type,
+  (type) => {
+    const parameters = modelValue.value.parameters;
+
+    if (type === "PDF" && parameters) {
+      parameters.sort = "FB_PROJEKTNUMMER";
+    }
+  }
+);
 
 const sortOptions = [
   {

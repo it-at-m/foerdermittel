@@ -22,7 +22,7 @@ public class ReportHaushaltsplanungMapperTest {
                 "FIPO",
                 "SBL",
                 "BEZ",
-                "1",
+                false,
                 ReportHaushaltsplanungSort.FB_PROJEKTNUMMER,
                 ReportFormat.PDF);
 
@@ -37,7 +37,7 @@ public class ReportHaushaltsplanungMapperTest {
                 .containsEntry("P_FIPO", "FIPO")
                 .containsEntry("P_SBL", "SBL")
                 .containsEntry("P_BEZ", "BEZ")
-                .containsEntry("P_HH", "1");
+                .containsEntry("P_HH", "0");
 
     }
 
@@ -50,7 +50,7 @@ public class ReportHaushaltsplanungMapperTest {
                 "",
                 null,
                 "",
-                "0",
+                false,
                 ReportHaushaltsplanungSort.FB_PROJEKTNUMMER,
                 ReportFormat.PDF);
 
