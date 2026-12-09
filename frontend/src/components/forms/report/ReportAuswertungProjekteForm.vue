@@ -100,7 +100,6 @@
           validation-attribute-key="bez"
           :label="t('domain.report.common.bez')"
           density="comfortable"
-          t
           clearable
           @update:model-value="delete modelValue.parameters!.sbl"
         />
