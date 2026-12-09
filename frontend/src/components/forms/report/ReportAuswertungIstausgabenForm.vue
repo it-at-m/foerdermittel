@@ -268,7 +268,7 @@ import type {
   KrankenhausFormContextDTO,
   KurzbezeichnungFormContextDTO,
   ListennameStadtbezirkslisteFormContextDTO,
-  ReportAuswertungAntragFormContextDTO,
+  ProjektBasicFormContextDTO,
   ReportAuswertungIstausgabenFormContext,
   ReportAuswertungIstausgabenFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
@@ -338,7 +338,7 @@ function getKrisofpValue(
   return item;
 }
 
-function getProjektTitle(item: ReportAuswertungAntragFormContextDTO) {
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 
