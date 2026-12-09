@@ -442,6 +442,26 @@
           "notiz": "Notiz"
         }
       },
+      "auswertungVerwendungsnachweis": {
+        "modelName": "Verwendungsnachweis",
+        "jahr": "VN aus Jahr",
+        "monat": "Monat",
+        "fag": "Nur FAG",
+        "notizen": "Ausgabe Notizen",
+        "win": "nur falls Mittelvergabe vorhanden",
+        "ohneschluss": "nur mit fehlenden Schlussbeschleid",
+        "krh": "Krankenhaus",
+        "reportType": {
+          "pdf": "PDF: Gruppierung Förderbereich",
+          "pdfFlat": "PDF: keine Gruppierung"
+        },
+        "sortEnum": {
+          "projektnummer": "Projektnummer",
+          "strasseProjektnummer": "Projektstraße, Projektnummer",
+          "fbProjektnummer": "Förderbereich, Projektnummer",
+          "fbProjektstrasse": "Förderbereich, Projektstraße"
+        }
+      },
       "auswertungTermine": {
         "modelName": "Auswertung Termine",
         "jahr": "Termin im Jahr",
