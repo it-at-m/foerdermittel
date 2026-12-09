@@ -7,7 +7,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import de.muenchen.oss.foerdermittel.backend.hhplan.dao.BasicHhplanDAO;
+import de.muenchen.oss.foerdermittel.backend.hhplan.dao.HhplanDAO;
 import de.muenchen.oss.foerdermittel.backend.hhplan.dto.HhplanFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.hhplan.dto.HhplanMapper;
 import de.muenchen.oss.foerdermittel.backend.hhplan.dto.HhplanResponseDTO;
@@ -85,10 +85,10 @@ class HhplanServiceTest {
         @Test
         void givenEntitiesExists_thenReturnCorrectList() {
             // Given
-            final List<BasicHhplanDAO> entities = List.of(
-                    new BasicHhplanDAO(
+            final List<HhplanDAO> entities = List.of(
+                    new HhplanDAO(
                             BigDecimal.valueOf(2025), "3003000", "123456"),
-                    new BasicHhplanDAO(
+                    new HhplanDAO(
                             BigDecimal.valueOf(2026), "3003001", "654321"));
 
             final List<HhplanFormContextDTO> expectedDTOs = List.of(
@@ -98,14 +98,14 @@ class HhplanServiceTest {
                             BigDecimal.valueOf(2026), "3003001", "654321"));
 
             when(hhplanRepository.findReportHhplan()).thenReturn(entities);
-            when(hhplanMapper.toFormContextFromBasic(entities)).thenReturn(expectedDTOs);
+            when(hhplanMapper.toFormContext(entities)).thenReturn(expectedDTOs);
 
             // When
             final List<HhplanFormContextDTO> result = unitUnderTest.getHhplanFormContextDTOs();
 
             // Then
             verify(hhplanRepository, times(1)).findReportHhplan();
-            verify(hhplanMapper, times(1)).toFormContextFromBasic(entities);
+            verify(hhplanMapper, times(1)).toFormContext(entities);
 
             assertThat(result)
                     .hasSize(2)

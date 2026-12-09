@@ -8,7 +8,6 @@ import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkMapper;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkUpdateDTO;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -24,7 +23,7 @@ public class StadtbezirkMapperTest {
         @Test
         void givenEntity_thenReturnsCorrectDTO() {
             // given
-            Stadtbezirk entity = new Stadtbezirk(BigDecimal.valueOf(1), "test", new ArrayList<>());
+            Stadtbezirk entity = new Stadtbezirk(BigDecimal.valueOf(1), "test");
 
             // when
             StadtbezirkResponseDTO dto = stadtbezirkMapper.toDTO(entity);
@@ -77,8 +76,8 @@ public class StadtbezirkMapperTest {
         @Test
         void givenEntityList_thenReturnsCorrectFormContextDTOList() {
             // given
-            Stadtbezirk entity1 = new Stadtbezirk(BigDecimal.valueOf(1), "Test 1", new ArrayList<>());
-            Stadtbezirk entity2 = new Stadtbezirk(BigDecimal.valueOf(2), "Test 2", new ArrayList<>());
+            Stadtbezirk entity1 = new Stadtbezirk(BigDecimal.valueOf(1), "Test 1");
+            Stadtbezirk entity2 = new Stadtbezirk(BigDecimal.valueOf(2), "Test 2");
 
             List<Stadtbezirk> entities = List.of(entity1, entity2);
 
@@ -96,6 +95,7 @@ public class StadtbezirkMapperTest {
                     .isEqualTo(entity2.getStadtbezirk().intValueExact());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

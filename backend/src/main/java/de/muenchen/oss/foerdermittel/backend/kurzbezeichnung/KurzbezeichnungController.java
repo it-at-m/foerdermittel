@@ -58,15 +58,14 @@ public class KurzbezeichnungController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public KurzbezeichnungResponseDTO createKurzbezeichnung(@Valid @RequestBody final KurzbezeichnungCreateDTO kurzbezeichnungCreateDTO) {
-        return kurzbezeichnungMapper.toDTO(kurzbezeichnungService.createKurzbezeichnung(kurzbezeichnungMapper.toEntity(kurzbezeichnungCreateDTO)));
+        return kurzbezeichnungService.createKurzbezeichnung(kurzbezeichnungCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public KurzbezeichnungResponseDTO updateKurzbezeichnung(@Valid @RequestBody final KurzbezeichnungUpdateDTO kurzbezeichnungUpdateDTO,
             @PathVariable("id") final String kurzbezeichnungId) {
-        return kurzbezeichnungMapper
-                .toDTO(kurzbezeichnungService.updateKurzbezeichnung(kurzbezeichnungMapper.toEntity(kurzbezeichnungUpdateDTO), kurzbezeichnungId));
+        return kurzbezeichnungService.updateKurzbezeichnung(kurzbezeichnungUpdateDTO, kurzbezeichnungId);
     }
 
     @DeleteMapping("/{id}")

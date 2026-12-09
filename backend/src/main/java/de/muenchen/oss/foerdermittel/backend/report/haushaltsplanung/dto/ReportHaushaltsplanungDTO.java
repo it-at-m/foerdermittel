@@ -11,7 +11,7 @@ public record ReportHaushaltsplanungDTO(
         String fipo,
         String sbl,
         String bez,
-        String hh,
+        boolean hh,
         @NotNull ReportHaushaltsplanungSort sort,
         @NotNull ReportFormat type) {
 }

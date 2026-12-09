@@ -74,7 +74,7 @@ public class ReportAuswertungProjekteService {
         log.info("Get ReportAuswertungProjekte form context");
 
         return new ReportAuswertungProjektFormContext(
-                projektService.getReportAuswertungProjektFormContextDTOs(),
+                projektService.getProjektKrisofpFormContextDTOs(),
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 listennameStadtbezirkslisteService.getlistennameStadtbezirkslisteFormContextDTOs(),
                 stadtbezirkService.getStadtbezirkFormContextDTOs(),

@@ -1,9 +1,8 @@
 package de.muenchen.oss.foerdermittel.backend.projekt;
 
 import de.muenchen.oss.foerdermittel.backend.common.InsertAndUpdateRepository;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.AuswertungProjektDAO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.BasicProjektDAO;
-
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
@@ -19,10 +18,10 @@ public interface ProjektRepository extends
         InsertAndUpdateRepository<Projekt> {
 
     @Query("SELECT p.jahr, p.pname, p.pstrasse, p.krisofp FROM Projekt p")
-    List<AuswertungProjektDAO> findAllAuswertungProjekte();
+    List<ProjektKrisofpDAO> findAllKrisofp();
 
     @Query("SELECT p.projnr, p.pname, p.pstrasse FROM Projekt p order by p.projnr")
-    List<BasicProjektDAO> findAllAsBasic();
+    List<ProjektBasicDAO> findAllBasic();
 
     @Query("SELECT p.projnr FROM Projekt p")
     List<String> findAllProjekte();

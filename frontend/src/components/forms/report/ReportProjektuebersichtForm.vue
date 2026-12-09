@@ -47,8 +47,8 @@
 <script setup lang="ts">
 import type {
   GetReportProjektuebersichtRequest,
+  ProjektBasicFormContextDTO,
   ReportProjektuebersichtFormContext,
-  ReportProjektuebersichtFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
@@ -96,7 +96,7 @@ defineExpose({
   validate,
 });
 
-function getProjektTitle(item: ReportProjektuebersichtFormContextDTO) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 </script>

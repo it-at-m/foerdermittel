@@ -437,10 +437,10 @@ import type {
   KrankenhausFormContextDTO,
   KurzbezeichnungFormContextDTO,
   ListennameStadtbezirkslisteFormContextDTO,
+  ProjektBasicFormContextDTO,
   ReferatFormContextDTO,
   ReportAuswertungAbrufeFormContext,
   ReportAuswertungAbrufeFormContextKrisofpsEnum,
-  ReportAuswertungAntragFormContextDTO,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -512,8 +512,8 @@ function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
   return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
 }
 
-function getProjektTitle(item: ReportAuswertungAntragFormContextDTO) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 
 function getBauprogrammTitle(item: BauprogrammFormContextDTO) {

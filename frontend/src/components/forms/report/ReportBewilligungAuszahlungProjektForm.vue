@@ -47,8 +47,8 @@
 <script setup lang="ts">
 import type {
   GetReportBewilligungAuszahlungProjektRequest,
+  ProjektBasicFormContextDTO,
   ReportBewilligungAuszahlungProjektFormContext,
-  ReportBewilligungAuszahlungProjektFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
@@ -98,9 +98,7 @@ defineExpose({
   validate,
 });
 
-function getProjektTitle(
-  item: ReportBewilligungAuszahlungProjektFormContextDTO
-) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 </script>

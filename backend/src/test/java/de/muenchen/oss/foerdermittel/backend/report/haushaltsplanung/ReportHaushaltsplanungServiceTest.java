@@ -77,7 +77,7 @@ class ReportHaushaltsplanungServiceTest {
                     "0000.000.123",
                     "1",
                     "1",
-                    "1",
+                    false,
                     ReportHaushaltsplanungSort.FB_PROJEKTNUMMER,
                     ReportFormat.PDF);
 
@@ -133,7 +133,7 @@ class ReportHaushaltsplanungServiceTest {
                     "0000.000.123",
                     " ",
                     "   ",
-                    "1",
+                    false,
                     ReportHaushaltsplanungSort.PROJEKTNUMMER,
                     ReportFormat.PDF);
 
@@ -185,7 +185,7 @@ class ReportHaushaltsplanungServiceTest {
                     "0000.000.123",
                     "",
                     "",
-                    "1",
+                    false,
                     sort,
                     ReportFormat.PDF);
 
@@ -227,7 +227,7 @@ class ReportHaushaltsplanungServiceTest {
                     "0000.000.123",
                     "1",
                     "1",
-                    "1",
+                    false,
                     ReportHaushaltsplanungSort.FB_PROJEKTNUMMER,
                     ReportFormat.PDF);
 
@@ -266,7 +266,7 @@ class ReportHaushaltsplanungServiceTest {
                     "0000.000.123",
                     sbl,
                     "1",
-                    "1",
+                    false,
                     ReportHaushaltsplanungSort.FB_PROJEKTNUMMER,
                     ReportFormat.PDF);
 
@@ -306,7 +306,7 @@ class ReportHaushaltsplanungServiceTest {
                     "0000.000.123",
                     "1",
                     bez,
-                    "1",
+                    false,
                     ReportHaushaltsplanungSort.FB_PROJEKTNUMMER,
                     ReportFormat.PDF);
 

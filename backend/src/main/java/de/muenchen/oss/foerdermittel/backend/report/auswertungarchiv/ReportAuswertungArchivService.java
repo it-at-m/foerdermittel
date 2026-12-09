@@ -74,7 +74,7 @@ public class ReportAuswertungArchivService {
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
-                projektService.getReportAuswertungArchivFormContextDTOs(),
+                projektService.getProjektBasicFormContextDTOs(),
                 List.of(Krisofp.values()));
 
     }

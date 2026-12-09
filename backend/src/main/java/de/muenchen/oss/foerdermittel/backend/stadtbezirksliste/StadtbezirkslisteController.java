@@ -18,7 +18,6 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -43,7 +42,6 @@ public class StadtbezirkslisteController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    @Transactional(readOnly = true)
     public Page<StadtbezirkslisteResponseDTO> getStadtbezirklisten(@ParameterObject @PageableDefault(
             sort = "kurzbez"
     ) final Pageable pageable) {
@@ -64,8 +62,7 @@ public class StadtbezirkslisteController {
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public StadtbezirkslisteResponseDTO createListenname(@Valid @RequestBody final ListennameCreateDTO listennameCreateDTO) {
-        return listennameStadtbezirkslisteMapper
-                .toDTO(listennameStadtbezirkslisteService.createListenname(listennameStadtbezirkslisteMapper.toEntity(listennameCreateDTO)));
+        return listennameStadtbezirkslisteService.createListenname(listennameCreateDTO);
     }
 
     @PutMapping("/{id}")
@@ -73,11 +70,7 @@ public class StadtbezirkslisteController {
     public StadtbezirkslisteResponseDTO updateListenname(
             @Valid @RequestBody final ListennameUpdateDTO listennameUpdateDTO,
             @PathVariable("id") final String listennameId) {
-
-        return listennameStadtbezirkslisteMapper.toDTO(
-                listennameStadtbezirkslisteService.updateListenname(
-                        listennameStadtbezirkslisteMapper.toEntity(listennameUpdateDTO),
-                        listennameId));
+        return listennameStadtbezirkslisteService.updateListenname(listennameUpdateDTO, listennameId);
     }
 
     @DeleteMapping("/{id}")
@@ -85,7 +78,6 @@ public class StadtbezirkslisteController {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public void deleteListenname(
             @PathVariable("id") final String kurzbez) {
-
         listennameStadtbezirkslisteService.deleteListenname(kurzbez);
     }
 }

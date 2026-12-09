@@ -75,19 +75,6 @@ public class ReferatMapperTest {
     class ToFormContext {
 
         @Test
-        void givenReferat_thenReturnsCorrectFormContextDTO() {
-            // given
-            Referat referat = new Referat(BigDecimal.valueOf(1), "Test Referat");
-
-            // when
-            ReferatFormContextDTO dto = referatMapper.toFormContext(referat);
-
-            // then
-            assertThat(dto).isNotNull();
-            assertThat(dto.refnr()).isEqualTo(referat.getRefnr().toString());
-        }
-
-        @Test
         void givenReferatList_thenReturnsCorrectFormContextDTOList() {
             // given
             Referat referat1 = new Referat(BigDecimal.valueOf(1), "Test Referat 1");
@@ -106,6 +93,7 @@ public class ReferatMapperTest {
             assertThat(dtoList.get(1).refnr()).isEqualTo(referat2.getRefnr().toString());
             assertThat(dtoList.get(1).bezeichnung()).isEqualTo(referat2.getBezeichnung());
         }
+
     }
 
 }

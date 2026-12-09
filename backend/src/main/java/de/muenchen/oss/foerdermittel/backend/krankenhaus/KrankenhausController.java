@@ -58,15 +58,14 @@ public class KrankenhausController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public KrankenhausResponseDTO createKrankenhaus(@Valid @RequestBody final KrankenhausCreateDTO krankenhausCreateDTO) {
-        return krankenhausMapper.toDTO(krankenhausService.createKrankenhaus(krankenhausMapper.toEntity(krankenhausCreateDTO)));
+        return krankenhausService.createKrankenhaus(krankenhausCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public KrankenhausResponseDTO updateKrankenhaus(@Valid @RequestBody final KrankenhausUpdateDTO krankenhausUpdateDTO,
             @PathVariable("id") final String krankenhausId) {
-        return krankenhausMapper
-                .toDTO(krankenhausService.updateKrankenhaus(krankenhausMapper.toEntity(krankenhausUpdateDTO), krankenhausId));
+        return krankenhausService.updateKrankenhaus(krankenhausUpdateDTO, krankenhausId);
     }
 
     @DeleteMapping("/{id}")

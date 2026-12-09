@@ -59,16 +59,15 @@ public class StadtbezirkController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public StadtbezirkResponseDTO createStadtbezirk(@Valid @RequestBody final StadtbezirkCreateDTO stadtbezirkCreateDTO) {
-        return stadtbezirkMapper.toDTO(stadtbezirkService.createStadtbezirk(stadtbezirkMapper.toEntity(stadtbezirkCreateDTO)));
+        return stadtbezirkService.createStadtbezirk(stadtbezirkCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public StadtbezirkResponseDTO updateStadtbezirk(@Valid @RequestBody final StadtbezirkUpdateDTO stadtbezirkUpdateDTO,
             @PathVariable("id") final String stadtbezirkId) {
-        return stadtbezirkMapper
-                .toDTO(stadtbezirkService.updateStadtbezirk(stadtbezirkMapper.toEntity(stadtbezirkUpdateDTO),
-                        ControllerUtils.convertStringToBigDecimal(stadtbezirkId)));
+        return stadtbezirkService.updateStadtbezirk(stadtbezirkUpdateDTO,
+                ControllerUtils.convertStringToBigDecimal(stadtbezirkId));
     }
 
     @DeleteMapping("/{id}")

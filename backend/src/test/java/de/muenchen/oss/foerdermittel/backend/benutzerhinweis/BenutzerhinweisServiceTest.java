@@ -1,11 +1,17 @@
 package de.muenchen.oss.foerdermittel.backend.benutzerhinweis;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisMapper;
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto.BenutzerhinweisUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import java.util.Optional;
 import org.junit.jupiter.api.Assertions;
@@ -22,6 +28,9 @@ class BenutzerhinweisServiceTest {
 
     @Mock
     private BenutzerhinweisRepository benutzerhinweisRepository;
+
+    @Mock
+    private BenutzerhinweisMapper benutzerhinweisMapper;
 
     @InjectMocks
     private BenutzerhinweisService unitUnderTest;
@@ -61,55 +70,69 @@ class BenutzerhinweisServiceTest {
     @Nested
     class CreateBenutzerhinweis {
         @Test
-        void givenBenutzerhinweis_thenCallInsertEntity() {
+        void givenBenutzerhinweis_thenInsertEntityAndReturnResponse() {
             // Given
+            final BenutzerhinweisCreateDTO createDTO = new BenutzerhinweisCreateDTO("test", TEST_STRING, TEST_STRING, TEST_STRING);
             final Benutzerhinweis entityToInsert = new Benutzerhinweis("test", TEST_STRING, TEST_STRING, TEST_STRING);
-            final Benutzerhinweis expectedEntity = new Benutzerhinweis("test", TEST_STRING, TEST_STRING, TEST_STRING);
-            when(benutzerhinweisRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Benutzerhinweis savedEntity = new Benutzerhinweis("test", TEST_STRING, TEST_STRING, TEST_STRING);
+            final BenutzerhinweisResponseDTO expectedResponse = new BenutzerhinweisResponseDTO("test", TEST_STRING, TEST_STRING, TEST_STRING);
+            when(benutzerhinweisMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(benutzerhinweisRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(benutzerhinweisMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Benutzerhinweis result = unitUnderTest.createBenutzerhinweis(entityToInsert);
+            final BenutzerhinweisResponseDTO result = unitUnderTest.createBenutzerhinweis(createDTO);
 
             // Then
+            verify(benutzerhinweisMapper, times(1)).toEntity(createDTO);
             verify(benutzerhinweisRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(benutzerhinweisMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateBenutzerhinweis {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final String id = "test";
-            final Benutzerhinweis entityToUpdate = new Benutzerhinweis(id, "updated", "updated", "updated");
+            final BenutzerhinweisUpdateDTO updateDTO = new BenutzerhinweisUpdateDTO("updated", "updated", "updated");
+            final Benutzerhinweis entityToUpdate = new Benutzerhinweis(null, "updated", "updated", "updated");
             final Benutzerhinweis foundEntity = new Benutzerhinweis(id, TEST_STRING, TEST_STRING, TEST_STRING);
-            final Benutzerhinweis expectedEntity = new Benutzerhinweis(id, "updated", "updated", "updated");
+            final Benutzerhinweis savedEntity = new Benutzerhinweis(id, "updated", "updated", "updated");
+            final BenutzerhinweisResponseDTO expectedResponse = new BenutzerhinweisResponseDTO(id, "updated", "updated", "updated");
             when(benutzerhinweisRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(benutzerhinweisRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(benutzerhinweisMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(benutzerhinweisRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(benutzerhinweisMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Benutzerhinweis result = unitUnderTest.updateBenutzerhinweis(entityToUpdate, id);
+            final BenutzerhinweisResponseDTO result = unitUnderTest.updateBenutzerhinweis(updateDTO, id);
 
             // Then
             verify(benutzerhinweisRepository, times(1)).findById(id);
+            verify(benutzerhinweisMapper, times(1)).toEntity(updateDTO);
+            verify(benutzerhinweisMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(benutzerhinweisRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(benutzerhinweisMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "test";
-            final Benutzerhinweis entityToUpdate = new Benutzerhinweis(id, TEST_STRING, TEST_STRING, TEST_STRING);
+            final BenutzerhinweisUpdateDTO updateDTO = new BenutzerhinweisUpdateDTO(TEST_STRING, TEST_STRING, TEST_STRING);
             when(benutzerhinweisRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateBenutzerhinweis(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateBenutzerhinweis(updateDTO, id));
 
             // Then
             verify(benutzerhinweisRepository, times(1)).findById(id);
-            verify(benutzerhinweisRepository, never()).update(entityToUpdate);
+            verify(benutzerhinweisRepository, never()).update(any());
+            verifyNoInteractions(benutzerhinweisMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Benutzerhinweis.class.getSimpleName(), id));
         }
     }

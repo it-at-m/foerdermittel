@@ -93,6 +93,7 @@ public class TraegerMapperTest {
             assertThat(dtos.get(1).kurzform()).isEqualTo(entity2.getKurzform().toString());
             assertThat(dtos.get(1).bezeichnung()).isEqualTo(entity2.getBezeichnung());
         }
+
     }
 
 }

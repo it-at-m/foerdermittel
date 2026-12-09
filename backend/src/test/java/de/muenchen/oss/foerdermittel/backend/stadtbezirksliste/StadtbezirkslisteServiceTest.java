@@ -1,15 +1,21 @@
 package de.muenchen.oss.foerdermittel.backend.stadtbezirksliste;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameStadtbezirkslisteMapper;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.ListennameUpdateDTO;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.StadtbezirkslisteAssignmentResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.dto.StadtbezirkslisteResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -88,24 +94,28 @@ class StadtbezirkslisteServiceTest {
     class CreateListenname {
 
         @Test
-        void givenListenname_thenInsertEntity() {
+        void givenCreateDTO_thenInsertEntityAndReturnResponseDTO() {
             // Given
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk", new ArrayList<>());
+            final StadtbezirkslisteAssignmentResponseDTO assignmentDTO = new StadtbezirkslisteAssignmentResponseDTO(BigDecimal.ONE, "Bezirk", "Test");
+            final ListennameCreateDTO createDTO = new ListennameCreateDTO(KURZBEZ, BEZEICHNUNG, List.of(assignmentDTO));
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk");
             final Stadtbezirksliste assignment = new Stadtbezirksliste(null, null, stadtbezirk, "Test");
-
             final Listenname entity = new Listenname(KURZBEZ, BEZEICHNUNG, new ArrayList<>(List.of(assignment)));
+            final Listenname savedEntity = new Listenname(KURZBEZ, BEZEICHNUNG, List.of(assignment));
+            final StadtbezirkslisteResponseDTO expected = new StadtbezirkslisteResponseDTO(KURZBEZ, KURZBEZ, BEZEICHNUNG, List.of(assignmentDTO));
 
-            when(listennameRepository.insert(entity)).thenReturn(entity);
+            when(listennameStadtbezirkslisteMapper.toEntity(createDTO)).thenReturn(entity);
+            when(listennameRepository.insert(entity)).thenReturn(savedEntity);
+            when(listennameStadtbezirkslisteMapper.toDTO(savedEntity)).thenReturn(expected);
 
             // When
-            final Listenname result = unitUnderTest.createListenname(entity);
+            final StadtbezirkslisteResponseDTO result = unitUnderTest.createListenname(createDTO);
 
             // Then
+            verify(listennameStadtbezirkslisteMapper).toEntity(createDTO);
             verify(listennameRepository, times(1)).insert(entity);
-            assertThat(assignment.getListenName()).isEqualTo(entity);
-            assertThat(assignment.getId())
-                    .isEqualTo(new StadtbezirkslistePrimaryKey(KURZBEZ, BigDecimal.ONE));
-            assertThat(result).usingRecursiveComparison().isEqualTo(entity);
+            verify(listennameStadtbezirkslisteMapper).toDTO(savedEntity);
+            assertThat(result).isSameAs(expected);
         }
     }
 
@@ -113,41 +123,41 @@ class StadtbezirkslisteServiceTest {
     class UpdateListenname {
 
         @Test
-        void givenEntityExists_thenUpdateEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponseDTO() {
             // Given
-            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk", new ArrayList<>());
-
+            final Stadtbezirk stadtbezirk = new Stadtbezirk(BigDecimal.ONE, "Bezirk");
             final Stadtbezirksliste oldAssignment = new Stadtbezirksliste(null, null, stadtbezirk, "old");
-
             final Listenname foundEntity = new Listenname(KURZBEZ, "old", new ArrayList<>(List.of(oldAssignment)));
-
             final Stadtbezirksliste newAssignment = new Stadtbezirksliste(null, null, stadtbezirk, "new");
-
-            final Listenname updateEntity = new Listenname(KURZBEZ, BEZEICHNUNG, List.of(newAssignment));
+            final StadtbezirkslisteAssignmentResponseDTO assignmentDTO = new StadtbezirkslisteAssignmentResponseDTO(BigDecimal.ONE, "Bezirk", "new");
+            final ListennameUpdateDTO updateDTO = new ListennameUpdateDTO(BEZEICHNUNG, List.of(assignmentDTO));
+            final Listenname updateEntity = new Listenname(null, BEZEICHNUNG, List.of(newAssignment));
+            final Listenname savedEntity = new Listenname(KURZBEZ, BEZEICHNUNG, List.of(newAssignment));
+            final StadtbezirkslisteResponseDTO expected = new StadtbezirkslisteResponseDTO(KURZBEZ, KURZBEZ, BEZEICHNUNG, List.of(assignmentDTO));
 
             when(listennameRepository.findById(KURZBEZ))
                     .thenReturn(Optional.of(foundEntity));
+            when(listennameStadtbezirkslisteMapper.toEntity(updateDTO)).thenReturn(updateEntity);
             when(listennameRepository.update(foundEntity))
-                    .thenReturn(foundEntity);
+                    .thenReturn(savedEntity);
+            when(listennameStadtbezirkslisteMapper.toDTO(savedEntity)).thenReturn(expected);
 
             // When
-            final Listenname result = unitUnderTest.updateListenname(updateEntity, KURZBEZ);
+            final StadtbezirkslisteResponseDTO result = unitUnderTest.updateListenname(updateDTO, KURZBEZ);
 
             // Then
             verify(listennameRepository, times(1)).findById(KURZBEZ);
+            verify(listennameStadtbezirkslisteMapper).toEntity(updateDTO);
+            verify(listennameStadtbezirkslisteMapper).update(updateEntity, foundEntity);
             verify(listennameRepository, times(1)).update(foundEntity);
-            assertThat(result).isSameAs(foundEntity);
-            assertThat(foundEntity.getBezeichnung()).isEqualTo(BEZEICHNUNG);
-            assertThat(foundEntity.getStadtbezirkslisten()).containsExactly(newAssignment);
-            assertThat(newAssignment.getListenName()).isSameAs(foundEntity);
-            assertThat(newAssignment.getId())
-                    .isEqualTo(new StadtbezirkslistePrimaryKey(KURZBEZ, BigDecimal.ONE));
+            verify(listennameStadtbezirkslisteMapper).toDTO(savedEntity);
+            assertThat(result).isSameAs(expected);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
-            final Listenname entity = new Listenname(KURZBEZ, BEZEICHNUNG, List.of());
+            final ListennameUpdateDTO updateDTO = new ListennameUpdateDTO(BEZEICHNUNG, List.of());
 
             when(listennameRepository.findById(KURZBEZ))
                     .thenReturn(Optional.empty());
@@ -155,11 +165,12 @@ class StadtbezirkslisteServiceTest {
             // When
             final Exception exception = Assertions.assertThrows(
                     NotFoundException.class,
-                    () -> unitUnderTest.updateListenname(entity, KURZBEZ));
+                    () -> unitUnderTest.updateListenname(updateDTO, KURZBEZ));
 
             // Then
             verify(listennameRepository, times(1)).findById(KURZBEZ);
-            verify(listennameRepository, never()).update(entity);
+            verify(listennameRepository, never()).update(any(Listenname.class));
+            verifyNoInteractions(listennameStadtbezirkslisteMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Listenname.class.getSimpleName(), KURZBEZ));
         }
     }

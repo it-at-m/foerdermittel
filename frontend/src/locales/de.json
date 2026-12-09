@@ -194,7 +194,6 @@
       "aenderungvon": "von",
       "aenderungdatum": "Letzte Änderung am",
       "stadtbezirk": "Bez",
-      "listenname": "Liste",
       "details": "Weitere Details"
     },
     "staedtebaufoerderung": {
@@ -321,6 +320,7 @@
         "jahrVon": "Jahr von",
         "krisofp": "Sonderförderprogramm",
         "kurz": "Kurzbezeichnung",
+        "monat": "Monat",
         "offen": "Nur offene Projekte",
         "pname": "Projektname",
         "pstrasse": "Projektstraße",
@@ -354,7 +354,6 @@
       "auswertungProjekt": {
         "modelName": "Projekte",
         "offen": "Nur offene Projekte",
-        "jahr": "Projektjahr",
         "kauf": "Nur Projekte mit Ankauf",
         "relevant": "Nur relevante FB",
         "sortierung": "Sortierung",
@@ -443,6 +442,29 @@
           "notiz": "Notiz"
         }
       },
+      "auswertungTermine": {
+        "modelName": "Auswertung Termine",
+        "jahr": "Termin im Jahr",
+        "ueb": "Nur Termine in Überwachung",
+        "zukunft": "Nur Termine in der Zukunft",
+        "sortEnum": {
+          "projektnummer": "Projektnummer",
+          "termine": "Termine (Datum)"
+        }
+      },
+      "ausstehendeBewilligungen": {
+        "modelName": "Ausstehende Bewilligungen nach Projekt",
+        "notiz": "Ausgabe Notiz",
+        "jahrVon": "Antragsjahr von",
+        "jahrBis": "bis"
+      },
+      "ausstehendeBewilligungenFb": {
+        "modelName": "Ausstehende Bewilligungen nach Förderbereichen",
+        "jahrVon": "Antragsjahr von",
+        "jahrBis": "bis",
+        "bez": "Stadtbezirk",
+        "notiz": "Ausgabe Notizen"
+      },
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",
@@ -456,8 +478,8 @@
         "publikation": "Publikation",
         "referat": "Referat",
         "inhalt": "Inhalt",
-        "jahrVon": "Jahr von",
-        "jahrBis": "Jahr bis",
+        "jahrVon": "Erscheinungsjahr von",
+        "jahrBis": "bis",
         "sortEnum": {
           "publikation": "Publikation, Inhalt",
           "jahr": "Erscheinungsjahr, Publikation, Inhalt",
@@ -506,8 +528,8 @@
       "staedtebaufoerderung": {
         "notizen": "Ausgabe Notizen",
         "pname": "Projektname",
-        "jahrVon": "Jahr von",
-        "jahrBis": "Jahr bis",
+        "jahrVon": "Bewilligung im Jahr von",
+        "jahrBis": "bis",
         "traeger": "Träger"
       },
       "projektUebersichtMs": {

@@ -13,7 +13,7 @@ import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFo
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungArchivFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.report.GeneratedReport;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
 import de.muenchen.oss.foerdermittel.backend.report.ReportService;
@@ -232,7 +232,7 @@ class ReportAuswertungArchivServiceTest {
         @Test
         void givenEntitiesExists_thenReturnCorrectFormContext() {
             // Given
-            final List<ReportAuswertungArchivFormContextDTO> projektContext = List.of(mock(ReportAuswertungArchivFormContextDTO.class));
+            final List<ProjektBasicFormContextDTO> projektContext = List.of(mock(ProjektBasicFormContextDTO.class));
 
             final List<FoerderbereichFormContextDTO> foerderbereichContext = List.of(mock(FoerderbereichFormContextDTO.class));
 
@@ -242,7 +242,7 @@ class ReportAuswertungArchivServiceTest {
 
             final List<KurzbezeichnungFormContextDTO> kurzbezeichnungContext = List.of(mock(KurzbezeichnungFormContextDTO.class));
 
-            when(projektService.getReportAuswertungArchivFormContextDTOs())
+            when(projektService.getProjektBasicFormContextDTOs())
                     .thenReturn(projektContext);
 
             when(foerderbereichService.getFoerderbereichFormContextDTOs())
@@ -261,7 +261,7 @@ class ReportAuswertungArchivServiceTest {
             final ReportAuswertungArchivFormContext formContext = reportAuswertungarchivService.getReportAuswertungArchivFormContext();
 
             // Then
-            verify(projektService).getReportAuswertungArchivFormContextDTOs();
+            verify(projektService).getProjektBasicFormContextDTOs();
             verify(foerderbereichService).getFoerderbereichFormContextDTOs();
             verify(stadtbezirkService).getStadtbezirkFormContextDTOs();
             verify(unterabschnittService).getUnterabschnittFormContextDTOs();

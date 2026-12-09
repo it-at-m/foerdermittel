@@ -1,8 +1,11 @@
 package de.muenchen.oss.foerdermittel.backend.traeger;
 
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
+import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerMapper;
+import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.traeger.dto.TraegerUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.math.BigDecimal;
 import java.util.List;
@@ -39,19 +42,22 @@ public class TraegerService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Traeger createTraeger(final Traeger traeger) {
+    public TraegerResponseDTO createTraeger(final TraegerCreateDTO traegerCreateDTO) {
+        final Traeger traeger = traegerMapper.toEntity(traegerCreateDTO);
         log.debug("Create Traeger {}", traeger);
-        return traegerRepository.insert(traeger);
+        final Traeger saved = traegerRepository.insert(traeger);
+        return traegerMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Traeger updateTraeger(final Traeger traeger, final BigDecimal traegerId) {
+    public TraegerResponseDTO updateTraeger(final TraegerUpdateDTO traegerUpdateDTO, final BigDecimal traegerId) {
         final Traeger foundTraeger = ServiceUtils.getEntityOrThrowNotFoundException(
                 traegerId, traegerRepository, Traeger.class);
-
-        foundTraeger.setBezeichnung(traeger.getBezeichnung());
+        final Traeger traeger = traegerMapper.toEntity(traegerUpdateDTO);
+        traegerMapper.update(traeger, foundTraeger);
         log.debug("Update Traeger {}", foundTraeger);
-        return traegerRepository.update(foundTraeger);
+        final Traeger saved = traegerRepository.update(foundTraeger);
+        return traegerMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

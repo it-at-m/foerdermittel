@@ -1,8 +1,11 @@
 package de.muenchen.oss.foerdermittel.backend.stadtbezirk;
 
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkMapper;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.math.BigDecimal;
 import java.util.List;
@@ -50,23 +53,25 @@ public class StadtbezirkService {
     public StadtbezirkFormContext getStadtbezirkFormContext() {
         log.info("Get Stadtbezirk form context");
         return new StadtbezirkFormContext(stadtbezirkRepository.findAllStadtbezirke());
-
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Stadtbezirk createStadtbezirk(final Stadtbezirk stadtbezirk) {
+    public StadtbezirkResponseDTO createStadtbezirk(final StadtbezirkCreateDTO stadtbezirkCreateDTO) {
+        final Stadtbezirk stadtbezirk = stadtbezirkMapper.toEntity(stadtbezirkCreateDTO);
         log.debug("Create Stadtbezirk {}", stadtbezirk);
-        return stadtbezirkRepository.insert(stadtbezirk);
+        final Stadtbezirk saved = stadtbezirkRepository.insert(stadtbezirk);
+        return stadtbezirkMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Stadtbezirk updateStadtbezirk(final Stadtbezirk stadtbezirk, final BigDecimal stadtbezirkId) {
+    public StadtbezirkResponseDTO updateStadtbezirk(final StadtbezirkUpdateDTO stadtbezirkUpdateDTO, final BigDecimal stadtbezirkId) {
         final Stadtbezirk foundStadtbezirk = ServiceUtils.getEntityOrThrowNotFoundException(
                 stadtbezirkId, stadtbezirkRepository, Stadtbezirk.class);
-
-        foundStadtbezirk.setBezeichnung(stadtbezirk.getBezeichnung());
+        final Stadtbezirk stadtbezirk = stadtbezirkMapper.toEntity(stadtbezirkUpdateDTO);
+        stadtbezirkMapper.update(stadtbezirk, foundStadtbezirk);
         log.debug("Update Stadtbezirk {}", foundStadtbezirk);
-        return stadtbezirkRepository.update(foundStadtbezirk);
+        final Stadtbezirk saved = stadtbezirkRepository.update(foundStadtbezirk);
+        return stadtbezirkMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

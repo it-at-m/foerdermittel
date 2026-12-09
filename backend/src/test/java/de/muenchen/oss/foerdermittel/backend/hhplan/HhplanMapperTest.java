@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
 
 import de.muenchen.oss.foerdermittel.backend.hhjahr.Hhjahr;
+import de.muenchen.oss.foerdermittel.backend.hhplan.dao.HhplanDAO;
 import de.muenchen.oss.foerdermittel.backend.hhplan.dto.HhplanFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.hhplan.dto.HhplanMapper;
 import de.muenchen.oss.foerdermittel.backend.hhplan.dto.HhplanResponseDTO;
@@ -20,52 +21,6 @@ import org.mapstruct.factory.Mappers;
 class HhplanMapperTest {
 
     private final HhplanMapper hhplanMapper = Mappers.getMapper(HhplanMapper.class);
-
-    @Nested
-    class ToFormContextDTO {
-
-        @Test
-        void givenEntity_thenReturnsCorrectDTO() {
-            Hhplan entity = createHhplan();
-
-            HhplanFormContextDTO dto = hhplanMapper.toFormContext(entity);
-
-            assertThat(dto).isNotNull();
-            assertThat(dto.hhjJahr()).isEqualTo(entity.getHhjJahr().getHhjahr());
-            assertThat(dto.proProjnr()).isEqualTo(entity.getProProjnr().getProjnr());
-        }
-
-        @Test
-        void givenList_thenReturnsCorrectDTO() {
-            Hhplan entity1 = createHhplan();
-            entity1.getHhjJahr().setHhjahr(BigDecimal.valueOf(2024));
-            entity1.getProProjnr().setProjnr("3003000");
-
-            Hhplan entity2 = createHhplan();
-            entity2.getHhjJahr().setHhjahr(BigDecimal.valueOf(2025));
-            entity2.getProProjnr().setProjnr("3003001");
-
-            List<Hhplan> list = List.of(entity1, entity2);
-
-            List<HhplanFormContextDTO> dto = hhplanMapper.toFormContext(list);
-
-            assertThat(dto).hasSize(2);
-            assertThat(dto)
-                    .extracting(
-                            HhplanFormContextDTO::hhjJahr,
-                            HhplanFormContextDTO::proProjnr)
-                    .containsExactly(
-                            tuple(BigDecimal.valueOf(2024), "3003000"),
-                            tuple(BigDecimal.valueOf(2025), "3003001"));
-        }
-
-        @Test
-        void givenEmptyList_thenReturnsEmptyList() {
-            List<HhplanFormContextDTO> dto = hhplanMapper.toFormContext(List.of());
-
-            assertThat(dto).isEmpty();
-        }
-    }
 
     @Nested
     class ToDTO {
@@ -87,7 +42,6 @@ class HhplanMapperTest {
             assertThat(dto.fobFb()).isNull();
             assertThat(dto.stadtbezirk())
                     .isEqualTo(entity.getProProjnr().getBezStadtbezirk().getStadtbezirk());
-            assertThat(dto.listenname()).isNull();
             assertThat(dto.mitteleinplanung()).isEqualTo(entity.getMitteleinplanung());
             assertThat(dto.bewilligungVoj()).isEqualTo(entity.getBewilligungVoj());
             assertThat(dto.bewilligungHhj()).isEqualTo(entity.getBewilligungHhj());
@@ -100,7 +54,7 @@ class HhplanMapperTest {
         }
 
         @Test
-        void givenEntityWithoutStadtbezirk_thenReturnsDTOWithNullStadtbezirkAndListenname() {
+        void givenEntityWithoutStadtbezirk_thenReturnsDTOWithNullStadtbezirk() {
             Hhplan entity = createHhplan();
             entity.getProProjnr().setBezStadtbezirk(null);
 
@@ -108,7 +62,6 @@ class HhplanMapperTest {
 
             assertThat(dto).isNotNull();
             assertThat(dto.stadtbezirk()).isNull();
-            assertThat(dto.listenname()).isNull();
         }
 
         @Test
@@ -120,37 +73,34 @@ class HhplanMapperTest {
     }
 
     @Nested
-    class ToEntity {
+    class ToFormContext {
 
         @Test
-        void givenResponseDTO_thenReturnsCorrectEntity() {
-            HhplanResponseDTO dto = createHhplanResponseDTO();
+        void givenList_thenReturnsCorrectDTO() {
+            final HhplanDAO entity1 = new HhplanDAO(BigDecimal.valueOf(2024), "3003000", "1234");
+            final HhplanDAO entity2 = new HhplanDAO(BigDecimal.valueOf(2025), "3003001", "1235");
+            final List<HhplanDAO> list = List.of(entity1, entity2);
 
-            Hhplan entity = hhplanMapper.toEntity(dto);
+            final List<HhplanFormContextDTO> dto = hhplanMapper.toFormContext(list);
 
-            assertThat(entity).isNotNull();
-            assertThat(entity.getFipo()).isEqualTo(dto.fipo());
-            assertThat(entity.getNotizen()).isEqualTo(dto.notizen());
-            assertThat(entity.getMitteleinplanung()).isEqualTo(dto.mitteleinplanung());
-            assertThat(entity.getBewilligungVoj()).isEqualTo(dto.bewilligungVoj());
-            assertThat(entity.getBewilligungHhj()).isEqualTo(dto.bewilligungHhj());
-            assertThat(entity.getErhaltenVoj()).isEqualTo(dto.erhaltenVoj());
-            assertThat(entity.getErhaltenHhj()).isEqualTo(dto.erhaltenHhj());
-            assertThat(entity.getBaustandaktuell()).isEqualTo(dto.baustandaktuell());
-            assertThat(entity.getAn()).isEqualTo(dto.an());
-            assertThat(entity.getN1()).isEqualTo(dto.n1());
-            assertThat(entity.getN2()).isEqualTo(dto.n2());
-            assertThat(entity.getId()).isNull();
-            assertThat(entity.getHhjJahr()).isNull();
-            assertThat(entity.getProProjnr()).isNull();
+            assertThat(dto).hasSize(2);
+            assertThat(dto)
+                    .extracting(
+                            HhplanFormContextDTO::hhjJahr,
+                            HhplanFormContextDTO::proProjnr,
+                            HhplanFormContextDTO::fipo)
+                    .containsExactly(
+                            tuple(BigDecimal.valueOf(2024), "3003000", "1234"),
+                            tuple(BigDecimal.valueOf(2025), "3003001", "1235"));
         }
 
         @Test
-        void givenNull_thenReturnsNull() {
-            Hhplan entity = hhplanMapper.toEntity(null);
+        void givenEmptyList_thenReturnsEmptyList() {
+            final List<HhplanFormContextDTO> dto = hhplanMapper.toFormContext(List.of());
 
-            assertThat(entity).isNull();
+            assertThat(dto).isEmpty();
         }
+
     }
 
     private Hhplan createHhplan() {
@@ -162,8 +112,7 @@ class HhplanMapperTest {
 
         Stadtbezirk stadtbezirk = new Stadtbezirk(
                 BigDecimal.ONE,
-                "Testbezirk",
-                new ArrayList<>());
+                "Testbezirk");
 
         Projekt projekt = new Projekt();
         projekt.setProjnr("3003000");
@@ -213,7 +162,6 @@ class HhplanMapperTest {
                 BigDecimal.valueOf(700),
                 BigDecimal.valueOf(800),
                 BigDecimal.ONE,
-                "Testliste",
                 null,
                 "test",
                 null,

@@ -2,9 +2,10 @@
 package de.muenchen.oss.foerdermittel.backend.hhplan;
 
 import de.muenchen.oss.foerdermittel.backend.common.InsertAndUpdateRepository;
-import de.muenchen.oss.foerdermittel.backend.hhplan.dao.BasicHhplanDAO;
+import de.muenchen.oss.foerdermittel.backend.hhplan.dao.HhplanDAO;
 import java.math.BigDecimal;
 import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -24,15 +25,13 @@ public interface HhplanRepository extends
     List<BigDecimal> findAllHhplan();
 
     @Query("SELECT DISTINCT h.id.hhjJahr, h.id.proProjnr, h.fipo FROM Hhplan h ORDER BY h.fipo")
-    List<BasicHhplanDAO> findReportHhplan();
+    List<HhplanDAO> findReportHhplan();
 
     @Query(
         "SELECT DISTINCT h FROM Hhplan h "
                 + "JOIN FETCH h.proProjnr p "
                 + "LEFT JOIN FETCH p.fobFb "
                 + "LEFT JOIN FETCH p.bezStadtbezirk b "
-                + "LEFT JOIN FETCH b.stadtbezirkslisten s "
-                + "LEFT JOIN FETCH s.listenName "
                 + "WHERE h.id.hhjJahr IN :hhjahre"
     )
     List<Hhplan> findAllByHhjJahrIn(@Param("hhjahre") List<BigDecimal> hhjahre);
@@ -42,8 +41,6 @@ public interface HhplanRepository extends
                     "proProjnr",
                     "proProjnr.fobFb",
                     "proProjnr.bezStadtbezirk",
-                    "proProjnr.bezStadtbezirk.stadtbezirkslisten",
-                    "proProjnr.bezStadtbezirk.stadtbezirkslisten.listenName",
                     "hhjJahr"
             }
     )

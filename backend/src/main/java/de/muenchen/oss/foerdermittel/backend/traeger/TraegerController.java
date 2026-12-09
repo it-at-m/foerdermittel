@@ -59,15 +59,13 @@ public class TraegerController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public TraegerResponseDTO createTraeger(@Valid @RequestBody final TraegerCreateDTO traegerCreateDTO) {
-        return traegerMapper.toDTO(traegerService.createTraeger(traegerMapper.toEntity(traegerCreateDTO)));
+        return traegerService.createTraeger(traegerCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public TraegerResponseDTO updateTraeger(@Valid @RequestBody final TraegerUpdateDTO traegerUpdateDTO, @PathVariable("id") final String traegerId) {
-        return traegerMapper
-                .toDTO(traegerService.updateTraeger(traegerMapper.toEntity(traegerUpdateDTO),
-                        ControllerUtils.convertStringToBigDecimal(traegerId)));
+        return traegerService.updateTraeger(traegerUpdateDTO, ControllerUtils.convertStringToBigDecimal(traegerId));
     }
 
     @DeleteMapping("/{id}")

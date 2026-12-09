@@ -369,10 +369,10 @@ import type {
   GetReportAuswertungBewilligungenRequest,
   KurzbezeichnungFormContextDTO,
   ListennameStadtbezirkslisteFormContextDTO,
+  ProjektBasicFormContextDTO,
   ReportAuswertungBewilligungenFormContext,
   ReportAuswertungBewilligungenFormContextKrisofpsEnum,
   ReportAuswertungBewilligungenFormContextZuwendungenEnum,
-  ReportAuswertungBewilligungFormContextDTO,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -454,8 +454,8 @@ function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
   return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
 }
 
-function getProjektTitle(item: ReportAuswertungBewilligungFormContextDTO) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 
 function getBauprogrammTitle(item: BauprogrammFormContextDTO) {

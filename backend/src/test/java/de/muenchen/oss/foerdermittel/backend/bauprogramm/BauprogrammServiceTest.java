@@ -1,13 +1,18 @@
 package de.muenchen.oss.foerdermittel.backend.bauprogramm;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammMapper;
+import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import java.math.BigDecimal;
 import java.util.Arrays;
@@ -104,55 +109,69 @@ class BauprogrammServiceTest {
     @Nested
     class CreateBauprogramm {
         @Test
-        void givenBauprogramm_thenCallInsertEntity() {
+        void givenBauprogramm_thenInsertEntityAndReturnResponse() {
             // Given
+            final BauprogrammCreateDTO createDTO = new BauprogrammCreateDTO(1, BEZEICHNUNG);
             final Bauprogramm entityToInsert = new Bauprogramm(BigDecimal.valueOf(1), BEZEICHNUNG);
-            final Bauprogramm expectedEntity = new Bauprogramm(BigDecimal.valueOf(1), BEZEICHNUNG);
-            when(bauprogrammRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Bauprogramm savedEntity = new Bauprogramm(BigDecimal.valueOf(1), BEZEICHNUNG);
+            final BauprogrammResponseDTO expectedResponse = new BauprogrammResponseDTO("1", 1, BEZEICHNUNG);
+            when(bauprogrammMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(bauprogrammRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(bauprogrammMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Bauprogramm result = unitUnderTest.createBauprogramm(entityToInsert);
+            final BauprogrammResponseDTO result = unitUnderTest.createBauprogramm(createDTO);
 
             // Then
+            verify(bauprogrammMapper, times(1)).toEntity(createDTO);
             verify(bauprogrammRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(bauprogrammMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateBauprogramm {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Bauprogramm entityToUpdate = new Bauprogramm(id, "updated");
+            final BauprogrammUpdateDTO updateDTO = new BauprogrammUpdateDTO("updated");
+            final Bauprogramm entityToUpdate = new Bauprogramm(null, "updated");
             final Bauprogramm foundEntity = new Bauprogramm(id, BEZEICHNUNG);
-            final Bauprogramm expectedEntity = new Bauprogramm(id, "updated");
+            final Bauprogramm savedEntity = new Bauprogramm(id, "updated");
+            final BauprogrammResponseDTO expectedResponse = new BauprogrammResponseDTO("1", 1, "updated");
             when(bauprogrammRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(bauprogrammRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(bauprogrammMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(bauprogrammRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(bauprogrammMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Bauprogramm result = unitUnderTest.updateBauprogramm(entityToUpdate, id);
+            final BauprogrammResponseDTO result = unitUnderTest.updateBauprogramm(updateDTO, id);
 
             // Then
             verify(bauprogrammRepository, times(1)).findById(id);
+            verify(bauprogrammMapper, times(1)).toEntity(updateDTO);
+            verify(bauprogrammMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(bauprogrammRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(bauprogrammMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Bauprogramm entityToUpdate = new Bauprogramm(id, BEZEICHNUNG);
+            final BauprogrammUpdateDTO updateDTO = new BauprogrammUpdateDTO(BEZEICHNUNG);
             when(bauprogrammRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateBauprogramm(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateBauprogramm(updateDTO, id));
 
             // Then
             verify(bauprogrammRepository, times(1)).findById(id);
-            verify(bauprogrammRepository, never()).update(entityToUpdate);
+            verify(bauprogrammRepository, never()).update(any());
+            verifyNoInteractions(bauprogrammMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Bauprogramm.class.getSimpleName(), id));
         }
     }
