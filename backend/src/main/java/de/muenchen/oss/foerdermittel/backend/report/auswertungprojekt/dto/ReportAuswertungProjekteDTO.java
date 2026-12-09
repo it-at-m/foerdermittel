@@ -2,12 +2,14 @@ package de.muenchen.oss.foerdermittel.backend.report.auswertungprojekt.dto;
 
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record ReportAuswertungProjekteDTO(
-        @Pattern(regexp = "^(\\d{4})?$") String jahr,
+        @Min(1970) @Max(2100) @Digits(integer = 4, fraction = 0) Integer jahr,
 
         String bez,
         String fb,
@@ -23,9 +25,9 @@ public record ReportAuswertungProjekteDTO(
         String bpg,
         Krisofp krisofp,
 
-        String kauf,
-        String offen,
-        String relevant,
+        boolean kauf,
+        boolean offen,
+        boolean relevant,
 
         @NotNull ReportAuswertungProjekteSort sort,
 

@@ -2705,6 +2705,41 @@ paths:
                 format: binary
       security:
       - bearerAuth: []
+  /report/ausstehendeBewilligungenFb/form-context:
+    get:
+      tags:
+      - report-ausstehende-bewilligungen-fb-controller
+      operationId: getReportAusstehendeBewilligungenFbFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAusstehendeBewilligungenFbFormContext"
+      security:
+      - bearerAuth: []
+  /report/ausstehendeBewilligungenFb/:
+    get:
+      tags:
+      - report-ausstehende-bewilligungen-fb-controller
+      operationId: getReportAusstehendeBewilligungenFb
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAusstehendeBewilligungenFbDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/ausstehendeBewilligungen/form-context:
     get:
       tags:
@@ -5134,7 +5169,7 @@ components:
         bez:
           type: string
         hh:
-          type: string
+          type: boolean
         sort:
           type: string
           enum:
@@ -5555,8 +5590,10 @@ components:
       type: object
       properties:
         jahr:
-          pattern: "^(\\d{4})?$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         bez:
           type: string
         fb:
@@ -5591,11 +5628,11 @@ components:
           - "Y"
           - Z
         kauf:
-          type: string
+          type: boolean
         offen:
-          type: string
+          type: boolean
         relevant:
-          type: string
+          type: boolean
         sort:
           type: string
           enum:
@@ -6173,6 +6210,99 @@ components:
           - PROJEKTSTRASSE
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAusstehendeBewilligungenFbFormContext:
+      required:
+      - bezs
+      - fbs
+      - krisofps
+      - kurzs
+      - projs
+      - uas
+      type: object
+      properties:
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+    ReportAusstehendeBewilligungenFbDTO:
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        fag:
+          type: boolean
+        notiz:
+          type: boolean
+        offen:
+          type: boolean
     ReportAusstehendeBewilligungenFormContext:
       required:
       - antraege

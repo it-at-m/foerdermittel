@@ -32,9 +32,9 @@ public class ReportAuswertungProjekteMapper {
                         ? dto.krisofp().name()
                         : null);
 
-        parameters.put("P_OFFEN", ReportControllerUtil.toTrimmedStringOrNull(dto.offen()));
-        parameters.put("P_RELEVANT", ReportControllerUtil.toTrimmedStringOrNull(dto.relevant()));
-        parameters.put("P_KAUF", ReportControllerUtil.toTrimmedStringOrNull(dto.kauf()));
+        parameters.put("P_OFFEN", dto.offen() ? "1" : "0");
+        parameters.put("P_RELEVANT", dto.relevant() ? "1" : "0");
+        parameters.put("P_KAUF", dto.kauf() ? "1" : "0");
 
         return parameters;
     }
