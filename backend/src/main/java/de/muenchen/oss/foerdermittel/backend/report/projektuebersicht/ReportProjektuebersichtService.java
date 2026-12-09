@@ -41,6 +41,6 @@ public class ReportProjektuebersichtService {
     @Transactional(readOnly = true)
     public ReportProjektuebersichtFormContext getReportProjektuebersichtFormContext() {
         log.info("Get ReportProjektuebersicht form context");
-        return new ReportProjektuebersichtFormContext(projektService.getReportProjektuebersichtFormContextDTOs());
+        return new ReportProjektuebersichtFormContext(projektService.getProjektBasicFormContextDTOs());
     }
 }

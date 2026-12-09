@@ -4,22 +4,24 @@ import de.muenchen.oss.foerdermittel.backend.krankenhaus.Krankenhaus;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface KrankenhausMapper {
+public abstract class KrankenhausMapper {
 
     @Mapping(source = "krhname", target = "id")
     @Mapping(source = "krhname", target = "krhname")
-    KrankenhausResponseDTO toDTO(Krankenhaus krankenhaus);
+    public abstract KrankenhausResponseDTO toDTO(Krankenhaus krankenhaus);
 
-    Krankenhaus toEntity(KrankenhausCreateDTO krankenhausCreateDTO);
+    public abstract Krankenhaus toEntity(KrankenhausCreateDTO krankenhausCreateDTO);
 
     @Mapping(target = "krhname", ignore = true)
-    Krankenhaus toEntity(KrankenhausUpdateDTO krankenhausUpdateDTO);
+    public abstract Krankenhaus toEntity(KrankenhausUpdateDTO krankenhausUpdateDTO);
 
-    KrankenhausFormContextDTO toFormContext(Krankenhaus krankenhaus);
+    @Mapping(target = "krhname", ignore = true)
+    public abstract void update(Krankenhaus source, @MappingTarget Krankenhaus target);
 
-    List<KrankenhausFormContextDTO> toFormContext(List<Krankenhaus> krankenhausList);
+    public abstract List<KrankenhausFormContextDTO> toFormContext(List<Krankenhaus> krankenhausList);
 
 }

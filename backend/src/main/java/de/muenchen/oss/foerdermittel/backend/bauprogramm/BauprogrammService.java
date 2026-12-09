@@ -1,7 +1,10 @@
 package de.muenchen.oss.foerdermittel.backend.bauprogramm;
 
+import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammMapper;
+import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.math.BigDecimal;
@@ -47,17 +50,21 @@ public class BauprogrammService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Bauprogramm createBauprogramm(final Bauprogramm bauprogramm) {
+    public BauprogrammResponseDTO createBauprogramm(final BauprogrammCreateDTO bauprogrammCreateDTO) {
+        final Bauprogramm bauprogramm = bauprogrammMapper.toEntity(bauprogrammCreateDTO);
         log.debug("Create Bauprogramm {}", bauprogramm);
-        return bauprogrammRepository.insert(bauprogramm);
+        final Bauprogramm saved = bauprogrammRepository.insert(bauprogramm);
+        return bauprogrammMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Bauprogramm updateBauprogramm(final Bauprogramm bauprogramm, final BigDecimal bauprogrammId) {
+    public BauprogrammResponseDTO updateBauprogramm(final BauprogrammUpdateDTO bauprogrammUpdateDTO, final BigDecimal bauprogrammId) {
         final Bauprogramm foundBauprogramm = ServiceUtils.getEntityOrThrowNotFoundException(bauprogrammId, bauprogrammRepository, Bauprogramm.class);
-        foundBauprogramm.setBezeichnung(bauprogramm.getBezeichnung());
+        final Bauprogramm bauprogramm = bauprogrammMapper.toEntity(bauprogrammUpdateDTO);
+        bauprogrammMapper.update(bauprogramm, foundBauprogramm);
         log.debug("Update Bauprogramm {}", foundBauprogramm);
-        return bauprogrammRepository.update(foundBauprogramm);
+        final Bauprogramm saved = bauprogrammRepository.update(foundBauprogramm);
+        return bauprogrammMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

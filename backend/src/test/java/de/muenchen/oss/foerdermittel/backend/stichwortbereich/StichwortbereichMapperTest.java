@@ -71,21 +71,7 @@ public class StichwortbereichMapperTest {
     }
 
     @Nested
-    class ToFormContextDTO {
-
-        @Test
-        void givenEntity_thenReturnsCorrectDTO() {
-            // given
-            final Stichwortbereich entity = new Stichwortbereich("K", "test");
-
-            // when
-            final StichwortbereichFormContextDTO dto = stichwortbereichMapper.toFormContext(entity);
-
-            // then
-            assertThat(dto).isNotNull();
-            assertThat(dto.bereich()).isEqualTo(entity.getBereich());
-            assertThat(dto.bezeichnung()).isEqualTo(entity.getBezeichnung());
-        }
+    class ToFormContext {
 
         @Test
         void givenList_thenReturnsCorrectDTO() {

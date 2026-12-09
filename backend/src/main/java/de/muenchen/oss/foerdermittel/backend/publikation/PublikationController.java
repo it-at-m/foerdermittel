@@ -58,15 +58,14 @@ public class PublikationController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PublikationResponseDTO createPublikation(@Valid @RequestBody final PublikationCreateDTO publikationCreateDTO) {
-        return publikationMapper.toDTO(publikationService.createPublikation(publikationMapper.toEntity(publikationCreateDTO)));
+        return publikationService.createPublikation(publikationCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public PublikationResponseDTO updatePublikation(@Valid @RequestBody final PublikationUpdateDTO publikationUpdateDTO,
             @PathVariable("id") final String publikationId) {
-        return publikationMapper
-                .toDTO(publikationService.updatePublikation(publikationMapper.toEntity(publikationUpdateDTO), publikationId));
+        return publikationService.updatePublikation(publikationUpdateDTO, publikationId);
     }
 
     @DeleteMapping("/{id}")

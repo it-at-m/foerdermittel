@@ -300,8 +300,8 @@ import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import {
+  ProjektKrisofpFormContextDTOKrisofpEnum,
   ReportAuswertungProjekteDTOPropertyValidationAttributesMap,
-  ReportAuswertungProjektFormContextDTOKrisofpEnum,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
@@ -358,7 +358,7 @@ const jahrOptions = computed(() => {
 });
 
 function getKrisofpValue(
-  item: ReportAuswertungProjektFormContextDTOKrisofpEnum
+  item: ProjektKrisofpFormContextDTOKrisofpEnum
 ): string {
   return item;
 }

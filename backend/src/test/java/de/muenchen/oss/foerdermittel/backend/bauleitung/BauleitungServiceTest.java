@@ -1,11 +1,17 @@
 package de.muenchen.oss.foerdermittel.backend.bauleitung;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungMapper;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
 import java.util.Arrays;
 import java.util.List;
@@ -29,6 +35,9 @@ class BauleitungServiceTest {
 
     @Mock
     private BauleitungRepository bauleitungRepository;
+
+    @Mock
+    private BauleitungMapper bauleitungMapper;
 
     @InjectMocks
     private BauleitungService unitUnderTest;
@@ -61,55 +70,69 @@ class BauleitungServiceTest {
     @Nested
     class CreateBauleitung {
         @Test
-        void givenBauleitung_thenCallInsertEntity() {
+        void givenBauleitung_thenInsertEntityAndReturnResponse() {
             // Given
+            final BauleitungCreateDTO createDTO = new BauleitungCreateDTO("1", BEZEICHNUNG);
             final Bauleitung entityToInsert = new Bauleitung("1", BEZEICHNUNG);
-            final Bauleitung expectedEntity = new Bauleitung("2", BEZEICHNUNG);
-            when(bauleitungRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Bauleitung savedEntity = new Bauleitung("2", BEZEICHNUNG);
+            final BauleitungResponseDTO expectedResponse = new BauleitungResponseDTO("2", "2", BEZEICHNUNG);
+            when(bauleitungMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(bauleitungRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(bauleitungMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Bauleitung result = unitUnderTest.createBauleitung(entityToInsert);
+            final BauleitungResponseDTO result = unitUnderTest.createBauleitung(createDTO);
 
             // Then
+            verify(bauleitungMapper, times(1)).toEntity(createDTO);
             verify(bauleitungRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(bauleitungMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateBauleitung {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final String id = "1";
-            final Bauleitung entityToUpdate = new Bauleitung(id, "updated");
+            final BauleitungUpdateDTO updateDTO = new BauleitungUpdateDTO("updated");
+            final Bauleitung entityToUpdate = new Bauleitung(null, "updated");
             final Bauleitung foundEntity = new Bauleitung(id, BEZEICHNUNG);
-            final Bauleitung expectedEntity = new Bauleitung(id, "updated");
+            final Bauleitung savedEntity = new Bauleitung(id, "updated");
+            final BauleitungResponseDTO expectedResponse = new BauleitungResponseDTO(id, id, "updated");
             when(bauleitungRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(bauleitungRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(bauleitungMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(bauleitungRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(bauleitungMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Bauleitung result = unitUnderTest.updateBauleitung(entityToUpdate, id);
+            final BauleitungResponseDTO result = unitUnderTest.updateBauleitung(updateDTO, id);
 
             // Then
             verify(bauleitungRepository, times(1)).findById(id);
+            verify(bauleitungMapper, times(1)).toEntity(updateDTO);
+            verify(bauleitungMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(bauleitungRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(bauleitungMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "1";
-            final Bauleitung entityToUpdate = new Bauleitung(id, BEZEICHNUNG);
+            final BauleitungUpdateDTO updateDTO = new BauleitungUpdateDTO(BEZEICHNUNG);
             when(bauleitungRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateBauleitung(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateBauleitung(updateDTO, id));
 
             // Then
             verify(bauleitungRepository, times(1)).findById(id);
-            verify(bauleitungRepository, never()).update(entityToUpdate);
+            verify(bauleitungRepository, never()).update(any());
+            verifyNoInteractions(bauleitungMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Bauleitung.class.getSimpleName(), id));
         }
     }

@@ -347,10 +347,10 @@ import type {
   GetReportAuswertungAntraegeRequest,
   KurzbezeichnungFormContextDTO,
   ListennameStadtbezirkslisteFormContextDTO,
+  ProjektBasicFormContextDTO,
   ReportAuswertungAntraegeFormContext,
   ReportAuswertungAntraegeFormContextAntraegeEnum,
   ReportAuswertungAntraegeFormContextKrisofpsEnum,
-  ReportAuswertungAntragFormContextDTO,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -429,7 +429,7 @@ function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
   return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
 }
 
-function getProjektTitle(item: ReportAuswertungAntragFormContextDTO) {
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname})` : "";
 }
 

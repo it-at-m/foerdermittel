@@ -5,22 +5,24 @@ import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
-public interface SiedlungsgebietMapper {
+public abstract class SiedlungsgebietMapper {
 
     @Mapping(source = "siedlungsgebiet", target = "id", qualifiedByName = "bigDecimalToIntegerString")
     @Mapping(source = "siedlungsgebiet", target = "siedlungsgebiet")
-    SiedlungsgebietResponseDTO toDTO(Siedlungsgebiet siedlungsgebiet);
+    public abstract SiedlungsgebietResponseDTO toDTO(Siedlungsgebiet siedlungsgebiet);
 
-    Siedlungsgebiet toEntity(SiedlungsgebietCreateDTO siedlungsgebietCreateDTO);
+    public abstract Siedlungsgebiet toEntity(SiedlungsgebietCreateDTO siedlungsgebietCreateDTO);
 
     @Mapping(target = "siedlungsgebiet", ignore = true)
-    Siedlungsgebiet toEntity(SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO);
+    public abstract Siedlungsgebiet toEntity(SiedlungsgebietUpdateDTO siedlungsgebietUpdateDTO);
 
-    SiedlungsgebietFormContextDTO toFormContext(Siedlungsgebiet siedlungsgebiet);
+    @Mapping(target = "siedlungsgebiet", ignore = true)
+    public abstract void update(Siedlungsgebiet source, @MappingTarget Siedlungsgebiet target);
 
-    List<SiedlungsgebietFormContextDTO> toFormContext(List<Siedlungsgebiet> siedlungsgebietList);
+    public abstract List<SiedlungsgebietFormContextDTO> toFormContext(List<Siedlungsgebiet> siedlungsgebietList);
 
 }
