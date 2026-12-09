@@ -1833,7 +1833,7 @@ paths:
     get:
       tags:
       - bewilligung-controller
-      operationId: getBewilligung
+      operationId: getBewilligungen
       parameters:
       - name: page
         in: query
@@ -3908,6 +3908,8 @@ components:
     BewilligungResponseDTO:
       required:
       - afsatz
+      - anlagedatum
+      - anlagevon
       - antId
       - antragstyp
       - asuD
@@ -4004,6 +4006,16 @@ components:
           - Z
           - H
           - P
+        anlagedatum:
+          type: string
+          format: date-time
+        anlagevon:
+          type: string
+        aenderungsdatum:
+          type: string
+          format: date-time
+        aenderungvon:
+          type: string
     BenutzerhinweisUpdateDTO:
       required:
       - bedienung
@@ -6924,24 +6936,6 @@ components:
             $ref: "#/components/schemas/BewilligungResponseDTO"
         page:
           $ref: "#/components/schemas/PageMetadata"
-    BewilligungAntragFormContextDTO:
-      type: object
-      properties:
-        antId:
-          type: integer
-          format: int64
-        projnr:
-          type: string
-        pname:
-          type: string
-        antragstyp:
-          type: string
-          enum:
-          - A
-          - E
-          - F
-          - U
-          - V
     BewilligungFormContext:
       type: object
       properties:
@@ -6949,14 +6943,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/BewilligungFormContextDTO"
-        projekte:
-          type: array
-          items:
-            $ref: "#/components/schemas/ProjektFormContextDTO"
-        antraege:
-          type: array
-          items:
-            $ref: "#/components/schemas/BewilligungAntragFormContextDTO"
         krws:
           type: array
           items:
@@ -6977,14 +6963,23 @@ components:
     BewilligungFormContextDTO:
       type: object
       properties:
-        id:
-          type: integer
-          format: int64
         antId:
           type: integer
           format: int64
         projnr:
           type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        antragstyp:
+          type: string
+          enum:
+          - A
+          - E
+          - F
+          - U
+          - V
     PagedModelBauprogrammResponseDTO:
       required:
       - content
