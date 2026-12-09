@@ -2546,6 +2546,41 @@ paths:
                 $ref: "#/components/schemas/ReportBewilligungAuszahlungProjektFormContext"
       security:
       - bearerAuth: []
+  /report/auswertungverwendungsnachweis/form-context:
+    get:
+      tags:
+      - report-auswertung-verwendungsnachweis-controller
+      operationId: getReportAuswertungVerwendungsnachweisFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisFormContext"
+      security:
+      - bearerAuth: []
+  /report/auswertungverwendungsnachweis/:
+    get:
+      tags:
+      - report-auswertung-verwendungsnachweis-controller
+      operationId: getReportAuswertungVerwendungsnachweis
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/auswertungtermine/form-context:
     get:
       tags:
@@ -2615,6 +2650,41 @@ paths:
                 type: string
                 format: binary
             application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
+  /report/auswertungistausgaben/form-context:
+    get:
+      tags:
+      - report-auswertung-istausgaben-controller
+      operationId: getReportAuswertungIstausgabenFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportAuswertungIstausgabenFormContext"
+      security:
+      - bearerAuth: []
+  /report/auswertungistausgaben/:
+    get:
+      tags:
+      - report-auswertung-istausgaben-controller
+      operationId: getReportAuswertungIstausgaben
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportAuswertungIstausgabenDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
               schema:
                 type: string
                 format: binary
@@ -5447,7 +5517,7 @@ components:
         bez:
           type: string
         hh:
-          type: string
+          type: boolean
         sort:
           type: string
           enum:
@@ -5565,6 +5635,148 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+    KrankenhausFormContextDTO:
+      required:
+      - bezeichnung
+      - krhname
+      type: object
+      properties:
+        krhname:
+          type: string
+          description: ""
+        bezeichnung:
+          type: string
+          description: ""
+    ReportAuswertungVerwendungsnachweisFormContext:
+      required:
+      - bezs
+      - bpgs
+      - fbs
+      - krhs
+      - krisofps
+      - kurzs
+      - projekte
+      - sbls
+      - sgts
+      - uas
+      type: object
+      properties:
+        projekte:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        bpgs:
+          type: array
+          items:
+            $ref: "#/components/schemas/BauprogrammFormContextDTO"
+        sgts:
+          type: array
+          items:
+            $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
+        krhs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KrankenhausFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+    ReportAuswertungVerwendungsnachweisDTO:
+      required:
+      - type
+      type: object
+      properties:
+        jahr:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        monat:
+          maximum: 12
+          minimum: 1
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          pattern: ^\d*$
+          type: string
+        fb:
+          pattern: ^\d*$
+          type: string
+        ua:
+          type: string
+        krh:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        kurz:
+          type: string
+        ohneschluss:
+          type: boolean
+        notizen:
+          type: boolean
+        fag:
+          type: boolean
+        win:
+          type: boolean
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        sgt:
+          pattern: ^\d*$
+          type: string
+        bpg:
+          pattern: ^\d*$
+          type: string
+        type:
+          $ref: "#/components/schemas/ReportFormat"
+        sort:
+          type: string
+          enum:
+          - FOERDERBEREICH_PROJEKTNUMMER
+          - FOERDERBEREICH_STRASSE
+          - PROJEKTSTRASSE_PROJEKTNUMMER
+          - PROJEKTNUMMER
     ReportAuswertungTermineFormContext:
       required:
       - bezs
@@ -5726,8 +5938,10 @@ components:
       type: object
       properties:
         jahr:
-          pattern: "^(\\d{4})?$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         bez:
           type: string
         fb:
@@ -5762,11 +5976,11 @@ components:
           - "Y"
           - Z
         kauf:
-          type: string
+          type: boolean
         offen:
-          type: string
+          type: boolean
         relevant:
-          type: string
+          type: boolean
         sort:
           type: string
           enum:
@@ -5777,6 +5991,114 @@ components:
           - FOERDERBEREICH_PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungIstausgabenFormContext:
+      required:
+      - bezs
+      - fbs
+      - krhs
+      - krisofps
+      - kurzs
+      - projs
+      - sbls
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+        krhs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KrankenhausFormContextDTO"
+    ReportAuswertungIstausgabenDTO:
+      required:
+      - sort
+      type: object
+      properties:
+        jahr:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        krh:
+          type: string
+        fag:
+          type: boolean
+        offen:
+          type: boolean
+        sort:
+          type: string
+          enum:
+          - STRASSE_PROJEKTNUMMER
+          - FOERDERBEREICH_STRASSE
+          - PROJEKTNUMMER
     ReportAuswertungBewilligungenFormContext:
       required:
       - bezs
@@ -6174,18 +6496,6 @@ components:
           - PROJEKTNUMMER
         type:
           $ref: "#/components/schemas/ReportFormat"
-    KrankenhausFormContextDTO:
-      required:
-      - bezeichnung
-      - krhname
-      type: object
-      properties:
-        krhname:
-          type: string
-          description: ""
-        bezeichnung:
-          type: string
-          description: ""
     ReferatFormContextDTO:
       required:
       - bezeichnung

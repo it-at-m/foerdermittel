@@ -242,7 +242,7 @@
             ReportAuswertungAntraegeDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="krisofp"
-          :label="t('model.projekt.krisofp')"
+          :label="t('domain.report.common.krisofp')"
           density="comfortable"
           clearable
         />
@@ -430,7 +430,7 @@ function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
 }
 
 function getProjektTitle(item: ProjektBasicFormContextDTO) {
-  return item ? `${item.projnr} (${item.pname})` : "";
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
 
 function getBauprogrammTitle(item: BauprogrammFormContextDTO) {

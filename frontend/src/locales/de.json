@@ -179,6 +179,9 @@
       "pstrasse": "Straße",
       "fobFb": "FB"
     },
+    "istausgaben": {
+      "modelName": "Ist-Ausgaben"
+    },
     "archiv": {
       "modelName": "Archiv",
       "speicherDatum": "Ablage in Speicher am",
@@ -380,7 +383,6 @@
       "auswertungProjekt": {
         "modelName": "Projekte",
         "offen": "Nur offene Projekte",
-        "jahr": "Projektjahr",
         "kauf": "Nur Projekte mit Ankauf",
         "relevant": "Nur relevante FB",
         "sortierung": "Sortierung",
@@ -469,6 +471,34 @@
           "notiz": "Notiz"
         }
       },
+      "auswertungIstausgaben": {
+        "modelName": "Auswertung Ist-Ausgaben",
+        "sortEnum": {
+          "strasseProjektnummer": "Projektstraße, Projektnummer",
+          "fbStrasse": "Förderbereich, Projektstraße",
+          "projektnummer": "Projektnummer"
+        }
+      },
+      "auswertungVerwendungsnachweis": {
+        "modelName": "Verwendungsnachweis",
+        "jahr": "VN aus Jahr",
+        "monat": "Monat",
+        "fag": "Nur FAG",
+        "notizen": "Ausgabe Notizen",
+        "win": "nur falls Mittelvergabe vorhanden",
+        "ohneschluss": "nur mit fehlenden Schlussbeschleid",
+        "krh": "Krankenhaus",
+        "reportType": {
+          "pdf": "PDF: Gruppierung Förderbereich",
+          "pdfFlat": "PDF: keine Gruppierung"
+        },
+        "sortEnum": {
+          "projektnummer": "Projektnummer",
+          "strasseProjektnummer": "Projektstraße, Projektnummer",
+          "fbProjektnummer": "Förderbereich, Projektnummer",
+          "fbProjektstrasse": "Förderbereich, Projektstraße"
+        }
+      },
       "auswertungTermine": {
         "modelName": "Auswertung Termine",
         "jahr": "Termin im Jahr",
@@ -505,8 +535,8 @@
         "publikation": "Publikation",
         "referat": "Referat",
         "inhalt": "Inhalt",
-        "jahrVon": "Jahr von",
-        "jahrBis": "Jahr bis",
+        "jahrVon": "Erscheinungsjahr von",
+        "jahrBis": "bis",
         "sortEnum": {
           "publikation": "Publikation, Inhalt",
           "jahr": "Erscheinungsjahr, Publikation, Inhalt",
@@ -555,8 +585,8 @@
       "staedtebaufoerderung": {
         "notizen": "Ausgabe Notizen",
         "pname": "Projektname",
-        "jahrVon": "Jahr von",
-        "jahrBis": "Jahr bis",
+        "jahrVon": "Bewilligung im Jahr von",
+        "jahrBis": "bis",
         "traeger": "Träger"
       },
       "projektUebersichtMs": {

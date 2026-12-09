@@ -52,19 +52,9 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungProjektRequest> = {
   parameters: {
-    jahr: "",
-    sbl: "",
-    bez: "",
-    fb: "",
-    ua: "",
-    kurz: "",
-    pname: "",
-    pstrasse: "",
-    sgt: "",
-    bpg: "",
-    kauf: "0",
-    offen: "0",
-    relevant: "0",
+    kauf: false,
+    offen: false,
+    relevant: false,
     sort: "PROJEKTNUMMER",
     type: "PDF",
   },

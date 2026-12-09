@@ -292,6 +292,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.verwendungsNachweis", 2),
+        props: {
+          to: "/report/auswertungverwendungsnachweis",
+        },
       },
       {
         title: t("model.termin.modelName", 2),
@@ -300,7 +303,10 @@ const navigationItems: NavigationItem[] = [
         },
       },
       {
-        title: t("model.istkosten.modelName"),
+        title: t("model.istausgaben.modelName"),
+        props: {
+          to: "/report/auswertungistausgaben",
+        },
       },
       {
         title: t("model.archiv.modelName"),
