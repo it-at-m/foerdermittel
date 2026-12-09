@@ -300,7 +300,10 @@ const navigationItems: NavigationItem[] = [
         },
       },
       {
-        title: t("model.istkosten.modelName"),
+        title: t("model.istausgaben.modelName"),
+        props: {
+          to: "/report/auswertungistausgaben",
+        },
       },
       {
         title: t("model.archiv.modelName"),
