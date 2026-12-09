@@ -62,8 +62,7 @@ public class StadtbezirkslisteController {
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public StadtbezirkslisteResponseDTO createListenname(@Valid @RequestBody final ListennameCreateDTO listennameCreateDTO) {
-        return listennameStadtbezirkslisteMapper
-                .toDTO(listennameStadtbezirkslisteService.createListenname(listennameStadtbezirkslisteMapper.toEntity(listennameCreateDTO)));
+        return listennameStadtbezirkslisteService.createListenname(listennameCreateDTO);
     }
 
     @PutMapping("/{id}")
@@ -71,11 +70,7 @@ public class StadtbezirkslisteController {
     public StadtbezirkslisteResponseDTO updateListenname(
             @Valid @RequestBody final ListennameUpdateDTO listennameUpdateDTO,
             @PathVariable("id") final String listennameId) {
-
-        return listennameStadtbezirkslisteMapper.toDTO(
-                listennameStadtbezirkslisteService.updateListenname(
-                        listennameStadtbezirkslisteMapper.toEntity(listennameUpdateDTO),
-                        listennameId));
+        return listennameStadtbezirkslisteService.updateListenname(listennameUpdateDTO, listennameId);
     }
 
     @DeleteMapping("/{id}")
@@ -83,7 +78,6 @@ public class StadtbezirkslisteController {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public void deleteListenname(
             @PathVariable("id") final String kurzbez) {
-
         listennameStadtbezirkslisteService.deleteListenname(kurzbez);
     }
 }

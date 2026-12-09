@@ -2,14 +2,19 @@
 package de.muenchen.oss.foerdermittel.backend.stadtbezirk;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkMapper;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkUpdateDTO;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
@@ -118,19 +123,25 @@ class StadtbezirkServiceTest {
     class CreateStadtbezirk {
 
         @Test
-        void givenStadtbezirk_thenCallInsertEntity() {
+        void givenCreateDTO_thenInsertEntityAndReturnResponseDTO() {
             // Given
+            final StadtbezirkCreateDTO createDTO = new StadtbezirkCreateDTO(1, BEZEICHNUNG);
             final Stadtbezirk entityToInsert = createStadtbezirk(BigDecimal.valueOf(1), BEZEICHNUNG);
-            final Stadtbezirk expectedEntity = createStadtbezirk(BigDecimal.valueOf(1), BEZEICHNUNG);
+            final Stadtbezirk savedEntity = createStadtbezirk(BigDecimal.valueOf(1), BEZEICHNUNG);
+            final StadtbezirkResponseDTO expected = new StadtbezirkResponseDTO("1", 1, BEZEICHNUNG);
 
-            when(stadtbezirkRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            when(stadtbezirkMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(stadtbezirkRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(stadtbezirkMapper.toDTO(savedEntity)).thenReturn(expected);
 
             // When
-            final Stadtbezirk result = unitUnderTest.createStadtbezirk(entityToInsert);
+            final StadtbezirkResponseDTO result = unitUnderTest.createStadtbezirk(createDTO);
 
             // Then
-            verify(stadtbezirkRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(stadtbezirkMapper).toEntity(createDTO);
+            verify(stadtbezirkRepository).insert(entityToInsert);
+            verify(stadtbezirkMapper).toDTO(savedEntity);
+            assertThat(result).isSameAs(expected);
         }
     }
 
@@ -138,41 +149,49 @@ class StadtbezirkServiceTest {
     class UpdateStadtbezirk {
 
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponseDTO() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Stadtbezirk entityToUpdate = createStadtbezirk(id, "updated");
+            final StadtbezirkUpdateDTO updateDTO = new StadtbezirkUpdateDTO("updated");
+            final Stadtbezirk entityToUpdate = createStadtbezirk(null, "updated");
             final Stadtbezirk foundEntity = createStadtbezirk(id, BEZEICHNUNG);
-            final Stadtbezirk expectedEntity = createStadtbezirk(id, "updated");
+            final Stadtbezirk savedEntity = createStadtbezirk(id, "updated");
+            final StadtbezirkResponseDTO expected = new StadtbezirkResponseDTO("1", 1, "updated");
 
             when(stadtbezirkRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(stadtbezirkRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(stadtbezirkMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(stadtbezirkRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(stadtbezirkMapper.toDTO(savedEntity)).thenReturn(expected);
 
             // When
-            final Stadtbezirk result = unitUnderTest.updateStadtbezirk(entityToUpdate, id);
+            final StadtbezirkResponseDTO result = unitUnderTest.updateStadtbezirk(updateDTO, id);
 
             // Then
-            verify(stadtbezirkRepository, times(1)).findById(id);
-            verify(stadtbezirkRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(stadtbezirkRepository).findById(id);
+            verify(stadtbezirkMapper).toEntity(updateDTO);
+            verify(stadtbezirkMapper).update(entityToUpdate, foundEntity);
+            verify(stadtbezirkRepository).update(foundEntity);
+            verify(stadtbezirkMapper).toDTO(savedEntity);
+            assertThat(result).isSameAs(expected);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final BigDecimal id = BigDecimal.valueOf(1);
-            final Stadtbezirk entityToUpdate = createStadtbezirk(id, BEZEICHNUNG);
+            final StadtbezirkUpdateDTO updateDTO = new StadtbezirkUpdateDTO(BEZEICHNUNG);
 
             when(stadtbezirkRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
             final Exception exception = Assertions.assertThrows(
                     NotFoundException.class,
-                    () -> unitUnderTest.updateStadtbezirk(entityToUpdate, id));
+                    () -> unitUnderTest.updateStadtbezirk(updateDTO, id));
 
             // Then
             verify(stadtbezirkRepository, times(1)).findById(id);
-            verify(stadtbezirkRepository, never()).update(entityToUpdate);
+            verify(stadtbezirkRepository, never()).update(any(Stadtbezirk.class));
+            verifyNoInteractions(stadtbezirkMapper);
 
             assertThat(exception.getMessage())
                     .isEqualTo(String.format(

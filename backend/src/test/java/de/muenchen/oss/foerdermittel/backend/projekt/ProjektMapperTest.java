@@ -4,31 +4,42 @@ package de.muenchen.oss.foerdermittel.backend.projekt;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
+import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
+import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
-import de.muenchen.oss.foerdermittel.backend.projekt.dao.AuswertungProjektDAO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektBasicDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dao.ProjektKrisofpDAO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektFormContextDTO;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektUpdateDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportAuswertungProjektFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportBewilligungAuszahlungProjektFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ReportProjektuebersichtFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+@ExtendWith(MockitoExtension.class)
 class ProjektMapperTest {
 
-    private final ProjektMapper projektMapper = Mappers.getMapper(ProjektMapper.class);
+    @Mock
+    private ReferenceMapper referenceMapper;
+
+    @InjectMocks
+    private ProjektMapper projektMapper = Mappers.getMapper(ProjektMapper.class);
 
     private Projekt createProjekt() {
         final Projekt projekt = new Projekt();
@@ -182,72 +193,72 @@ class ProjektMapperTest {
     }
 
     @Nested
-    class ToFormContext {
+    class Update {
 
         @Test
-        void givenEntity_thenReturnsCorrectFormContextDTO() {
+        void givenSource_thenUpdatesFieldsButPreservesImmutableFields() {
+            final Projekt target = createProjekt();
+            final Unterabschnitt unterabschnitt = target.getUasUa();
+            final List<Hhplan> hhplaene = new ArrayList<>(List.of(new Hhplan()));
+            target.setHhplaene(hhplaene);
 
-            final Projekt projekt = createProjekt();
+            final Projekt source = new Projekt();
+            source.setProjnr("7654321");
+            source.setJahr("2027");
+            source.setLfdnr1("9");
+            source.setLfdnr2("99");
+            source.setUasUa(new Unterabschnitt());
+            source.setHhplaene(new ArrayList<>());
+            source.setPname("Neuer Projektname");
 
-            final ProjektFormContextDTO dto = projektMapper.toFormContext(projekt);
+            projektMapper.update(source, target);
 
-            assertThat(dto).isNotNull();
-            assertThat(dto.projnr()).isEqualTo(projekt.getProjnr());
-            assertThat(dto.pname()).isEqualTo(projekt.getPname());
-            assertThat(dto.pstrasse()).isEqualTo(projekt.getPstrasse());
-
-            assertThat(dto.fobFb()).isEqualByComparingTo(projekt.getFobFb().getFb());
-            assertThat(dto.bezStadtbezirk()).isEqualByComparingTo(projekt.getBezStadtbezirk().getStadtbezirk());
-        }
-
-        @Test
-        void givenEntityList_thenReturnsCorrectFormContextDTOList() {
-
-            final Projekt projekt = createProjekt();
-
-            final List<ProjektFormContextDTO> result = projektMapper.toFormContext(List.of(projekt));
-
-            assertThat(result).containsExactly(projektMapper.toFormContext(projekt));
+            assertThat(target.getPname()).isEqualTo("Neuer Projektname");
+            assertThat(target.getProjnr()).isEqualTo("1124101");
+            assertThat(target.getJahr()).isEqualTo("2026");
+            assertThat(target.getLfdnr1()).isEqualTo("0");
+            assertThat(target.getLfdnr2()).isEqualTo("01");
+            assertThat(target.getUasUa()).isSameAs(unterabschnitt);
+            assertThat(target.getHhplaene()).isSameAs(hhplaene);
         }
     }
 
     @Nested
-    class ReportMappings {
+    class ToFormContext {
 
         @Test
-        void givenBasicProjektDAOList_thenReturnsProjektuebersichtFormContextList() {
+        void givenEntityList_thenReturnsCorrectFormContextDTOList() {
+            final Projekt projekt = createProjekt();
+            final ProjektFormContextDTO expected = new ProjektFormContextDTO(projekt.getProjnr(), projekt.getPname(), projekt.getPstrasse(),
+                    projekt.getFobFb().getFb(), projekt.getBezStadtbezirk().getStadtbezirk());
 
+            final List<ProjektFormContextDTO> result = projektMapper.toFormContext(List.of(projekt));
+
+            assertThat(result).containsExactly(expected);
+        }
+
+        @Test
+        void givenProjektBasicDAOList_thenReturnsProjektBasicFormContextList() {
             final ProjektBasicDAO projekt = new ProjektBasicDAO("P-123", "Projektname", "Projektstraße 1");
 
-            final List<ReportProjektuebersichtFormContextDTO> result = projektMapper.toReportProjektuebersichtFormContext(List.of(projekt));
+            final List<ProjektBasicFormContextDTO> result = projektMapper.toBasicFormContext(List.of(projekt));
 
             assertThat(result).containsExactly(
-                    new ReportProjektuebersichtFormContextDTO(
+                    new ProjektBasicFormContextDTO(
                             "P-123", "Projektname", "Projektstraße 1"));
         }
 
         @Test
-        void givenAuswertungProjektDAOList_thenReturnsAuswertungProjektFormContextList() {
-            final AuswertungProjektDAO projekt = new AuswertungProjektDAO("2026", "Projektname", "Projektstraße 1", Krisofp.K);
+        void givenProjektKrisofpDAOList_thenReturnsProjektKrisofpFormContextList() {
+            final ProjektKrisofpDAO projekt = new ProjektKrisofpDAO("2026", "Projektname", "Projektstraße 1", Krisofp.K);
 
-            final List<ReportAuswertungProjektFormContextDTO> result = projektMapper.toReportAuswertungProjektFormContext(List.of(projekt));
+            final List<ProjektKrisofpFormContextDTO> result = projektMapper.toKrisofpFormContext(List.of(projekt));
 
             assertThat(result).containsExactly(
-                    new ReportAuswertungProjektFormContextDTO(
+                    new ProjektKrisofpFormContextDTO(
                             "2026", "Projektstraße 1", "Projektname", Krisofp.K));
         }
 
-        @Test
-        void givenBasicProjektDAOList_thenReturnsBewilligungAuszahlungFormContextList() {
-
-            final ProjektBasicDAO projekt = new ProjektBasicDAO("P-123", "Projektname", "Projektstraße 1");
-
-            final List<ReportBewilligungAuszahlungProjektFormContextDTO> result = projektMapper
-                    .toReportBewilligungAuszahlungProjektFormContext(List.of(projekt));
-
-            assertThat(result).containsExactly(
-                    new ReportBewilligungAuszahlungProjektFormContextDTO(
-                            "P-123", "Projektstraße 1", "Projektname"));
-        }
     }
+
 }

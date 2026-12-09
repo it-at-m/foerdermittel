@@ -80,7 +80,7 @@ public class ReportAuswertungBewilligungenService {
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
-                projektService.getReportAuswertungBewilligungFormContextDTOs(),
+                projektService.getProjektBasicFormContextDTOs(),
                 List.of(Krisofp.values()),
                 List.of(Bzuwart.values()),
                 siedlungsgebietService.getSiedlungsgebietFormContextDTOs(),

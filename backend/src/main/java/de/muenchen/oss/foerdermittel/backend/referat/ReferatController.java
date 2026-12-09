@@ -59,15 +59,14 @@ public class ReferatController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ReferatResponseDTO createReferat(@Valid @RequestBody final ReferatCreateDTO referatCreateDTO) {
-        return referatMapper.toDTO(referatService.createReferat(referatMapper.toEntity(referatCreateDTO)));
+        return referatService.createReferat(referatCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public ReferatResponseDTO updateReferat(@Valid @RequestBody final ReferatUpdateDTO referatUpdateDTO,
             @PathVariable("id") final String referatId) {
-        return referatMapper
-                .toDTO(referatService.updateReferat(referatMapper.toEntity(referatUpdateDTO), ControllerUtils.convertStringToBigDecimal(referatId)));
+        return referatService.updateReferat(referatUpdateDTO, ControllerUtils.convertStringToBigDecimal(referatId));
     }
 
     @DeleteMapping("/{id}")

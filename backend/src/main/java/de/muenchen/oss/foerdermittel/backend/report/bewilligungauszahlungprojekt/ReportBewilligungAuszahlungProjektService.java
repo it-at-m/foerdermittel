@@ -41,6 +41,6 @@ public class ReportBewilligungAuszahlungProjektService {
     @Transactional(readOnly = true)
     public ReportBewilligungAuszahlungProjektFormContext getReportBewilligungAuszahlungProjekt() {
         log.info("Get ReportBewilligungAuszahlungProjekt form context");
-        return new ReportBewilligungAuszahlungProjektFormContext(projektService.getReportBewilligungAuszahlungProjektFormContextDTOs());
+        return new ReportBewilligungAuszahlungProjektFormContext(projektService.getProjektBasicFormContextDTOs());
     }
 }

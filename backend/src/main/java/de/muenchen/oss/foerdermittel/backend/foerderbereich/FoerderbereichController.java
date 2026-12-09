@@ -59,16 +59,14 @@ public class FoerderbereichController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public FoerderbereichResponseDTO createFoerderbereich(@Valid @RequestBody final FoerderbereichCreateDTO foerderbereichCreateDTO) {
-        return foerderbereichMapper.toDTO(foerderbereichService.createFoerderbereich(foerderbereichMapper.toEntity(foerderbereichCreateDTO)));
+        return foerderbereichService.createFoerderbereich(foerderbereichCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public FoerderbereichResponseDTO updateFoerderbereich(@Valid @RequestBody final FoerderbereichUpdateDTO foerderbereichUpdateDTO,
             @PathVariable("id") final String foerderbereichId) {
-        return foerderbereichMapper
-                .toDTO(foerderbereichService.updateFoerderbereich(foerderbereichMapper.toEntity(foerderbereichUpdateDTO),
-                        ControllerUtils.convertStringToBigDecimal(foerderbereichId)));
+        return foerderbereichService.updateFoerderbereich(foerderbereichUpdateDTO, ControllerUtils.convertStringToBigDecimal(foerderbereichId));
     }
 
     @DeleteMapping("/{id}")

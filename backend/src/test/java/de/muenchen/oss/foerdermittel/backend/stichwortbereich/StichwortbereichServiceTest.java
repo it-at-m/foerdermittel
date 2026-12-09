@@ -2,14 +2,19 @@ package de.muenchen.oss.foerdermittel.backend.stichwortbereich;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
+import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichMapper;
+import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.stichwortbereich.dto.StichwortbereichUpdateDTO;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -68,55 +73,69 @@ public class StichwortbereichServiceTest {
     @Nested
     class CreateStichwortbereich {
         @Test
-        void givenStichwortbereich_thenCallInsertEntity() {
+        void givenStichwortbereich_thenInsertEntityAndReturnResponse() {
             // Given
+            final StichwortbereichCreateDTO createDTO = new StichwortbereichCreateDTO("K", BEZEICHNUNG);
             final Stichwortbereich entityToInsert = new Stichwortbereich("K", BEZEICHNUNG);
-            final Stichwortbereich expectedEntity = new Stichwortbereich("K", BEZEICHNUNG);
-            when(stichwortbereichRepository.insert(entityToInsert)).thenReturn(expectedEntity);
+            final Stichwortbereich savedEntity = new Stichwortbereich("K", BEZEICHNUNG);
+            final StichwortbereichResponseDTO expectedResponse = new StichwortbereichResponseDTO("K", "K", BEZEICHNUNG);
+            when(stichwortbereichMapper.toEntity(createDTO)).thenReturn(entityToInsert);
+            when(stichwortbereichRepository.insert(entityToInsert)).thenReturn(savedEntity);
+            when(stichwortbereichMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Stichwortbereich result = unitUnderTest.createStichwortbereich(entityToInsert);
+            final StichwortbereichResponseDTO result = unitUnderTest.createStichwortbereich(createDTO);
 
             // Then
+            verify(stichwortbereichMapper, times(1)).toEntity(createDTO);
             verify(stichwortbereichRepository, times(1)).insert(entityToInsert);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(stichwortbereichMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
     }
 
     @Nested
     class UpdateStichwortbereich {
         @Test
-        void givenEntityExists_thenReturnEntity() {
+        void givenEntityExists_thenUpdateEntityAndReturnResponse() {
             // Given
             final String id = "K";
-            final Stichwortbereich entityToUpdate = new Stichwortbereich(id, "updated");
+            final StichwortbereichUpdateDTO updateDTO = new StichwortbereichUpdateDTO("updated");
+            final Stichwortbereich entityToUpdate = new Stichwortbereich(null, "updated");
             final Stichwortbereich foundEntity = new Stichwortbereich(id, BEZEICHNUNG);
-            final Stichwortbereich expectedEntity = new Stichwortbereich(id, "updated");
+            final Stichwortbereich savedEntity = new Stichwortbereich(id, "updated");
+            final StichwortbereichResponseDTO expectedResponse = new StichwortbereichResponseDTO(id, id, "updated");
             when(stichwortbereichRepository.findById(id)).thenReturn(Optional.of(foundEntity));
-            when(stichwortbereichRepository.update(foundEntity)).thenReturn(expectedEntity);
+            when(stichwortbereichMapper.toEntity(updateDTO)).thenReturn(entityToUpdate);
+            when(stichwortbereichRepository.update(foundEntity)).thenReturn(savedEntity);
+            when(stichwortbereichMapper.toDTO(savedEntity)).thenReturn(expectedResponse);
 
             // When
-            final Stichwortbereich result = unitUnderTest.updateStichwortbereich(entityToUpdate, id);
+            final StichwortbereichResponseDTO result = unitUnderTest.updateStichwortbereich(updateDTO, id);
 
             // Then
             verify(stichwortbereichRepository, times(1)).findById(id);
+            verify(stichwortbereichMapper, times(1)).toEntity(updateDTO);
+            verify(stichwortbereichMapper, times(1)).update(entityToUpdate, foundEntity);
             verify(stichwortbereichRepository, times(1)).update(foundEntity);
-            assertThat(result).usingRecursiveComparison().isEqualTo(expectedEntity);
+            verify(stichwortbereichMapper, times(1)).toDTO(savedEntity);
+            assertThat(result).isSameAs(expectedResponse);
         }
 
         @Test
         void givenEntityNotExists_thenThrowNotFoundException() {
             // Given
             final String id = "K";
-            final Stichwortbereich entityToUpdate = new Stichwortbereich(id, BEZEICHNUNG);
+            final StichwortbereichUpdateDTO updateDTO = new StichwortbereichUpdateDTO(BEZEICHNUNG);
             when(stichwortbereichRepository.findById(id)).thenReturn(Optional.empty());
 
             // When
-            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateStichwortbereich(entityToUpdate, id));
+            final Exception exception = Assertions.assertThrows(NotFoundException.class, () -> unitUnderTest.updateStichwortbereich(updateDTO, id));
 
             // Then
             verify(stichwortbereichRepository, times(1)).findById(id);
-            verify(stichwortbereichRepository, never()).update(entityToUpdate);
+            verify(stichwortbereichRepository, never()).update(any());
+            verifyNoInteractions(stichwortbereichMapper);
             assertThat(exception.getMessage()).isEqualTo(String.format("The %s with ID %s was not found.", Stichwortbereich.class.getSimpleName(), id));
         }
     }

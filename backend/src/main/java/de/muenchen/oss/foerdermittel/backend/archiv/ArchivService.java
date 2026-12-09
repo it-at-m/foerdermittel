@@ -1,6 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.archiv;
 
-import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivMapper;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivResponseDTO;
+import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
@@ -20,11 +23,12 @@ public class ArchivService {
 
     private final ArchivRepository archivRepository;
     private final ProjektService projektService;
+    private final ArchivMapper archivMapper;
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
-    public Page<Archiv> getArchiveintraege(final Pageable pageable) {
-        log.info("Get Archiveintrag with Pageable {}", pageable);
+    public Page<Archiv> getArchive(final Pageable pageable) {
+        log.info("Get Archive with Pageable {}", pageable);
         return archivRepository.findAll(pageable);
     }
 
@@ -39,27 +43,21 @@ public class ArchivService {
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Archiv createArchiv(final Archiv archiv, final String projnr) {
-        final Projekt projekt = projektService.getProjekt(projnr);
-        archiv.setProjekt(projekt);
-
-        log.debug("Create Archiveintrag {}", archiv);
-        return archivRepository.insert(archiv);
+    public ArchivResponseDTO createArchiv(final ArchivCreateDTO archivCreateDTO) {
+        final Archiv archiv = archivMapper.toEntity(archivCreateDTO);
+        log.debug("Create Archiv {}", archiv);
+        final Archiv saved = archivRepository.insert(archiv);
+        return archivMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
-    public Archiv updateArchiv(final Archiv archiv, final Long archivId) {
-        final Archiv foundArchiveintrag = ServiceUtils.getEntityOrThrowNotFoundException(archivId, archivRepository, Archiv.class);
-
-        foundArchiveintrag.setSpeicherDatum(archiv.getSpeicherDatum());
-        foundArchiveintrag.setSpeicherAkt(archiv.getSpeicherAkt());
-        foundArchiveintrag.setSpeicherRechnungen(archiv.getSpeicherRechnungen());
-        foundArchiveintrag.setMikroDatPlan(archiv.getMikroDatPlan());
-        foundArchiveintrag.setMikroDat(archiv.getMikroDat());
-        foundArchiveintrag.setNotizen(archiv.getNotizen());
-
-        log.debug("Update Archiveintrag {}", foundArchiveintrag);
-        return archivRepository.update(foundArchiveintrag);
+    public ArchivResponseDTO updateArchiv(final ArchivUpdateDTO archivUpdateDTO, final Long archivId) {
+        final Archiv foundArchiv = ServiceUtils.getEntityOrThrowNotFoundException(archivId, archivRepository, Archiv.class);
+        final Archiv archiv = archivMapper.toEntity(archivUpdateDTO);
+        archivMapper.update(archiv, foundArchiv);
+        log.debug("Update Archiv {}", foundArchiv);
+        final Archiv saved = archivRepository.update(foundArchiv);
+        return archivMapper.toDTO(saved);
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

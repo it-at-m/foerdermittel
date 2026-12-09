@@ -58,15 +58,14 @@ public class HauptabschnittController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public HauptabschnittResponseDTO createHauptabschnitt(@Valid @RequestBody final HauptabschnittCreateDTO hauptabschnittCreateDTO) {
-        return hauptabschnittMapper.toDTO(hauptabschnittService.createHauptabschnitt(hauptabschnittMapper.toEntity(hauptabschnittCreateDTO)));
+        return hauptabschnittService.createHauptabschnitt(hauptabschnittCreateDTO);
     }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
     public HauptabschnittResponseDTO updateHauptabschnitt(@Valid @RequestBody final HauptabschnittUpdateDTO hauptabschnittUpdateDTO,
             @PathVariable("id") final String hauptabschnittId) {
-        return hauptabschnittMapper
-                .toDTO(hauptabschnittService.updateHauptabschnitt(hauptabschnittMapper.toEntity(hauptabschnittUpdateDTO), hauptabschnittId));
+        return hauptabschnittService.updateHauptabschnitt(hauptabschnittUpdateDTO, hauptabschnittId);
     }
 
     @DeleteMapping("/{id}")
