@@ -17,13 +17,13 @@ public interface ProjektRepository extends
         JpaSpecificationExecutor<Projekt>,
         InsertAndUpdateRepository<Projekt> {
 
-    @Query("SELECT p.jahr, p.pname, p.pstrasse, p.krisofp FROM Projekt p")
+    @Query("SELECT p." + Projekt_.JAHR + ", p." + Projekt_.PNAME + ", p." + Projekt_.PSTRASSE + ", p." + Projekt_.KRISOFP + " FROM Projekt p")
     List<ProjektKrisofpDAO> findAllKrisofp();
 
-    @Query("SELECT p.projnr, p.pname, p.pstrasse FROM Projekt p order by p.projnr")
+    @Query("SELECT p." + Projekt_.PROJNR + ", p." + Projekt_.PNAME + ", p." + Projekt_.PSTRASSE + " FROM Projekt p order by p." + Projekt_.PROJNR)
     List<ProjektBasicDAO> findAllBasic();
 
-    @Query("SELECT p.projnr FROM Projekt p")
+    @Query("SELECT p." + Projekt_.PROJNR + " FROM Projekt p")
     List<String> findAllProjekte();
 
 }

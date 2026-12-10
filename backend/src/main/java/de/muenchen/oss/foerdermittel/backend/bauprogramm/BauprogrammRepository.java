@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 public interface BauprogrammRepository extends PagingAndSortingRepository<Bauprogramm, BigDecimal>, ListCrudRepository<Bauprogramm, BigDecimal>,
         InsertAndUpdateRepository<Bauprogramm> {
 
-    @Query("SELECT b.bauprogramm FROM Bauprogramm b")
+    @Query("SELECT b." + Bauprogramm_.BAUPROGRAMM + " FROM Bauprogramm b")
     List<BigDecimal> findAllBauprogramme();
 
     List<Bauprogramm> findAllByOrderByBauprogrammAsc();
