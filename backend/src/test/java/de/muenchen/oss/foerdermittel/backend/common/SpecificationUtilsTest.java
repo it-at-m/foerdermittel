@@ -24,7 +24,7 @@ import org.springframework.data.jpa.domain.Specification;
 class SpecificationUtilsTest {
 
     @Test
-    void containsEscapesWildcardsAndUsesTypedAttribute() {
+    void givenContainsValueWithWildcards_thenEscapesWildcardsAndUsesTypedAttribute() {
         final List<Specification<Projekt>> specifications = new ArrayList<>();
         final SingularAttribute<Projekt, String> attribute = mock(SingularAttribute.class);
         final Root<Projekt> root = mock(Root.class);
@@ -44,7 +44,7 @@ class SpecificationUtilsTest {
     }
 
     @Test
-    void containsAndEqualsSupportPathsWithThreeAttributes() {
+    void givenPathWithThreeAttributes_thenContainsAndEqualsUseNestedPath() {
         final List<Specification<Projekt>> specifications = new ArrayList<>();
         final SingularAttribute<Projekt, Unterabschnitt> association = mock(SingularAttribute.class);
         final SingularAttribute<Unterabschnitt, Hauptabschnitt> nestedAssociation = mock(SingularAttribute.class);
@@ -73,7 +73,7 @@ class SpecificationUtilsTest {
     }
 
     @Test
-    void equalsTraversesTypedAssociationAndPreservesValue() {
+    void givenTypedAssociationAndValue_thenEqualsTraversesAssociationAndPreservesValue() {
         final List<Specification<Projekt>> specifications = new ArrayList<>();
         final SingularAttribute<Projekt, Foerderbereich> association = mock(SingularAttribute.class);
         final SingularAttribute<Foerderbereich, BigDecimal> attribute = mock(SingularAttribute.class);
@@ -94,7 +94,7 @@ class SpecificationUtilsTest {
     }
 
     @Test
-    void equalsUsesTypedDirectAttribute() {
+    void givenTypedDirectAttribute_thenEqualsUsesAttribute() {
         final List<Specification<Projekt>> specifications = new ArrayList<>();
         final SingularAttribute<Projekt, String> attribute = mock(SingularAttribute.class);
         final Root<Projekt> root = mock(Root.class);
@@ -112,7 +112,7 @@ class SpecificationUtilsTest {
     }
 
     @Test
-    void nullAndBlankValuesDoNotAddSpecifications() {
+    void givenNullAndBlankValues_thenNoSpecificationsAreAdded() {
         final List<Specification<Projekt>> specifications = new ArrayList<>();
         final SingularAttribute<Projekt, String> attribute = mock(SingularAttribute.class);
 
