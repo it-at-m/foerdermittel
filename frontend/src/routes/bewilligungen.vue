@@ -26,11 +26,6 @@
             @is-valid="updateValidity"
           />
         </template>
-
-        <template #[`item.bdatum`]="{ item }">
-          {{ formatDate(item.bdatum) }}
-        </template>
-
         <template #expanded="{ item }">
           <div class="pa-4">
             <div class="text-subtitle-1 font-weight-medium mb-2">
@@ -170,30 +165,37 @@ const headers: DataTableHeader[] = [
   {
     title: t("model.bewilligung.afsatz"),
     key: "afsatz",
+    value: (item) => formatPercent(item.afsatz),
   },
   {
     title: t("model.bewilligung.bfsatz"),
     key: "bfsatz",
+    value: (item) => formatPercent(item.bfsatz),
   },
   {
     title: t("model.bewilligung.bzwfkosten"),
     key: "bzwfkosten",
+    value: (item) => formatCurrency(item.bzwfkosten),
   },
   {
     title: t("model.bewilligung.bzuwendungZ"),
     key: "bzuwendungZ",
+    value: (item) => formatCurrency(item.bzuwendungZ),
   },
   {
     title: t("model.bewilligung.bzuwendungD"),
     key: "bzuwendungD",
+    value: (item) => formatCurrency(item.bzuwendungD),
   },
   {
     title: t("model.bewilligung.bzuwendungK"),
     key: "bzuwendungK",
+    value: (item) => formatCurrency(item.bzuwendungK),
   },
   {
     title: t("model.bewilligung.bdatum"),
     key: "bdatum",
+    value: (item) => formatDate(item.bdatum),
   },
   {
     title: t("model.bewilligung.bzuwart"),
@@ -247,23 +249,23 @@ const getAntragDetails = (item: BewilligungResponseDTO) => [
   },
   {
     label: t("model.bewilligung.zwfkosten"),
-    value: item.zwfkosten ?? "—",
+    value: formatCurrency(item.zwfkosten) || "—",
   },
   {
     label: t("model.bewilligung.asuZ"),
-    value: item.asuZ ?? "—",
+    value: formatCurrency(item.asuZ) || "—",
   },
   {
     label: t("model.bewilligung.asuD"),
-    value: item.asuD ?? "—",
+    value: formatCurrency(item.asuD) || "—",
   },
   {
     label: t("model.bewilligung.asuK"),
-    value: item.asuK ?? "—",
+    value: formatCurrency(item.asuK) || "—",
   },
   {
     label: t("model.bewilligung.geskosten"),
-    value: item.geskosten ?? "—",
+    value: formatCurrency(item.geskosten) || "—",
   },
 ];
 
@@ -331,5 +333,24 @@ const formatDate = (value?: Date | string | null) =>
         month: "2-digit",
         year: "numeric",
       })
+    : "";
+
+const formatCurrency = (value?: number | null) => {
+  if (value !== undefined && value !== null) {
+    return new Intl.NumberFormat("de-DE", {
+      style: "currency",
+      currency: "EUR",
+    }).format(value);
+  }
+  return "";
+};
+
+const formatPercent = (value?: number | null) =>
+  value != null
+    ? new Intl.NumberFormat("de-DE", {
+        style: "percent",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }).format(value / 100)
     : "";
 </script>
