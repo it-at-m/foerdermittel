@@ -294,6 +294,10 @@
                             <artifactId>therapi-runtime-javadoc-scribe</artifactId>
                             <version>${therapi-runtime-javadoc.version}</version>
                         </path>
+                        <path>
+                            <groupId>org.hibernate.orm</groupId>
+                            <artifactId>hibernate-processor</artifactId>
+                        </path>
                     </annotationProcessorPaths>
                     <showDeprecation>true</showDeprecation>
                     <failOnWarning>false</failOnWarning>
