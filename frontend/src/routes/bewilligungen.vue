@@ -37,7 +37,7 @@
                 md="6"
               >
                 <v-row
-                  v-for="detail in getProjektDetails(item)"
+                  v-for="detail in getBewilligungenDetails(item)"
                   :key="detail.label"
                   dense
                   class="mb-0"
@@ -155,22 +155,25 @@ definePage({
 
 const headers: DataTableHeader[] = [
   {
-    title: t("model.bewilligung.antragstyp"),
-    key: "antragstyp",
-  },
-  {
     title: t("model.bewilligung.projnr"),
     key: "projnr",
   },
   {
-    title: t("model.bewilligung.afsatz"),
-    key: "afsatz",
-    value: (item) => formatPercent(item.afsatz),
+    title: t("model.bewilligung.fobFb"),
+    key: "fobFb",
   },
   {
-    title: t("model.bewilligung.bfsatz"),
-    key: "bfsatz",
-    value: (item) => formatPercent(item.bfsatz),
+    title: t("model.bewilligung.pname"),
+    key: "pname",
+  },
+    {
+    title: t("model.bewilligung.antragstyp"),
+    key: "antragstyp",
+  },
+  {
+    title: t("model.bewilligung.bdatum"),
+    key: "bdatum",
+    value: (item) => formatDate(item.bdatum),
   },
   {
     title: t("model.bewilligung.bzwfkosten"),
@@ -182,51 +185,45 @@ const headers: DataTableHeader[] = [
     key: "bzuwendungZ",
     value: (item) => formatCurrency(item.bzuwendungZ),
   },
-  {
-    title: t("model.bewilligung.bzuwendungD"),
-    key: "bzuwendungD",
-    value: (item) => formatCurrency(item.bzuwendungD),
-  },
-  {
-    title: t("model.bewilligung.bzuwendungK"),
-    key: "bzuwendungK",
-    value: (item) => formatCurrency(item.bzuwendungK),
-  },
-  {
-    title: t("model.bewilligung.bdatum"),
-    key: "bdatum",
-    value: (item) => formatDate(item.bdatum),
-  },
-  {
-    title: t("model.bewilligung.bzuwart"),
-    key: "bzuwart",
-  },
-  {
-    title: t("model.bewilligung.krw"),
-    key: "krw",
-  },
-  {
-    title: t("model.bewilligung.baktenzeichen"),
-    key: "baktenzeichen",
-  },
+
 ];
 
-const getProjektDetails = (item: BewilligungResponseDTO) => [
+const getBewilligungenDetails = (item: BewilligungResponseDTO) => [
   {
-    label: t("model.bewilligung.projnr"),
-    value: item.projnr ?? "—",
+    label: t("model.bewilligung.bzuwart"),
+    value: item.bzuwart || "—",
   },
   {
-    label: t("model.bewilligung.pname"),
-    value: item.pname || "—",
+    label: t("model.bewilligung.krw"),
+    value: item.krw || "—",
   },
   {
-    label: t("model.bewilligung.pstrasse"),
-    value: item.pstrasse || "—",
+    label: t("model.bewilligung.baktenzeichen"),
+    value: item.baktenzeichen || "—",
   },
   {
-    label: t("model.bewilligung.fobFb"),
-    value: item.fobFb || "—",
+    label: t("model.bewilligung.afsatz"),
+    value: formatPercent(item.afsatz) || "—",
+  },
+  {
+    label: t("model.bewilligung.bfsatz"),
+    value: formatPercent(item.bfsatz)|| "—",
+  },
+  {
+    label: t("model.bewilligung.bzuwendungD"),
+    value: formatCurrency(item.bzuwendungD)|| "—",
+  },
+  {
+    label: t("model.bewilligung.bzuwendungK"),
+    value: formatCurrency(item.bzuwendungK) || "—",
+  },
+  {
+    label: t("model.bewilligung.geskonnex"),
+    value: formatCurrency(item.geskonnex) || "—",
+  },
+  {
+    label: t("model.bewilligung.geszuwendungen"),
+    value: formatCurrency(item.geszuwendungen) || "—",
   },
 ];
 
@@ -281,6 +278,8 @@ const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
   bdatum: undefined,
   bzuwart: undefined,
   krw: undefined,
+  geskonnex: undefined,
+  geszuwendungen: undefined,
   baktenzeichen: "",
   notizen: "",
 };

@@ -55,7 +55,7 @@
     </v-row>
 
     <v-row>
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.afsatz"
           :label="t('model.bewilligung.afsatz')"
@@ -71,7 +71,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bfsatz"
           :label="t('model.bewilligung.bfsatz')"
@@ -87,7 +87,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzwfkosten"
           :label="t('model.bewilligung.bzwfkosten')"
@@ -103,7 +103,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzuwendungZ"
           :label="t('model.bewilligung.bzuwendungZ')"
@@ -119,7 +119,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzuwendungD"
           :label="t('model.bewilligung.bzuwendungD')"
@@ -135,7 +135,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzuwendungK"
           :label="t('model.bewilligung.bzuwendungK')"
@@ -151,7 +151,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.geszuwendungen"
           :label="t('model.bewilligung.geszuwendungen')"
@@ -167,7 +167,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-number-input
           v-model="modelValue.geskonnex"
           :label="t('model.bewilligung.geskonnex')"
@@ -185,7 +185,7 @@
     </v-row>
 
     <v-row>
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-text-field
           v-model="modelValue.baktenzeichen"
           :label="t('model.bewilligung.baktenzeichen')"
@@ -200,7 +200,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-date-input
           v-model="modelValue.bdatum"
           :label="t('model.bewilligung.bdatum')"
@@ -214,7 +214,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-autocomplete
           v-model="modelValue.bzuwart"
           :items="bewilligungFormContext.bzuwarts ?? []"
@@ -232,7 +232,7 @@
         />
       </v-col>
 
-      <v-col cols="4">
+      <v-col cols="3">
         <fm-autocomplete
           v-model="modelValue.krw"
           :items="bewilligungFormContext.krws ?? []"
@@ -342,16 +342,16 @@ function projektExists(projnr?: string) {
 }
 
 const antragItems = computed(() =>
-  antraege
-    .filter((antrag) => antrag.projnr === modelValue.value.projnr)
-    .map((antrag) => ({
+    [
+      ...new Map(
+          antraege
+              .filter((antrag) => antrag.projnr === modelValue.value.projnr)
+              .map((antrag) => [antrag.antId, antrag])
+      ).values(),
+    ].map((antrag) => ({
       ...antrag,
       displayName: `${antrag.antId} (${antrag.antragstyp})`,
     }))
-);
-
-const hasProjektAndAntrag = computed(
-  () => !!modelValue.value.projnr && !!modelValue.value.antId
 );
 
 watch(
@@ -365,6 +365,10 @@ watch(
       modelValue.value.antId = undefined;
     }
   }
+);
+
+const hasProjektAndAntrag = computed(
+    () => !!modelValue.value.projnr && !!modelValue.value.antId
 );
 
 const krwBezeichnungen = new Map<string, string>([
