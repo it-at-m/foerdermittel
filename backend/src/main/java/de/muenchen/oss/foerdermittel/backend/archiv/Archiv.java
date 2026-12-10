@@ -65,7 +65,6 @@ public class Archiv implements Serializable {
     @Column(name = "mikrodat")
     private LocalDate mikroDat;
 
-    @Column(name = "notizen")
     private String notizen;
 
 }

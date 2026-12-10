@@ -37,10 +37,10 @@ public class Hhplan extends AuditableEntity implements Serializable {
     @EmbeddedId
     private HhplanPrimaryKey id;
 
-    @Column(name = "fipo", nullable = false, length = 15)
+    @Column(nullable = false, length = 15)
     @NotBlank @Size(max = 15) private String fipo;
 
-    @Column(name = "mitteleinplanung", precision = 12)
+    @Column(precision = 12)
     private BigDecimal mitteleinplanung;
 
     @Column(name = "bewilligung_voj", precision = 12)
@@ -55,19 +55,18 @@ public class Hhplan extends AuditableEntity implements Serializable {
     @Column(name = "erhalten_hhj", precision = 12)
     private BigDecimal erhaltenHhj;
 
-    @Column(name = "baustandaktuell", precision = 12, scale = 2)
+    @Column(precision = 12, scale = 2)
     private BigDecimal baustandaktuell;
 
-    @Column(name = "an", precision = 12)
+    @Column(precision = 12)
     private BigDecimal an;
 
-    @Column(name = "n1", precision = 12)
+    @Column(precision = 12)
     private BigDecimal n1;
 
-    @Column(name = "n2", precision = 12)
+    @Column(precision = 12)
     private BigDecimal n2;
 
-    @Column(name = "notizen")
     private String notizen;
 
     @ManyToOne(fetch = FetchType.LAZY)

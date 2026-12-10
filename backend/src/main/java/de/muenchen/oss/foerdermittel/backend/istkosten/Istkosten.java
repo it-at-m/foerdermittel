@@ -45,7 +45,7 @@ public class Istkosten implements Serializable {
     )
     @NotNull private Projekt projekt;
 
-    @NotNull @Min(0) @Digits(integer = 12, fraction = 0) @Column(name = "istkosten", nullable = false)
+    @NotNull @Min(0) @Digits(integer = 12, fraction = 0) @Column(nullable = false)
     private BigDecimal istkosten;
 
 }
