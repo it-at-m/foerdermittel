@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: read
       security-events: write # Required to upload SARIF results to the GitHub Security tab
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' 
     steps:
       - uses: it-at-m/lhm_actions/action-templates/actions/action-trivy@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
   # JOB to run change detection
@@ -21,22 +21,22 @@ jobs:
     # Required permissions
     permissions:
       pull-requests: read
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' 
     outputs:
       # Expose matched filters as job 'packages' output variable
       packages: ${{ steps.filter.outputs.changes }}
     steps:
-      # For pull requests it's not necessary to checkout the code
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-filter@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
-        id: filter
-        with:
-          filters: |
-            docs: docs/**
-            backend: backend/**
-            frontend: frontend/**
-      - run: |
-          echo ${{ toJSON(steps.filter.outputs.changes) }}
-
+    # For pull requests it's not necessary to checkout the code
+    - uses: it-at-m/lhm_actions/action-templates/actions/action-filter@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
+      id: filter
+      with:
+        filters: |
+          docs: docs/**
+          backend: backend/**
+          frontend: frontend/**
+    - run: |
+        echo ${{ toJSON(steps.filter.outputs.changes) }}
+        
   # JOB to find out modified packages
   trivy-partial:
     runs-on: ubuntu-latest
