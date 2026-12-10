@@ -40,7 +40,7 @@ public class StichwortbereichController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<StichwortbereichResponseDTO> getStichwortbereiche(@ParameterObject @PageableDefault(
-            sort = "bereich"
+            sort = Stichwortbereich_.BEREICH
     ) final Pageable pageable) {
         final Page<Stichwortbereich> pageWithStichwortbereich = stichwortbereichService.getStichwortbereiche(pageable);
         final List<StichwortbereichResponseDTO> stichwortbereichResponseDTOList = pageWithStichwortbereich.getContent().stream()

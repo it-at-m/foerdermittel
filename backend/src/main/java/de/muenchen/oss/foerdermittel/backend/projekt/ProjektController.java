@@ -40,7 +40,7 @@ public class ProjektController {
     @ResponseStatus(HttpStatus.OK)
     public Page<ProjektResponseDTO> getProjekte(
             @ParameterObject final ProjektFilter projektFilter,
-            @ParameterObject @PageableDefault(sort = "projnr") final Pageable pageable) {
+            @ParameterObject @PageableDefault(sort = Projekt_.PROJNR) final Pageable pageable) {
 
         return projektService
                 .getProjekte(projektFilter, pageable)

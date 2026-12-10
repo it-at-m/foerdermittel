@@ -4,7 +4,9 @@ import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragMapper;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragUpdateDTO;
+import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity_;
 import de.muenchen.oss.foerdermittel.backend.configuration.OpenAPIDocumentationConfiguration;
+import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
 import de.muenchen.oss.foerdermittel.backend.util.ControllerUtils;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
@@ -42,7 +44,9 @@ public class AntragController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<AntragResponseDTO> getAntraege(
-            @ParameterObject @PageableDefault(sort = { "projekt.projnr", "aenderungsdatum" }, direction = Sort.Direction.DESC) final Pageable pageable) {
+            @ParameterObject @PageableDefault(
+                    sort = { Antrag_.PROJEKT + "." + Projekt_.PROJNR, AuditableEntity_.AENDERUNGSDATUM }, direction = Sort.Direction.DESC
+            ) final Pageable pageable) {
         final Page<Antrag> pageWithAntraege = antragService.getAntraege(pageable);
 
         final List<AntragResponseDTO> antragResponseDTOList = pageWithAntraege.getContent().stream()

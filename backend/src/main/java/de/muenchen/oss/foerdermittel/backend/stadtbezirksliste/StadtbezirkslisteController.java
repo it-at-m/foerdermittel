@@ -43,7 +43,7 @@ public class StadtbezirkslisteController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<StadtbezirkslisteResponseDTO> getStadtbezirklisten(@ParameterObject @PageableDefault(
-            sort = "kurzbez"
+            sort = Listenname_.KURZBEZ
     ) final Pageable pageable) {
         final Page<Listenname> pageWithStadtbezirk = listennameStadtbezirkslisteService.getListennamen(pageable);
         final List<StadtbezirkslisteResponseDTO> stadtbezirkslisteResponseDTOList = pageWithStadtbezirk.getContent().stream()
