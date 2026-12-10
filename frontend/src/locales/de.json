@@ -128,7 +128,7 @@
     "bewilligung": {
       "modelName": "Bewilligung | Bewilligungen",
       "projnr": "Projektnummer",
-      "fobFb": "FB",
+      "fobFb": "Förderbereich",
       "pname": "Projektname",
       "pstrasse": "Projektstraße",
       "antId": "Antragsnummer",
@@ -149,10 +149,15 @@
       "geszuwendungen": "vorauss. Gesamt Zuwend.",
       "geskonnex": "vorauss. Gesamt Konnex.",
       "baktenzeichen": "Aktenzeichen",
-      "notizen": "Notizen",
+      "notizen": "Notizen zu Bewilligung",
       "bdatum": "Bewilligung vom",
       "bzuwart": "Art der Zuwendung",
-      "krw": "Kostenrichtwert"
+      "krw": "Kostenrichtwert",
+      "anlagedatum": "Anlage am",
+      "anlagevon": "von",
+      "aenderungvon": "von",
+      "aenderungdatum": "Letzte Änderung am",
+      "details": "Weitere Details"
     },
     "abruf": {
       "modelName": "Abruf | Abrufe"

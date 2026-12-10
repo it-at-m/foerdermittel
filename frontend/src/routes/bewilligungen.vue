@@ -33,28 +33,61 @@
 
         <template #expanded="{ item }">
           <div class="pa-4">
-            <v-row>
+            <div class="text-subtitle-1 font-weight-medium mb-2">
+              {{ t("model.bewilligung.details") }}
+            </div>
+            <v-row dense>
               <v-col
-                v-for="field in expandedFields"
-                :key="field"
                 cols="12"
-                md="2"
+                md="6"
               >
-                <div class="text-subtitle-2 mb-2">
-                  {{ t(`model.bewilligung.${field}`) }}
-                </div>
-                <div>
-                  {{
-                    ["antragsdatum", "unbeddat"].includes(field)
-                      ? formatDate(item[field])
-                      : (item[field] ?? "—")
-                  }}
-                </div>
+                <v-row
+                  v-for="detail in getProjektDetails(item)"
+                  :key="detail.label"
+                  dense
+                  class="mb-0"
+                >
+                  <v-col
+                    cols="4"
+                    class="py-1 text-medium-emphasis"
+                  >
+                    {{ detail.label }}
+                  </v-col>
+                  <v-col
+                    cols="8"
+                    class="py-1"
+                  >
+                    {{ detail.value }}
+                  </v-col>
+                </v-row>
               </v-col>
-            </v-row>
+              <v-col
+                cols="12"
+                md="6"
+              >
+                <v-row
+                  v-for="detail in getAntragDetails(item)"
+                  :key="detail.label"
+                  dense
+                  class="mb-0"
+                >
+                  <v-col
+                    cols="4"
+                    class="py-1 text-medium-emphasis"
+                  >
+                    {{ detail.label }}
+                  </v-col>
+                  <v-col
+                    cols="8"
+                    class="py-1"
+                  >
+                    {{ detail.value }}
+                  </v-col>
+                </v-row>
+              </v-col>
 
-            <v-row>
-              <v-divider />
+              <v-divider class="my-2" />
+
               <v-col cols="12">
                 <div class="text-subtitle-2 mb-2">
                   {{ t("model.bewilligung.notizen") }}
@@ -73,9 +106,7 @@
                 {{ item.anlagedatum ? formatDate(item.anlagedatum) : "" }}
                 {{
                   item.anlagevon
-                    ? t("model.haushaltsplanung.anlagevon") +
-                      " " +
-                      item.anlagevon
+                    ? t("model.bewilligung.anlagevon") + " " + item.anlagevon
                     : ""
                 }}
               </div>
@@ -129,8 +160,8 @@ definePage({
 
 const headers: DataTableHeader[] = [
   {
-    title: t("model.bewilligung.antId"),
-    key: "antId",
+    title: t("model.bewilligung.antragstyp"),
+    key: "antragstyp",
   },
   {
     title: t("model.bewilligung.projnr"),
@@ -178,19 +209,63 @@ const headers: DataTableHeader[] = [
   },
 ];
 
-const expandedFields = [
-  "antragsdatum",
-  "antragstyp",
-  "zwfkosten",
-  "asuZ",
-  "asuD",
-  "asuK",
-  "geskosten",
-  "unbeddat",
-  "pname",
-  "pstrasse",
-  "fobFb",
-] as const;
+const getProjektDetails = (item: BewilligungResponseDTO) => [
+  {
+    label: t("model.bewilligung.projnr"),
+    value: item.projnr ?? "—",
+  },
+  {
+    label: t("model.bewilligung.pname"),
+    value: item.pname || "—",
+  },
+  {
+    label: t("model.bewilligung.pstrasse"),
+    value: item.pstrasse || "—",
+  },
+  {
+    label: t("model.bewilligung.fobFb"),
+    value: item.fobFb || "—",
+  },
+];
+
+const getAntragDetails = (item: BewilligungResponseDTO) => [
+  {
+    label: t("model.bewilligung.antId"),
+    value: item.antId || "—",
+  },
+  {
+    label: t("model.bewilligung.antragsdatum"),
+    value: formatDate(item.antragsdatum) || "—",
+  },
+  {
+    label: t("model.bewilligung.unbeddat"),
+    value: formatDate(item.unbeddat) || "—",
+  },
+  {
+    label: t("model.bewilligung.antragstyp"),
+    value: item.antragstyp || "—",
+  },
+  {
+    label: t("model.bewilligung.zwfkosten"),
+    value: item.zwfkosten ?? "—",
+  },
+  {
+    label: t("model.bewilligung.asuZ"),
+    value: item.asuZ ?? "—",
+  },
+  {
+    label: t("model.bewilligung.asuD"),
+    value: item.asuD ?? "—",
+  },
+  {
+    label: t("model.bewilligung.asuK"),
+    value: item.asuK ?? "—",
+  },
+  {
+    label: t("model.bewilligung.geskosten"),
+    value: item.geskosten ?? "—",
+  },
+];
 
 const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
   antId: undefined,
@@ -217,17 +292,37 @@ const bewilligungFormContext = computed(
 const antraege = computed(
   () => bewilligungFormContext.value?.bewilligungen ?? []
 );
+type BewilligungFormType = InstanceType<typeof BewilligungForm>;
 
-const bewilligungFormRef = useTemplateRef("bewilligungForm");
+const bewilligungFormRef =
+  useTemplateRef<BewilligungFormType>("bewilligungForm");
 
-const handleCreate = (item: BewilligungResponseDTO) =>
-  bewilligungApi.create?.call(bewilligungApi, item);
+const handleCreate = async (
+  bewilligungCreateDTO: Partial<BewilligungResponseDTO>
+) => {
+  const model = bewilligungCreateDTO as BewilligungResponseDTO;
 
-const handleUpdate = (item: BewilligungResponseDTO) =>
-  bewilligungApi.update?.call(bewilligungApi, item);
+  await bewilligungApi.create?.call({
+    bewilligungCreateDTO: model,
+  });
+};
 
-const handleDelete = (item: BewilligungResponseDTO) =>
-  bewilligungApi.delete?.call(bewilligungApi, item.id);
+const handleUpdate = async (
+  bewilligungUpdateDTO: Partial<BewilligungResponseDTO>
+) => {
+  const model = bewilligungUpdateDTO as BewilligungResponseDTO;
+
+  await bewilligungApi.update?.call({
+    id: model.id,
+    bewilligungUpdateDTO: model,
+  });
+};
+
+const handleDelete = async (id: string) => {
+  await bewilligungApi.delete?.call({
+    id,
+  });
+};
 
 const formatDate = (value?: Date | string | null) =>
   value
@@ -237,7 +332,4 @@ const formatDate = (value?: Date | string | null) =>
         year: "numeric",
       })
     : "";
-
-const formatDateTime = (value?: Date | string | null) =>
-  value ? new Date(value).toLocaleString("de-DE") : "";
 </script>
