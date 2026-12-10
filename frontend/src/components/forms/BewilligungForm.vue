@@ -5,52 +5,48 @@
     @update:model-value="onValidityChanged"
   >
     <v-row>
-      <v-col cols="6">
-        <v-row>
-          <v-col
-            cols="12"
-            md="6"
-          >
-            <fm-autocomplete
-              v-model="modelValue.projnr"
-              :items="projektItems"
-              item-title="displayName"
-              item-value="projnr"
-              :display-mode="displayMode"
-              :label="t('model.bewilligung.projnr')"
-              :required="true"
-              :validation-attribute-map="
-                BewilligungCreateDTOPropertyValidationAttributesMap
-              "
-              validation-attribute-key="projnr"
-              :additional-rules="[projektExists]"
-              :disable-edit="displayMode === InputDisplayMode.EDIT"
-              density="comfortable"
-            />
-          </v-col>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <fm-autocomplete
+          v-model="modelValue.projnr"
+          :items="projektItems"
+          item-title="displayName"
+          item-value="projnr"
+          :display-mode="displayMode"
+          :label="t('model.bewilligung.projnr')"
+          :required="true"
+          :validation-attribute-map="
+            BewilligungCreateDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="projnr"
+          :additional-rules="[projektExists]"
+          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          density="comfortable"
+        />
+      </v-col>
 
-          <v-col
-            cols="12"
-            md="6"
-          >
-            <fm-autocomplete
-              v-model="modelValue.antId"
-              :items="antragItems"
-              item-title="displayName"
-              item-value="antId"
-              :required="true"
-              :display-mode="displayMode"
-              :label="t('model.bewilligung.antId')"
-              :validation-attribute-map="
-                BewilligungCreateDTOPropertyValidationAttributesMap
-              "
-              validation-attribute-key="antId"
-              :disabled="!modelValue.projnr"
-              density="comfortable"
-              clearable
-            />
-          </v-col>
-        </v-row>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <fm-autocomplete
+          v-model="modelValue.antId"
+          :items="antragItems"
+          item-title="displayName"
+          item-value="antId"
+          :required="true"
+          :display-mode="displayMode"
+          :label="t('model.bewilligung.antId')"
+          :validation-attribute-map="
+            BewilligungCreateDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="antId"
+          :disabled="!modelValue.projnr"
+          density="comfortable"
+          clearable
+        />
       </v-col>
     </v-row>
 
@@ -269,7 +265,6 @@
 <script setup lang="ts">
 import type {
   BewilligungFormContext,
-  BewilligungFormContextDTO,
   BewilligungResponseDTO,
 } from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
@@ -296,15 +291,11 @@ const modelValue = defineModel<Partial<BewilligungResponseDTO>>({
   required: true,
 });
 
-const {
-  bewilligungFormContext,
-  antraege,
-  displayMode = InputDisplayMode.CREATE,
-} = defineProps<{
-  bewilligungFormContext: DeepReadonly<BewilligungFormContext>;
-  antraege: DeepReadonly<BewilligungFormContextDTO[]>;
-  displayMode?: InputDisplayMode;
-}>();
+const { bewilligungFormContext, displayMode = InputDisplayMode.CREATE } =
+  defineProps<{
+    bewilligungFormContext: DeepReadonly<BewilligungFormContext>;
+    displayMode?: InputDisplayMode;
+  }>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];
@@ -324,32 +315,40 @@ async function validate() {
 
 defineExpose({ validate });
 
-const projektItems = computed(() =>
-  (bewilligungFormContext.bewilligungen ?? []).map((projekt) => ({
+const antraege = computed(() => bewilligungFormContext.antraege ?? []);
+
+const projektItems = computed(() => {
+  const projekte = new Map(
+    antraege.value.map((antrag) => [
+      antrag.projnr,
+      {
+        projnr: antrag.projnr,
+        pname: antrag.pname,
+        pstrasse: antrag.pstrasse,
+      },
+    ])
+  );
+
+  return Array.from(projekte.values()).map((projekt) => ({
     ...projekt,
     displayName: `${projekt.projnr} (${projekt.pname}, ${projekt.pstrasse})`,
-  }))
-);
+  }));
+});
 
 function projektExists(projnr?: string) {
   return (
     !projnr ||
-    (bewilligungFormContext.bewilligungen ?? []).some(
-      (projekt) => projekt.projnr === projnr
-    ) ||
+    projektItems.value.some((projekt) => projekt.projnr === projnr) ||
     t("model.antrag.validation.projektNotFound")
   );
 }
 
 const antragItems = computed(() =>
-    [
-      ...new Map(
-          antraege
-              .filter((antrag) => antrag.projnr === modelValue.value.projnr)
-              .map((antrag) => [antrag.antId, antrag])
-      ).values(),
-    ].map((antrag) => ({
-      ...antrag,
+  antraege.value
+    .filter((antrag) => antrag.projnr === modelValue.value.projnr)
+    .map((antrag) => ({
+      antId: antrag.antId,
+      antragstyp: antrag.antragstyp,
       displayName: `${antrag.antId} (${antrag.antragstyp})`,
     }))
 );
@@ -368,7 +367,7 @@ watch(
 );
 
 const hasProjektAndAntrag = computed(
-    () => !!modelValue.value.projnr && !!modelValue.value.antId
+  () => !!modelValue.value.projnr && !!modelValue.value.antId
 );
 
 const krwBezeichnungen = new Map<string, string>([

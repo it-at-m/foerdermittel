@@ -166,7 +166,7 @@ const headers: DataTableHeader[] = [
     title: t("model.bewilligung.pname"),
     key: "pname",
   },
-    {
+  {
     title: t("model.bewilligung.antragstyp"),
     key: "antragstyp",
   },
@@ -185,7 +185,6 @@ const headers: DataTableHeader[] = [
     key: "bzuwendungZ",
     value: (item) => formatCurrency(item.bzuwendungZ),
   },
-
 ];
 
 const getBewilligungenDetails = (item: BewilligungResponseDTO) => [
@@ -207,11 +206,11 @@ const getBewilligungenDetails = (item: BewilligungResponseDTO) => [
   },
   {
     label: t("model.bewilligung.bfsatz"),
-    value: formatPercent(item.bfsatz)|| "—",
+    value: formatPercent(item.bfsatz) || "—",
   },
   {
     label: t("model.bewilligung.bzuwendungD"),
-    value: formatCurrency(item.bzuwendungD)|| "—",
+    value: formatCurrency(item.bzuwendungD) || "—",
   },
   {
     label: t("model.bewilligung.bzuwendungK"),
