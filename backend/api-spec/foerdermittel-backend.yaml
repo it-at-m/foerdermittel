@@ -7254,13 +7254,61 @@ components:
             $ref: "#/components/schemas/BewilligungResponseDTO"
         page:
           $ref: "#/components/schemas/PageMetadata"
+    AntragBasicFormContextDTO:
+      required:
+      - antId
+      - antragsdatum
+      - antragstyp
+      - asuD
+      - asuK
+      - asuZ
+      - fobFb
+      - geskosten
+      - pname
+      - projnr
+      - pstrasse
+      - zwfkosten
+      type: object
+      properties:
+        antId:
+          type: integer
+          format: int64
+        antragstyp:
+          type: string
+          enum:
+          - A
+          - E
+          - F
+          - U
+          - V
+        antragsdatum:
+          type: string
+          format: date
+        geskosten:
+          type: number
+        zwfkosten:
+          type: number
+        asuZ:
+          type: number
+        asuD:
+          type: number
+        asuK:
+          type: number
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        fobFb:
+          type: number
     BewilligungFormContext:
       type: object
       properties:
-        bewilligungen:
+        antraege:
           type: array
           items:
-            $ref: "#/components/schemas/BewilligungFormContextDTO"
+            $ref: "#/components/schemas/AntragBasicFormContextDTO"
         krws:
           type: array
           items:
@@ -7278,26 +7326,6 @@ components:
             - R
             - T
             - V
-    BewilligungFormContextDTO:
-      type: object
-      properties:
-        antId:
-          type: integer
-          format: int64
-        projnr:
-          type: string
-        pname:
-          type: string
-        pstrasse:
-          type: string
-        antragstyp:
-          type: string
-          enum:
-          - A
-          - E
-          - F
-          - U
-          - V
     PagedModelBauprogrammResponseDTO:
       required:
       - content
