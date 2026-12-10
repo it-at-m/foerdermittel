@@ -40,5 +40,4 @@ public abstract class BewilligungMapper {
     @Mapping(target = "antrag", ignore = true)
     public abstract void update(Bewilligung source, @MappingTarget Bewilligung target);
 
-
 }

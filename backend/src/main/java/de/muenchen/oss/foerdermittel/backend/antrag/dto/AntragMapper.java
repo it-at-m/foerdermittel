@@ -3,11 +3,10 @@ package de.muenchen.oss.foerdermittel.backend.antrag.dto;
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
+import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
-
-import java.util.List;
 
 @Mapper(uses = { ReferenceMapper.class })
 public abstract class AntragMapper {
