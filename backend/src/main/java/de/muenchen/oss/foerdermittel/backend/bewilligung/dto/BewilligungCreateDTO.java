@@ -3,8 +3,8 @@ package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
 import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -20,8 +20,8 @@ public record BewilligungCreateDTO(
         @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungK,
         @Digits(integer = 10, fraction = 0) BigDecimal geszuwendungen,
         @Digits(integer = 10, fraction = 0) BigDecimal geskonnex,
-        @Max(20) String baktenzeichen,
-        @Max(4000) String notizen,
+        @Size(max = 20) String baktenzeichen,
+        @Size(max = 4000) String notizen,
         LocalDate bdatum,
         Bzuwart bzuwart,
         Krw krw) {

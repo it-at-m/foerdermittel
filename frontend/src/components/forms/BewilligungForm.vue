@@ -18,6 +18,7 @@
               item-value="projnr"
               :display-mode="displayMode"
               :label="t('model.bewilligung.projnr')"
+              :required="true"
               :validation-attribute-map="
                 BewilligungCreateDTOPropertyValidationAttributesMap
               "
@@ -37,6 +38,7 @@
               :items="antragItems"
               item-title="displayName"
               item-value="antId"
+              :required="true"
               :display-mode="displayMode"
               :label="t('model.bewilligung.antId')"
               :validation-attribute-map="
@@ -63,6 +65,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="afsatz"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -77,6 +81,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="bfsatz"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -91,6 +97,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="bzwfkosten"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -105,6 +113,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="bzuwendungZ"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -119,6 +129,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="bzuwendungD"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -133,6 +145,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="bzuwendungK"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -147,6 +161,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="geszuwendungen"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -161,6 +177,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="geskonnex"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -176,6 +194,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="baktenzeichen"
+          :disabled="!hasProjektAndAntrag"
+          control-variant="hidden"
           density="comfortable"
         />
       </v-col>
@@ -189,6 +209,7 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="bdatum"
+          :disabled="!hasProjektAndAntrag"
           density="comfortable"
         />
       </v-col>
@@ -205,6 +226,7 @@
           "
           validation-attribute-key="bzuwart"
           :label="t('model.bewilligung.bzuwart')"
+          :disabled="!hasProjektAndAntrag"
           density="comfortable"
           clearable
         />
@@ -222,6 +244,7 @@
           "
           validation-attribute-key="krw"
           :label="t('model.bewilligung.krw')"
+          :disabled="!hasProjektAndAntrag"
           density="comfortable"
           clearable
         />
@@ -325,6 +348,10 @@ const antragItems = computed(() =>
       ...antrag,
       displayName: `${antrag.antId} (${antrag.antragstyp})`,
     }))
+);
+
+const hasProjektAndAntrag = computed(
+  () => !!modelValue.value.projnr && !!modelValue.value.antId
 );
 
 watch(
