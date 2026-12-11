@@ -1,8 +1,7 @@
 import { defineConfig } from "vitepress";
-import { withMermaid } from "vitepress-plugin-mermaid";
 
 // https://vitepress.dev/reference/site-config
-const vitepressConfig = defineConfig({
+export default defineConfig({
   base: "/foerdermittel/", // needs to be changed if delivered via sub path (e.g. "/docs/" for example.com/docs)
   title: "Fördermittel",
   description: "Documentation",
@@ -121,5 +120,3 @@ const vitepressConfig = defineConfig({
     },
   },
 });
-
-export default withMermaid(vitepressConfig);
