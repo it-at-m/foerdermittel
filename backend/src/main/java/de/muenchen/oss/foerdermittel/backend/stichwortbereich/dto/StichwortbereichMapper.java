@@ -8,7 +8,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper
-@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class StichwortbereichMapper {
 
     @Mapping(source = Stichwortbereich_.BEREICH, target = "id")

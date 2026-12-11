@@ -9,7 +9,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper(uses = NumberMapper.class)
-@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class BauprogrammMapper {
 
     @Mapping(source = Bauprogramm_.BAUPROGRAMM, target = "id", qualifiedByName = "bigDecimalToIntegerString")

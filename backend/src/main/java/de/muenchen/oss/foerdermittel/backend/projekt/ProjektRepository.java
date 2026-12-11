@@ -11,6 +11,7 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
+@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public interface ProjektRepository extends
         PagingAndSortingRepository<Projekt, String>,
         ListCrudRepository<Projekt, String>,

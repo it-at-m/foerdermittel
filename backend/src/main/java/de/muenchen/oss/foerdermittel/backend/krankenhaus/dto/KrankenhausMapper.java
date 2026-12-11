@@ -8,7 +8,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper
-@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class KrankenhausMapper {
 
     @Mapping(source = Krankenhaus_.KRHNAME, target = "id")

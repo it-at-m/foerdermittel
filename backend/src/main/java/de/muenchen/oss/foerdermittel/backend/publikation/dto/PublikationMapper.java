@@ -8,7 +8,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper
-@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class PublikationMapper {
 
     @Mapping(source = Publikation_.KURZFORM, target = "id")

@@ -15,7 +15,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper(uses = { ReferenceMapper.class })
-@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class ListennameStadtbezirkslisteMapper {
 
     @Mapping(source = Listenname_.KURZBEZ, target = "id")

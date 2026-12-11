@@ -7,7 +7,6 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper
-@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class BauleitungMapper {
 
     @Mapping(source = Bauleitung_.BAULEITUNG, target = "id")
