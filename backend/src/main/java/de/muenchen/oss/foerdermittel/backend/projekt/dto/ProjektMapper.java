@@ -18,6 +18,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
+// CPD-OFF
 @Mapper(uses = { ReferenceMapper.class })
 public abstract class ProjektMapper {
 
