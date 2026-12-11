@@ -307,10 +307,10 @@
                     <!-- Generate metamodel constants before compiler reads MapStruct annotations. -->
                     <execution>
                         <id>generate-hibernate-metamodel</id>
-                        <phase>generate-sources</phase>
                         <goals>
                             <goal>compile</goal>
                         </goals>
+                        <phase>generate-sources</phase>
                         <configuration>
                             <proc>only</proc>
                             <generatedSourcesDirectory>${project.build.directory}/generated-sources/annotations/hibernate</generatedSourcesDirectory>
