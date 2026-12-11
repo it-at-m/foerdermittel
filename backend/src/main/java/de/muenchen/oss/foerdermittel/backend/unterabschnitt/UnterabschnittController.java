@@ -39,7 +39,8 @@ public class UnterabschnittController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Page<UnterabschnittResponseDTO> getUnterabschnitte(@ParameterObject @PageableDefault(sort = { "hasHa", "ua" }) final Pageable pageable) {
+    public Page<UnterabschnittResponseDTO> getUnterabschnitte(
+            @ParameterObject @PageableDefault(sort = { Unterabschnitt_.HAS_HA, Unterabschnitt_.UA }) final Pageable pageable) {
         final Page<Unterabschnitt> pageWithUnterabschnitt = unterabschnittService.getUnterabschnitte(pageable);
         final List<UnterabschnittResponseDTO> unterabschnittResponseDTOList = pageWithUnterabschnitt.getContent().stream()
                 .map(unterabschnittMapper::toDTO)

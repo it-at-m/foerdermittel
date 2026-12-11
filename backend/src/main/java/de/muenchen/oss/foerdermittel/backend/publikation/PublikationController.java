@@ -40,7 +40,7 @@ public class PublikationController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<PublikationResponseDTO> getPublikationen(@ParameterObject @PageableDefault(
-            sort = "kurzform"
+            sort = Publikation_.KURZFORM
     ) final Pageable pageable) {
         final Page<Publikation> pageWithPublikation = publikationService.getPublikationen(pageable);
         final List<PublikationResponseDTO> publikationResponseDTOList = pageWithPublikation.getContent().stream()

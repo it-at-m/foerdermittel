@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface BauleitungRepository extends PagingAndSortingRepository<Bauleitung, String>, ListCrudRepository<Bauleitung, String>,
         InsertAndUpdateRepository<Bauleitung> {
 
-    @Query("SELECT b.bauleitung FROM Bauleitung b")
+    @Query("SELECT b." + Bauleitung_.BAULEITUNG + " FROM Bauleitung b")
     List<String> findAllBauleitungen();
 
 }

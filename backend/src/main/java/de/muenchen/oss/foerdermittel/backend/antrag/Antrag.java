@@ -54,41 +54,36 @@ public class Antrag extends AuditableEntity {
     @NotNull private Projekt projekt;
 
     /// Antragsdatum
-    @Column(name = "antragsdatum")
     private LocalDate antragsdatum;
 
     /// Antragstyp
     @Enumerated(EnumType.STRING)
     @JdbcType(PostgreSQLEnumJdbcType.class)
-    @Column(name = "antragstyp", nullable = false, columnDefinition = "antraege_antragstyp")
+    @Column(nullable = false, columnDefinition = "antraege_antragstyp")
     @NotNull private Antragstyp antragstyp;
 
     /// Beantragte Gesamtkosten
-    @Column(name = "geskosten", nullable = false)
+    @Column(nullable = false)
     @NotNull private BigDecimal geskosten;
 
     /// Beantragte zuwendungsfähige Kosten
-    @Column(name = "zwfkosten", nullable = false)
+    @Column(nullable = false)
     @NotNull private BigDecimal zwfkosten;
 
     /// Antrag auf vorzeitigen Baubeginn gestellt
-    @Column(name = "vorzbeg", nullable = false)
+    @Column(nullable = false)
     @NotNull private Boolean vorzbeg;
 
     /// Genehmigt mit Datum vom
-    @Column(name = "vbdatum")
     private LocalDate vbdatum;
 
     /// Antrag auf Unbedenklichkeit gestellt am
-    @Column(name = "unbeddat")
     private LocalDate unbeddat;
 
     /// Antrag auf Unbedenklichkeit erteilt am
-    @Column(name = "unbedja")
     private LocalDate unbedja;
 
     /// Antrag auf Unbedenklichkeit befristet bis
-    @Column(name = "unbedbis")
     private LocalDate unbedbis;
 
     /// Beantragter Zuschuss (Jahr)
@@ -116,7 +111,6 @@ public class Antrag extends AuditableEntity {
     @NotNull private BigDecimal bvorSuK;
 
     /// Notizen / Zustimmung vorzeitiger Baubeginn notwendig bis
-    @Column(name = "notizen")
     private String notizen;
 
 }

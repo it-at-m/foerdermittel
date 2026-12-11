@@ -37,7 +37,7 @@ public class Istkosten implements Serializable {
     private IstkostenPrimaryKey id;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @MapsId("projnr")
+    @MapsId(IstkostenPrimaryKey_.PROJNR)
     @JoinColumn(
             name = "pro_projnr",
             referencedColumnName = "projnr",
@@ -45,7 +45,7 @@ public class Istkosten implements Serializable {
     )
     @NotNull private Projekt projekt;
 
-    @NotNull @Min(0) @Digits(integer = 12, fraction = 0) @Column(name = "istkosten", nullable = false)
+    @NotNull @Min(0) @Digits(integer = 12, fraction = 0) @Column(nullable = false)
     private BigDecimal istkosten;
 
 }

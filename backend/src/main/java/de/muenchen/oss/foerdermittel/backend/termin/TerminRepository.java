@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface TerminRepository extends PagingAndSortingRepository<Termin, Long>, ListCrudRepository<Termin, Long>,
         InsertAndUpdateRepository<Termin> {
 
-    @Query("SELECT pt.id FROM Termin pt")
+    @Query("SELECT pt." + Termin_.ID + " FROM Termin pt")
     List<Long> findAllTermine();
 
 }

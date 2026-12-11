@@ -1,6 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.termin;
 
 import de.muenchen.oss.foerdermittel.backend.configuration.OpenAPIDocumentationConfiguration;
+import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminMapper;
 import de.muenchen.oss.foerdermittel.backend.termin.dto.TerminResponseDTO;
@@ -40,7 +41,8 @@ public class TerminController {
 
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Page<TerminResponseDTO> getTermin(@ParameterObject @PageableDefault(sort = { "projekt.projnr", "termin" }) final Pageable pageable) {
+    public Page<TerminResponseDTO> getTermin(
+            @ParameterObject @PageableDefault(sort = { Termin_.PROJEKT + "." + Projekt_.PROJNR, Termin_.TERMIN }) final Pageable pageable) {
         final Page<Termin> pageWithArchiv = terminService.getTermin(pageable);
 
         final List<TerminResponseDTO> terminResponseDTOList = pageWithArchiv.getContent().stream()

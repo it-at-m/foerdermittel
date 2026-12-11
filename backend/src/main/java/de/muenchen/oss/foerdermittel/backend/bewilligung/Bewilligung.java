@@ -67,37 +67,34 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Column(name = "pro_projnr", insertable = false, updatable = false)
     private String projnr;
 
-    @Column(name = "afsatz", precision = 8, scale = 2, nullable = false)
+    @Column(precision = 8, scale = 2, nullable = false)
     private BigDecimal afsatz;
 
-    @Column(name = "bfsatz", precision = 8, scale = 2, nullable = false)
+    @Column(precision = 8, scale = 2, nullable = false)
     private BigDecimal bfsatz;
 
-    @Column(name = "bzwfkosten", precision = 10, scale = 0)
+    @Column(precision = 10)
     private BigDecimal bzwfkosten;
 
-    @Column(name = "bzuwendung_z", precision = 10, scale = 0)
+    @Column(name = "bzuwendung_z", precision = 10)
     private BigDecimal bzuwendungZ;
 
-    @Column(name = "bzuwendung_d", precision = 10, scale = 0)
+    @Column(name = "bzuwendung_d", precision = 10)
     private BigDecimal bzuwendungD;
 
-    @Column(name = "bzuwendung_k", precision = 10, scale = 0)
+    @Column(name = "bzuwendung_k", precision = 10)
     private BigDecimal bzuwendungK;
 
-    @Column(name = "geszuwendungen", precision = 10, scale = 0)
+    @Column(precision = 10)
     private BigDecimal geszuwendungen;
 
-    @Column(name = "geskonnex", precision = 10, scale = 0)
+    @Column(precision = 10)
     private BigDecimal geskonnex;
 
-    @Column(name = "baktenzeichen")
     private String baktenzeichen;
 
-    @Column(name = "notizen")
     private String notizen;
 
-    @Column(name = "bdatum")
     private LocalDate bdatum;
 
     // The reference on projnr as well as this method to extract the projnr from antrag is necessary to mirror the database's schema since

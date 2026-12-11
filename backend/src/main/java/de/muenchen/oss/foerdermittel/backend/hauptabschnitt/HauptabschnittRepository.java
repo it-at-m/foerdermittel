@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface HauptabschnittRepository extends PagingAndSortingRepository<Hauptabschnitt, String>, ListCrudRepository<Hauptabschnitt, String>,
         InsertAndUpdateRepository<Hauptabschnitt> {
 
-    @Query("SELECT h.ha FROM Hauptabschnitt h")
+    @Query("SELECT h." + Hauptabschnitt_.HA + " FROM Hauptabschnitt h")
     List<String> findAllHas();
 
 }
