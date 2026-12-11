@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface PublikationRepository extends PagingAndSortingRepository<Publikation, String>, ListCrudRepository<Publikation, String>,
         InsertAndUpdateRepository<Publikation> {
 
-    @Query("SELECT p.kurzform FROM Publikation p")
+    @Query("SELECT p." + Publikation_.KURZFORM + " FROM Publikation p")
     List<String> findAllKurzformen();
 
     List<Publikation> findAllByOrderByKurzformAsc();

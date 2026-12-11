@@ -32,7 +32,7 @@ public class HhplanController {
     @ResponseStatus(HttpStatus.OK)
     public Page<HhplanResponseDTO> getHhplan(
             @RequestParam final BigDecimal hhjahr,
-            @ParameterObject @PageableDefault(sort = "id.hhjJahr") final Pageable pageable) {
+            @ParameterObject @PageableDefault(sort = Hhplan_.ID + "." + HhplanPrimaryKey_.HHJ_JAHR) final Pageable pageable) {
 
         return hhplanService.getHhplan(hhjahr, pageable);
     }

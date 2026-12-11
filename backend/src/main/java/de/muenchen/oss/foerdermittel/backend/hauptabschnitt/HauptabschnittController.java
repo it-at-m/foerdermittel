@@ -40,7 +40,7 @@ public class HauptabschnittController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<HauptabschnittResponseDTO> getHauptabschnitte(@ParameterObject @PageableDefault(
-            sort = "ha"
+            sort = Hauptabschnitt_.HA
     ) final Pageable pageable) {
         final Page<Hauptabschnitt> pageWithHauptabschnitt = hauptabschnittService.getHauptabschnitte(pageable);
         final List<HauptabschnittResponseDTO> hauptabschnittResponseDTOList = pageWithHauptabschnitt.getContent().stream()

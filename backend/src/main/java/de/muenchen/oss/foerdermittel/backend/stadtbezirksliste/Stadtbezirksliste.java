@@ -1,7 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.stadtbezirksliste;
 
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
-import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -31,15 +30,14 @@ public class Stadtbezirksliste implements Serializable {
     private StadtbezirkslistePrimaryKey id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("listenname")
+    @MapsId(StadtbezirkslistePrimaryKey_.LISTENNAME)
     @JoinColumn(name = "lna_kurzbez")
     private Listenname listenName;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @MapsId("stadtbezirk")
+    @MapsId(StadtbezirkslistePrimaryKey_.STADTBEZIRK)
     @JoinColumn(name = "bez_stadtbezirk")
     private Stadtbezirk stadtbezirk;
 
-    @Column(name = "bezeichnung")
     private String bezeichnung;
 }

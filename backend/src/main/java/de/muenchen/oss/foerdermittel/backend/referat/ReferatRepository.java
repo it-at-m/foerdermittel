@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 public interface ReferatRepository extends PagingAndSortingRepository<Referat, BigDecimal>, ListCrudRepository<Referat, BigDecimal>,
         InsertAndUpdateRepository<Referat> {
 
-    @Query("SELECT r.refnr FROM Referat r ORDER BY r.refnr")
+    @Query("SELECT r." + Referat_.REFNR + " FROM Referat r ORDER BY r." + Referat_.REFNR)
     List<BigDecimal> findAllRefNr();
 
     List<Referat> findAllByOrderByRefnrAsc();

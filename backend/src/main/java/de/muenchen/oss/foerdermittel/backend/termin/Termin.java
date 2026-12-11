@@ -50,19 +50,15 @@ public class Termin implements Serializable {
     )
     @NotNull private Projekt projekt;
 
-    @Column(name = "termin", nullable = false)
+    @Column(nullable = false)
     @NotNull private LocalDate termin;
 
-    @Column(name = "zustaendig")
     @Size(min = 1, max = 30) private String zustaendig;
 
-    @Column(name = "ueberwachung")
     private Boolean ueberwachung;
 
-    @Column(name = "telefon")
     @Size(min = 1, max = 30) private String telefon;
 
-    @Column(name = "notizen")
     private String notizen;
 
 }

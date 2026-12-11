@@ -40,7 +40,7 @@ public class BauleitungController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<BauleitungResponseDTO> getBauleitungen(@ParameterObject @PageableDefault(
-            sort = "bauleitung"
+            sort = Bauleitung_.BAULEITUNG
     ) final Pageable pageable) {
         final Page<Bauleitung> pageWithBauleitung = bauleitungService.getBauleitungen(pageable);
         final List<BauleitungResponseDTO> bauleitungResponseDTOList = pageWithBauleitung.getContent().stream()

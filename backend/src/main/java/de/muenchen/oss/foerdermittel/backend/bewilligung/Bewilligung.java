@@ -57,16 +57,15 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Column(precision = 8, scale = 2, nullable = false)
     @Digits(integer = 6, fraction = 2) private BigDecimal bfsatz;
 
-    @Column(precision = 10, scale = 0)
+    @Column(precision = 10)
     @Digits(integer = 10, fraction = 0) private BigDecimal bzwfkosten;
 
-    @Column(precision = 10, scale = 0)
+    @Column(precision = 10)
     @Digits(integer = 10, fraction = 0) private BigDecimal geszuwendungen;
 
-    @Column(precision = 10, scale = 0)
+    @Column(precision = 10)
     @Digits(integer = 10, fraction = 0) private BigDecimal geskonnex;
 
-    @Column(name = "bdatum")
     private LocalDate bdatum;
 
     // The reference on projnr as well as this method to extract the projnr from antrag is necessary to mirror the database's schema since

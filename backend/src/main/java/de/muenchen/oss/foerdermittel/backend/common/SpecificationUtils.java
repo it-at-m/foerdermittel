@@ -2,6 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.common;
 
 import jakarta.persistence.criteria.Path;
 import jakarta.persistence.criteria.Root;
+import jakarta.persistence.metamodel.SingularAttribute;
 import java.util.List;
 import java.util.Locale;
 import org.springframework.data.jpa.domain.Specification;
@@ -15,7 +16,7 @@ public final class SpecificationUtils {
     public static <T> void addContains(
             final List<Specification<T>> specifications,
             final String value,
-            final String... path) {
+            final SingularAttribute<?, ?>... attributes) {
         if (value == null || value.isBlank()) {
             return;
         }
@@ -27,7 +28,7 @@ public final class SpecificationUtils {
 
         specifications.add(
                 (root, query, cb) -> cb.like(
-                        cb.lower(path(root, path).as(String.class)),
+                        cb.lower(path(root, attributes).as(String.class)),
                         "%" + escapedValue + "%",
                         '\\'));
     }
@@ -35,19 +36,20 @@ public final class SpecificationUtils {
     public static <T> void addEquals(
             final List<Specification<T>> specifications,
             final Object value,
-            final String... path) {
+            final SingularAttribute<?, ?>... attributes) {
         if (value == null || (value instanceof String string && string.isBlank())) {
             return;
         }
 
         specifications.add(
-                (root, query, cb) -> cb.equal(path(root, path), value));
+                (root, query, cb) -> cb.equal(path(root, attributes), value));
     }
 
-    private static Path<?> path(final Root<?> root, final String... path) {
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    private static Path<?> path(final Root<?> root, final SingularAttribute<?, ?>... attributes) {
         Path<?> current = root;
-        for (final String segment : path) {
-            current = current.get(segment);
+        for (final SingularAttribute<?, ?> attribute : attributes) {
+            current = current.get((SingularAttribute) attribute);
         }
         return current;
     }

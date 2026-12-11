@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface KurzbezeichnungRepository extends PagingAndSortingRepository<Kurzbezeichnung, String>, ListCrudRepository<Kurzbezeichnung, String>,
         InsertAndUpdateRepository<Kurzbezeichnung> {
 
-    @Query("SELECT k.kurzbez FROM Kurzbezeichnung k")
+    @Query("SELECT k." + Kurzbezeichnung_.KURZBEZ + " FROM Kurzbezeichnung k")
     List<String> findAllKurzbezeichnungen();
 
     List<Kurzbezeichnung> findAllByOrderByKurzbezAsc();

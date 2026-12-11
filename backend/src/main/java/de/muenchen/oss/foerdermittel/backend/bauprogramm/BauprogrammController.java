@@ -41,7 +41,7 @@ public class BauprogrammController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<BauprogrammResponseDTO> getBauprogramme(@ParameterObject @PageableDefault(
-            sort = "bauprogramm"
+            sort = Bauprogramm_.BAUPROGRAMM
     ) final Pageable pageable) {
         final Page<Bauprogramm> pageWithBauprogramm = bauprogrammService.getBauprogramme(pageable);
         final List<BauprogrammResponseDTO> bauprogrammResponseDTOList = pageWithBauprogramm.getContent().stream()

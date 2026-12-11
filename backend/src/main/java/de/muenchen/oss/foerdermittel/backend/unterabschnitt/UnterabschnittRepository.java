@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface UnterabschnittRepository extends PagingAndSortingRepository<Unterabschnitt, String>, ListCrudRepository<Unterabschnitt, String>,
         InsertAndUpdateRepository<Unterabschnitt> {
 
-    @Query("SELECT u.ua FROM Unterabschnitt u")
+    @Query("SELECT u." + Unterabschnitt_.UA + " FROM Unterabschnitt u")
     List<String> findAllUas();
 
     List<Unterabschnitt> findAllByOrderByUaAsc();

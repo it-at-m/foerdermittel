@@ -41,7 +41,7 @@ public class SiedlungsgebietController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<SiedlungsgebietResponseDTO> getSiedlungsgebiete(@ParameterObject @PageableDefault(
-            sort = "siedlungsgebiet"
+            sort = Siedlungsgebiet_.SIEDLUNGSGEBIET
     ) final Pageable pageable) {
         final Page<Siedlungsgebiet> pageWithSiedlungsgebiet = siedlungsgebietService.getSiedlungsgebiete(pageable);
         final List<SiedlungsgebietResponseDTO> siedlungsgebietResponseDTOList = pageWithSiedlungsgebiet.getContent().stream()
