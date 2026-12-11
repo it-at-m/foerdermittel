@@ -290,7 +290,7 @@ const bewilligungFormContext = computed(
 );
 
 const antraege = computed(
-  () => bewilligungFormContext.value?.bewilligungen ?? []
+  () => bewilligungFormContext.value?.antraege ?? []
 );
 type BewilligungFormType = InstanceType<typeof BewilligungForm>;
 

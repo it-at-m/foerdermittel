@@ -26,7 +26,8 @@
           density="comfortable"
         />
       </v-col>
-
+    </v-row>
+    <v-row>
       <v-col
         cols="12"
         md="6"
@@ -47,6 +48,70 @@
           density="comfortable"
           clearable
         />
+      </v-col>
+
+      <v-col
+        v-if="selectedAntrag"
+        cols="6"
+      >
+        <v-row>
+          <v-col cols="5">
+            <fm-date-input
+              :model-value="selectedAntrag.antragsdatum"
+              :label="t('model.bewilligung.antragsdatum')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="5">
+            <fm-text-field
+              :model-value="selectedAntrag.antragstyp"
+              :label="t('model.bewilligung.antragstyp')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="5">
+            <fm-number-input
+              :model-value="selectedAntrag.zwfkosten"
+              :label="t('model.bewilligung.zwfkosten')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="5">
+            <fm-number-input
+              :model-value="selectedAntrag.geskosten"
+              :label="t('model.bewilligung.geskosten')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="5">
+            <fm-number-input
+              :model-value="selectedAntrag.asuZ"
+              :label="t('model.bewilligung.asuZ')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="5">
+            <fm-number-input
+              :model-value="selectedAntrag.asuD"
+              :label="t('model.bewilligung.asuD')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="5">
+            <fm-number-input
+              :model-value="selectedAntrag.asuK"
+              :label="t('model.bewilligung.asuK')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+        </v-row>
       </v-col>
     </v-row>
 
@@ -342,6 +407,10 @@ function projektExists(projnr?: string) {
     t("model.antrag.validation.projektNotFound")
   );
 }
+
+const selectedAntrag = computed(() =>
+  antraege.value.find((antrag) => antrag.antId === modelValue.value.antId)
+);
 
 const antragItems = computed(() =>
   antraege.value
