@@ -280,6 +280,11 @@
                             <version>${lombok.version}</version>
                         </path>
                         <path>
+                            <groupId>org.hibernate.orm</groupId>
+                            <artifactId>hibernate-processor</artifactId>
+                            <version>${hibernate.version}</version>
+                        </path>
+                        <path>
                             <groupId>org.mapstruct</groupId>
                             <artifactId>mapstruct-processor</artifactId>
                             <version>${mapstruct.version}</version>
@@ -294,18 +299,95 @@
                             <artifactId>therapi-runtime-javadoc-scribe</artifactId>
                             <version>${therapi-runtime-javadoc.version}</version>
                         </path>
-                        <path>
-                            <groupId>org.hibernate.orm</groupId>
-                            <artifactId>hibernate-processor</artifactId>
-                        </path>
                     </annotationProcessorPaths>
                     <showDeprecation>true</showDeprecation>
                     <failOnWarning>false</failOnWarning>
                 </configuration>
                 <executions>
+                    <!-- Generate metamodel constants before compiler reads MapStruct annotations. -->
+                    <execution>
+                        <id>generate-hibernate-metamodel</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <proc>only</proc>
+                            <generatedSourcesDirectory>${project.build.directory}/generated-sources/hibernate</generatedSourcesDirectory>
+                            <!-- Add new entities, embeddables and mapped superclasses here. -->
+                            <includes>
+                                <include>**/antrag/Antrag.java</include>
+                                <include>**/archiv/Archiv.java</include>
+                                <include>**/bauleitung/Bauleitung.java</include>
+                                <include>**/bauprogramm/Bauprogramm.java</include>
+                                <include>**/benutzerhinweis/Benutzerhinweis.java</include>
+                                <include>**/bewilligung/Bewilligung.java</include>
+                                <include>**/common/AuditableEntity.java</include>
+                                <include>**/foerderbereich/Foerderbereich.java</include>
+                                <include>**/hauptabschnitt/Hauptabschnitt.java</include>
+                                <include>**/hhjahr/Hhjahr.java</include>
+                                <include>**/hhplan/Hhplan.java</include>
+                                <include>**/hhplan/HhplanPrimaryKey.java</include>
+                                <include>**/istkosten/Istkosten.java</include>
+                                <include>**/istkosten/IstkostenPrimaryKey.java</include>
+                                <include>**/krankenhaus/Krankenhaus.java</include>
+                                <include>**/kurzbezeichnung/Kurzbezeichnung.java</include>
+                                <include>**/projekt/Projekt.java</include>
+                                <include>**/publikation/Publikation.java</include>
+                                <include>**/referat/Referat.java</include>
+                                <include>**/siedlungsgebiet/Siedlungsgebiet.java</include>
+                                <include>**/stadtbezirk/Stadtbezirk.java</include>
+                                <include>**/stadtbezirksliste/Listenname.java</include>
+                                <include>**/stadtbezirksliste/Stadtbezirksliste.java</include>
+                                <include>**/stadtbezirksliste/StadtbezirkslistePrimaryKey.java</include>
+                                <include>**/stichwortbereich/Stichwortbereich.java</include>
+                                <include>**/termin/Termin.java</include>
+                                <include>**/traeger/Traeger.java</include>
+                                <include>**/unterabschnitt/Unterabschnitt.java</include>
+                            </includes>
+                            <annotationProcessorPaths combine.self="override">
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok</artifactId>
+                                    <version>${lombok.version}</version>
+                                </path>
+                                <path>
+                                    <groupId>org.hibernate.orm</groupId>
+                                    <artifactId>hibernate-processor</artifactId>
+                                    <version>${hibernate.version}</version>
+                                </path>
+                            </annotationProcessorPaths>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>default-compile</id>
                         <configuration>
+                            <annotationProcessorPaths combine.self="override">
+                                <path>
+                                    <groupId>org.springframework.boot</groupId>
+                                    <artifactId>spring-boot-configuration-processor</artifactId>
+                                </path>
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok</artifactId>
+                                    <version>${lombok.version}</version>
+                                </path>
+                                <path>
+                                    <groupId>org.mapstruct</groupId>
+                                    <artifactId>mapstruct-processor</artifactId>
+                                    <version>${mapstruct.version}</version>
+                                </path>
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok-mapstruct-binding</artifactId>
+                                    <version>${lombok-mapstruct-binding.version}</version>
+                                </path>
+                                <path>
+                                    <groupId>com.github.therapi</groupId>
+                                    <artifactId>therapi-runtime-javadoc-scribe</artifactId>
+                                    <version>${therapi-runtime-javadoc.version}</version>
+                                </path>
+                            </annotationProcessorPaths>
                             <compilerArgs>
                                 <compilerArg>-Amapstruct.defaultComponentModel=spring</compilerArg>
                                 <compilerArg>-Amapstruct.unmappedTargetPolicy=ERROR</compilerArg>
