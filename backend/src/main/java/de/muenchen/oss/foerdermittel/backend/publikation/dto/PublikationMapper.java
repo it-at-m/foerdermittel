@@ -1,6 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.publikation.dto;
 
 import de.muenchen.oss.foerdermittel.backend.publikation.Publikation;
+import de.muenchen.oss.foerdermittel.backend.publikation.Publikation_;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -10,16 +11,16 @@ import org.mapstruct.MappingTarget;
 @SuppressWarnings("PMD.AvoidDuplicateLiterals")
 public abstract class PublikationMapper {
 
-    @Mapping(source = "kurzform", target = "id")
-    @Mapping(source = "kurzform", target = "kurzform")
+    @Mapping(source = Publikation_.KURZFORM, target = "id")
+    @Mapping(source = Publikation_.KURZFORM, target = "kurzform")
     public abstract PublikationResponseDTO toDTO(Publikation publikation);
 
     public abstract Publikation toEntity(PublikationCreateDTO publikationCreateDTO);
 
-    @Mapping(target = "kurzform", ignore = true)
+    @Mapping(target = Publikation_.KURZFORM, ignore = true)
     public abstract Publikation toEntity(PublikationUpdateDTO publikationUpdateDTO);
 
-    @Mapping(target = "kurzform", ignore = true)
+    @Mapping(target = Publikation_.KURZFORM, ignore = true)
     public abstract void update(Publikation source, @MappingTarget Publikation target);
 
     public abstract List<PublikationFormContextDTO> toFormContext(List<Publikation> publikationList);

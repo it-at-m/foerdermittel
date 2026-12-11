@@ -1,6 +1,7 @@
 package de.muenchen.oss.foerdermittel.backend.benutzerhinweis.dto;
 
 import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.Benutzerhinweis;
+import de.muenchen.oss.foerdermittel.backend.benutzerhinweis.Benutzerhinweis_;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -12,10 +13,10 @@ public abstract class BenutzerhinweisMapper {
 
     public abstract Benutzerhinweis toEntity(BenutzerhinweisCreateDTO benutzerhinweisCreateDTO);
 
-    @Mapping(target = "viewId", ignore = true)
+    @Mapping(target = Benutzerhinweis_.VIEW_ID, ignore = true)
     public abstract Benutzerhinweis toEntity(BenutzerhinweisUpdateDTO benutzerhinweisUpdateDTO);
 
-    @Mapping(target = "viewId", ignore = true)
+    @Mapping(target = Benutzerhinweis_.VIEW_ID, ignore = true)
     public abstract void update(Benutzerhinweis source, @MappingTarget Benutzerhinweis target);
 
 }
