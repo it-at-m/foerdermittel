@@ -28,6 +28,7 @@ public abstract class ProjektMapper {
     private static final String KRN_KRHNAME = "krnKrhname";
     private static final String SGT_SIEDLUNGSGEBIET = "sgtSiedlungsgebiet";
     private static final String BPG_BAUPROGRAMM = "bpgBauprogramm";
+
     @Mapping(source = Projekt_.PROJNR, target = "id")
     @Mapping(source = Projekt_.FOB_FB + "." + Foerderbereich_.FB, target = FOB_FB)
     @Mapping(source = Projekt_.UAS_UA + "." + Unterabschnitt_.UA, target = UAS_UA)
