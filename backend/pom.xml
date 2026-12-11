@@ -313,7 +313,7 @@
                         </goals>
                         <configuration>
                             <proc>only</proc>
-                            <generatedSourcesDirectory>${project.build.directory}/generated-sources/hibernate</generatedSourcesDirectory>
+                            <generatedSourcesDirectory>${project.build.directory}/generated-sources/annotations/hibernate</generatedSourcesDirectory>
                             <!-- Add new entities, embeddables and mapped superclasses here. -->
                             <includes>
                                 <include>**/antrag/Antrag.java</include>
@@ -362,6 +362,7 @@
                     <execution>
                         <id>default-compile</id>
                         <configuration>
+                            <generatedSourcesDirectory>${project.build.directory}/generated-sources/annotations/mapstruct</generatedSourcesDirectory>
                             <annotationProcessorPaths combine.self="override">
                                 <path>
                                     <groupId>org.springframework.boot</groupId>
