@@ -2,6 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.antrag;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.dao.AntragDAO;
 import de.muenchen.oss.foerdermittel.backend.common.InsertAndUpdateRepository;
+import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich_;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
 import java.util.Collection;
 import java.util.List;
@@ -36,23 +37,21 @@ public interface AntragRepository extends PagingAndSortingRepository<Antrag, Lon
     )
     List<UniqueAntrag> findUniqueAntraege(@Param("antragstypen") Collection<Antragstyp> antragstypen);
 
-    @Query("""
-            SELECT
-                a.id,
-                a.antragstyp,
-                a.antragsdatum,
-                a.geskosten,
-                a.zwfkosten,
-                a.asuZ,
-                a.asuD,
-                a.asuK,
-                a.projekt.projnr,
-                a.projekt.pname,
-                a.projekt.pstrasse,
-                a.projekt.fobFb.fb
-            FROM Antrag a
-            ORDER BY a.id
-            """)
+    @Query(
+        "SELECT a." + Antrag_.ID
+                + ", a." + Antrag_.ANTRAGSTYP
+                + ", a." + Antrag_.ANTRAGSDATUM
+                + ", a." + Antrag_.GESKOSTEN
+                + ", a." + Antrag_.ZWFKOSTEN
+                + ", a." + Antrag_.ASU_Z
+                + ", a." + Antrag_.ASU_D
+                + ", a." + Antrag_.ASU_K
+                + ", a." + Antrag_.PROJEKT + "." + Projekt_.PROJNR
+                + ", a." + Antrag_.PROJEKT + "." + Projekt_.PNAME
+                + ", a." + Antrag_.PROJEKT + "." + Projekt_.PSTRASSE
+                + ", a." + Antrag_.PROJEKT + "." + Projekt_.FOB_FB + "." + Foerderbereich_.FB
+                + " FROM Antrag a ORDER BY a." + Antrag_.ID
+    )
     List<AntragDAO> findAllBasic();
 
 }

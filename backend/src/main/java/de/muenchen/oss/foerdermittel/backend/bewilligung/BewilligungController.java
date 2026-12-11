@@ -13,7 +13,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -44,10 +43,7 @@ public class BewilligungController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<BewilligungResponseDTO> getBewilligungen(
-            @ParameterObject @PageableDefault(
-                    sort = "id",
-                    direction = Sort.Direction.DESC
-            ) final Pageable pageable) {
+            @ParameterObject @PageableDefault(sort = Bewilligung_.ID) final Pageable pageable) {
 
         return bewilligungService.getBewilligungen(pageable);
     }
