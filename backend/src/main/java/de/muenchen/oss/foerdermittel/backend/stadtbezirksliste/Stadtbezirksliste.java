@@ -30,12 +30,12 @@ public class Stadtbezirksliste implements Serializable {
     private StadtbezirkslistePrimaryKey id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("listenname")
+    @MapsId(StadtbezirkslistePrimaryKey_.LISTENNAME)
     @JoinColumn(name = "lna_kurzbez")
     private Listenname listenName;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @MapsId("stadtbezirk")
+    @MapsId(StadtbezirkslistePrimaryKey_.STADTBEZIRK)
     @JoinColumn(name = "bez_stadtbezirk")
     private Stadtbezirk stadtbezirk;
 

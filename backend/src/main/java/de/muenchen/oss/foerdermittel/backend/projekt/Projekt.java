@@ -4,6 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan;
+import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan_;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.Krankenhaus;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
@@ -142,6 +143,6 @@ public class Projekt extends AuditableEntity implements Serializable {
 
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    @OneToMany(mappedBy = "proProjnr")
+    @OneToMany(mappedBy = Hhplan_.PRO_PROJNR)
     private List<Hhplan> hhplaene;
 }

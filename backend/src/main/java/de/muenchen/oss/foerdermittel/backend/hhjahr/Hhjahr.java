@@ -2,6 +2,7 @@
 package de.muenchen.oss.foerdermittel.backend.hhjahr;
 
 import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan;
+import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan_;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -39,6 +40,6 @@ public class Hhjahr implements Serializable {
 
     @Size(max = 4000) private String notizen;
 
-    @OneToMany(mappedBy = "hhjJahr", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = Hhplan_.HHJ_JAHR, fetch = FetchType.LAZY)
     private List<Hhplan> hhplanlisten = new ArrayList<>();
 }

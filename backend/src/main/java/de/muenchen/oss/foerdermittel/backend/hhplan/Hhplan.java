@@ -70,7 +70,7 @@ public class Hhplan extends AuditableEntity implements Serializable {
     private String notizen;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("proProjnr")
+    @MapsId(HhplanPrimaryKey_.PRO_PROJNR)
     @JoinColumn(
             name = "pro_projnr",
             referencedColumnName = "projnr",
@@ -79,7 +79,7 @@ public class Hhplan extends AuditableEntity implements Serializable {
     private Projekt proProjnr;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @MapsId("hhjJahr")
+    @MapsId(HhplanPrimaryKey_.HHJ_JAHR)
     @JoinColumn(
             name = "hhj_jahr",
             referencedColumnName = "hhjahr",
