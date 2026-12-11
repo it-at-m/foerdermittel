@@ -7,7 +7,6 @@ import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungCreateDT
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungMapper;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungUpdateDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
 import java.util.List;
@@ -29,7 +28,6 @@ public class BewilligungService {
     private final BewilligungMapper bewilligungMapper;
     private final AntragMapper antragMapper;
     private final AntragRepository antragRepository;
-    private final ProjektService projektService;
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)

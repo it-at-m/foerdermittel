@@ -12,6 +12,8 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammRepository;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.BewilligungRepository;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
+import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichRepository;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
@@ -431,11 +433,9 @@ public class AntragIntegrationTest {
         @Test
         void givenAntragWithBewilligung_thenReturnConflict() {
             final AntragResponseDTO existing = createExistingAntrag(erstantrag());
-            bewilligungRepository.save(new Bewilligung(null, antragRepository.findById(Long.valueOf(existing.id())).orElseThrow(), existing.projnr(),
-                    new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), LocalDate.of(2024, 3, 12)));
-
+            final Antrag antrag = antragRepository.findById(Long.valueOf(existing.id())).orElseThrow();
+            bewilligungRepository.save(new Bewilligung(null, antrag, antrag.getProjekt(), null, new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), new BigDecimal(1), null, null,LocalDate.of(2024, 3, 12), Bzuwart.T, Krw.H));
             delete(existing.id()).expectStatus().isEqualTo(HttpStatus.CONFLICT);
-
             assertThat(antragRepository.findById(Long.valueOf(existing.id()))).isPresent();
         }
 
