@@ -400,7 +400,7 @@
       >
         <v-select
           v-model="modelValue.parameters!.type"
-          :items="formatOptions"
+          :items="reportFormatList"
           item-title="title"
           item-value="value"
           :label="t('domain.report.common.reportType.modelName')"
@@ -455,7 +455,7 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { krisofpList } from "@/utils/enum-utils.ts";
+import { krisofpList, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -582,21 +582,6 @@ const sortOptions = [
   {
     title: t("domain.report.auswertungAbrufe.sortEnum.projektstrasse"),
     value: "PROJEKTSTRASSE",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungAbrufe.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
   },
 ];
 

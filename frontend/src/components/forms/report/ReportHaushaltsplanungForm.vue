@@ -107,7 +107,7 @@
       <v-col cols="12">
         <v-select
           v-model="modelValue.parameters!.type"
-          :items="formatOptions"
+          :items="reportFormatList"
           item-value="value"
           label="Format"
           variant="outlined"
@@ -145,6 +145,7 @@ import { useI18n } from "vue-i18n";
 
 import { ReportHaushaltsplanungDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
+import { reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -255,21 +256,6 @@ const sortOptions = [
   {
     title: t("domain.report.haushaltsplanung.sortEnum.fbFipo"),
     value: "FB_FIPO",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.haushaltsplanung.type.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.type.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.type.excel"),
-    value: "EXCEL",
   },
 ];
 </script>

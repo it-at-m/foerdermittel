@@ -331,7 +331,7 @@
       >
         <v-select
           v-model="modelValue.parameters!.type"
-          :items="formatOptions"
+          :items="reportFormatList"
           item-title="title"
           item-value="value"
           :label="t('domain.report.common.reportType.modelName')"
@@ -385,7 +385,11 @@ import FmDateInput from "@/components/common/FmDateInput.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { bzuwartList, krisofpList } from "@/utils/enum-utils.ts";
+import {
+  bzuwartList,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -500,21 +504,6 @@ const sortOptions = [
   {
     title: t("domain.report.auswertungBewilligungen.sortEnum.bewilligtAm"),
     value: "BEWILLIGTAM",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungBewilligungen.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
   },
 ];
 

@@ -305,13 +305,16 @@ import type { VForm } from "vuetify/components";
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungProjekteDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungProjekteDTOPropertyValidationAttributesMap,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { krisofpList } from "@/utils/enum-utils.ts";
+import { getReportFormatOptions, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -400,14 +403,8 @@ const sortOptions = computed(() => [
     value: "FOERDERBEREICH_PROJEKTNUMMER",
   },
 ]);
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungProjekt.type.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.type.excel"),
-    value: "EXCEL",
-  },
-];
+const formatOptions = getReportFormatOptions([
+  ReportFormat.PDF,
+  ReportFormat.EXCEL,
+]);
 </script>

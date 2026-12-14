@@ -5,6 +5,7 @@ import {
   Bzuwart,
   Krhzweck,
   Krisofp,
+  ReportFormat,
 } from "@/apis/generated/foerdermittel-backend/models";
 import i18n from "@/plugins/i18n";
 
@@ -32,3 +33,14 @@ export const bzuwartList = enumToList("bzuwart", Bzuwart);
 export const krhzweckList = enumToList("krhzweck", Krhzweck);
 
 export const krisofpList = enumToList("krisofp", Krisofp);
+
+export const reportFormatList = enumToList("reportFormat", ReportFormat);
+
+export function getReportFormatOptions(
+  supportedFormats: readonly ReportFormat[],
+  titles: Partial<Record<ReportFormat, string>> = {}
+): EnumListItem<typeof ReportFormat>[] {
+  return reportFormatList
+    .filter(({ value }) => supportedFormats.includes(value))
+    .map((item) => ({ ...item, title: titles[item.value] ?? item.title }));
+}

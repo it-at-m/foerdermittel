@@ -253,12 +253,15 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportProjektuebersichtMsDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportFormat,
+  ReportProjektuebersichtMsDTOPropertyValidationAttributesMap,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { krisofpList } from "@/utils/enum-utils.ts";
+import { getReportFormatOptions, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -333,14 +336,8 @@ const sortOptions = [
   },
 ];
 
-const formatOptions = [
-  {
-    title: t("domain.report.common.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
-  },
-];
+const formatOptions = getReportFormatOptions([
+  ReportFormat.PDF,
+  ReportFormat.EXCEL,
+]);
 </script>

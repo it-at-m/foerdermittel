@@ -357,13 +357,16 @@ import type { VForm } from "vuetify/components";
 import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode.ts";
-import { krisofpList } from "@/utils/enum-utils.ts";
+import { getReportFormatOptions, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -477,14 +480,8 @@ const sortOptions = [
   },
 ];
 
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungVerwendungsnachweis.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.auswertungVerwendungsnachweis.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-];
+const formatOptions = getReportFormatOptions([
+  ReportFormat.PDF,
+  ReportFormat.PDF_FLAT,
+]);
 </script>

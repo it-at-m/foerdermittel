@@ -93,8 +93,12 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportFortsetzungsantragDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportFormat,
+  ReportFortsetzungsantragDTOPropertyValidationAttributesMap,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
+import { getReportFormatOptions } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -133,14 +137,8 @@ function getStadtbezirkTitle(item: StadtbezirkFormContextDTO) {
   return item ? `${item.stadtbezirk} (${item.bezeichnung})` : "";
 }
 
-const formatOptions = [
-  {
-    title: t("domain.report.fortsetzungsAntrag.type.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.fortsetzungsAntrag.type.excel"),
-    value: "EXCEL",
-  },
-];
+const formatOptions = getReportFormatOptions([
+  ReportFormat.PDF,
+  ReportFormat.EXCEL,
+]);
 </script>

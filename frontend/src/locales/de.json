@@ -603,6 +603,11 @@
         "J": "Jahreskrankenhausprogramm",
         "S": "Jahreskrankenhausprogramm",
         "R": "Jahreskrankenhausprogramm"
+      },
+      "reportFormat": {
+        "PDF": "PDF mit Gruppierung",
+        "PDF_FLAT": "PDF ohne Gruppierung",
+        "EXCEL": "Excel"
       }
     }
   },
