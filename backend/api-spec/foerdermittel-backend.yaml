@@ -5054,11 +5054,13 @@ components:
         type:
           $ref: "#/components/schemas/ReportFormat"
         sort:
-          type: string
-          enum:
-          - PROJEKTNUMMER
-          - STRASSEPROJNR
-          - FBPROJNR
+          $ref: "#/components/schemas/ReportProjektuebersichtMsSort"
+    ReportProjektuebersichtMsSort:
+      type: string
+      enum:
+      - PROJEKTNUMMER
+      - STRASSEPROJNR
+      - FBPROJNR
     ProjektBasicFormContextDTO:
       required:
       - pname
@@ -5151,16 +5153,18 @@ components:
         hh:
           type: boolean
         sort:
-          type: string
-          enum:
-          - PROJEKTNUMMER
-          - STRASSE
-          - FIPO
-          - FB_PROJEKTNUMMER
-          - FB_STRASSE_PROJEKTNUMMER
-          - FB_FIPO
+          $ref: "#/components/schemas/ReportHaushaltsplanungSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportHaushaltsplanungSort:
+      type: string
+      enum:
+      - PROJEKTNUMMER
+      - STRASSE
+      - FIPO
+      - FB_PROJEKTNUMMER
+      - FB_STRASSE_PROJEKTNUMMER
+      - FB_FIPO
     ReportFortsetzungsantragFormContext:
       required:
       - bezs
@@ -5242,12 +5246,14 @@ components:
           pattern: "^(?:[1-9]|1[0-7]|20)$"
           type: string
         sort:
-          type: string
-          enum:
-          - PUBLIKATION
-          - JAHR
-          - REFERAT
-          - REFERAT_JAHR
+          $ref: "#/components/schemas/ReportEuinformationSort"
+    ReportEuinformationSort:
+      type: string
+      enum:
+      - PUBLIKATION
+      - JAHR
+      - REFERAT
+      - REFERAT_JAHR
     ReportBewilligungAuszahlungProjektDTO:
       required:
       - projnr
@@ -5380,12 +5386,14 @@ components:
         type:
           $ref: "#/components/schemas/ReportFormat"
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTSTRASSE_PROJEKTNUMMER
-          - PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisSort"
+    ReportAuswertungVerwendungsnachweisSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTSTRASSE_PROJEKTNUMMER
+      - PROJEKTNUMMER
     ReportAuswertungTermineFormContext:
       required:
       - bezs
@@ -5453,10 +5461,12 @@ components:
         ueb:
           type: boolean
         sort:
-          type: string
-          enum:
-          - PROJEKTNUMMER
-          - TERMINE
+          $ref: "#/components/schemas/ReportAuswertungTermineSort"
+    ReportAuswertungTermineSort:
+      type: string
+      enum:
+      - PROJEKTNUMMER
+      - TERMINE
     ProjektKrisofpFormContextDTO:
       required:
       - jahr
@@ -5559,15 +5569,17 @@ components:
         relevant:
           type: boolean
         sort:
-          type: string
-          enum:
-          - STADTBEZIRK_STRASSE
-          - PROJEKTNUMMER
-          - STRASSE_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - FOERDERBEREICH_PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungProjekteSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungProjekteSort:
+      type: string
+      enum:
+      - STADTBEZIRK_STRASSE
+      - PROJEKTNUMMER
+      - STRASSE_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - FOERDERBEREICH_PROJEKTNUMMER
     ReportAuswertungIstausgabenFormContext:
       required:
       - bezs
@@ -5648,11 +5660,13 @@ components:
         offen:
           type: boolean
         sort:
-          type: string
-          enum:
-          - STRASSE_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungIstausgabenSort"
+    ReportAuswertungIstausgabenSort:
+      type: string
+      enum:
+      - STRASSE_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTNUMMER
     ReportAuswertungBewilligungenFormContext:
       required:
       - bezs
@@ -5763,15 +5777,17 @@ components:
         notizen:
           type: string
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM
-          - FOERDERBEREICH_STRASSE_PROJEKTNUMMER
-          - PROJEKTNUMMER_BEWILLIGTAM
-          - PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM
-          - BEWILLIGTAM
+          $ref: "#/components/schemas/ReportAuswertungBewilligungenSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungBewilligungenSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM
+      - FOERDERBEREICH_STRASSE_PROJEKTNUMMER
+      - PROJEKTNUMMER_BEWILLIGTAM
+      - PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM
+      - BEWILLIGTAM
     ReportAuswertungArchivFormContext:
       required:
       - bezs
@@ -5845,12 +5861,14 @@ components:
         mp:
           type: boolean
         sort:
-          type: string
-          enum:
-          - STRASSE_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTNUMMER
-          - NOTIZ
+          $ref: "#/components/schemas/ReportAuswertungArchivSort"
+    ReportAuswertungArchivSort:
+      type: string
+      enum:
+      - STRASSE_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTNUMMER
+      - NOTIZ
     ReportAuswertungAntraegeFormContext:
       required:
       - bezs
@@ -5948,14 +5966,16 @@ components:
         relevant:
           type: string
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTSTRASSE_PROJEKTNUMMER
-          - PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungAntraegeSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungAntraegeSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTSTRASSE_PROJEKTNUMMER
+      - PROJEKTNUMMER
     ReferatFormContextDTO:
       required:
       - bezeichnung
@@ -6091,18 +6111,20 @@ components:
         nichterh:
           type: string
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER_ADATUM
-          - FOERDERBEREICH_EDATUM
-          - FOERDERBEREICH_ADATUM
-          - FOERDERBEREICH_PROJEKTSTRASSE_ADATUM
-          - PROJEKTNUMMER_ADATUM
-          - EDATUM
-          - ADATUM
-          - PROJEKTSTRASSE
+          $ref: "#/components/schemas/ReportAuswertungAbrufeSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungAbrufeSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER_ADATUM
+      - FOERDERBEREICH_EDATUM
+      - FOERDERBEREICH_ADATUM
+      - FOERDERBEREICH_PROJEKTSTRASSE_ADATUM
+      - PROJEKTNUMMER_ADATUM
+      - EDATUM
+      - ADATUM
+      - PROJEKTSTRASSE
     ReportAusstehendeBewilligungenFbFormContext:
       required:
       - bezs
