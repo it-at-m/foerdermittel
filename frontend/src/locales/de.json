@@ -109,13 +109,6 @@
         "asuK": "Konnexität",
         "vorzbeg": "VB"
       },
-      "type": {
-        "erstantrag": "Erstantrag",
-        "schlussantrag": "Schlussantrag (VN)",
-        "aenderungsantrag": "Änderungsantrag",
-        "fortsetzungsantrag": "Fortsetzungsantrag",
-        "unbedenklichkeitsantrag": "Unbedenklichkeitsantrag"
-      },
       "validation": {
         "projektNotFound": "Diese Projektnummer existiert nicht",
         "antragstypExists": "Für dieses Projekt existiert bereits ein Antrag dieses Typs",
