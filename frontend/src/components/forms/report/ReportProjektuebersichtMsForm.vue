@@ -153,9 +153,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="Object.values(Krisofp)"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
           "
@@ -256,14 +254,13 @@ import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import {
-  Krisofp,
   ReportProjektuebersichtMsDTOPropertyValidationAttributesMap,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/enum-utils.ts";
+import { krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -303,10 +300,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(item: Krisofp): string {
-  return item;
 }
 
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {

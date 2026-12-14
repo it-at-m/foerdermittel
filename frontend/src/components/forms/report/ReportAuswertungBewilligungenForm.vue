@@ -259,9 +259,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="Object.values(Krisofp)"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
           "
@@ -278,9 +276,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bzuwart"
-          :items="Object.values(Bzuwart)"
-          :item-title="getBzuwartTitle"
-          :item-value="getBzuwartValue"
+          :items="bzuwartList"
           :validation-attribute-map="
             ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
           "
@@ -382,23 +378,14 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify/framework";
 
-import {
-  Bzuwart,
-  Krisofp,
-  ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap,
-} from "@/apis/generated/foerdermittel-backend";
+import { ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmDateInput from "@/components/common/FmDateInput.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import {
-  getBzuwartTitle,
-  getBzuwartValue,
-  getKrisofpTitle,
-  getKrisofpValue,
-} from "@/utils/enum-utils.ts";
+import { bzuwartList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 

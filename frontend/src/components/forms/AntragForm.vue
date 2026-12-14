@@ -58,9 +58,7 @@
       <v-col cols="4">
         <fm-autocomplete
           v-model="modelValue.antragstyp"
-          :items="Object.entries(Antragstyp)"
-          :item-title="getAntragstypTitle"
-          :item-value="getAntragstypValue"
+          :items="antragstypList"
           :display-mode="displayMode"
           :label="t('model.antrag.antragstyp')"
           :validation-attribute-map="
@@ -338,7 +336,7 @@ import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getAntragstypTitle, getAntragstypValue } from "@/utils/enum-utils.ts";
+import { antragstypList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 const rules = useRules();

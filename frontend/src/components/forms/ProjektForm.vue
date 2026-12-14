@@ -274,9 +274,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.krisofp"
-          :items="Object.values(Krisofp)"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ProjektCreateDTOPropertyValidationAttributesMap
           "
@@ -311,9 +309,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.krhzweck"
-          :items="Object.values(Krhzweck)"
-          :item-title="getKrhzweckTitle"
-          :item-value="getKrhzweckValue"
+          :items="krhzweckList"
           :validation-attribute-map="
             ProjektCreateDTOPropertyValidationAttributesMap
           "
@@ -394,23 +390,14 @@ import type { VForm } from "vuetify/components";
 import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
-import {
-  Krhzweck,
-  Krisofp,
-  ProjektCreateDTOPropertyValidationAttributesMap,
-} from "@/apis/generated/foerdermittel-backend";
+import { ProjektCreateDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import {
-  getKrhzweckTitle,
-  getKrhzweckValue,
-  getKrisofpTitle,
-  getKrisofpValue,
-} from "@/utils/enum-utils.ts";
+import { krhzweckList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 

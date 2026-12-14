@@ -128,9 +128,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="Object.values(Krisofp)"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
           "
@@ -279,16 +277,13 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import {
-  Krisofp,
-  ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap,
-} from "@/apis/generated/foerdermittel-backend";
+import { ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle, getKrisofpValue } from "@/utils/enum-utils.ts";
+import { krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
