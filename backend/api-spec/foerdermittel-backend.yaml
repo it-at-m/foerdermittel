@@ -3937,6 +3937,13 @@ components:
         nichtRelevant:
           type: boolean
     BewilligungUpdateDTO:
+      required:
+      - bdatum
+      - bzuwart
+      - bzuwendungD
+      - bzuwendungK
+      - bzuwendungZ
+      - krw
       type: object
       properties:
         afsatz:
@@ -3989,7 +3996,7 @@ components:
       - asuD
       - asuK
       - asuZ
-      - baktenzeichen
+      - bdatum
       - bfsatz
       - bzuwart
       - bzuwendungD
@@ -4739,6 +4746,12 @@ components:
     BewilligungCreateDTO:
       required:
       - antId
+      - bdatum
+      - bzuwart
+      - bzuwendungD
+      - bzuwendungK
+      - bzuwendungZ
+      - krw
       - projnr
       type: object
       properties:
@@ -7305,6 +7318,10 @@ components:
     BewilligungFormContext:
       type: object
       properties:
+        bewilligungen:
+          type: array
+          items:
+            $ref: "#/components/schemas/BewilligungResponseDTO"
         antraege:
           type: array
           items:
