@@ -2,12 +2,10 @@ package de.muenchen.oss.foerdermittel.backend.antrag.dto;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag;
 import de.muenchen.oss.foerdermittel.backend.antrag.Antrag_;
-import de.muenchen.oss.foerdermittel.backend.antrag.dao.AntragDAO;
 import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich_;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk_;
-import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -33,7 +31,4 @@ public abstract class AntragMapper {
     @Mapping(target = Antrag_.ID, ignore = true)
     @Mapping(target = Antrag_.PROJEKT, ignore = true)
     public abstract void update(Antrag source, @MappingTarget Antrag target);
-
-    public abstract List<AntragBasicFormContextDTO> toBasicFormContext(List<AntragDAO> antraege);
-
 }

@@ -1,6 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.antrag;
 
-import de.muenchen.oss.foerdermittel.backend.antrag.dao.AntragDAO;
+import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.InsertAndUpdateRepository;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich_;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
@@ -52,6 +52,6 @@ public interface AntragRepository extends PagingAndSortingRepository<Antrag, Lon
                 + ", a." + Antrag_.PROJEKT + "." + Projekt_.FOB_FB + "." + Foerderbereich_.FB
                 + " FROM Antrag a ORDER BY a." + Antrag_.ID
     )
-    List<AntragDAO> findAllBasic();
+    List<AntragBasicFormContextDTO> findAllBasic();
 
 }
