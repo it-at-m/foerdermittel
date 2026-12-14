@@ -14,6 +14,7 @@
         :handle-delete="handleDelete"
         :form-ref="bewilligungFormRef"
         :expandable="true"
+        :dialog-width="DialogWidth.LARGE"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <bewilligung-form
@@ -142,6 +143,7 @@ import CrudCard from "@/components/common/CrudCard.vue";
 import BewilligungForm from "@/components/forms/BewilligungForm.vue";
 import { useBewilligungApi } from "@/composables/api/useBewilligungApi";
 import { Role } from "@/types/Role";
+import {DialogWidth} from "@/types/DialogWidth.ts";
 
 const { t } = useI18n();
 
