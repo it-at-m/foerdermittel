@@ -1861,7 +1861,7 @@ paths:
           items:
             type: string
           default:
-          - "id,DESC"
+          - "id,ASC"
       responses:
         "200":
           description: OK
