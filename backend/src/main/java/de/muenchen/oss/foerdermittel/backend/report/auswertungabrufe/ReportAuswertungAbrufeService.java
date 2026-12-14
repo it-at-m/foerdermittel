@@ -4,7 +4,6 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichService;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.KrankenhausService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
-import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.referat.ReferatService;
 import de.muenchen.oss.foerdermittel.backend.report.GeneratedReport;
@@ -20,7 +19,6 @@ import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietServ
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkService;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.ListennameStadtbezirkslisteService;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittService;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -88,7 +86,6 @@ public class ReportAuswertungAbrufeService {
                 projektService.getProjektBasicFormContextDTOs(),
                 referatService.getReferatFormContextDTOs(),
                 krankenhausService.getKrankenhausFormContextDTOs(),
-                List.of(Krisofp.values()),
                 siedlungsgebietService.getSiedlungsgebietFormContextDTOs(),
                 bauprogrammService.getBauprogrammFormContextDTOs());
 
