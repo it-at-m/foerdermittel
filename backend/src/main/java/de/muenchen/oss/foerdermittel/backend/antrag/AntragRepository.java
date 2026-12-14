@@ -15,6 +15,7 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 @Repository
 public interface AntragRepository extends PagingAndSortingRepository<Antrag, Long>, ListCrudRepository<Antrag, Long>,
         InsertAndUpdateRepository<Antrag> {
