@@ -262,13 +262,10 @@
         cols="12"
         md="4"
       >
-        <v-select
+        <fm-autocomplete
           v-model="modelValue.parameters!.sort"
           :items="sortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>

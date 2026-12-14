@@ -328,8 +328,6 @@
         <fm-autocomplete
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
-          item-value="value"
-          item-title="title"
           :label="t('domain.report.common.reportSort')"
           density="comfortable"
         />

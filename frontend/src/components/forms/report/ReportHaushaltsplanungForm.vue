@@ -116,12 +116,11 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <v-select
+        <fm-autocomplete
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
-          item-value="value"
-          :label="t('common.word.sort')"
-          variant="outlined"
+          :label="t('domain.report.common.reportSort')"
+          density="comfortable"
         />
       </v-col>
     </v-row>

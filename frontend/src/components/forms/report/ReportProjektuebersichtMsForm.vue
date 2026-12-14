@@ -207,11 +207,11 @@
         md="3"
       >
         <v-select
-          v-model="modelValue.parameters!.sort"
-          :items="sortOptions"
+          v-model="modelValue.parameters!.type"
+          :items="formatOptions"
           item-title="title"
           item-value="value"
-          :label="t('domain.report.common.reportSort')"
+          :label="t('domain.report.common.reportFormat')"
           variant="outlined"
           density="comfortable"
         />
@@ -221,13 +221,10 @@
         cols="12"
         md="3"
       >
-        <v-select
-          v-model="modelValue.parameters!.type"
-          :items="formatOptions"
-          item-title="title"
-          item-value="value"
-          :label="t('domain.report.common.reportFormat')"
-          variant="outlined"
+        <fm-autocomplete
+          v-model="modelValue.parameters!.sort"
+          :items="sortOptions"
+          :label="t('domain.report.common.reportSort')"
           density="comfortable"
         />
       </v-col>
