@@ -198,7 +198,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportausstehendeBewilligungenformcontext?.krisofps"
+          :items="Object.values(Krisofp)"
           :item-title="getKrisofpTitle"
           :item-value="getKrisofpValue"
           :validation-attribute-map="
@@ -217,9 +217,9 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.antragstyp"
-          :items="reportausstehendeBewilligungenformcontext?.antraege"
-          :item-title="getAntraegeTitle"
-          :item-value="getAntraegeValue"
+          :items="Object.values(Antragstyp)"
+          :item-title="getAntragstypTitle"
+          :item-value="getAntragstypValue"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
           "
@@ -261,8 +261,6 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAusstehendeBewilligungenFormContext,
-  ReportAusstehendeBewilligungenFormContextAntraegeEnum,
-  ReportAusstehendeBewilligungenFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -273,14 +271,22 @@ import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  Antragstyp,
+  Krisofp,
+  ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getAntraegeTitle } from "@/utils/antraegeUtils.ts";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import {
+  getAntragstypTitle,
+  getAntragstypValue,
+  getKrisofpTitle,
+  getKrisofpValue,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -324,18 +330,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(
-  item: ReportAusstehendeBewilligungenFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
-function getAntraegeValue(
-  item: ReportAusstehendeBewilligungenFormContextAntraegeEnum
-): string {
-  return item;
 }
 
 function getProjektTitle(item: ProjektBasicFormContextDTO) {

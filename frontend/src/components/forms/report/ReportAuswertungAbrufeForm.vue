@@ -344,7 +344,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungabrufeformcontext?.krisofps"
+          :items="Object.values(Krisofp)"
           :item-title="getKrisofpTitle"
           :item-value="getKrisofpValue"
           :validation-attribute-map="
@@ -440,7 +440,6 @@ import type {
   ProjektBasicFormContextDTO,
   ReferatFormContextDTO,
   ReportAuswertungAbrufeFormContext,
-  ReportAuswertungAbrufeFormContextKrisofpsEnum,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -452,13 +451,16 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReportAuswertungAbrufeDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  Krisofp,
+  ReportAuswertungAbrufeDTOPropertyValidationAttributesMap,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { getKrisofpTitle, getKrisofpValue } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -500,12 +502,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(
-  item: ReportAuswertungAbrufeFormContextKrisofpsEnum
-): string {
-  return item;
 }
 
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {

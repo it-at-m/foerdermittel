@@ -58,7 +58,9 @@
       <v-col cols="4">
         <fm-autocomplete
           v-model="modelValue.antragstyp"
-          :items="antragstypItems"
+          :items="Object.entries(Antragstyp)"
+          :item-title="getAntragstypTitle"
+          :item-value="getAntragstypValue"
           :display-mode="displayMode"
           :label="t('model.antrag.antragstyp')"
           :validation-attribute-map="
@@ -326,8 +328,8 @@ import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
 import {
-  AntragCreateDTOAntragstypEnum,
   AntragCreateDTOPropertyValidationAttributesMap,
+  Antragstyp,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
@@ -336,6 +338,7 @@ import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
+import { getAntragstypTitle, getAntragstypValue } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 const rules = useRules();
@@ -362,13 +365,11 @@ const selectedProjekt = computed(() =>
 
 const noProjekt = computed(() => !modelValue.value.projnr);
 const locked = computed(() => noProjekt.value || !modelValue.value.antragstyp);
-const isU = computed(
-  () => modelValue.value.antragstyp === AntragCreateDTOAntragstypEnum.U
-);
+const isU = computed(() => modelValue.value.antragstyp === Antragstyp.U);
 
 // clear only on user action, so loading an existing Antrag never wipes data
-function onAntragstypChanged(antragstyp?: AntragCreateDTOAntragstypEnum) {
-  if (antragstyp === AntragCreateDTOAntragstypEnum.U) {
+function onAntragstypChanged(antragstyp?: Antragstyp) {
+  if (antragstyp === Antragstyp.U) {
     modelValue.value.antragsdatum = undefined;
   } else {
     modelValue.value.unbeddat = undefined;
@@ -376,18 +377,6 @@ function onAntragstypChanged(antragstyp?: AntragCreateDTOAntragstypEnum) {
     modelValue.value.unbedbis = undefined;
   }
 }
-
-const antragstypLabels: Record<AntragCreateDTOAntragstypEnum, string> = {
-  E: t("model.antrag.type.erstantrag"),
-  V: t("model.antrag.type.schlussantrag"),
-  A: t("model.antrag.type.aenderungsantrag"),
-  F: t("model.antrag.type.fortsetzungsantrag"),
-  U: t("model.antrag.type.unbedenklichkeitsantrag"),
-};
-
-const antragstypItems = Object.values(AntragCreateDTOAntragstypEnum).map(
-  (typ) => ({ value: typ, title: `${typ} – ${antragstypLabels[typ]}` })
-);
 
 // Mirrors the backend plausibility rules in AntragDTO.java
 const projektExists = (projnr?: string) =>
@@ -398,9 +387,9 @@ const projektExists = (projnr?: string) =>
 // E and U may exist only once per Projekt; the Antrag being edited itself is no duplicate
 const antragstypUnique = () => {
   const existingId =
-    modelValue.value.antragstyp === AntragCreateDTOAntragstypEnum.E
+    modelValue.value.antragstyp === Antragstyp.E
       ? selectedProjekt.value?.erstantragId
-      : modelValue.value.antragstyp === AntragCreateDTOAntragstypEnum.U
+      : modelValue.value.antragstyp === Antragstyp.U
         ? selectedProjekt.value?.unbedenklichkeitsantragId
         : undefined;
   return (

@@ -1,6 +1,9 @@
+import "@/apis/generated/foerdermittel-backend";
+
 import {
   Antragstyp,
   Bzuwart,
+  Krhzweck,
   Krisofp,
 } from "@/apis/generated/foerdermittel-backend/models";
 
@@ -51,5 +54,19 @@ export function getKrisofpTitle(item: Krisofp): string {
 }
 
 export function getKrisofpValue(item: Krisofp): string {
+  return item;
+}
+
+const krhzweckBezeichnungen = new Map<Krhzweck, string>([
+  [Krhzweck.J, "Jahreskrankenhausprogramm"],
+  [Krhzweck.S, "Jahreskrankenhausprogramm"],
+  [Krhzweck.R, "Jahreskrankenhausprogramm"],
+]);
+
+export function getKrhzweckTitle(item: Krhzweck): string {
+  return `${item} (${krhzweckBezeichnungen.get(item) ?? item})`;
+}
+
+export function getKrhzweckValue(item: Krhzweck): string {
   return item;
 }

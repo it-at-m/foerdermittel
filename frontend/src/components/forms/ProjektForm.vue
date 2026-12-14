@@ -274,7 +274,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.krisofp"
-          :items="projektFormContext?.krisofps ?? []"
+          :items="Object.values(Krisofp)"
           :item-title="getKrisofpTitle"
           :item-value="getKrisofpValue"
           :validation-attribute-map="
@@ -311,7 +311,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.krhzweck"
-          :items="projektFormContext?.krhzwecks ?? []"
+          :items="Object.values(Krhzweck)"
           :item-title="getKrhzweckTitle"
           :item-value="getKrhzweckValue"
           :validation-attribute-map="
@@ -395,8 +395,8 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import {
-  ProjektCreateDTOKrhzweckEnum,
-  ProjektCreateDTOKrisofpEnum,
+  Krhzweck,
+  Krisofp,
   ProjektCreateDTOPropertyValidationAttributesMap,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
@@ -405,6 +405,12 @@ import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
+import {
+  getKrhzweckTitle,
+  getKrhzweckValue,
+  getKrisofpTitle,
+  getKrisofpValue,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -534,38 +540,5 @@ function getBauprogrammTitle(item: BauprogrammFormContextDTO) {
 
 function getKrankenhausTitle(item: KrankenhausFormContextDTO) {
   return item ? `${item.krhname} (${item.bezeichnung})` : "";
-}
-
-const krisofpBezeichnungen = new Map<string, string>([
-  ["X", "1.+2. SIP - KriSoFö 2008-2014"],
-  ["Y", "3. SIP - Kinderbetreuung 2015-2019"],
-  ["Z", "4. SIP - Kinderbetreuung 2017-2020/2021"],
-  ["W", "5. SIP - Schulkindbetreuung Land (Hortförd. GS)"],
-  ["V", "Schulkindbetreuung - Bund (GaFöG)"],
-  ["K", "KJP II"],
-  ["F", "FAGplus15"],
-  ["S", "Startchancen-Programm (SCP)"],
-]);
-
-function getKrisofpTitle(item: ProjektCreateDTOKrisofpEnum): string {
-  return `${item} (${krisofpBezeichnungen.get(item) ?? item})`;
-}
-
-function getKrisofpValue(item: ProjektCreateDTOKrisofpEnum): string {
-  return item;
-}
-
-const krhzweckBezeichnungen = new Map<string, string>([
-  ["J", "Jahreskrankenhausprogramm"],
-  ["S", "Jahreskrankenhausprogramm"],
-  ["R", "Jahreskrankenhausprogramm"],
-]);
-
-function getKrhzweckTitle(item: ProjektCreateDTOKrhzweckEnum): string {
-  return `${item} (${krhzweckBezeichnungen.get(item) ?? item})`;
-}
-
-function getKrhzweckValue(item: ProjektCreateDTOKrhzweckEnum): string {
-  return item;
 }
 </script>

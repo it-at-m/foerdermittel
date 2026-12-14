@@ -208,7 +208,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="props.reportAuswertungProjektFormContext?.krisofps ?? []"
+          :items="Object.values(Krisofp)"
           :item-title="getKrisofpTitle"
           :item-value="getKrisofpValue"
           :validation-attribute-map="
@@ -308,7 +308,7 @@ import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import {
-  ProjektKrisofpFormContextDTOKrisofpEnum,
+  Krisofp,
   ReportAuswertungProjekteDTOPropertyValidationAttributesMap,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
@@ -316,7 +316,7 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils.ts";
+import { getKrisofpTitle, getKrisofpValue } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -347,12 +347,6 @@ async function validate() {
 defineExpose({
   validate,
 });
-
-function getKrisofpValue(
-  item: ProjektKrisofpFormContextDTOKrisofpEnum
-): string {
-  return item;
-}
 
 function getFoerderbereichTitle(item: FoerderbereichFormContextDTO) {
   return item ? `${item.fb} (${item.bezeichnung})` : "";

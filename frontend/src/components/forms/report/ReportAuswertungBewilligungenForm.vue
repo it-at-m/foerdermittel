@@ -259,7 +259,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungbewilligungenformcontext?.krisofps"
+          :items="Object.values(Krisofp)"
           :item-title="getKrisofpTitle"
           :item-value="getKrisofpValue"
           :validation-attribute-map="
@@ -278,7 +278,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bzuwart"
-          :items="reportauswertungbewilligungenformcontext?.zuwendungen"
+          :items="Object.values(Bzuwart)"
           :item-title="getBzuwartTitle"
           :item-value="getBzuwartValue"
           :validation-attribute-map="
@@ -371,8 +371,6 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAuswertungBewilligungenFormContext,
-  ReportAuswertungBewilligungenFormContextKrisofpsEnum,
-  ReportAuswertungBewilligungenFormContextZuwendungenEnum,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -384,15 +382,23 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify/framework";
 
-import { ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  Bzuwart,
+  Krisofp,
+  ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmDateInput from "@/components/common/FmDateInput.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getBzuwartTitle } from "@/utils/bewilligungenUtils.ts";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import {
+  getBzuwartTitle,
+  getBzuwartValue,
+  getKrisofpTitle,
+  getKrisofpValue,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -436,18 +442,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(
-  item: ReportAuswertungBewilligungenFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
-function getBzuwartValue(
-  item: ReportAuswertungBewilligungenFormContextZuwendungenEnum
-): string {
-  return item;
 }
 
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
