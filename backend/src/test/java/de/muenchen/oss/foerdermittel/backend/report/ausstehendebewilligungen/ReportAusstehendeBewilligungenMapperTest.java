@@ -2,7 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.report.ausstehendebewilligungen;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import de.muenchen.oss.foerdermittel.backend.projekt.Antragstyp;
+import de.muenchen.oss.foerdermittel.backend.antrag.Antragstyp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.report.ausstehendebewilligungen.dto.ReportAusstehendeBewilligungenDTO;
 import de.muenchen.oss.foerdermittel.backend.report.ausstehendebewilligungen.dto.ReportAusstehendeBewilligungenMapper;
