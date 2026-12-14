@@ -316,7 +316,7 @@
           :items="formatOptions"
           item-title="title"
           item-value="value"
-          :label="t('domain.report.common.reportType.modelName')"
+          :label="t('domain.report.common.reportFormat')"
           variant="outlined"
           density="comfortable"
         />

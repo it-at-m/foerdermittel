@@ -326,12 +326,7 @@
         "sbl": "für Stadtbezirksliste",
         "sgt": "Siedlungsgebiet",
         "ua": "Unterabschnitt",
-        "reportType": {
-          "modelName": "Reporttyp",
-          "pdf": "PDF",
-          "pdfFlat": "PDF: ohne Gruppierung",
-          "excel": "Excel"
-        },
+        "reportFormat": "Format",
         "reportSort": "Sortierung"
       },
       "projektUebersicht": "@:model.projekt.modelName{'übersicht'}",
@@ -353,30 +348,21 @@
         "kauf": "Nur Projekte mit Ankauf",
         "relevant": "Nur relevante FB",
         "sortierung": "Sortierung",
-
         "sortEnum": {
           "stadtbezirkStrasse": "Stadtbezirk, Straße",
           "projektnummer": "Projektnummer",
           "strasseProjektnummer": "Straße, Projektnummer",
           "foerderbereichProjektnummer": "Förderbereich, Projektnummer",
           "foerderbereichStrasse": "Förderbereich, Straße"
-        },
-        "type": {
-          "pdf": "PDF",
-          "excel": "Excel"
         }
       },
       "auswertungAntraege": {
         "modelName": "Auswertung Anträge",
-
         "sortEnum": {
           "fbProjektnummer": "Förderbereich, Projektnummer",
           "fbProjektstrasse": "Förderbereich, Projektstraße",
           "strasseProjektnummer": "Projektstraße, Projektnummer",
           "projektnummer": "Projektnummer"
-        },
-        "reportType": {
-          "pdf": "PDF: Gruppierung Förderbereich"
         }
       },
       "auswertungBewilligungen": {
@@ -392,9 +378,6 @@
           "projektnummerBewilligtAm": "Projektnummer, bewilligt am",
           "strasseProjektnummerBewilligtAm": "Projektstraße, Projektnummer, bewilligt am",
           "bewilligtAm": "bewilligt am"
-        },
-        "reportType": {
-          "pdf": "PDF: Gruppierung Förderbereich"
         }
       },
       "auswertungAbrufe": {
@@ -405,7 +388,6 @@
         "jahrAbrufBis": "Abgerufen Jahr bis",
         "jahrErhaltVon": "Erhalten Jahr von",
         "jahrErhaltBis": "Erhalten Jahr bis",
-
         "sortEnum": {
           "fbProjektnummerAdatum": "Förderbereich, Projektnummer, abgerufen am",
           "fbEdatum": "Förderbereich, erhalten am",
@@ -415,9 +397,6 @@
           "edatum": "erhalten am",
           "adatum": "abgerufen am",
           "projektstrasse": "Projektstraße, abgerufen am"
-        },
-        "reportType": {
-          "pdf": "PDF: Gruppierung Förderbereich"
         }
       },
       "auswertungArchiv": {
@@ -430,7 +409,6 @@
         "mp": "mit Projektbezug",
         "planab": "bestellt nach",
         "spseit": "Im Speicher seit",
-
         "sortEnum": {
           "strasseProjektnummer": "Projektstraße, Projektnummer",
           "fbStrasse": "Förderbereich, Projektstraße",
@@ -455,10 +433,6 @@
         "win": "nur falls Mittelvergabe vorhanden",
         "ohneschluss": "nur mit fehlenden Schlussbeschleid",
         "krh": "Krankenhaus",
-        "reportType": {
-          "pdf": "PDF: Gruppierung Förderbereich",
-          "pdfFlat": "PDF: keine Gruppierung"
-        },
         "sortEnum": {
           "projektnummer": "Projektnummer",
           "strasseProjektnummer": "Projektstraße, Projektnummer",
@@ -492,11 +466,7 @@
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",
-        "ofPro": "Nur offene Projekte",
-        "type": {
-          "pdf": "PDF",
-          "excel": "Excel"
-        }
+        "ofPro": "Nur offene Projekte"
       },
       "euinformation": {
         "publikation": "Publikation",
@@ -542,11 +512,6 @@
           "fbProjektnummer": "Förderbereich, Projektnummer",
           "fbStrasseProjektnummer": "Förderbereich, Straße, Projektnummer",
           "fbFipo": "Förderbereich, FIPO"
-        },
-        "type": {
-          "pdf": "PDF: Gruppierung Förderbereich",
-          "pdfFlat": "PDF: keine Gruppierung",
-          "excel": "Excel"
         }
       },
       "staedtebaufoerderung": {
