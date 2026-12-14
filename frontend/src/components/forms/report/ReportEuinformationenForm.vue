@@ -112,11 +112,15 @@ import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReportEuinformationDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportEuinformationDTOPropertyValidationAttributesMap,
+  ReportEuinformationSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
+import { enumToList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -226,24 +230,10 @@ const referatOptions = [
   },
 ];
 
-const sortOptions = [
-  {
-    title: t("domain.report.euinformation.sortEnum.publikation"),
-    value: "PUBLIKATION",
-  },
-  {
-    title: t("domain.report.euinformation.sortEnum.jahr"),
-    value: "JAHR",
-  },
-  {
-    title: t("domain.report.euinformation.sortEnum.referat"),
-    value: "REFERAT",
-  },
-  {
-    title: t("domain.report.euinformation.sortEnum.referatJahr"),
-    value: "REFERAT_JAHR",
-  },
-];
+const sortOptions = enumToList(
+  "reportEuinformationSort",
+  ReportEuinformationSort
+);
 
 const jahrVonAdditionalRules = computed(() => {
   const jahrBis = modelValue.value.parameters?.jahrBis;

@@ -378,7 +378,10 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify/framework";
 
-import { ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap,
+  ReportAuswertungBewilligungenSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmDateInput from "@/components/common/FmDateInput.vue";
@@ -387,6 +390,7 @@ import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import {
   bzuwartList,
+  enumToList,
   krisofpList,
   reportFormatList,
 } from "@/utils/enum-utils.ts";
@@ -476,36 +480,10 @@ watch(
   }
 );
 
-const sortOptions = [
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.fbProjektnummerBewilligtAm"
-    ),
-    value: "FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM",
-  },
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.fbProjektstrasseProjektNummer"
-    ),
-    value: "FOERDERBEREICH_STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.projektnummerBewilligtAm"
-    ),
-    value: "PROJEKTNUMMER_BEWILLIGTAM",
-  },
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.strasseProjektnummerBewilligtAm"
-    ),
-    value: "PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM",
-  },
-  {
-    title: t("domain.report.auswertungBewilligungen.sortEnum.bewilligtAm"),
-    value: "BEWILLIGTAM",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungBewilligungenSort",
+  ReportAuswertungBewilligungenSort
+);
 
 const monat = computed<string | undefined>({
   get: () => modelValue.value.parameters?.monat,

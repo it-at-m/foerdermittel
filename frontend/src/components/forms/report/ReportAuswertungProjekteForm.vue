@@ -279,7 +279,7 @@
           :items="sortOptions"
           item-value="value"
           item-title="title"
-          :label="t('domain.report.auswertungProjekt.sortierung')"
+          :label="t('domain.report.common.reportSort')"
           density="comfortable"
         />
       </v-col>
@@ -302,11 +302,12 @@ import type {
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
-import { computed, useTemplateRef } from "vue";
+import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import {
   ReportAuswertungProjekteDTOPropertyValidationAttributesMap,
+  ReportAuswertungProjekteSort,
   ReportFormat,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
@@ -314,7 +315,11 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getReportFormatOptions, krisofpList } from "@/utils/enum-utils.ts";
+import {
+  enumToList,
+  getReportFormatOptions,
+  krisofpList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -379,30 +384,11 @@ function getBauprogrammTitle(item: BauprogrammFormContextDTO) {
   return item ? `${item.bauprogramm} (${item.bezeichnung})` : "";
 }
 
-const sortOptions = computed(() => [
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.stadtbezirkStrasse"),
-    value: "STADTBEZIRK_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.strasseProjektnummer"),
-    value: "STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.foerderbereichStrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t(
-      "domain.report.auswertungProjekt.sortEnum.foerderbereichProjektnummer"
-    ),
-    value: "FOERDERBEREICH_PROJEKTNUMMER",
-  },
-]);
+const sortOptions = enumToList(
+  "reportAuswertungProjekteSort",
+  ReportAuswertungProjekteSort
+);
+
 const formatOptions = getReportFormatOptions([
   ReportFormat.PDF,
   ReportFormat.EXCEL,

@@ -292,13 +292,16 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungArchivDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungArchivDTOPropertyValidationAttributesMap,
+  ReportAuswertungArchivSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmDateInput from "@/components/common/FmDateInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { krisofpList } from "@/utils/enum-utils.ts";
+import { enumToList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -348,22 +351,8 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.strasseProjektnummer"),
-    value: "STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.fbStrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.notiz"),
-    value: "NOTIZ",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungArchivSort",
+  ReportAuswertungArchivSort
+);
 </script>

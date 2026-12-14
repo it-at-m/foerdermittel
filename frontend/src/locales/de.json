@@ -346,24 +346,10 @@
         "modelName": "Projekte",
         "offen": "Nur offene Projekte",
         "kauf": "Nur Projekte mit Ankauf",
-        "relevant": "Nur relevante FB",
-        "sortierung": "Sortierung",
-        "sortEnum": {
-          "stadtbezirkStrasse": "Stadtbezirk, Straße",
-          "projektnummer": "Projektnummer",
-          "strasseProjektnummer": "Straße, Projektnummer",
-          "foerderbereichProjektnummer": "Förderbereich, Projektnummer",
-          "foerderbereichStrasse": "Förderbereich, Straße"
-        }
+        "relevant": "Nur relevante FB"
       },
       "auswertungAntraege": {
-        "modelName": "Auswertung Anträge",
-        "sortEnum": {
-          "fbProjektnummer": "Förderbereich, Projektnummer",
-          "fbProjektstrasse": "Förderbereich, Projektstraße",
-          "strasseProjektnummer": "Projektstraße, Projektnummer",
-          "projektnummer": "Projektnummer"
-        }
+        "modelName": "Auswertung Anträge"
       },
       "auswertungBewilligungen": {
         "modelName": "Auswertung Bewilligungen",
@@ -371,14 +357,7 @@
         "erfolgt": "Nur erfolgte Bewilligungen",
         "notizen": "Notizen",
         "monat": "Monat",
-        "bzuwart": "Zuwendungsart",
-        "sortEnum": {
-          "fbProjektnummerBewilligtAm": "Förderbereich, Projektnummer, bewilligt am",
-          "fbProjektstrasseProjektNummer": "Förderbereich, Projektstraße, Projektnummer",
-          "projektnummerBewilligtAm": "Projektnummer, bewilligt am",
-          "strasseProjektnummerBewilligtAm": "Projektstraße, Projektnummer, bewilligt am",
-          "bewilligtAm": "bewilligt am"
-        }
+        "bzuwart": "Zuwendungsart"
       },
       "auswertungAbrufe": {
         "modelName": "Auswertung Abrufe",
@@ -387,17 +366,7 @@
         "jahrAbrufVon": "Abgerufen Jahr von",
         "jahrAbrufBis": "Abgerufen Jahr bis",
         "jahrErhaltVon": "Erhalten Jahr von",
-        "jahrErhaltBis": "Erhalten Jahr bis",
-        "sortEnum": {
-          "fbProjektnummerAdatum": "Förderbereich, Projektnummer, abgerufen am",
-          "fbEdatum": "Förderbereich, erhalten am",
-          "fbAdatum": "Förderbereich, abgerufen am",
-          "fbProjektnummerStrasseAdatum": "Förderbereich, Projektstraße, abgerufen am",
-          "projektnummerAdatum": "Projektnummer, abgerufen am",
-          "edatum": "erhalten am",
-          "adatum": "abgerufen am",
-          "projektstrasse": "Projektstraße, abgerufen am"
-        }
+        "jahrErhaltBis": "Erhalten Jahr bis"
       },
       "auswertungArchiv": {
         "modelName": "Auswertung Archiv",
@@ -408,21 +377,10 @@
         "op": "Nur Akten ohne Projektbezug",
         "mp": "mit Projektbezug",
         "planab": "bestellt nach",
-        "spseit": "Im Speicher seit",
-        "sortEnum": {
-          "strasseProjektnummer": "Projektstraße, Projektnummer",
-          "fbStrasse": "Förderbereich, Projektstraße",
-          "projektnummer": "Projektnummer",
-          "notiz": "Notiz"
-        }
+        "spseit": "Im Speicher seit"
       },
       "auswertungIstausgaben": {
-        "modelName": "Auswertung Ist-Ausgaben",
-        "sortEnum": {
-          "strasseProjektnummer": "Projektstraße, Projektnummer",
-          "fbStrasse": "Förderbereich, Projektstraße",
-          "projektnummer": "Projektnummer"
-        }
+        "modelName": "Auswertung Ist-Ausgaben"
       },
       "auswertungVerwendungsnachweis": {
         "modelName": "Verwendungsnachweis",
@@ -432,23 +390,13 @@
         "notizen": "Ausgabe Notizen",
         "win": "nur falls Mittelvergabe vorhanden",
         "ohneschluss": "nur mit fehlenden Schlussbeschleid",
-        "krh": "Krankenhaus",
-        "sortEnum": {
-          "projektnummer": "Projektnummer",
-          "strasseProjektnummer": "Projektstraße, Projektnummer",
-          "fbProjektnummer": "Förderbereich, Projektnummer",
-          "fbProjektstrasse": "Förderbereich, Projektstraße"
-        }
+        "krh": "Krankenhaus"
       },
       "auswertungTermine": {
         "modelName": "Auswertung Termine",
         "jahr": "Termin im Jahr",
         "ueb": "Nur Termine in Überwachung",
-        "zukunft": "Nur Termine in der Zukunft",
-        "sortEnum": {
-          "projektnummer": "Projektnummer",
-          "termine": "Termine (Datum)"
-        }
+        "zukunft": "Nur Termine in der Zukunft"
       },
       "ausstehendeBewilligungen": {
         "modelName": "Ausstehende Bewilligungen nach Projekt",
@@ -474,12 +422,6 @@
         "inhalt": "Inhalt",
         "jahrVon": "Erscheinungsjahr von",
         "jahrBis": "bis",
-        "sortEnum": {
-          "publikation": "Publikation, Inhalt",
-          "jahr": "Erscheinungsjahr, Publikation, Inhalt",
-          "referat": "Referat, Publikation, Inhalt",
-          "referatJahr": "Referat, Erscheinungsjahr, Publikation, Inhalt"
-        },
         "referatEnum": {
           "alleReferate": "Alle Referate",
           "raw": "RAW",
@@ -504,15 +446,7 @@
       "haushaltsplanung": {
         "modelName": "Haushaltsplanung",
         "hh": "Ausgabe nur mit Haushaltszahlen",
-        "fipo": "FIPO",
-        "sortEnum": {
-          "projektnummer": "Projektnummer",
-          "strasse": "Straße, Projektnummer",
-          "fipo": "FIPO",
-          "fbProjektnummer": "Förderbereich, Projektnummer",
-          "fbStrasseProjektnummer": "Förderbereich, Straße, Projektnummer",
-          "fbFipo": "Förderbereich, FIPO"
-        }
+        "fipo": "FIPO"
       },
       "staedtebaufoerderung": {
         "notizen": "Ausgabe Notizen",
@@ -532,12 +466,7 @@
         "vn": "Nur Projekte mit VN",
         "krisofp": "Sonderförderprogramm",
         "sgt": "Siedlungsgebiet",
-        "bpg": "Bauprogramm",
-        "sortEnum": {
-          "projektnummer": "Projektnummer",
-          "strasseProjektnummer": "Straße, Projektnummer",
-          "fbProjektnummer": "Förderbereich, Projektnummer"
-        }
+        "bpg": "Bauprogramm"
       }
     },
     "enum": {
@@ -573,6 +502,76 @@
         "PDF": "PDF mit Gruppierung",
         "PDF_FLAT": "PDF ohne Gruppierung",
         "EXCEL": "Excel"
+      },
+      "reportAuswertungTermineSort": {
+        "PROJEKTNUMMER": "Projektnummer",
+        "TERMINE": "Termine (Datum)"
+      },
+      "reportAuswertungIstausgabenSort": {
+        "STRASSE_PROJEKTNUMMER": "Projektstraße, Projektnummer",
+        "FOERDERBEREICH_STRASSE": "Förderbereich, Projektstraße",
+        "PROJEKTNUMMER": "Projektnummer"
+      },
+      "reportAuswertungAbrufeSort": {
+        "FOERDERBEREICH_PROJEKTNUMMER_ADATUM": "Förderbereich, Projektnummer, abgerufen am",
+        "FOERDERBEREICH_EDATUM": "Förderbereich, erhalten am",
+        "FOERDERBEREICH_ADATUM": "Förderbereich, abgerufen am",
+        "FOERDERBEREICH_PROJEKTSTRASSE_ADATUM": "Förderbereich, Projektstraße, abgerufen am",
+        "PROJEKTNUMMER_ADATUM": "Projektnummer, abgerufen am",
+        "EDATUM": "erhalten am",
+        "ADATUM": "abgerufen am",
+        "PROJEKTSTRASSE": "Projektstraße, abgerufen am"
+      },
+      "reportAuswertungAntraegeSort": {
+        "FOERDERBEREICH_PROJEKTNUMMER": "Förderbereich, Projektnummer",
+        "FOERDERBEREICH_STRASSE": "Förderbereich, Projektstraße",
+        "PROJEKTSTRASSE_PROJEKTNUMMER": "Projektstraße, Projektnummer",
+        "PROJEKTNUMMER": "Projektnummer"
+      },
+      "reportAuswertungArchivSort": {
+        "STRASSE_PROJEKTNUMMER": "Projektstraße, Projektnummer",
+        "FOERDERBEREICH_STRASSE": "Förderbereich, Projektstraße",
+        "PROJEKTNUMMER": "Projektnummer",
+        "NOTIZ": "Notiz"
+      },
+      "reportAuswertungBewilligungenSort": {
+        "FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM": "Förderbereich, Projektnummer, bewilligt am",
+        "FOERDERBEREICH_STRASSE_PROJEKTNUMMER": "Förderbereich, Projektstraße, Projektnummer",
+        "PROJEKTNUMMER_BEWILLIGTAM": "Projektnummer, bewilligt am",
+        "PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM": "Projektstraße, Projektnummer, bewilligt am",
+        "BEWILLIGTAM": "bewilligt am"
+      },
+      "reportAuswertungProjekteSort": {
+        "STADTBEZIRK_STRASSE": "Stadtbezirk, Straße",
+        "PROJEKTNUMMER": "Projektnummer",
+        "STRASSE_PROJEKTNUMMER": "Straße, Projektnummer",
+        "FOERDERBEREICH_STRASSE": "Förderbereich, Projektnummer",
+        "FOERDERBEREICH_PROJEKTNUMMER": "Förderbereich, Straße"
+      },
+      "reportAuswertungVerwendungsnachweisSort": {
+        "PROJEKTNUMMER": "Projektnummer",
+        "PROJEKTSTRASSE_PROJEKTNUMMER": "Projektstraße, Projektnummer",
+        "FOERDERBEREICH_PROJEKTNUMMER": "Förderbereich, Projektnummer",
+        "FOERDERBEREICH_STRASSE": "Förderbereich, Projektstraße"
+      },
+      "reportEuinformationSort": {
+        "PUBLIKATION": "Publikation, Inhalt",
+        "JAHR": "Erscheinungsjahr, Publikation, Inhalt",
+        "REFERAT": "Referat, Publikation, Inhalt",
+        "REFERAT_JAHR": "Referat, Erscheinungsjahr, Publikation, Inhalt"
+      },
+      "reportHaushaltsplanungSort": {
+        "PROJEKTNUMMER": "Projektnummer",
+        "STRASSE": "Straße, Projektnummer",
+        "FIPO": "FIPO",
+        "FB_PROJEKTNUMMER": "Förderbereich, Projektnummer",
+        "FB_STRASSE_PROJEKTNUMMER": "Förderbereich, Straße, Projektnummer",
+        "FB_FIPO": "Förderbereich, FIPO"
+      },
+      "reportProjektuebersichtMsSort": {
+        "PROJEKTNUMMER": "Projektnummer",
+        "STRASSEPROJNR": "Straße, Projektnummer",
+        "FBPROJNR": "Förderbereich, Projektnummer"
       }
     }
   },

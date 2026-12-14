@@ -449,13 +449,20 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReportAuswertungAbrufeDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungAbrufeDTOPropertyValidationAttributesMap,
+  ReportAuswertungAbrufeSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { krisofpList, reportFormatList } from "@/utils/enum-utils.ts";
+import {
+  enumToList,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -529,6 +536,11 @@ defineExpose({
   validate,
 });
 
+const sortOptions = enumToList(
+  "reportAuswertungAbrufeSort",
+  ReportAuswertungAbrufeSort
+);
+
 const filteredSortOptions = computed(() => {
   if (modelValue.value.parameters?.type === "PDF") {
     return sortOptions.slice(0, 4);
@@ -547,43 +559,6 @@ watch(
     }
   }
 );
-
-const sortOptions = [
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.fbProjektnummerAdatum"),
-    value: "FOERDERBEREICH_PROJEKTNUMMER_ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.fbEdatum"),
-    value: "FOERDERBEREICH_EDATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.fbAdatum"),
-    value: "FOERDERBEREICH_ADATUM",
-  },
-  {
-    title: t(
-      "domain.report.auswertungAbrufe.sortEnum.fbProjektnummerStrasseAdatum"
-    ),
-    value: "FOERDERBEREICH_PROJEKTSTRASSE_ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.projektnummerAdatum"),
-    value: "PROJEKTNUMMER_ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.edatum"),
-    value: "EDATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.adatum"),
-    value: "ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.projektstrasse"),
-    value: "PROJEKTSTRASSE",
-  },
-];
 
 const jahrAbrufVonAdditionalRules = computed(() => {
   const jahrBis = modelValue.value.parameters?.jahrAbrufBis;

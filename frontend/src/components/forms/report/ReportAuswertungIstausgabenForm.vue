@@ -277,13 +277,16 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap,
+  ReportAuswertungIstausgabenSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { krisofpList } from "@/utils/enum-utils.ts";
+import { enumToList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -343,20 +346,8 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t(
-      "domain.report.auswertungIstausgaben.sortEnum.strasseProjektnummer"
-    ),
-    value: "STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungIstausgaben.sortEnum.fbStrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungIstausgaben.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungIstausgabenSort",
+  ReportAuswertungIstausgabenSort
+);
 </script>

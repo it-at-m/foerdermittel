@@ -359,6 +359,7 @@ import { useI18n } from "vue-i18n";
 
 import {
   ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap,
+  ReportAuswertungVerwendungsnachweisSort,
   ReportFormat,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
@@ -366,7 +367,11 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode.ts";
-import { getReportFormatOptions, krisofpList } from "@/utils/enum-utils.ts";
+import {
+  enumToList,
+  getReportFormatOptions,
+  krisofpList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -453,32 +458,10 @@ watch(
   }
 );
 
-const sortOptions = [
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.fbProjektnummer"
-    ),
-    value: "FOERDERBEREICH_PROJEKTNUMMER",
-  },
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.fbProjektstrasse"
-    ),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.strasseProjektnummer"
-    ),
-    value: "PROJEKTSTRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.projektnummer"
-    ),
-    value: "PROJEKTNUMMER",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungVerwendungsnachweisSort",
+  ReportAuswertungVerwendungsnachweisSort
+);
 
 const formatOptions = getReportFormatOptions([
   ReportFormat.PDF,

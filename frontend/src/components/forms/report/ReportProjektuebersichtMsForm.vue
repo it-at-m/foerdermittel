@@ -256,12 +256,17 @@ import { useI18n } from "vue-i18n";
 import {
   ReportFormat,
   ReportProjektuebersichtMsDTOPropertyValidationAttributesMap,
+  ReportProjektuebersichtMsSort,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getReportFormatOptions, krisofpList } from "@/utils/enum-utils.ts";
+import {
+  enumToList,
+  getReportFormatOptions,
+  krisofpList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -321,20 +326,10 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t("domain.report.projektUebersichtMs.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.projektUebersichtMs.sortEnum.strasseProjektnummer"),
-    value: "STRASSEPROJNR",
-  },
-  {
-    title: t("domain.report.projektUebersichtMs.sortEnum.fbProjektnummer"),
-    value: "FBPROJNR",
-  },
-];
+const sortOptions = enumToList(
+  "reportProjektuebersichtMsSort",
+  ReportProjektuebersichtMsSort
+);
 
 const formatOptions = getReportFormatOptions([
   ReportFormat.PDF,
