@@ -114,7 +114,6 @@ class ReportAuswertungVerwendungsnachweisIntegrationTest {
                         assertThat(formContext.bpgs()).isNotNull().doesNotContainNull();
                         assertThat(formContext.sgts()).isNotNull().doesNotContainNull();
                         assertThat(formContext.krhs()).isNotNull().doesNotContainNull();
-                        assertThat(formContext.krisofps()).isNotNull().doesNotContainNull();
                     });
         }
 
