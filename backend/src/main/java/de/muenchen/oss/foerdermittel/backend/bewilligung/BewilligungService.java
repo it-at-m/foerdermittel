@@ -2,7 +2,6 @@
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.AntragRepository;
-import de.muenchen.oss.foerdermittel.backend.antrag.dto.AntragMapper;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungCreateDTO;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungMapper;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungResponseDTO;
@@ -28,7 +27,6 @@ public class BewilligungService {
 
     private final BewilligungRepository bewilligungRepository;
     private final BewilligungMapper bewilligungMapper;
-    private final AntragMapper antragMapper;
     private final AntragRepository antragRepository;
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
