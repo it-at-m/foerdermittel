@@ -261,12 +261,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-autocomplete
           v-model="modelValue.parameters!.type"
           :items="formatOptions"
-          item-value="value"
-          label="Format"
-          variant="outlined"
+          :label="t('domain.report.common.reportFormat')"
           density="comfortable"
         />
       </v-col>
@@ -317,6 +315,7 @@ import {
   enumToList,
   getReportFormatOptions,
   krisofpList,
+  reportFormatList,
 } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();

@@ -329,13 +329,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-autocomplete
           v-model="modelValue.parameters!.type"
           :items="reportFormatList"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportFormat')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>

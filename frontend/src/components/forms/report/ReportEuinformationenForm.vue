@@ -59,12 +59,11 @@
       </v-col>
 
       <v-col md="6">
-        <v-select
+        <fm-autocomplete
           v-model="modelValue.parameters!.referatId"
           :items="referatOptions"
-          item-value="value"
           :label="t('domain.report.euinformation.referat')"
-          variant="outlined"
+          density="comfortable"
           clearable
         />
       </v-col>

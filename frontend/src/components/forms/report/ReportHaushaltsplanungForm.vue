@@ -105,12 +105,11 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <v-select
+        <fm-autocomplete
           v-model="modelValue.parameters!.type"
           :items="reportFormatList"
-          item-value="value"
-          label="Format"
-          variant="outlined"
+          :label="t('domain.report.common.reportFormat')"
+          density="comfortable"
         />
       </v-col>
     </v-row>
