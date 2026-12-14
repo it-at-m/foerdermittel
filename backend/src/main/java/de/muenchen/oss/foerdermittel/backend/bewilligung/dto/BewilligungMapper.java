@@ -5,6 +5,7 @@ import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung_;
 import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
+import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -42,4 +43,6 @@ public abstract class BewilligungMapper {
     @Mapping(target = Bewilligung_.PROJEKT, ignore = true)
     @Mapping(target = Bewilligung_.ANTRAG, ignore = true)
     public abstract void update(Bewilligung source, @MappingTarget Bewilligung target);
+
+    public abstract List<BewilligungResponseDTO> toFormContext(List<Bewilligung> bewilligungen);
 }

@@ -7,7 +7,7 @@
     <v-row>
       <v-col
         cols="12"
-        md="6"
+        md="3"
       >
         <fm-autocomplete
           v-model="modelValue.projnr"
@@ -26,11 +26,44 @@
           density="comfortable"
         />
       </v-col>
+
+      <v-col
+        v-if="selectedProjekt"
+        cols="9"
+      >
+        <v-row>
+          <v-col cols="3">
+            <fm-text-field
+              :model-value="selectedProjekt.projnr"
+              :label="t('model.bewilligung.projnr')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="3">
+            <fm-text-field
+              :model-value="selectedProjekt.pname"
+              :label="t('model.bewilligung.pname')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+          <v-col cols="3">
+            <fm-number-input
+              :model-value="selectedProjekt.fobFb"
+              :label="t('model.bewilligung.fobFb')"
+              :display-mode="InputDisplayMode.READ"
+              rows="1"
+            />
+          </v-col>
+        </v-row>
+      </v-col>
     </v-row>
+
     <v-row>
       <v-col
         cols="12"
-        md="6"
+        md="3"
       >
         <fm-autocomplete
           v-model="modelValue.antId"
@@ -44,6 +77,7 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="antId"
+          :additional-rules="[bewilligungExists]"
           :disabled="!modelValue.projnr"
           density="comfortable"
           clearable
@@ -52,10 +86,10 @@
 
       <v-col
         v-if="selectedAntrag"
-        cols="6"
+        cols="8"
       >
         <v-row>
-          <v-col cols="5">
+          <v-col cols="3">
             <fm-date-input
               :model-value="selectedAntrag.antragsdatum"
               :label="t('model.bewilligung.antragsdatum')"
@@ -63,7 +97,7 @@
               rows="1"
             />
           </v-col>
-          <v-col cols="5">
+          <v-col cols="3">
             <fm-text-field
               :model-value="selectedAntrag.antragstyp"
               :label="t('model.bewilligung.antragstyp')"
@@ -71,41 +105,47 @@
               rows="1"
             />
           </v-col>
-          <v-col cols="5">
+          <v-col cols="3">
             <fm-number-input
               :model-value="selectedAntrag.zwfkosten"
+              prefix="€"
               :label="t('model.bewilligung.zwfkosten')"
               :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
-          <v-col cols="5">
+          <v-col cols="3">
             <fm-number-input
               :model-value="selectedAntrag.geskosten"
+              prefix="€"
               :label="t('model.bewilligung.geskosten')"
               :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
-          <v-col cols="5">
+          <v-col cols="3">
             <fm-number-input
               :model-value="selectedAntrag.asuZ"
               :label="t('model.bewilligung.asuZ')"
+              prefix="€"
               :display-mode="InputDisplayMode.READ"
+              required
               rows="1"
             />
           </v-col>
-          <v-col cols="5">
+          <v-col cols="3">
             <fm-number-input
               :model-value="selectedAntrag.asuD"
+              prefix="€"
               :label="t('model.bewilligung.asuD')"
               :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
-          <v-col cols="5">
+          <v-col cols="3">
             <fm-number-input
               :model-value="selectedAntrag.asuK"
+              prefix="€"
               :label="t('model.bewilligung.asuK')"
               :display-mode="InputDisplayMode.READ"
               rows="1"
@@ -175,6 +215,7 @@
           "
           validation-attribute-key="bzuwendungZ"
           :disabled="!hasProjektAndAntrag"
+          :required="true"
           control-variant="hidden"
           density="comfortable"
         />
@@ -191,6 +232,7 @@
           "
           validation-attribute-key="bzuwendungD"
           :disabled="!hasProjektAndAntrag"
+          :required="true"
           control-variant="hidden"
           density="comfortable"
         />
@@ -207,6 +249,7 @@
           "
           validation-attribute-key="bzuwendungK"
           :disabled="!hasProjektAndAntrag"
+          :required="true"
           control-variant="hidden"
           density="comfortable"
         />
@@ -270,7 +313,8 @@
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="bdatum"
-          :disabled="!hasProjektAndAntrag"
+          :required="true"
+          :disabled="!hasRequiredAmounts || !hasProjektAndAntrag"
           density="comfortable"
         />
       </v-col>
@@ -288,6 +332,7 @@
           validation-attribute-key="bzuwart"
           :label="t('model.bewilligung.bzuwart')"
           :disabled="!hasProjektAndAntrag"
+          :required="true"
           density="comfortable"
           clearable
         />
@@ -306,6 +351,7 @@
           validation-attribute-key="krw"
           :label="t('model.bewilligung.krw')"
           :disabled="!hasProjektAndAntrag"
+          :required="true"
           density="comfortable"
           clearable
         />
@@ -382,6 +428,10 @@ defineExpose({ validate });
 
 const antraege = computed(() => bewilligungFormContext.antraege ?? []);
 
+const bewilligungen = computed(
+  () => bewilligungFormContext.bewilligungen ?? []
+);
+
 const projektItems = computed(() => {
   const projekte = new Map(
     antraege.value.map((antrag) => [
@@ -390,6 +440,7 @@ const projektItems = computed(() => {
         projnr: antrag.projnr,
         pname: antrag.pname,
         pstrasse: antrag.pstrasse,
+        fobFb: antrag.fobFb,
       },
     ])
   );
@@ -407,6 +458,23 @@ function projektExists(projnr?: string) {
     t("model.antrag.validation.projektNotFound")
   );
 }
+
+function bewilligungExists(antId?: number) {
+  return (
+    !antId ||
+    !bewilligungen.value.some(
+      (bewilligung) =>
+        bewilligung.antId === antId &&
+        bewilligung.projnr === modelValue.value.projnr &&
+        bewilligung.id !== modelValue.value.id
+    ) ||
+    "Für diesen Antrag existiert bereits eine Bewilligung."
+  );
+}
+
+const selectedProjekt = computed(() =>
+  antraege.value.find((projekt) => projekt.projnr === modelValue.value.projnr)
+);
 
 const selectedAntrag = computed(() =>
   antraege.value.find((antrag) => antrag.antId === modelValue.value.antId)
@@ -435,8 +503,70 @@ watch(
   }
 );
 
+function resetVorbelegung() {
+  Object.assign(modelValue.value, {
+    afsatz: 0,
+    bfsatz: 0,
+    bzwfkosten: 0,
+    bzuwendungZ: undefined,
+    bzuwendungD: undefined,
+    bzuwendungK: undefined,
+    geszuwendungen: 0,
+    geskonnex: 0,
+    bzuwart: undefined,
+    krw: undefined,
+    bdatum: undefined,
+    baktenzeichen: "",
+    notizen: "",
+  });
+}
+
+function uebernehmeLetzteBewilligung(antId: number) {
+  const letzteBewilligung = [...bewilligungen.value]
+    .filter((bewilligung) => bewilligung.antId === antId)
+    .at(-1);
+
+  if (!letzteBewilligung) {
+    resetVorbelegung();
+    return;
+  }
+
+  Object.assign(modelValue.value, {
+    bzwfkosten: letzteBewilligung.bzwfkosten ?? 0,
+    bzuwendungZ: letzteBewilligung.bzuwendungZ ?? 0,
+    bzuwendungD: letzteBewilligung.bzuwendungD ?? 0,
+    bzuwendungK: letzteBewilligung.bzuwendungK ?? 0,
+    geszuwendungen: letzteBewilligung.geszuwendungen ?? 0,
+    geskonnex: letzteBewilligung.geskonnex ?? 0,
+    bzuwart: letzteBewilligung.bzuwart,
+    krw: letzteBewilligung.krw,
+  });
+}
+
+watch(
+  () => modelValue.value.antId,
+  (antId) => {
+    if (displayMode !== InputDisplayMode.CREATE) {
+      return;
+    }
+
+    if (antId != null) {
+      uebernehmeLetzteBewilligung(antId);
+    } else {
+      resetVorbelegung();
+    }
+  }
+);
+
 const hasProjektAndAntrag = computed(
   () => !!modelValue.value.projnr && !!modelValue.value.antId
+);
+
+const hasRequiredAmounts = computed(
+  () =>
+    modelValue.value.bzuwendungZ != null &&
+    modelValue.value.bzuwendungD != null &&
+    modelValue.value.bzuwendungK != null
 );
 
 const krwBezeichnungen = new Map<string, string>([

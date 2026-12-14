@@ -15,14 +15,14 @@ public record BewilligungCreateDTO(
         @Digits(integer = 6, fraction = 2) BigDecimal afsatz,
         @Digits(integer = 6, fraction = 2) BigDecimal bfsatz,
         @Digits(integer = 10, fraction = 0) BigDecimal bzwfkosten,
-        @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungZ,
-        @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungD,
-        @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungK,
+        @NotNull @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungZ,
+        @NotNull @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungD,
+        @NotNull @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungK,
         @Digits(integer = 10, fraction = 0) BigDecimal geszuwendungen,
         @Digits(integer = 10, fraction = 0) BigDecimal geskonnex,
         @Size(max = 20) String baktenzeichen,
         @Size(max = 4000) String notizen,
-        LocalDate bdatum,
-        Bzuwart bzuwart,
-        Krw krw) {
+        @NotNull LocalDate bdatum,
+        @NotNull Bzuwart bzuwart,
+        @NotNull Krw krw) {
 }

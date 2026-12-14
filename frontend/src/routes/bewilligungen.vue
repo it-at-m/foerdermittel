@@ -289,9 +289,7 @@ const bewilligungFormContext = computed(
   () => bewilligungApi.context?.data.value as BewilligungFormContext | undefined
 );
 
-const antraege = computed(
-  () => bewilligungFormContext.value?.antraege ?? []
-);
+const antraege = computed(() => bewilligungFormContext.value?.antraege ?? []);
 type BewilligungFormType = InstanceType<typeof BewilligungForm>;
 
 const bewilligungFormRef =
