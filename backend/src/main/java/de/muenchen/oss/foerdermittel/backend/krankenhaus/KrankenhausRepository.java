@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface KrankenhausRepository extends PagingAndSortingRepository<Krankenhaus, String>, ListCrudRepository<Krankenhaus, String>,
         InsertAndUpdateRepository<Krankenhaus> {
 
-    @Query("SELECT k.krhname FROM Krankenhaus k")
+    @Query("SELECT k." + Krankenhaus_.KRHNAME + " FROM Krankenhaus k")
     List<String> findAllKrhNamen();
 
     List<Krankenhaus> findAllByOrderByKrhnameAsc();

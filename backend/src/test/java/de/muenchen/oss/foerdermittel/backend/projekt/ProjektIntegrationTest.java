@@ -10,6 +10,7 @@ import de.muenchen.oss.foerdermittel.backend.TestSecurityConfiguration;
 import de.muenchen.oss.foerdermittel.backend.TestUtils;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammRepository;
+import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity_;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichRepository;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
@@ -143,8 +144,8 @@ class ProjektIntegrationTest {
         exampleEntity.setKauf(false);
         exampleEntity.setRefinanzierbar(true);
 
-        ReflectionTestUtils.setField(exampleEntity, "anlagevon", "test");
-        ReflectionTestUtils.setField(exampleEntity, "anlagedatum", LocalDateTime.now());
+        ReflectionTestUtils.setField(exampleEntity, AuditableEntity_.ANLAGEVON, "test");
+        ReflectionTestUtils.setField(exampleEntity, AuditableEntity_.ANLAGEDATUM, LocalDateTime.now());
 
         projektRepository.save(exampleEntity);
     }

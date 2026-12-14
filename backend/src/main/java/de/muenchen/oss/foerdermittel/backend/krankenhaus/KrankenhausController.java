@@ -40,7 +40,7 @@ public class KrankenhausController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<KrankenhausResponseDTO> getKrankenhaeuser(@ParameterObject @PageableDefault(
-            sort = "krhname"
+            sort = Krankenhaus_.KRHNAME
     ) final Pageable pageable) {
         final Page<Krankenhaus> pageWithKrankenhaus = krankenhausService.getKrankenhaeuser(pageable);
         final List<KrankenhausResponseDTO> krankenhausResponseDTOList = pageWithKrankenhaus.getContent().stream()

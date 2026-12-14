@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 public interface FoerderbereichRepository extends PagingAndSortingRepository<Foerderbereich, BigDecimal>, ListCrudRepository<Foerderbereich, BigDecimal>,
         InsertAndUpdateRepository<Foerderbereich> {
 
-    @Query("SELECT f.fb FROM Foerderbereich f ORDER BY f.fb")
+    @Query("SELECT f." + Foerderbereich_.FB + " FROM Foerderbereich f ORDER BY f." + Foerderbereich_.FB)
     List<BigDecimal> findAllFb();
 
     List<Foerderbereich> findAllByOrderByFbAsc();

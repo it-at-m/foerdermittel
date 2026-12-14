@@ -7,6 +7,7 @@ import de.muenchen.oss.foerdermittel.backend.TestSecurityConfiguration;
 import de.muenchen.oss.foerdermittel.backend.TestUtils;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammRepository;
+import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity_;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichRepository;
 import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt;
@@ -89,7 +90,7 @@ public class ReportAuswertungBewilligungenIntegrationTest {
     private SiedlungsgebietRepository siedlungsgebietRepository;
 
     @Autowired
-    private BauprogrammRepository bauprogrammRepository;;
+    private BauprogrammRepository bauprogrammRepository;
 
     @Nested
     class GetReportAuswertungbewilligungen {
@@ -137,8 +138,8 @@ public class ReportAuswertungBewilligungenIntegrationTest {
             projekt.setKauf(false);
             projekt.setRefinanzierbar(true);
 
-            ReflectionTestUtils.setField(projekt, "anlagevon", "test");
-            ReflectionTestUtils.setField(projekt, "anlagedatum", LocalDateTime.now());
+            ReflectionTestUtils.setField(projekt, AuditableEntity_.ANLAGEVON, "test");
+            ReflectionTestUtils.setField(projekt, AuditableEntity_.ANLAGEDATUM, LocalDateTime.now());
 
             projektRepository.save(projekt);
         }

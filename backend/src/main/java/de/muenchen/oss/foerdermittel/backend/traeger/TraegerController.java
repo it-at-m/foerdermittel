@@ -41,7 +41,7 @@ public class TraegerController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<TraegerResponseDTO> getTraeger(@ParameterObject @PageableDefault(
-            sort = "kurzform"
+            sort = Traeger_.KURZFORM
     ) final Pageable pageable) {
         final Page<Traeger> pageWithTraeger = traegerService.getTraeger(pageable);
         final List<TraegerResponseDTO> traegerResponseDTOList = pageWithTraeger.getContent().stream()

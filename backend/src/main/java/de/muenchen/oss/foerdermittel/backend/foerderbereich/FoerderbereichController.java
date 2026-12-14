@@ -41,7 +41,7 @@ public class FoerderbereichController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<FoerderbereichResponseDTO> getFoerderbereiche(@ParameterObject @PageableDefault(
-            sort = "fb"
+            sort = Foerderbereich_.FB
     ) final Pageable pageable) {
         final Page<Foerderbereich> pageWithFoerderbereiche = foerderbereichService.getFoerderbereiche(pageable);
         final List<FoerderbereichResponseDTO> foerderbereichResponseDTOList = pageWithFoerderbereiche.getContent().stream()

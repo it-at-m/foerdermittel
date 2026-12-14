@@ -1,7 +1,9 @@
 package de.muenchen.oss.foerdermittel.backend.unterabschnitt.dto;
 
 import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
+import de.muenchen.oss.foerdermittel.backend.hauptabschnitt.Hauptabschnitt_;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
+import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt_;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -12,21 +14,21 @@ public abstract class UnterabschnittMapper {
 
     private static final String HAS_HA = "hasHa";
 
-    @Mapping(source = "ua", target = "id")
-    @Mapping(source = "ua", target = "ua")
-    @Mapping(source = "hasHa.ha", target = HAS_HA)
-    @Mapping(source = "hasHa.bezeichnung", target = "haBezeichnung")
+    @Mapping(source = Unterabschnitt_.UA, target = "id")
+    @Mapping(source = Unterabschnitt_.UA, target = "ua")
+    @Mapping(source = Unterabschnitt_.HAS_HA + "." + Hauptabschnitt_.HA, target = HAS_HA)
+    @Mapping(source = Unterabschnitt_.HAS_HA + "." + Hauptabschnitt_.BEZEICHNUNG, target = "haBezeichnung")
     public abstract UnterabschnittResponseDTO toDTO(Unterabschnitt unterabschnitt);
 
-    @Mapping(target = HAS_HA, source = HAS_HA, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
+    @Mapping(target = Unterabschnitt_.HAS_HA, source = HAS_HA, qualifiedByName = ReferenceMapper.RESOLVE_DATABASE)
     public abstract Unterabschnitt toEntity(UnterabschnittCreateDTO unterabschnittCreateDTO);
 
-    @Mapping(target = "ua", ignore = true)
-    @Mapping(target = HAS_HA, ignore = true)
+    @Mapping(target = Unterabschnitt_.UA, ignore = true)
+    @Mapping(target = Unterabschnitt_.HAS_HA, ignore = true)
     public abstract Unterabschnitt toEntity(UnterabschnittUpdateDTO unterabschnittUpdateDTO);
 
-    @Mapping(target = "ua", ignore = true)
-    @Mapping(target = HAS_HA, ignore = true)
+    @Mapping(target = Unterabschnitt_.UA, ignore = true)
+    @Mapping(target = Unterabschnitt_.HAS_HA, ignore = true)
     public abstract void update(Unterabschnitt source, @MappingTarget Unterabschnitt target);
 
     public abstract List<UnterabschnittFormContextDTO> toFormContext(List<Unterabschnitt> unterabschnittList);

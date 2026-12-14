@@ -2,6 +2,7 @@
 package de.muenchen.oss.foerdermittel.backend.hhjahr;
 
 import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan;
+import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan_;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -32,15 +33,13 @@ public class Hhjahr implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @Column(name = "hhjahr", nullable = false)
+    @Column(nullable = false)
     @NotNull @Min(0) @Digits(integer = 4, fraction = 0) private BigDecimal hhjahr;
 
-    @Column(name = "hhbezeichnung")
     @NotNull @Size(min = 1, max = 200) private String hhbezeichnung;
 
-    @Column(name = "notizen")
     @Size(max = 4000) private String notizen;
 
-    @OneToMany(mappedBy = "hhjJahr", fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = Hhplan_.HHJ_JAHR, fetch = FetchType.LAZY)
     private List<Hhplan> hhplanlisten = new ArrayList<>();
 }

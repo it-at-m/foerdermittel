@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface ListennameRepository extends PagingAndSortingRepository<Listenname, String>, ListCrudRepository<Listenname, String>,
         InsertAndUpdateRepository<Listenname> {
 
-    @Query("SELECT l.kurzbez FROM Listenname l")
+    @Query("SELECT l." + Listenname_.KURZBEZ + " FROM Listenname l")
     List<String> findAllKurzBezn();
 
     List<Listenname> findAllByOrderByKurzbezAsc();

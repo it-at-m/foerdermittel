@@ -9,6 +9,6 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 public interface ArchivRepository extends PagingAndSortingRepository<Archiv, Long>, ListCrudRepository<Archiv, Long>,
         InsertAndUpdateRepository<Archiv> {
 
-    @Query("SELECT a.id FROM Archiv a")
+    @Query("SELECT a." + Archiv_.ID + " FROM Archiv a")
     List<Long> findAllWithProjekt();
 }

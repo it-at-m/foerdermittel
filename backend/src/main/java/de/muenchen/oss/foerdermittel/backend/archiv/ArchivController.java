@@ -5,6 +5,7 @@ import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivMapper;
 import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.archiv.dto.ArchivUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.configuration.OpenAPIDocumentationConfiguration;
+import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
 import de.muenchen.oss.foerdermittel.backend.util.ControllerUtils;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
@@ -41,7 +42,7 @@ public class ArchivController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<ArchivResponseDTO> getArchiveintraege(
-            @ParameterObject @PageableDefault(sort = { "projekt.projnr", "speicherDatum" }) final Pageable pageable) {
+            @ParameterObject @PageableDefault(sort = { Archiv_.PROJEKT + "." + Projekt_.PROJNR, Archiv_.SPEICHER_DATUM }) final Pageable pageable) {
 
         final Page<Archiv> pageWithArchiv = archivService.getArchive(pageable);
 

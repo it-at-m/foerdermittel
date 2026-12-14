@@ -4,6 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
 import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan;
+import de.muenchen.oss.foerdermittel.backend.hhplan.Hhplan_;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.Krankenhaus;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
@@ -50,31 +51,28 @@ public class Projekt extends AuditableEntity implements Serializable {
     // ========= //
 
     @Id
-    @Column(name = "projnr", nullable = false)
+    @Column(nullable = false)
     @NotNull @Size(min = 7, max = 7) private String projnr;
 
-    @Column(name = "jahr")
     private String jahr;
 
-    @Column(name = "projart")
     @Size(max = 50) private String projart;
 
-    @Column(name = "refinanzierbar", nullable = false)
+    @Column(nullable = false)
     private Boolean refinanzierbar;
 
-    @Column(name = "kauf", nullable = false)
+    @Column(nullable = false)
     private Boolean kauf;
 
-    @Column(name = "kripplatz", precision = 10)
+    @Column(precision = 10)
     private BigDecimal kripplatz;
 
-    @Column(name = "kigaplatz", precision = 10)
+    @Column(precision = 10)
     private BigDecimal kigaplatz;
 
-    @Column(name = "hortplatz", precision = 10)
+    @Column(precision = 10)
     private BigDecimal hortplatz;
 
-    @Column(name = "notizen")
     @Size(max = 4000) private String notizen;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -84,16 +82,14 @@ public class Projekt extends AuditableEntity implements Serializable {
     )
     private Foerderbereich fobFb;
 
-    @Column(name = "lfdnr1", length = 1)
+    @Column(length = 1)
     private String lfdnr1;
 
-    @Column(name = "lfdnr2", length = 2)
+    @Column(length = 2)
     private String lfdnr2;
 
-    @Column(name = "pname")
     @Size(max = 100) private String pname;
 
-    @Column(name = "pstrasse")
     @Size(max = 100) private String pstrasse;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -137,16 +133,16 @@ public class Projekt extends AuditableEntity implements Serializable {
 
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "krisofp", columnDefinition = "projekte_krisofp")
+    @Column(columnDefinition = "projekte_krisofp")
     private Krisofp krisofp;
 
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
-    @Column(name = "krhzweck", columnDefinition = "projekte_krhzweck")
+    @Column(columnDefinition = "projekte_krhzweck")
     private Krhzweck krhzweck;
 
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
-    @OneToMany(mappedBy = "proProjnr")
+    @OneToMany(mappedBy = Hhplan_.PRO_PROJNR)
     private List<Hhplan> hhplaene;
 }

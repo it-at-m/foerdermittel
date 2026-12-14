@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 public interface SiedlungsgebietRepository extends PagingAndSortingRepository<Siedlungsgebiet, BigDecimal>, ListCrudRepository<Siedlungsgebiet, BigDecimal>,
         InsertAndUpdateRepository<Siedlungsgebiet> {
 
-    @Query("SELECT s.siedlungsgebiet FROM Siedlungsgebiet s")
+    @Query("SELECT s." + Siedlungsgebiet_.SIEDLUNGSGEBIET + " FROM Siedlungsgebiet s")
     List<BigDecimal> findAllSiedlungsgebiete();
 
     List<Siedlungsgebiet> findAllByOrderBySiedlungsgebietAsc();
