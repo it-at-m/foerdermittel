@@ -42,7 +42,11 @@ public class IstkostenController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<IstkostenResponseDTO> getIstkostenEintraege(
-            @ParameterObject @PageableDefault(sort = { "id.jahr", "id.monat", "id.projnr" }, direction = Direction.DESC) final Pageable pageable) {
+            @ParameterObject @PageableDefault(
+                    sort = { Istkosten_.ID + "." + IstkostenPrimaryKey_.JAHR, Istkosten_.ID + "." + IstkostenPrimaryKey_.MONAT,
+                            Istkosten_.ID + "." + IstkostenPrimaryKey_.PROJNR },
+                    direction = Direction.DESC
+            ) final Pageable pageable) {
 
         final Page<Istkosten> pageWithIstkosten = istkostenService.getIstkostenEintraege(pageable);
 

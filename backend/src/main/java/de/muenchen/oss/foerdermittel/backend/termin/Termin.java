@@ -11,7 +11,6 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
@@ -51,19 +50,15 @@ public class Termin implements Serializable {
     )
     @NotNull private Projekt projekt;
 
-    @Column(name = "termin", nullable = false)
+    @Column(nullable = false)
     @NotNull private LocalDate termin;
 
-    @Column(name = "zustaendig")
     @Size(min = 1, max = 30) private String zustaendig;
 
-    @Column(name = "ueberwachung")
     private Boolean ueberwachung;
 
-    @Column(name = "telefon")
-    @Size(min = 1, max = 30) @Pattern(regexp = "\\d*") private String telefon;
+    @Size(min = 1, max = 30) private String telefon;
 
-    @Column(name = "notizen")
     private String notizen;
 
 }

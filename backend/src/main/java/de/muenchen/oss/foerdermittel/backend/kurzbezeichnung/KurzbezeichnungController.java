@@ -40,7 +40,7 @@ public class KurzbezeichnungController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<KurzbezeichnungResponseDTO> getKurzbezeichnungen(@ParameterObject @PageableDefault(
-            sort = "kurzbez"
+            sort = Kurzbezeichnung_.KURZBEZ
     ) final Pageable pageable) {
         final Page<Kurzbezeichnung> pageWithKurzbezeichnung = kurzbezeichnungService.getKurzbezeichnungen(pageable);
         final List<KurzbezeichnungResponseDTO> kurzbezeichnungResponseDTOList = pageWithKurzbezeichnung.getContent().stream()

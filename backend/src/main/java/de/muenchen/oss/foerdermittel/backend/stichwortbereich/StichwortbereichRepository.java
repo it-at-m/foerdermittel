@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface StichwortbereichRepository extends PagingAndSortingRepository<Stichwortbereich, String>, ListCrudRepository<Stichwortbereich, String>,
         InsertAndUpdateRepository<Stichwortbereich> {
 
-    @Query("SELECT s.bereich FROM Stichwortbereich s")
+    @Query("SELECT s." + Stichwortbereich_.BEREICH + " FROM Stichwortbereich s")
     List<String> findAllStichwortbereiche();
 
     List<Stichwortbereich> findAllByOrderByBereichAsc();

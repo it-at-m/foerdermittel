@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
 public interface StadtbezirkRepository extends PagingAndSortingRepository<Stadtbezirk, BigDecimal>, ListCrudRepository<Stadtbezirk, BigDecimal>,
         InsertAndUpdateRepository<Stadtbezirk> {
 
-    @Query("SELECT s.stadtbezirk FROM Stadtbezirk s")
+    @Query("SELECT s." + Stadtbezirk_.STADTBEZIRK + " FROM Stadtbezirk s")
     List<BigDecimal> findAllStadtbezirke();
 
     List<Stadtbezirk> findAllByOrderByStadtbezirkAsc();

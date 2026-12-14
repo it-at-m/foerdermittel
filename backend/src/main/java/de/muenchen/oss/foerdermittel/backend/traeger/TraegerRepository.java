@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 public interface TraegerRepository extends PagingAndSortingRepository<Traeger, BigDecimal>, ListCrudRepository<Traeger, BigDecimal>,
         InsertAndUpdateRepository<Traeger> {
 
-    @Query("SELECT t.kurzform FROM Traeger t")
+    @Query("SELECT t." + Traeger_.KURZFORM + " FROM Traeger t")
     List<BigDecimal> findAllKurzformen();
 
     List<Traeger> findAllByOrderByKurzformAsc();

@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface IstkostenRepository extends ListCrudRepository<Istkosten, IstkostenPrimaryKey>, PagingAndSortingRepository<Istkosten, IstkostenPrimaryKey>,
         InsertAndUpdateRepository<Istkosten> {
 
-    @Query("SELECT i.id FROM Istkosten i")
+    @Query("SELECT i." + Istkosten_.ID + " FROM Istkosten i")
     List<IstkostenPrimaryKey> findAllIstkostenIds();
 
 }

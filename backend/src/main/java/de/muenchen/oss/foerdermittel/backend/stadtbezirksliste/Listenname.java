@@ -43,7 +43,7 @@ public class Listenname implements Serializable {
     @NotNull @Size(min = 1, max = 200) private String bezeichnung;
 
     @OneToMany(
-            mappedBy = "listenName",
+            mappedBy = Stadtbezirksliste_.LISTEN_NAME,
             cascade = {
                     CascadeType.PERSIST,
                     CascadeType.MERGE

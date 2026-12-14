@@ -41,7 +41,7 @@ public class ReferatController {
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public Page<ReferatResponseDTO> getReferate(@ParameterObject @PageableDefault(
-            sort = "refnr"
+            sort = Referat_.REFNR
     ) final Pageable pageable) {
         final Page<Referat> pageWithReferate = referatService.getReferate(pageable);
         final List<ReferatResponseDTO> referatResponseDTOList = pageWithReferate.getContent().stream()
