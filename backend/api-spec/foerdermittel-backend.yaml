@@ -3167,6 +3167,13 @@ paths:
       tags:
       - bewilligung-controller
       operationId: getBewilligungFormContext
+      parameters:
+      - name: antId
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
       responses:
         "200":
           description: OK
@@ -3965,18 +3972,30 @@ components:
           type: string
           format: date
         bzuwart:
-          type: string
-          enum:
-          - G
-          - R
-          - T
-          - V
+          $ref: "#/components/schemas/Bzuwart"
         krw:
-          type: string
-          enum:
-          - Z
-          - H
-          - P
+          $ref: "#/components/schemas/Krw"
+    Bzuwart:
+      type: string
+      enum:
+      - G
+      - R
+      - T
+      - V
+    Krw:
+      type: string
+      enum:
+      - Z
+      - H
+      - P
+    Antragstyp:
+      type: string
+      enum:
+      - A
+      - E
+      - F
+      - U
+      - V
     BewilligungResponseDTO:
       required:
       - afsatz
@@ -4014,13 +4033,7 @@ components:
           type: string
           format: date
         antragstyp:
-          type: string
-          enum:
-          - A
-          - E
-          - F
-          - U
-          - V
+          $ref: "#/components/schemas/Antragstyp"
         zwfkosten:
           type: number
         asuZ:
@@ -4066,18 +4079,9 @@ components:
           type: string
           format: date
         bzuwart:
-          type: string
-          enum:
-          - G
-          - R
-          - T
-          - V
+          $ref: "#/components/schemas/Bzuwart"
         krw:
-          type: string
-          enum:
-          - Z
-          - H
-          - P
+          $ref: "#/components/schemas/Krw"
         anlagedatum:
           type: string
           format: date-time
@@ -4284,14 +4288,6 @@ components:
           type: number
         notizen:
           type: string
-    Antragstyp:
-      type: string
-      enum:
-      - A
-      - E
-      - F
-      - U
-      - V
     AntragResponseDTO:
       required:
       - anlagedatum
@@ -4762,18 +4758,9 @@ components:
           type: string
           format: date
         bzuwart:
-          type: string
-          enum:
-          - G
-          - R
-          - T
-          - V
+          $ref: "#/components/schemas/Bzuwart"
         krw:
-          type: string
-          enum:
-          - Z
-          - H
-          - P
+          $ref: "#/components/schemas/Krw"
     BenutzerhinweisCreateDTO:
       required:
       - bedienung
@@ -6045,13 +6032,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/BauprogrammFormContextDTO"
-    Bzuwart:
-      type: string
-      enum:
-      - G
-      - R
-      - T
-      - V
     ReportAuswertungBewilligungenDTO:
       required:
       - sort
@@ -6973,13 +6953,7 @@ components:
           type: integer
           format: int64
         antragstyp:
-          type: string
-          enum:
-          - A
-          - E
-          - F
-          - U
-          - V
+          $ref: "#/components/schemas/Antragstyp"
         antragsdatum:
           type: string
           format: date
@@ -7012,23 +6986,8 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AntragBasicFormContextDTO"
-        krws:
-          type: array
-          items:
-            type: string
-            enum:
-            - Z
-            - H
-            - P
-        bzuwarts:
-          type: array
-          items:
-            type: string
-            enum:
-            - G
-            - R
-            - T
-            - V
+        letzteBewilligung:
+          $ref: "#/components/schemas/BewilligungResponseDTO"
     PagedModelBauprogrammResponseDTO:
       required:
       - content
