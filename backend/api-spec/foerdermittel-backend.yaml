@@ -2,7 +2,7 @@ openapi: 3.0.1
 info:
   title: foerdermittel-backend
   description: Backend component for the application foerdermittel
-  version: 0.7.0-SNAPSHOT
+  version: 0.7.1-SNAPSHOT
 servers:
 - url: http://localhost:8086
   description: Generated server url
@@ -2843,6 +2843,41 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ReportAnnahmeAnordnungSapFormContext"
+      security:
+      - bearerAuth: []
+  /report/VorzeitigerBaubeginn/form-context:
+    get:
+      tags:
+      - report-vorzeitiger-baubeginn-controller
+      operationId: getReportVorzeitigerBaubeginnFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportVorzeitigerBaubeginnFormContext"
+      security:
+      - bearerAuth: []
+  /report/VorzeitigerBaubeginn/:
+    get:
+      tags:
+      - report-vorzeitiger-baubeginn-controller
+      operationId: getReportVorzeitigerBaubeginn
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportVorzeitigerBaubeginnDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
       security:
       - bearerAuth: []
   /referate/form-context:
@@ -6579,6 +6614,123 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+    ReportVorzeitigerBaubeginnFormContext:
+      required:
+      - antraege
+      - bezs
+      - fbs
+      - krisofps
+      - kurzs
+      - projs
+      - sbls
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        krisofps:
+          type: array
+          items:
+            type: string
+            enum:
+            - F
+            - K
+            - S
+            - V
+            - W
+            - X
+            - "Y"
+            - Z
+        antraege:
+          type: array
+          items:
+            type: string
+            enum:
+            - E
+            - V
+            - A
+            - F
+            - U
+    ReportVorzeitigerBaubeginnDTO:
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        fag:
+          type: boolean
+        notiz:
+          type: boolean
+        krisofp:
+          type: string
+          enum:
+          - F
+          - K
+          - S
+          - V
+          - W
+          - X
+          - "Y"
+          - Z
+        antragstyp:
+          type: string
+          enum:
+          - E
+          - V
+          - A
+          - F
+          - U
     PagedModelReferatResponseDTO:
       required:
       - content

@@ -24,8 +24,8 @@ public class ReportVorzeitigerBaubeginnMapper {
         parameters.put("P_PSTRASSE", ReportControllerUtil.toLikeParameter(dto.pstrasse()));
         parameters.put("P_PNAME", ReportControllerUtil.toLikeParameter(dto.pname()));
         parameters.put("P_PROJNR", ReportControllerUtil.toTrimmedStringOrNull(dto.projnr()));
-        parameters.put("P_FAG", ReportControllerUtil.toTrimmedStringOrNull(dto.fag()));
-        parameters.put("P_NOTIZ", ReportControllerUtil.toTrimmedStringOrNull(dto.fag()));
+        parameters.put("P_FAG", dto.fag() ? "1" : "0");
+        parameters.put("P_NOTIZ", dto.fag() ? "1" : "0");
         parameters.put(
                 "P_KRISOFP",
                 dto.krisofp() != null

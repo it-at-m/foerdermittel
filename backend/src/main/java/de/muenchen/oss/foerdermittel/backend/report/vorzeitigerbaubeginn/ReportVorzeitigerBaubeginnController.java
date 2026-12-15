@@ -28,7 +28,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Slf4j
 @RequiredArgsConstructor
-@RequestMapping("/report/VorzeitigerBaubeginn")
+@RequestMapping("/report/vorzeitigerbaubeginn")
 @SecurityRequirement(name = OpenAPIDocumentationConfiguration.SECURITY_SCHEME_NAME)
 public class ReportVorzeitigerBaubeginnController {
 

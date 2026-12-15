@@ -473,6 +473,10 @@
           "fbProjektstrasse": "Förderbereich, Projektstraße"
         }
       },
+      "vorzeitigerBaubeginn": {
+        "modelName": "Vorzeitiger Baubeginn",
+        "notiz": "Ausgabe Notizen"
+      },
       "auswertungTermine": {
         "modelName": "Auswertung Termine",
         "jahr": "Termin im Jahr",

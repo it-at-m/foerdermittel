@@ -19,7 +19,7 @@ public record ReportVorzeitigerBaubeginnDTO(
         @Size(max = 30) String pname,
         @Size(max = 7) String projnr,
         boolean fag,
-        boolean notizen,
+        boolean notiz,
         Krisofp krisofp,
         Antragstyp antragstyp) {
 }
