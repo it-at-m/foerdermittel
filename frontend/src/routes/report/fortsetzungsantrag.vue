@@ -28,6 +28,7 @@ import type { GetReportFortsetzungsantragRequest } from "@/apis/generated/foerde
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import { ReportFormat } from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import ReportFortsetzungsantragForm from "@/components/forms/report/ReportFortsetzungsantragForm.vue";
@@ -55,7 +56,7 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportFortsetzungsantragRequest> = {
     bez: "",
     fag: "1",
     ofPro: "1",
-    type: "PDF",
+    type: ReportFormat.PDF,
   },
 };
 
