@@ -9,9 +9,9 @@ import lombok.RequiredArgsConstructor;
 @Schema(enumAsRef = true)
 public enum Krhzweck {
 
-    J("Jahreskrankenhausprogramm"),
-    S("Jahreskrankenhausprogramm"),
-    R("Jahreskrankenhausprogramm");
+    J("Jahreskrankenhausprogramm J"),
+    S("Jahreskrankenhausprogramm S"),
+    R("Jahreskrankenhausprogramm R");
 
     private final String bezeichnung;
 
