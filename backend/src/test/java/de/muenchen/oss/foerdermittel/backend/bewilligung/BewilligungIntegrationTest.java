@@ -3,6 +3,7 @@ package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import static de.muenchen.oss.foerdermittel.backend.TestConstants.SPRING_TEST_PROFILE;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import de.muenchen.oss.foerdermittel.backend.TestSecurityConfiguration;
 import de.muenchen.oss.foerdermittel.backend.TestUtils;
@@ -24,6 +25,7 @@ import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungRepo
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektRepository;
+import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietRepository;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
@@ -33,14 +35,21 @@ import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittReposi
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Stream;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -235,19 +244,39 @@ public class BewilligungIntegrationTest {
     class GetBewilligungen {
 
         @Test
-        void givenBewilligung_thenReturnPageOfBewilligungen() {
+        void givenPageable_thenReturnPageOfEntities() {
             final Antrag antrag = createExistingAntrag();
             createExistingBewilligung(antrag.getId());
 
             restTestClient.get()
-                    .uri("/bewilligungen?page=0")
+                    .uri(uriBuilder -> uriBuilder.path("/bewilligungen").queryParam("page", "0").build())
                     .header(HttpHeaders.AUTHORIZATION, "Bearer sachbearbeitung")
                     .exchange()
                     .expectStatus()
                     .isOk()
+                    .expectHeader().contentType(MediaType.APPLICATION_JSON)
                     .expectBody()
-                    .jsonPath("$.content.length()")
-                    .isEqualTo(1);
+                    .jsonPath("$.content")
+                    .value(new ParameterizedTypeReference<List<BewilligungResponseDTO>>() {
+                    }, content -> assertThat(content).hasSize(1));
+        }
+
+        private static Stream<Arguments> authorizationMappings() {
+            return Stream.of(
+                    arguments("admin", HttpStatus.OK),
+                    arguments("sachbearbeitung", HttpStatus.OK),
+                    arguments("sachbearbeitunghaushalt", HttpStatus.OK),
+                    arguments("no-role", HttpStatus.FORBIDDEN));
+        }
+
+        @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
+        @MethodSource("authorizationMappings")
+        void givenRole_thenReturnStatus(final String role, final HttpStatus httpStatus) {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder.path("/bewilligungen").queryParam("page", "0").build())
+                    .header(HttpHeaders.AUTHORIZATION, String.format("Bearer %s", role))
+                    .exchange()
+                    .expectStatus().isEqualTo(httpStatus);
         }
     }
 
@@ -255,15 +284,64 @@ public class BewilligungIntegrationTest {
     class GetBewilligungFormContext {
 
         @Test
-        void givenAntrag_thenReturnBewilligungen() {
-            createExistingAntrag();
-
-            restTestClient.get()
-                    .uri("/bewilligungen")
-                    .header(HttpHeaders.AUTHORIZATION, "Bearer sachbearbeitung")
+        void givenNoEntitiesExist_thenReturnEmptyFormContext() {
+            final BewilligungFormContext result = restTestClient.get()
+                    .uri("/bewilligungen/form-context")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
                     .exchange()
-                    .expectStatus()
-                    .isOk();
+                    .expectStatus().isOk()
+                    .expectHeader().contentType(MediaType.APPLICATION_JSON)
+                    .expectBody(BewilligungFormContext.class)
+                    .returnResult()
+                    .getResponseBody();
+
+            assertThat(result).isNotNull();
+            assertThat(result.antraege()).isEmpty();
+            assertThat(result.bewilligungen()).isEmpty();
+        }
+
+        @Test
+        void givenEntitiesExist_thenReturnCorrectFormContext() {
+            final Antrag antrag = createExistingAntrag();
+            final BewilligungResponseDTO bewilligung =
+                    createExistingBewilligung(antrag.getId());
+
+            final BewilligungFormContext result = restTestClient.get()
+                    .uri("/bewilligungen/form-context")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange()
+                    .expectStatus().isOk()
+                    .expectHeader().contentType(MediaType.APPLICATION_JSON)
+                    .expectBody(BewilligungFormContext.class)
+                    .returnResult()
+                    .getResponseBody();
+
+            assertThat(result).isNotNull();
+
+            assertThat(result.antraege()).hasSize(1);
+            assertThat(result.antraege().getFirst().antId()).isEqualTo(antrag.getId());
+            assertThat(result.antraege().getFirst().projnr()).isEqualTo(EXISTING_PROJNR);
+
+            assertThat(result.bewilligungen()).hasSize(1);
+            assertThat(result.bewilligungen().getFirst().id()).isEqualTo(bewilligung.id());
+        }
+
+        private static Stream<Arguments> authorizationMappings() {
+            return Stream.of(
+                    arguments("admin", HttpStatus.OK),
+                    arguments("sachbearbeitung", HttpStatus.FORBIDDEN),
+                    arguments("sachbearbeitunghaushalt", HttpStatus.FORBIDDEN),
+                    arguments("no-role", HttpStatus.FORBIDDEN));
+        }
+
+        @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")
+        @MethodSource("authorizationMappings")
+        void givenRole_thenReturnStatus(final String role, final HttpStatus httpStatus) {
+            restTestClient.get()
+                    .uri("/bewilligungen/form-context")
+                    .header(HttpHeaders.AUTHORIZATION, String.format("Bearer %s", role))
+                    .exchange()
+                    .expectStatus().isEqualTo(httpStatus);
         }
     }
 

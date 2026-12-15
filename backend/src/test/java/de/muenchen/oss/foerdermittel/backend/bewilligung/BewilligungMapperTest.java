@@ -18,6 +18,7 @@ import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mapstruct.factory.Mappers;
@@ -84,130 +85,142 @@ class BewilligungMapperTest {
         assertThat(entity.getKrw()).isEqualTo(Krw.H);
     }
 
-    @Test
-    void givenCreateDTO_thenResolveProjektAndAntragAndMapFields() {
-        final BewilligungCreateDTO dto = createDTO();
+    @Nested
+    class ToDTO {
 
-        final Projekt projekt = new Projekt();
-        projekt.setProjnr(PROJNR);
+        @Test
+        void givenEntity_thenMapProjektAndAntragAndFieldsToResponse() {
+            final Foerderbereich foerderbereich = new Foerderbereich();
+            foerderbereich.setFb(BigDecimal.valueOf(12));
 
-        final Antrag antrag = new Antrag();
-        antrag.setId(ANTID);
+            final Stadtbezirk stadtbezirk = new Stadtbezirk();
+            stadtbezirk.setStadtbezirk(BigDecimal.valueOf(13));
 
-        when(referenceMapper.resolve(PROJNR, Projekt.class)).thenReturn(projekt);
-        when(referenceMapper.resolve(ANTID, Antrag.class)).thenReturn(antrag);
+            final Projekt projekt = new Projekt();
+            projekt.setProjnr(PROJNR);
+            projekt.setPname("Projekt");
+            projekt.setPstrasse("Straße");
+            projekt.setFobFb(foerderbereich);
+            projekt.setBezStadtbezirk(stadtbezirk);
 
-        final Bewilligung entity = mapper.toEntity(dto);
+            final Antrag antrag = new Antrag();
+            antrag.setId(ANTID);
+            antrag.setAntragsdatum(LocalDate.of(2026, 1, 2));
+            antrag.setAntragstyp(Antragstyp.A);
+            antrag.setZwfkosten(BigDecimal.valueOf(8000));
+            antrag.setAsuZ(BigDecimal.valueOf(1000));
+            antrag.setAsuD(BigDecimal.valueOf(2000));
+            antrag.setAsuK(BigDecimal.valueOf(3000));
+            antrag.setGeskosten(BigDecimal.valueOf(10000));
+            antrag.setUnbeddat(LocalDate.of(2026, 2, 1));
 
-        assertThat(entity.getId()).isNull();
-        assertThat(entity.getProjekt()).isSameAs(projekt);
-        assertThat(entity.getAntrag()).isSameAs(antrag);
-        assertMappedFields(entity);
+            final Bewilligung entity = mapper.toEntity(updateDTO());
+            entity.setId(1L);
+            entity.setProjekt(projekt);
+            entity.setAntrag(antrag);
 
-        verify(referenceMapper).resolve(PROJNR, Projekt.class);
-        verify(referenceMapper).resolve(ANTID, Antrag.class);
+            final BewilligungResponseDTO response = mapper.toDTO(entity);
+
+            assertThat(response.id()).isEqualTo("1");
+            assertThat(response.antId()).isEqualTo(BigDecimal.valueOf(ANTID));
+            assertThat(response.antragsdatum()).isEqualTo(LocalDate.of(2026, 1, 2));
+            assertThat(response.antragstyp()).isEqualTo(Antragstyp.A);
+            assertThat(response.zwfkosten()).isEqualTo(BigDecimal.valueOf(8000));
+            assertThat(response.asuZ()).isEqualTo(BigDecimal.valueOf(1000));
+            assertThat(response.asuD()).isEqualTo(BigDecimal.valueOf(2000));
+            assertThat(response.asuK()).isEqualTo(BigDecimal.valueOf(3000));
+            assertThat(response.geskosten()).isEqualTo(BigDecimal.valueOf(10000));
+            assertThat(response.unbeddat()).isEqualTo(LocalDate.of(2026, 2, 1));
+
+            assertThat(response.projnr()).isEqualTo(PROJNR);
+            assertThat(response.pname()).isEqualTo("Projekt");
+            assertThat(response.pstrasse()).isEqualTo("Straße");
+            assertThat(response.fobFb()).isEqualTo(BigDecimal.valueOf(12));
+            assertThat(response.notizen()).isEqualTo(entity.getNotizen());
+        }
     }
 
-    @Test
-    void givenUnknownProjekt_thenPropagateNotFound() {
-        when(referenceMapper.resolve(PROJNR, Projekt.class))
-                .thenThrow(new NotFoundException(Projekt.class, PROJNR));
+    @Nested
+    class ToEntity {
 
-        assertThatThrownBy(() -> mapper.toEntity(createDTO()))
-                .isInstanceOf(NotFoundException.class);
+        @Test
+        void givenCreateDTO_thenResolveProjektAndAntragAndMapFields() {
+            final BewilligungCreateDTO dto = createDTO();
+
+            final Projekt projekt = new Projekt();
+            projekt.setProjnr(PROJNR);
+
+            final Antrag antrag = new Antrag();
+            antrag.setId(ANTID);
+
+            when(referenceMapper.resolve(PROJNR, Projekt.class)).thenReturn(projekt);
+            when(referenceMapper.resolve(ANTID, Antrag.class)).thenReturn(antrag);
+
+            final Bewilligung entity = mapper.toEntity(dto);
+
+            assertThat(entity.getId()).isNull();
+            assertThat(entity.getProjekt()).isSameAs(projekt);
+            assertThat(entity.getAntrag()).isSameAs(antrag);
+            assertMappedFields(entity);
+
+            verify(referenceMapper).resolve(PROJNR, Projekt.class);
+            verify(referenceMapper).resolve(ANTID, Antrag.class);
+        }
+
+        @Test
+        void givenUnknownProjekt_thenPropagateNotFound() {
+            when(referenceMapper.resolve(PROJNR, Projekt.class))
+                    .thenThrow(new NotFoundException(Projekt.class, PROJNR));
+
+            assertThatThrownBy(() -> mapper.toEntity(createDTO()))
+                    .isInstanceOf(NotFoundException.class);
+        }
+
+        @Test
+        void givenUnknownAntrag_thenPropagateNotFound() {
+            when(referenceMapper.resolve(PROJNR, Projekt.class)).thenReturn(new Projekt());
+            when(referenceMapper.resolve(ANTID, Antrag.class))
+                    .thenThrow(new NotFoundException(Antrag.class, ANTID));
+
+            assertThatThrownBy(() -> mapper.toEntity(createDTO()))
+                    .isInstanceOf(NotFoundException.class);
+        }
+
+        @Test
+        void givenUpdateDTO_thenMapFieldsWithoutIdOrProjektOrAntrag() {
+            final Bewilligung entity = mapper.toEntity(updateDTO());
+
+            assertThat(entity.getId()).isNull();
+            assertThat(entity.getProjekt()).isNull();
+            assertThat(entity.getAntrag()).isNull();
+            assertMappedFields(entity);
+        }
     }
 
-    @Test
-    void givenUnknownAntrag_thenPropagateNotFound() {
-        when(referenceMapper.resolve(PROJNR, Projekt.class)).thenReturn(new Projekt());
-        when(referenceMapper.resolve(ANTID, Antrag.class))
-                .thenThrow(new NotFoundException(Antrag.class, ANTID));
+    @Nested
+    class Update {
 
-        assertThatThrownBy(() -> mapper.toEntity(createDTO()))
-                .isInstanceOf(NotFoundException.class);
-    }
+        @Test
+        void givenUpdateSource_thenPreserveIdAndProjektAndAntrag() {
+            final Projekt projekt = new Projekt();
+            final Antrag antrag = new Antrag();
 
-    @Test
-    void givenUpdateDTO_thenMapFieldsWithoutIdOrProjektOrAntrag() {
-        final Bewilligung entity = mapper.toEntity(updateDTO());
+            final Bewilligung target = new Bewilligung();
+            target.setId(1L);
+            target.setProjekt(projekt);
+            target.setAntrag(antrag);
 
-        assertThat(entity.getId()).isNull();
-        assertThat(entity.getProjekt()).isNull();
-        assertThat(entity.getAntrag()).isNull();
-        assertMappedFields(entity);
-    }
+            final Bewilligung source = mapper.toEntity(updateDTO());
+            source.setId(2L);
+            source.setAntrag(new Antrag());
+            source.setProjekt(new Projekt());
 
-    @Test
-    void givenUpdateSource_thenPreserveIdAndProjektAndAntrag() {
-        final Projekt projekt = new Projekt();
-        final Antrag antrag = new Antrag();
+            mapper.update(source, target);
 
-        final Bewilligung target = new Bewilligung();
-        target.setId(1L);
-        target.setProjekt(projekt);
-        target.setAntrag(antrag);
-
-        final Bewilligung source = mapper.toEntity(updateDTO());
-        source.setId(2L);
-        source.setAntrag(new Antrag());
-        source.setProjekt(new Projekt());
-
-        mapper.update(source, target);
-
-        assertThat(target.getId()).isEqualTo(1L);
-        assertThat(target.getProjekt()).isSameAs(projekt);
-        assertThat(target.getAntrag()).isSameAs(antrag);
-        assertMappedFields(target);
-    }
-
-    @Test
-    void givenEntity_thenMapProjektAndAntragAndFieldsToResponse() {
-        final Foerderbereich foerderbereich = new Foerderbereich();
-        foerderbereich.setFb(BigDecimal.valueOf(12));
-
-        final Stadtbezirk stadtbezirk = new Stadtbezirk();
-        stadtbezirk.setStadtbezirk(BigDecimal.valueOf(13));
-
-        final Projekt projekt = new Projekt();
-        projekt.setProjnr(PROJNR);
-        projekt.setPname("Projekt");
-        projekt.setPstrasse("Straße");
-        projekt.setFobFb(foerderbereich);
-        projekt.setBezStadtbezirk(stadtbezirk);
-
-        final Antrag antrag = new Antrag();
-        antrag.setId(ANTID);
-        antrag.setAntragsdatum(LocalDate.of(2026, 1, 2));
-        antrag.setAntragstyp(Antragstyp.A);
-        antrag.setZwfkosten(BigDecimal.valueOf(8000));
-        antrag.setAsuZ(BigDecimal.valueOf(1000));
-        antrag.setAsuD(BigDecimal.valueOf(2000));
-        antrag.setAsuK(BigDecimal.valueOf(3000));
-        antrag.setGeskosten(BigDecimal.valueOf(10000));
-        antrag.setUnbeddat(LocalDate.of(2026, 2, 1));
-
-        final Bewilligung entity = mapper.toEntity(updateDTO());
-        entity.setId(1L);
-        entity.setProjekt(projekt);
-        entity.setAntrag(antrag);
-
-        final BewilligungResponseDTO response = mapper.toDTO(entity);
-
-        assertThat(response.id()).isEqualTo("1");
-        assertThat(response.antId()).isEqualTo(BigDecimal.valueOf(ANTID));
-        assertThat(response.antragsdatum()).isEqualTo(LocalDate.of(2026, 1, 2));
-        assertThat(response.antragstyp()).isEqualTo(Antragstyp.A);
-        assertThat(response.zwfkosten()).isEqualTo(BigDecimal.valueOf(8000));
-        assertThat(response.asuZ()).isEqualTo(BigDecimal.valueOf(1000));
-        assertThat(response.asuD()).isEqualTo(BigDecimal.valueOf(2000));
-        assertThat(response.asuK()).isEqualTo(BigDecimal.valueOf(3000));
-        assertThat(response.geskosten()).isEqualTo(BigDecimal.valueOf(10000));
-        assertThat(response.unbeddat()).isEqualTo(LocalDate.of(2026, 2, 1));
-
-        assertThat(response.projnr()).isEqualTo(PROJNR);
-        assertThat(response.pname()).isEqualTo("Projekt");
-        assertThat(response.pstrasse()).isEqualTo("Straße");
-        assertThat(response.fobFb()).isEqualTo(BigDecimal.valueOf(12));
-        assertThat(response.notizen()).isEqualTo(entity.getNotizen());
+            assertThat(target.getId()).isEqualTo(1L);
+            assertThat(target.getProjekt()).isSameAs(projekt);
+            assertThat(target.getAntrag()).isSameAs(antrag);
+            assertMappedFields(target);
+        }
     }
 }

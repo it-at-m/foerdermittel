@@ -4,6 +4,7 @@ package de.muenchen.oss.foerdermittel.backend.bewilligung;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -60,12 +61,12 @@ class BewilligungServiceTest {
                 PROJNR,
                 BigDecimal.valueOf(1),
                 BigDecimal.valueOf(2),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(20_000),
-                BigDecimal.valueOf(100_000),
-                BigDecimal.valueOf(10_000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(20000),
+                BigDecimal.valueOf(100000),
+                BigDecimal.valueOf(10000),
                 "00001",
                 "Notizen",
                 LocalDate.of(2026, 12, 23),
@@ -77,12 +78,12 @@ class BewilligungServiceTest {
         return new BewilligungUpdateDTO(
                 BigDecimal.valueOf(1),
                 BigDecimal.valueOf(2),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(20_000),
-                BigDecimal.valueOf(100_000),
-                BigDecimal.valueOf(10_000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(20000),
+                BigDecimal.valueOf(100000),
+                BigDecimal.valueOf(10000),
                 "00001",
                 "Geändert",
                 LocalDate.of(2026, 12, 25),
@@ -117,34 +118,20 @@ class BewilligungServiceTest {
         void givenFormContextData_thenReturnFormContext() {
             when(antragRepository.findAllBasic()).thenReturn(List.of());
 
-            final BewilligungFormContext result = unitUnderTest.getBewilligungFormContext();
+            final BewilligungFormContext result = unitUnderTest.getBewilligungFormContext(null);
 
             assertThat(result.antraege()).isEmpty();
-            assertThat(result.krws()).containsExactly(Krw.values());
-            assertThat(result.bzuwarts()).containsExactly(Bzuwart.values());
+            assertThat(result.bewilligungen()).isEmpty();
+            assertThat(result.letzteBewilligung()).isNull();
 
             verify(bewilligungRepository).findAllByOrderByIdAsc();
             verify(bewilligungMapper).toFormContext(List.of());
             verify(antragRepository).findAllBasic();
+            verify(bewilligungRepository, never()).findFirstByAntragIdOrderByIdDesc(anyLong());
         }
     }
-
     @Nested
     class CreateBewilligung {
-
-        @Test
-        void givenExistingBewilligungForAntrag_thenThrowConflict() {
-            final BewilligungCreateDTO dto = createDTO();
-
-            when(bewilligungRepository.existsByAntragId(ANTID)).thenReturn(true);
-
-            assertThatThrownBy(() -> unitUnderTest.createBewilligung(dto))
-                    .isInstanceOf(ResponseStatusException.class)
-                    .hasMessageContaining("Für diesen Antrag existiert bereits eine Bewilligung.");
-
-            verify(bewilligungMapper, never()).toEntity(dto);
-            verify(bewilligungRepository, never()).insert(any(), Mockito.anyBoolean());
-        }
 
         @Test
         void givenNewBewilligung_thenInsertAndReturnResponse() {
@@ -153,7 +140,6 @@ class BewilligungServiceTest {
             final Bewilligung saved = bewilligung();
             final BewilligungResponseDTO response = Mockito.mock(BewilligungResponseDTO.class);
 
-            when(bewilligungRepository.existsByAntragId(ANTID)).thenReturn(false);
             when(bewilligungMapper.toEntity(dto)).thenReturn(bewilligung);
             when(bewilligungRepository.insert(bewilligung, true)).thenReturn(saved);
             when(bewilligungMapper.toDTO(saved)).thenReturn(response);
@@ -165,7 +151,6 @@ class BewilligungServiceTest {
             verify(bewilligungMapper).toDTO(saved);
         }
     }
-
     @Nested
     class UpdateBewilligung {
 
@@ -232,3 +217,4 @@ class BewilligungServiceTest {
         }
     }
 }
+
