@@ -54,6 +54,7 @@
           "
           validation-attribute-key="publikation"
           :label="t('domain.report.euinformation.publikation')"
+          density="comfortable"
           clearable
         />
       </v-col>
@@ -62,6 +63,10 @@
         <fm-autocomplete
           v-model="modelValue.parameters!.referatId"
           :items="referatOptions"
+          :validation-attribute-map="
+            ReportEuinformationDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="referatId"
           :label="t('domain.report.euinformation.referat')"
           density="comfortable"
           clearable
@@ -81,6 +86,7 @@
           "
           validation-attribute-key="inhalt"
           :label="t('domain.report.euinformation.inhalt')"
+          density="comfortable"
           clearable
         />
       </v-col>
