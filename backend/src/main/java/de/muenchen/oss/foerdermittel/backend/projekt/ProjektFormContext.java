@@ -22,7 +22,7 @@ public record ProjektFormContext(
         @NotNull List<BauprogrammFormContextDTO> bpgs,
         @NotNull List<SiedlungsgebietFormContextDTO> sgts,
         @NotNull List<KrankenhausFormContextDTO> krhs,
-        @NotNull List<BauleitungFormContextDTO> baul) {
+        @NotNull List<BauleitungFormContextDTO> baus) {
     public ProjektFormContext {
         projekte = List.copyOf(projekte);
         fbs = List.copyOf(fbs);
@@ -32,6 +32,6 @@ public record ProjektFormContext(
         bpgs = List.copyOf(bpgs);
         sgts = List.copyOf(sgts);
         krhs = List.copyOf(krhs);
-        baul = List.copyOf(baul);
+        baus = List.copyOf(baus);
     }
 }
