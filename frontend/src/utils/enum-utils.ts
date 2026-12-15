@@ -18,21 +18,26 @@ export interface EnumListItem<T extends EnumObject> {
 
 export function enumToList<T extends EnumObject>(
   enumName: string,
-  enumObject: T
+  enumObject: T,
+  includeEnumValue = false
 ): EnumListItem<T>[] {
-  return (Object.values(enumObject) as T[keyof T][]).map((value) => ({
-    title: i18n.global.t(`domain.enum.${enumName}.${value}`),
-    value,
-  }));
+  return (Object.values(enumObject) as T[keyof T][]).map((value) => {
+    const title = i18n.global.t(`domain.enum.${enumName}.${value}`);
+
+    return {
+      title: includeEnumValue ? `${value}: ${title}` : title,
+      value,
+    };
+  });
 }
 
-export const antragstypList = enumToList("antragstyp", Antragstyp);
+export const antragstypList = enumToList("antragstyp", Antragstyp, true);
 
-export const bzuwartList = enumToList("bzuwart", Bzuwart);
+export const bzuwartList = enumToList("bzuwart", Bzuwart, true);
 
 export const krhzweckList = enumToList("krhzweck", Krhzweck);
 
-export const krisofpList = enumToList("krisofp", Krisofp);
+export const krisofpList = enumToList("krisofp", Krisofp, true);
 
 export const reportFormatList = enumToList("reportFormat", ReportFormat);
 

@@ -8,10 +8,10 @@
         :form-ref="reportAuswertungIstausgabenFormRef"
       >
         <template #form="{ item, updateValidity }">
-          <reportauswertung-istausgabenform
+          <report-auswertung-istausgaben-form
             ref="reportAuswertungIstausgabenForm"
             :model-value="item"
-            :reportauswertung-istausgabenformcontext="
+            :report-auswertung-istausgaben-form-context="
               reportAuswertungIstausgabenFormContext
             "
             @is-valid="updateValidity"
@@ -31,7 +31,7 @@ import { useI18n } from "vue-i18n";
 import { ReportAuswertungIstausgabenSort } from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
-import reportauswertungIstausgabenform from "@/components/forms/report/ReportAuswertungIstausgabenForm.vue";
+import ReportAuswertungIstausgabenForm from "@/components/forms/report/ReportAuswertungIstausgabenForm.vue";
 import { useReportAuswertungIstausgabenApi } from "@/composables/api/report/useReportAuswertungIstausgabenApi";
 import { Role } from "@/types/Role";
 
@@ -67,7 +67,7 @@ const reportAuswertungIstausgabenFormContext = computed(
 );
 
 type ReportAuswertungIstausgabenFormRef = InstanceType<
-  typeof reportauswertungIstausgabenform
+  typeof ReportAuswertungIstausgabenForm
 >;
 
 const reportAuswertungIstausgabenFormRef =

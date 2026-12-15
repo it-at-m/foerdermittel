@@ -1,6 +1,7 @@
 <template>
   <v-form
     ref="form"
+    :disabled="!reportAuswertungVerwendungsnachweisFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>

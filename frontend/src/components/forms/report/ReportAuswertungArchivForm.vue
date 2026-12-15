@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungarchivformcontext"
+    :disabled="!reportAuswertungArchivFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>
@@ -12,7 +12,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungarchivformcontext?.bezs ?? []"
+          :items="reportAuswertungArchivFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -32,7 +32,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungarchivformcontext?.fbs ?? []"
+          :items="reportAuswertungArchivFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -52,7 +52,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungarchivformcontext?.uas ?? []"
+          :items="reportAuswertungArchivFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -72,7 +72,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungarchivformcontext?.kurzs ?? []"
+          :items="reportAuswertungArchivFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -93,7 +93,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportauswertungarchivformcontext?.projs"
+          :items="reportAuswertungArchivFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -307,8 +307,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungArchivRequest>>({
   required: true,
 });
 
-const { reportauswertungarchivformcontext } = defineProps<{
-  reportauswertungarchivformcontext?: DeepReadonly<ReportAuswertungArchivFormContext>;
+const { reportAuswertungArchivFormContext } = defineProps<{
+  reportAuswertungArchivFormContext?: DeepReadonly<ReportAuswertungArchivFormContext>;
 }>();
 
 const emit = defineEmits<{

@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungabrufeformcontext"
+    :disabled="!reportAuswertungAbrufeFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>
@@ -84,7 +84,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportauswertungabrufeformcontext?.sbls ?? []"
+          :items="reportAuswertungAbrufeFormContext?.sbls ?? []"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -104,7 +104,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungabrufeformcontext?.bezs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -124,7 +124,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungabrufeformcontext?.fbs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -143,7 +143,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungabrufeformcontext?.uas ?? []"
+          :items="reportAuswertungAbrufeFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -162,7 +162,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungabrufeformcontext?.kurzs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -182,7 +182,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportauswertungabrufeformcontext?.projs"
+          :items="reportAuswertungAbrufeFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -306,7 +306,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ref"
-          :items="reportauswertungabrufeformcontext?.refs"
+          :items="reportAuswertungAbrufeFormContext?.refs"
           :item-title="getReferatTitle"
           item-value="refnr"
           :validation-attribute-map="
@@ -325,7 +325,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krh"
-          :items="reportauswertungabrufeformcontext?.krhs"
+          :items="reportAuswertungAbrufeFormContext?.krhs"
           :item-title="getKrankenhausTitle"
           item-value="krhname"
           :validation-attribute-map="
@@ -361,7 +361,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sgt"
-          :items="reportauswertungabrufeformcontext?.sgts ?? []"
+          :items="reportAuswertungAbrufeFormContext?.sgts ?? []"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
           :validation-attribute-map="
@@ -380,7 +380,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bpg"
-          :items="reportauswertungabrufeformcontext?.bpgs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.bpgs ?? []"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
           :validation-attribute-map="
@@ -467,8 +467,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungAbrufeRequest>>({
   required: true,
 });
 
-const { reportauswertungabrufeformcontext } = defineProps<{
-  reportauswertungabrufeformcontext?: DeepReadonly<ReportAuswertungAbrufeFormContext>;
+const { reportAuswertungAbrufeFormContext } = defineProps<{
+  reportAuswertungAbrufeFormContext?: DeepReadonly<ReportAuswertungAbrufeFormContext>;
 }>();
 
 const emit = defineEmits<{
