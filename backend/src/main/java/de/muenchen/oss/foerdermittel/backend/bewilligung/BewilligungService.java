@@ -8,16 +8,13 @@ import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungResponse
 import de.muenchen.oss.foerdermittel.backend.bewilligung.dto.BewilligungUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Slf4j
@@ -40,24 +37,23 @@ public class BewilligungService {
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     @Transactional(readOnly = true)
-    public BewilligungFormContext getBewilligungFormContext() {
+    public BewilligungFormContext getBewilligungFormContext(final Long antId) {
         log.info("Get Bewilligung form context");
+
+        final BewilligungResponseDTO letzteBewilligung = antId == null
+                ? null
+                : bewilligungRepository.findFirstByAntragIdOrderByIdDesc(antId)
+                .map(bewilligungMapper::toDTO)
+                .orElse(null);
 
         return new BewilligungFormContext(
                 bewilligungMapper.toFormContext(bewilligungRepository.findAllByOrderByIdAsc()),
                 antragRepository.findAllBasic(),
-                List.of(Krw.values()),
-                List.of(Bzuwart.values()));
+                letzteBewilligung);
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     public BewilligungResponseDTO createBewilligung(final BewilligungCreateDTO bewilligungCreateDTO) {
-        if (bewilligungRepository.existsByAntragId(bewilligungCreateDTO.antId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Für diesen Antrag existiert bereits eine Bewilligung.");
-        }
-
         final Bewilligung bewilligung = bewilligungMapper.toEntity(bewilligungCreateDTO);
         log.debug("Create Bewilligung: {}", bewilligung);
         final Bewilligung saved = bewilligungRepository.insert(bewilligung, true);

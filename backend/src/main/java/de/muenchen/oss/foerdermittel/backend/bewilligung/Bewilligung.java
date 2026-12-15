@@ -34,7 +34,7 @@ import org.hibernate.type.SqlTypes;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "bewilligungen")
-@SuppressWarnings({"PMD.UnusedPrivateMethod","PMD.TooManyFields"})
+@SuppressWarnings({ "PMD.UnusedPrivateMethod", "PMD.TooManyFields" })
 public class Bewilligung extends AuditableEntity implements Serializable {
 
     @Serial
