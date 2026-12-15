@@ -15,7 +15,6 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-@SuppressWarnings("PMD.AvoidDuplicateLiterals")
 @Repository
 public interface AntragRepository extends PagingAndSortingRepository<Antrag, Long>, ListCrudRepository<Antrag, Long>,
         InsertAndUpdateRepository<Antrag> {
@@ -40,17 +39,17 @@ public interface AntragRepository extends PagingAndSortingRepository<Antrag, Lon
 
     @Query(
         "SELECT a." + Antrag_.ID
-                + ", a." + Antrag_.ANTRAGSTYP
-                + ", a." + Antrag_.ANTRAGSDATUM
-                + ", a." + Antrag_.GESKOSTEN
-                + ", a." + Antrag_.ZWFKOSTEN
-                + ", a." + Antrag_.ASU_Z
-                + ", a." + Antrag_.ASU_D
-                + ", a." + Antrag_.ASU_K
-                + ", a." + Antrag_.PROJEKT + "." + Projekt_.PROJNR
-                + ", a." + Antrag_.PROJEKT + "." + Projekt_.PNAME
-                + ", a." + Antrag_.PROJEKT + "." + Projekt_.PSTRASSE
-                + ", a." + Antrag_.PROJEKT + "." + Projekt_.FOB_FB + "." + Foerderbereich_.FB
+                + " AS antId, a." + Antrag_.ANTRAGSTYP
+                + " AS antragstyp, a." + Antrag_.ANTRAGSDATUM
+                + " AS antragsdatum, a." + Antrag_.GESKOSTEN
+                + " AS geskosten, a." + Antrag_.ZWFKOSTEN
+                + " AS zwfkosten, a." + Antrag_.ASU_Z
+                + " AS asuZ, a." + Antrag_.ASU_D
+                + " AS asuD, a." + Antrag_.ASU_K
+                + " AS asuK, a." + Antrag_.PROJEKT + "." + Projekt_.PROJNR
+                + " AS projnr, a." + Antrag_.PROJEKT + "." + Projekt_.PNAME
+                + " AS pname, a." + Antrag_.PROJEKT + "." + Projekt_.PSTRASSE
+                + " AS fobFb, a." + Antrag_.PROJEKT + "." + Projekt_.FOB_FB + "." + Foerderbereich_.FB
                 + " FROM Antrag a ORDER BY a." + Antrag_.ID
     )
     List<AntragBasicFormContextDTO> findAllBasic();
