@@ -105,7 +105,7 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <fm-autocomplete
+        <fm-select
           v-model="modelValue.parameters!.type"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
@@ -115,7 +115,7 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <fm-autocomplete
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
@@ -146,6 +146,7 @@ import {
   ReportHaushaltsplanungSort,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import { enumToList, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();

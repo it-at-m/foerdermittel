@@ -68,7 +68,7 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <fm-autocomplete
+        <fm-select
           v-model="modelValue.parameters!.type"
           :items="formatOptions"
           :label="t('domain.report.common.reportFormat')"
@@ -97,6 +97,7 @@ import {
   ReportFortsetzungsantragDTOPropertyValidationAttributesMap,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import { getEnumOptions, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();

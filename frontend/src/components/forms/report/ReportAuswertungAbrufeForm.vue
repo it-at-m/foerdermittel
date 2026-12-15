@@ -398,7 +398,7 @@
         cols="12"
         md="3"
       >
-        <fm-autocomplete
+        <fm-select
           v-model="modelValue.parameters!.type"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
@@ -410,7 +410,7 @@
         cols="12"
         md="3"
       >
-        <fm-autocomplete
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
@@ -450,6 +450,7 @@ import {
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import {
