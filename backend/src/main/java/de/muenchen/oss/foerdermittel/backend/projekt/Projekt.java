@@ -152,10 +152,10 @@ public class Projekt extends AuditableEntity implements Serializable {
 
     // Baustand
 
-    @ManyToOne(fetch= FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
-        name = "ble_bauleitung",
-        referencedColumnName = "bauleitung"
+            name = "ble_bauleitung",
+            referencedColumnName = "bauleitung"
     )
     private Bauleitung bauleitung;
 

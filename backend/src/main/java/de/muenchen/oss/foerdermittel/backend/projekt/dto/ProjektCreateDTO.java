@@ -1,8 +1,10 @@
 
 package de.muenchen.oss.foerdermittel.backend.projekt.dto;
 
+import de.muenchen.oss.foerdermittel.backend.projekt.Baubeendet;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krhzweck;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
+import de.muenchen.oss.foerdermittel.backend.projekt.Psbauref;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -10,6 +12,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public record ProjektCreateDTO(
         // Required fields for project creation
@@ -36,5 +39,17 @@ public record ProjektCreateDTO(
         Krhzweck krhzweck,
         @Digits(integer = 10, fraction = 0) @Min(0) BigDecimal kripplatz,
         @Digits(integer = 10, fraction = 0) @Min(0) BigDecimal kigaplatz,
-        @Digits(integer = 10, fraction = 0) @Min(0) BigDecimal hortplatz) {
+        @Digits(integer = 10, fraction = 0) @Min(0) BigDecimal hortplatz,
+
+        // Baustand information
+        @Size(max = 1) @Pattern(regexp = "^[A-Z0-9]+$") String bauleitung,
+        @Size(max = 30) String bauleitungkontakt,
+        LocalDate bauvergabe1,
+        LocalDate baubeginn,
+        LocalDate baumitteilung,
+        LocalDate bauende,
+        Baubeendet baubeendet,
+        @Size(max = 2) String psbaubuch,
+        Psbauref psbauref,
+        @Size(max = 6) String psbaunr) {
 }
