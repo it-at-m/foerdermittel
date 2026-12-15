@@ -97,10 +97,7 @@ import {
   ReportFortsetzungsantragDTOPropertyValidationAttributesMap,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
-import {
-  getReportFormatOptions,
-  reportFormatList,
-} from "@/utils/enum-utils.ts";
+import { getReportFormatOptions } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 

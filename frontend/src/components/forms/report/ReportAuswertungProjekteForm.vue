@@ -315,7 +315,6 @@ import {
   enumToList,
   getReportFormatOptions,
   krisofpList,
-  reportFormatList,
 } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
