@@ -527,6 +527,11 @@
         "S": "Jahreskrankenhausprogramm S",
         "R": "Jahreskrankenhausprogramm R"
       },
+      "krw": {
+        "Z": "ZTK",
+        "H": "Höchstwert",
+        "P": "Pauschale oder Festbetrag"
+      },
       "reportFormat": {
         "PDF": "PDF mit Gruppierung",
         "PDF_FLAT": "PDF ohne Gruppierung",

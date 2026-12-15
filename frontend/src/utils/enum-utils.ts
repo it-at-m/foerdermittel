@@ -6,6 +6,7 @@ import {
   Krhzweck,
   Krisofp,
   ReportFormat,
+  Krw
 } from "@/apis/generated/foerdermittel-backend/models";
 import i18n from "@/plugins/i18n";
 
@@ -38,6 +39,8 @@ export const bzuwartList = enumToList("bzuwart", Bzuwart, true);
 export const krhzweckList = enumToList("krhzweck", Krhzweck);
 
 export const krisofpList = enumToList("krisofp", Krisofp, true);
+
+export const krwList = enumToList("krw", Krw, true);
 
 export const reportFormatList = enumToList("reportFormat", ReportFormat);
 

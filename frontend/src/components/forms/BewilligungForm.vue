@@ -69,7 +69,6 @@
             :label="t('model.bewilligung.antId')"
             :validation-attribute-map="BewilligungCreateDTOPropertyValidationAttributesMap"
             validation-attribute-key="antId"
-            :additional-rules="[bewilligungExists]"
             :disabled="!modelValue.projnr"
             density="comfortable"
         />
@@ -196,7 +195,7 @@
             validation-attribute-key="bzuwendungZ"
             :disabled="!hasProjektAndAntrag"
             :required="true"
-            :error-messages="!hasRequiredAmountZ ? 'Muss ausgefüllt werden' : ''"
+            :additional-rules="[requiredAmountRule]"
             control-variant="hidden"
             density="comfortable"
         />
@@ -212,7 +211,7 @@
             validation-attribute-key="bzuwendungD"
             :disabled="!hasProjektAndAntrag"
             :required="true"
-            :error-messages="!hasRequiredAmountD ? 'Muss ausgefüllt werden' : ''"
+            :additional-rules="[requiredAmountRule]"
             control-variant="hidden"
             density="comfortable"
         />
@@ -228,7 +227,7 @@
             validation-attribute-key="bzuwendungK"
             :disabled="!hasProjektAndAntrag"
             :required="true"
-            :error-messages="!hasRequiredAmountK ? 'Muss ausgefüllt werden' : ''"
+            :additional-rules="[requiredAmountRule]"
             control-variant="hidden"
             density="comfortable"
         />
@@ -284,6 +283,7 @@
             :display-mode="displayMode"
             :validation-attribute-map="BewilligungCreateDTOPropertyValidationAttributesMap"
             validation-attribute-key="bdatum"
+            :additional-rules="[requiredBdatumRule]"
             :required="true"
             :disabled="!hasRequiredAmounts || !hasProjektAndAntrag"
             density="comfortable"
@@ -300,6 +300,7 @@
             :label="t('model.bewilligung.bzuwart')"
             :disabled="!hasProjektAndAntrag"
             :required="true"
+            :additional-rules="[requiredBzuwartRule]"
             density="comfortable"
             clearable
         />
@@ -314,6 +315,7 @@
             validation-attribute-key="krw"
             :label="t('model.bewilligung.krw')"
             :disabled="!hasProjektAndAntrag"
+            :additional-rules="[requiredKrwRule]"
             :required="true"
             density="comfortable"
             clearable
@@ -333,6 +335,7 @@
     </v-row>
   </v-form>
 </template>
+
 
 <script setup lang="ts">
 import type {
@@ -416,19 +419,6 @@ function projektExists(projnr?: string) {
       !projnr ||
       projektItems.value.some((projekt) => projekt.projnr === projnr) ||
       t("model.antrag.validation.projektNotFound")
-  );
-}
-
-function bewilligungExists(antId?: number) {
-  return (
-      !antId ||
-      !bewilligungen.value.some(
-          (bewilligung) =>
-              bewilligung.antId === antId &&
-              bewilligung.projnr === modelValue.value.projnr &&
-              bewilligung.id !== modelValue.value.id
-      ) ||
-      "Für diesen Antrag existiert bereits eine Bewilligung."
   );
 }
 
@@ -522,35 +512,27 @@ const hasProjektAndAntrag = computed(
     () => !!modelValue.value.projnr && !!modelValue.value.antId
 );
 
-const hasRequiredAmountZ = computed(
-    () => modelValue.value.bzuwendungZ != null
-);
 
-const hasRequiredAmountD = computed(
-    () => modelValue.value.bzuwendungD != null
-);
-
-const hasRequiredAmountK = computed(
-    () => modelValue.value.bzuwendungK != null
-);
+const requiredAmountRule = (v: number | null | undefined) =>
+    v != null || "Muss ausgefüllt werden";
 
 const hasRequiredAmounts = computed(
     () =>
-        hasRequiredAmountZ.value &&
-        hasRequiredAmountD.value &&
-        hasRequiredAmountK.value
+        modelValue.value.bzuwendungK != null &&
+        modelValue.value.bzuwendungZ != null &&
+        modelValue.value.bzuwendungD != null
 );
 
-const krwBezeichnungen = new Map<string, string>([
-  ["Z", "ZTK"],
-  ["H", "Höchstwert"],
-  ["P", "Pauschale oder Festbetrag"],
-]);
+const requiredBdatumRule = (v: string | null | undefined) =>
+    !hasRequiredAmounts.value || !!v || "Muss ausgefüllt werden";
+
+const requiredBzuwartRule = (v: string | null | undefined) =>
+    !hasRequiredAmounts.value ||
+    !!v ||
+    "Muss ausgefüllt werden";
+
+const requiredKrwRule = (v: string | null | undefined) =>
+    !hasRequiredAmounts.value ||
+    !!v ||
+    "Muss ausgefüllt werden";
 </script>
-
-
-"krw": {
-  "Z": "ZTK",
-  "H": "Höchstwert",
-  "P": "Pauschale oder Festbetrag"
-}
