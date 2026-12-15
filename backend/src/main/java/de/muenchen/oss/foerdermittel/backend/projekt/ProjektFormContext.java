@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.projekt;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormContextDTO;
@@ -20,7 +21,8 @@ public record ProjektFormContext(
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
         @NotNull List<BauprogrammFormContextDTO> bpgs,
         @NotNull List<SiedlungsgebietFormContextDTO> sgts,
-        @NotNull List<KrankenhausFormContextDTO> krhs) {
+        @NotNull List<KrankenhausFormContextDTO> krhs,
+        @NotNull List<BauleitungFormContextDTO> baul) {
     public ProjektFormContext {
         projekte = List.copyOf(projekte);
         fbs = List.copyOf(fbs);
@@ -30,5 +32,6 @@ public record ProjektFormContext(
         bpgs = List.copyOf(bpgs);
         sgts = List.copyOf(sgts);
         krhs = List.copyOf(krhs);
+        baul = List.copyOf(baul);
     }
 }

@@ -1,11 +1,13 @@
 package de.muenchen.oss.foerdermittel.backend.bauleitung;
 
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungMapper;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungUpdateDTO;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -61,4 +63,11 @@ public class BauleitungService {
         ServiceUtils.getEntityOrThrowNotFoundException(bauleitungId, bauleitungRepository, Bauleitung.class);
         bauleitungRepository.deleteById(bauleitungId);
     }
+
+    @PreAuthorize(Authorities.HAS_ANY_ROLE)
+    @Transactional(readOnly = true)
+    public List<BauleitungFormContextDTO> getBauleitungFormContextDTOs() {
+        return bauleitungMapper.toFormContext(bauleitungRepository.findAllByOrderByBauleitungAsc());
+    }
+
 }
