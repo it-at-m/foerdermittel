@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 import de.muenchen.oss.foerdermittel.backend.TestSecurityConfiguration;
 import de.muenchen.oss.foerdermittel.backend.TestUtils;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.Bauleitung;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.BauleitungRepository;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammRepository;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity_;
@@ -103,6 +104,9 @@ class ProjektIntegrationTest {
     @Autowired
     private BauprogrammRepository bauprogrammRepository;
 
+    @Autowired
+    private BauleitungRepository bauleitungRepository;
+
     @BeforeEach
     public void setUp() {
         when(auditorAware.getCurrentAuditor()).thenReturn(Optional.of("test"));
@@ -130,6 +134,7 @@ class ProjektIntegrationTest {
         bauprogrammRepository.save(bauprogramm);
 
         final Bauleitung bauleitung = new Bauleitung("T", "Test");
+        bauleitungRepository.save(bauleitung);
 
         final Projekt exampleEntity = new Projekt();
         exampleEntity.setProjnr(EXISTING_PROJNR);
