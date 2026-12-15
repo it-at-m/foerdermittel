@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungtermineformcontext"
+    :disabled="!reportAuswertungTermineFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row align="center">
@@ -46,7 +46,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportauswertungtermineformcontext?.sbls ?? []"
+          :items="reportAuswertungTermineFormContext?.sbls ?? []"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -66,7 +66,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungtermineformcontext?.bezs ?? []"
+          :items="reportAuswertungTermineFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -87,7 +87,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungtermineformcontext?.fbs ?? []"
+          :items="reportAuswertungTermineFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -105,7 +105,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungtermineformcontext?.uas ?? []"
+          :items="reportAuswertungTermineFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -123,7 +123,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungtermineformcontext?.kurzs ?? []"
+          :items="reportAuswertungTermineFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -200,13 +200,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="sortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>
@@ -230,12 +227,17 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungTermineDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungTermineDTOPropertyValidationAttributesMap,
+  ReportAuswertungTermineSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
+import { enumToList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -243,8 +245,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungTermineRequest>>({
   required: true,
 });
 
-const { reportauswertungtermineformcontext } = defineProps<{
-  reportauswertungtermineformcontext?: DeepReadonly<ReportAuswertungTermineFormContext>;
+const { reportAuswertungTermineFormContext } = defineProps<{
+  reportAuswertungTermineFormContext?: DeepReadonly<ReportAuswertungTermineFormContext>;
 }>();
 
 const emit = defineEmits<{
@@ -287,14 +289,8 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t("domain.report.auswertungTermine.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungTermine.sortEnum.termine"),
-    value: "TERMINE",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungTermineSort",
+  ReportAuswertungTermineSort
+);
 </script>

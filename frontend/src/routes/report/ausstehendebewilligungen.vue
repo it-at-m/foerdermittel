@@ -8,10 +8,10 @@
         :form-ref="reportAusstehendeBewilligungenFormRef"
       >
         <template #form="{ item, updateValidity }">
-          <reportausstehende-bewilligungenform
+          <report-ausstehende-bewilligungen-form
             ref="reportAusstehendeBewilligungenForm"
             :model-value="item"
-            :reportausstehende-bewilligungenformcontext="
+            :report-ausstehende-bewilligungen-form-context="
               reportAusstehendeBewilligungenFormContext
             "
             @is-valid="updateValidity"
@@ -30,7 +30,7 @@ import { useI18n } from "vue-i18n";
 
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
-import reportausstehendeBewilligungenform from "@/components/forms/report/ReportAusstehendeBewilligungenForm.vue";
+import ReportAusstehendeBewilligungenForm from "@/components/forms/report/ReportAusstehendeBewilligungenForm.vue";
 import { useReportAusstehendeBewilligungenApi } from "@/composables/api/report/useReportAusstehendeBewilligungenApi";
 import { Role } from "@/types/Role";
 
@@ -65,7 +65,7 @@ const reportAusstehendeBewilligungenFormContext = computed(
 );
 
 type ReportAusstehendeBewilligungenFormRef = InstanceType<
-  typeof reportausstehendeBewilligungenform
+  typeof ReportAusstehendeBewilligungenForm
 >;
 
 const reportAusstehendeBewilligungenFormRef =
