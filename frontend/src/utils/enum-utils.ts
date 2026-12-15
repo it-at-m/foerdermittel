@@ -36,11 +36,15 @@ export const krisofpList = enumToList("krisofp", Krisofp);
 
 export const reportFormatList = enumToList("reportFormat", ReportFormat);
 
-export function getReportFormatOptions(
-  supportedFormats: readonly ReportFormat[],
-  titles: Partial<Record<ReportFormat, string>> = {}
-): EnumListItem<typeof ReportFormat>[] {
-  return reportFormatList
-    .filter(({ value }) => supportedFormats.includes(value))
-    .map((item) => ({ ...item, title: titles[item.value] ?? item.title }));
+export function getEnumOptions<T extends EnumObject>(
+  list: readonly EnumListItem<T>[],
+  supportedValues: readonly T[keyof T][],
+  titles: Partial<Record<T[keyof T], string>> = {}
+): EnumListItem<T>[] {
+  return list
+    .filter(({ value }) => supportedValues.includes(value))
+    .map((item) => ({
+      ...item,
+      title: titles[item.value] ?? item.title,
+    }));
 }

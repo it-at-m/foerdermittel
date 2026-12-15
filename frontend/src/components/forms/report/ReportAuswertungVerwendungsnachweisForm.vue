@@ -364,8 +364,9 @@ import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode.ts";
 import {
   enumToList,
-  getReportFormatOptions,
+  getEnumOptions,
   krisofpList,
+  reportFormatList,
 } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
@@ -458,7 +459,7 @@ const sortOptions = enumToList(
   ReportAuswertungVerwendungsnachweisSort
 );
 
-const formatOptions = getReportFormatOptions([
+const formatOptions = getEnumOptions(reportFormatList, [
   ReportFormat.PDF,
   ReportFormat.PDF_FLAT,
 ]);

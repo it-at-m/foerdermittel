@@ -97,7 +97,7 @@ import {
   ReportFortsetzungsantragDTOPropertyValidationAttributesMap,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
-import { getReportFormatOptions } from "@/utils/enum-utils.ts";
+import { getEnumOptions, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -136,7 +136,7 @@ function getStadtbezirkTitle(item: StadtbezirkFormContextDTO) {
   return item ? `${item.stadtbezirk} (${item.bezeichnung})` : "";
 }
 
-const formatOptions = getReportFormatOptions([
+const formatOptions = getEnumOptions(reportFormatList, [
   ReportFormat.PDF,
   ReportFormat.EXCEL,
 ]);
