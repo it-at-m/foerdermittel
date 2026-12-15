@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.TestSecurityConfiguration;
 import de.muenchen.oss.foerdermittel.backend.TestUtils;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.Bauleitung;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammRepository;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity_;
@@ -128,6 +129,8 @@ class ProjektIntegrationTest {
         final Bauprogramm bauprogramm = new Bauprogramm(BigDecimal.ONE, "Test");
         bauprogrammRepository.save(bauprogramm);
 
+        final Bauleitung bauleitung = new Bauleitung("T", "Test");
+
         final Projekt exampleEntity = new Projekt();
         exampleEntity.setProjnr(EXISTING_PROJNR);
         exampleEntity.setJahr("24");
@@ -143,6 +146,7 @@ class ProjektIntegrationTest {
         exampleEntity.setBpgBauprogramm(bauprogramm);
         exampleEntity.setKauf(false);
         exampleEntity.setRefinanzierbar(true);
+        exampleEntity.setBauleitung(bauleitung);
 
         ReflectionTestUtils.setField(exampleEntity, AuditableEntity_.ANLAGEVON, "test");
         ReflectionTestUtils.setField(exampleEntity, AuditableEntity_.ANLAGEDATUM, LocalDateTime.now());
@@ -228,6 +232,7 @@ class ProjektIntegrationTest {
             assertThat(result.kurzs()).hasSize(1);
             assertThat(result.bpgs()).hasSize(1);
             assertThat(result.sgts()).hasSize(1);
+            assertThat(result.baus()).hasSize(1);
         }
 
         private static Stream<Arguments> authorizationMappings() {
