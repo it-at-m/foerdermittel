@@ -274,9 +274,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.krisofp"
-          :items="projektFormContext?.krisofps ?? []"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ProjektCreateDTOPropertyValidationAttributesMap
           "
@@ -311,9 +309,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.krhzweck"
-          :items="projektFormContext?.krhzwecks ?? []"
-          :item-title="getKrhzweckTitle"
-          :item-value="getKrhzweckValue"
+          :items="krhzweckList"
           :validation-attribute-map="
             ProjektCreateDTOPropertyValidationAttributesMap
           "
@@ -394,17 +390,14 @@ import type { VForm } from "vuetify/components";
 import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
-import {
-  ProjektCreateDTOKrhzweckEnum,
-  ProjektCreateDTOKrisofpEnum,
-  ProjektCreateDTOPropertyValidationAttributesMap,
-} from "@/apis/generated/foerdermittel-backend";
+import { ProjektCreateDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
+import { krhzweckList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -534,38 +527,5 @@ function getBauprogrammTitle(item: BauprogrammFormContextDTO) {
 
 function getKrankenhausTitle(item: KrankenhausFormContextDTO) {
   return item ? `${item.krhname} (${item.bezeichnung})` : "";
-}
-
-const krisofpBezeichnungen = new Map<string, string>([
-  ["X", "1.+2. SIP - KriSoFö 2008-2014"],
-  ["Y", "3. SIP - Kinderbetreuung 2015-2019"],
-  ["Z", "4. SIP - Kinderbetreuung 2017-2020/2021"],
-  ["W", "5. SIP - Schulkindbetreuung Land (Hortförd. GS)"],
-  ["V", "Schulkindbetreuung - Bund (GaFöG)"],
-  ["K", "KJP II"],
-  ["F", "FAGplus15"],
-  ["S", "Startchancen-Programm (SCP)"],
-]);
-
-function getKrisofpTitle(item: ProjektCreateDTOKrisofpEnum): string {
-  return `${item} (${krisofpBezeichnungen.get(item) ?? item})`;
-}
-
-function getKrisofpValue(item: ProjektCreateDTOKrisofpEnum): string {
-  return item;
-}
-
-const krhzweckBezeichnungen = new Map<string, string>([
-  ["J", "Jahreskrankenhausprogramm"],
-  ["S", "Jahreskrankenhausprogramm"],
-  ["R", "Jahreskrankenhausprogramm"],
-]);
-
-function getKrhzweckTitle(item: ProjektCreateDTOKrhzweckEnum): string {
-  return `${item} (${krhzweckBezeichnungen.get(item) ?? item})`;
-}
-
-function getKrhzweckValue(item: ProjektCreateDTOKrhzweckEnum): string {
-  return item;
 }
 </script>

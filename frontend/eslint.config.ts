@@ -46,16 +46,16 @@ export default defineConfigWithVueTs(
         },
       ],
       // Enforce i18n best practices manually as no stylistic ruleset exists yet
-      "@intlify/vue-i18n/key-format-style": ["error"], // enforce camelCase for message keys
       "@intlify/vue-i18n/no-duplicate-keys-in-locale": ["error"],
       "@intlify/vue-i18n/no-missing-keys-in-other-locales": ["error"],
       "@intlify/vue-i18n/no-unknown-locale": ["error"],
       "@intlify/vue-i18n/no-unused-keys": [
         "error",
         {
-          ignores: ["/^common\\.roles\\./"],
+          ignores: ["/^common\\.roles\\./", "/^domain\\.enum\\./"],
         },
       ],
+      "@intlify/vue-i18n/key-format-style": "off",
       "@typescript-eslint/no-invalid-void-type": "off",
     },
     settings: {

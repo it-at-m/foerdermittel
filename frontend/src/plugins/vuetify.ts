@@ -81,6 +81,11 @@ export default createVuetify({
       openOnFocus: true,
       closeOnInputClick: true,
     },
+    VSelect: {
+      variant: "outlined",
+      persistentPlaceholder: true,
+      openOnFocus: true,
+    },
   },
   theme: {
     themes: {

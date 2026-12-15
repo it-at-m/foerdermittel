@@ -71,9 +71,7 @@ public class ProjektService {
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
                 bauprogrammService.getBauprogrammFormContextDTOs(),
                 siedlungsgebietService.getSiedlungsgebietFormContextDTOs(),
-                krankenhausService.getKrankenhausFormContextDTOs(),
-                List.of(Krisofp.values()),
-                List.of(Krhzweck.values()));
+                krankenhausService.getKrankenhausFormContextDTOs());
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)

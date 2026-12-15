@@ -28,6 +28,7 @@ import type { GetReportAuswertungIstausgabenRequest } from "@/apis/generated/foe
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import { ReportAuswertungIstausgabenSort } from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import reportauswertungIstausgabenform from "@/components/forms/report/ReportAuswertungIstausgabenForm.vue";
@@ -55,7 +56,7 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungIstausgabenRequest> = {
     jahr: new Date().getFullYear(),
     offen: false,
     fag: false,
-    sort: "STRASSE_PROJEKTNUMMER",
+    sort: ReportAuswertungIstausgabenSort.STRASSE_PROJEKTNUMMER,
   },
 };
 

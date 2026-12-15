@@ -172,9 +172,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportausstehendeBewilligungenFbformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
@@ -227,7 +225,6 @@ import type {
   KurzbezeichnungFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAusstehendeBewilligungenFbFormContext,
-  ReportAusstehendeBewilligungenFbFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -244,7 +241,7 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -282,12 +279,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(
-  item: ReportAusstehendeBewilligungenFbFormContextKrisofpsEnum
-): string {
-  return item;
 }
 
 function getProjektTitle(item: ProjektBasicFormContextDTO) {

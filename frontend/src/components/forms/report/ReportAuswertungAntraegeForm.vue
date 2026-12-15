@@ -235,9 +235,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungantraegeformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungAntraegeDTOPropertyValidationAttributesMap
           "
@@ -254,9 +252,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.antragstyp"
-          :items="reportauswertungantraegeformcontext?.antraege"
-          :item-title="getAntraegeTitle"
-          :item-value="getAntraegeValue"
+          :items="antragstypList"
           :validation-attribute-map="
             ReportAuswertungAntraegeDTOPropertyValidationAttributesMap
           "
@@ -311,13 +307,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.type"
-          :items="formatOptions"
-          item-title="title"
-          item-value="value"
-          :label="t('domain.report.common.reportType.modelName')"
-          variant="outlined"
+          :items="reportFormatList"
+          :label="t('domain.report.common.reportFormat')"
           density="comfortable"
         />
       </v-col>
@@ -326,13 +319,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>
@@ -349,8 +339,6 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAuswertungAntraegeFormContext,
-  ReportAuswertungAntraegeFormContextAntraegeEnum,
-  ReportAuswertungAntraegeFormContextKrisofpsEnum,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -362,14 +350,22 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReportAuswertungAntraegeDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungAntraegeDTOPropertyValidationAttributesMap,
+  ReportAuswertungAntraegeSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getAntraegeTitle } from "@/utils/antraegeUtils.ts";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import {
+  antragstypList,
+  enumToList,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -413,18 +409,6 @@ function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportAuswertungAntraegeFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
-function getAntraegeValue(
-  item: ReportAuswertungAntraegeFormContextAntraegeEnum
-): string {
-  return item;
-}
-
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
   return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
 }
@@ -466,39 +450,10 @@ watch(
   }
 );
 
-const sortOptions = [
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.fbProjektnummer"),
-    value: "FOERDERBEREICH_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.fbProjektstrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.strasseProjektnummer"),
-    value: "PROJEKTSTRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungAntraege.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungAntraegeSort",
+  ReportAuswertungAntraegeSort
+);
 
 const jahrVonAdditionalRules = computed(() => {
   const jahrBis = modelValue.value.parameters?.jahrBis;

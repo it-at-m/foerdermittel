@@ -28,6 +28,10 @@ import type { GetReportAuswertungAntraegeRequest } from "@/apis/generated/foerde
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import {
+  ReportAuswertungAntraegeSort,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import ReportAuswertungAntraegeForm from "@/components/forms/report/ReportAuswertungAntraegeForm.vue";
@@ -52,8 +56,8 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungAntraegeRequest> = {
   parameters: {
-    sort: "FOERDERBEREICH_PROJEKTNUMMER",
-    type: "PDF",
+    sort: ReportAuswertungAntraegeSort.FOERDERBEREICH_PROJEKTNUMMER,
+    type: ReportFormat.PDF,
   },
 };
 

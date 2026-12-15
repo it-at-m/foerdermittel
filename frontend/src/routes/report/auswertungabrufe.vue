@@ -28,6 +28,10 @@ import type { GetReportAuswertungAbrufeRequest } from "@/apis/generated/foerderm
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import {
+  ReportAuswertungAbrufeSort,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import ReportAuswertungAbrufeForm from "@/components/forms/report/ReportAuswertungAbrufeForm.vue";
@@ -57,8 +61,8 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungAbrufeRequest> = {
     ohnebewill: "0",
     erh: "1",
     nichterh: "1",
-    sort: "FOERDERBEREICH_PROJEKTNUMMER_ADATUM",
-    type: "PDF",
+    sort: ReportAuswertungAbrufeSort.FOERDERBEREICH_PROJEKTNUMMER_ADATUM,
+    type: ReportFormat.PDF,
   },
 };
 

@@ -232,9 +232,6 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
             assertThat(result.projs())
                     .extracting(ProjektBasicFormContextDTO::projnr)
                     .contains("1234567");
-
-            assertThat(result.krisofps())
-                    .contains(Krisofp.K);
         }
 
         @ParameterizedTest(name = "Authorization: Role ''{0}'' -> {1}")

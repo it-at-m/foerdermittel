@@ -128,9 +128,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungIstausgabenformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
           "
@@ -247,13 +245,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="sortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>
@@ -270,7 +265,6 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAuswertungIstausgabenFormContext,
-  ReportAuswertungIstausgabenFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -280,13 +274,17 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap,
+  ReportAuswertungIstausgabenSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { enumToList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -332,12 +330,6 @@ function getKrankenhausTitle(item: KrankenhausFormContextDTO) {
   return item ? `${item.krhname} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportAuswertungIstausgabenFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
 function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
@@ -352,20 +344,8 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t(
-      "domain.report.auswertungIstausgaben.sortEnum.strasseProjektnummer"
-    ),
-    value: "STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungIstausgaben.sortEnum.fbStrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungIstausgaben.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungIstausgabenSort",
+  ReportAuswertungIstausgabenSort
+);
 </script>

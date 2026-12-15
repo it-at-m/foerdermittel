@@ -198,9 +198,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportausstehendeBewilligungenformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
           "
@@ -217,9 +215,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.antragstyp"
-          :items="reportausstehendeBewilligungenformcontext?.antraege"
-          :item-title="getAntraegeTitle"
-          :item-value="getAntraegeValue"
+          :items="antragstypList"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
           "
@@ -261,8 +257,6 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAusstehendeBewilligungenFormContext,
-  ReportAusstehendeBewilligungenFormContextAntraegeEnum,
-  ReportAusstehendeBewilligungenFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -279,8 +273,7 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getAntraegeTitle } from "@/utils/antraegeUtils.ts";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { antragstypList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -324,18 +317,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(
-  item: ReportAusstehendeBewilligungenFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
-function getAntraegeValue(
-  item: ReportAusstehendeBewilligungenFormContextAntraegeEnum
-): string {
-  return item;
 }
 
 function getProjektTitle(item: ProjektBasicFormContextDTO) {

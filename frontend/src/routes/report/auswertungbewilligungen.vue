@@ -28,6 +28,10 @@ import type { GetReportAuswertungBewilligungenRequest } from "@/apis/generated/f
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import {
+  ReportAuswertungBewilligungenSort,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import reportauswertungbewilligungenform from "@/components/forms/report/ReportAuswertungBewilligungenForm.vue";
@@ -65,8 +69,8 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungBewilligungenRequest> = {
     fag: "0",
     erfolgt: "0",
     notizen: "0",
-    sort: "FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM",
-    type: "PDF",
+    sort: ReportAuswertungBewilligungenSort.FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM,
+    type: ReportFormat.PDF,
   },
 };
 
