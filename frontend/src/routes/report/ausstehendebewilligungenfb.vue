@@ -31,9 +31,9 @@ import { useI18n } from "vue-i18n";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import reportausstehendeBewilligungenFbform from "@/components/forms/report/ReportAusstehendeBewilligungenFbForm.vue";
+import ReportAusstehendeBewilligungenFbForm from "@/components/forms/report/ReportAusstehendeBewilligungenFbForm.vue";
 import { useReportAusstehendeBewilligungenFbApi } from "@/composables/api/report/useReportAusstehendeBewilligungenFbApi";
 import { Role } from "@/types/Role";
-import ReportAusstehendeBewilligungenFbForm from "@/components/forms/report/ReportAusstehendeBewilligungenFbForm.vue";
 
 definePage({
   meta: {

@@ -1,8 +1,12 @@
 import "@/apis/generated/foerdermittel-backend";
 
-
-
-import { Antragstyp, Bzuwart, Krhzweck, Krisofp, ReportFormat } from "@/apis/generated/foerdermittel-backend/models";
+import {
+  Antragstyp,
+  Bzuwart,
+  Krhzweck,
+  Krisofp,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend/models";
 import i18n from "@/plugins/i18n";
 
 type EnumObject = Record<string, string>;
