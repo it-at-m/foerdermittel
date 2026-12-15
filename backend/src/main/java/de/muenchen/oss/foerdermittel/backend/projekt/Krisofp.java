@@ -1,10 +1,12 @@
 package de.muenchen.oss.foerdermittel.backend.projekt;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
+@Schema(enumAsRef = true)
 public enum Krisofp {
 
     F("FAGplus15"),

@@ -68,12 +68,11 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.type"
           :items="formatOptions"
-          item-value="value"
-          label="Format"
-          variant="outlined"
+          :label="t('domain.report.common.reportFormat')"
+          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -93,8 +92,13 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportFortsetzungsantragDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportFormat,
+  ReportFortsetzungsantragDTOPropertyValidationAttributesMap,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
+import { getEnumOptions, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -133,14 +137,8 @@ function getStadtbezirkTitle(item: StadtbezirkFormContextDTO) {
   return item ? `${item.stadtbezirk} (${item.bezeichnung})` : "";
 }
 
-const formatOptions = [
-  {
-    title: t("domain.report.fortsetzungsAntrag.type.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.fortsetzungsAntrag.type.excel"),
-    value: "EXCEL",
-  },
-];
+const formatOptions = getEnumOptions(reportFormatList, [
+  ReportFormat.PDF,
+  ReportFormat.EXCEL,
+]);
 </script>

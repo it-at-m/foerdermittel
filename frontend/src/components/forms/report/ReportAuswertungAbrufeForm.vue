@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungabrufeformcontext"
+    :disabled="!reportAuswertungAbrufeFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>
@@ -84,7 +84,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportauswertungabrufeformcontext?.sbls ?? []"
+          :items="reportAuswertungAbrufeFormContext?.sbls ?? []"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -104,7 +104,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungabrufeformcontext?.bezs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -124,7 +124,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungabrufeformcontext?.fbs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -143,7 +143,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungabrufeformcontext?.uas ?? []"
+          :items="reportAuswertungAbrufeFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -162,7 +162,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungabrufeformcontext?.kurzs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -182,7 +182,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportauswertungabrufeformcontext?.projs"
+          :items="reportAuswertungAbrufeFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -306,7 +306,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ref"
-          :items="reportauswertungabrufeformcontext?.refs"
+          :items="reportAuswertungAbrufeFormContext?.refs"
           :item-title="getReferatTitle"
           item-value="refnr"
           :validation-attribute-map="
@@ -325,7 +325,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krh"
-          :items="reportauswertungabrufeformcontext?.krhs"
+          :items="reportAuswertungAbrufeFormContext?.krhs"
           :item-title="getKrankenhausTitle"
           item-value="krhname"
           :validation-attribute-map="
@@ -344,9 +344,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungabrufeformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
@@ -363,7 +361,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sgt"
-          :items="reportauswertungabrufeformcontext?.sgts ?? []"
+          :items="reportAuswertungAbrufeFormContext?.sgts ?? []"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
           :validation-attribute-map="
@@ -382,7 +380,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bpg"
-          :items="reportauswertungabrufeformcontext?.bpgs ?? []"
+          :items="reportAuswertungAbrufeFormContext?.bpgs ?? []"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
           :validation-attribute-map="
@@ -400,13 +398,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.type"
-          :items="formatOptions"
-          item-title="title"
-          item-value="value"
-          :label="t('domain.report.common.reportType.modelName')"
-          variant="outlined"
+          :items="reportFormatList"
+          :label="t('domain.report.common.reportFormat')"
           density="comfortable"
         />
       </v-col>
@@ -415,13 +410,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>
@@ -440,7 +432,6 @@ import type {
   ProjektBasicFormContextDTO,
   ReferatFormContextDTO,
   ReportAuswertungAbrufeFormContext,
-  ReportAuswertungAbrufeFormContextKrisofpsEnum,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -452,13 +443,21 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReportAuswertungAbrufeDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungAbrufeDTOPropertyValidationAttributesMap,
+  ReportAuswertungAbrufeSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import {
+  enumToList,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -468,8 +467,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungAbrufeRequest>>({
   required: true,
 });
 
-const { reportauswertungabrufeformcontext } = defineProps<{
-  reportauswertungabrufeformcontext?: DeepReadonly<ReportAuswertungAbrufeFormContext>;
+const { reportAuswertungAbrufeFormContext } = defineProps<{
+  reportAuswertungAbrufeFormContext?: DeepReadonly<ReportAuswertungAbrufeFormContext>;
 }>();
 
 const emit = defineEmits<{
@@ -502,12 +501,6 @@ function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportAuswertungAbrufeFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
   return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
 }
@@ -538,6 +531,11 @@ defineExpose({
   validate,
 });
 
+const sortOptions = enumToList(
+  "reportAuswertungAbrufeSort",
+  ReportAuswertungAbrufeSort
+);
+
 const filteredSortOptions = computed(() => {
   if (modelValue.value.parameters?.type === "PDF") {
     return sortOptions.slice(0, 4);
@@ -556,58 +554,6 @@ watch(
     }
   }
 );
-
-const sortOptions = [
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.fbProjektnummerAdatum"),
-    value: "FOERDERBEREICH_PROJEKTNUMMER_ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.fbEdatum"),
-    value: "FOERDERBEREICH_EDATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.fbAdatum"),
-    value: "FOERDERBEREICH_ADATUM",
-  },
-  {
-    title: t(
-      "domain.report.auswertungAbrufe.sortEnum.fbProjektnummerStrasseAdatum"
-    ),
-    value: "FOERDERBEREICH_PROJEKTSTRASSE_ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.projektnummerAdatum"),
-    value: "PROJEKTNUMMER_ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.edatum"),
-    value: "EDATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.adatum"),
-    value: "ADATUM",
-  },
-  {
-    title: t("domain.report.auswertungAbrufe.sortEnum.projektstrasse"),
-    value: "PROJEKTSTRASSE",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungAbrufe.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
-  },
-];
 
 const jahrAbrufVonAdditionalRules = computed(() => {
   const jahrBis = modelValue.value.parameters?.jahrAbrufBis;

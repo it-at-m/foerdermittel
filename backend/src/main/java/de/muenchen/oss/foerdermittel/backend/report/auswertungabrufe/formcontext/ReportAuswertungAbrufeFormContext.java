@@ -4,7 +4,6 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormCont
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.referat.dto.ReferatFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
@@ -24,7 +23,6 @@ public record ReportAuswertungAbrufeFormContext(
         @NotNull List<ProjektBasicFormContextDTO> projs,
         @NotNull List<ReferatFormContextDTO> refs,
         @NotNull List<KrankenhausFormContextDTO> krhs,
-        @NotNull List<Krisofp> krisofps,
         @NotNull List<SiedlungsgebietFormContextDTO> sgts,
         @NotNull List<BauprogrammFormContextDTO> bpgs) {
 
@@ -37,9 +35,7 @@ public record ReportAuswertungAbrufeFormContext(
         projs = List.copyOf(projs);
         refs = List.copyOf(refs);
         krhs = List.copyOf(krhs);
-        krisofps = List.copyOf(krisofps);
         sgts = List.copyOf(sgts);
         bpgs = List.copyOf(bpgs);
-
     }
 }

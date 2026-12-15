@@ -3636,6 +3636,23 @@ components:
           type: string
         bezeichnung:
           type: string
+    Krhzweck:
+      type: string
+      enum:
+      - J
+      - S
+      - R
+    Krisofp:
+      type: string
+      enum:
+      - F
+      - K
+      - S
+      - V
+      - W
+      - X
+      - "Y"
+      - Z
     ProjektUpdateDTO:
       type: object
       properties:
@@ -3695,22 +3712,9 @@ components:
           type: integer
           format: int32
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         krhzweck:
-          type: string
-          enum:
-          - J
-          - S
-          - R
+          $ref: "#/components/schemas/Krhzweck"
     ProjektResponseDTO:
       required:
       - fobFb
@@ -3747,22 +3751,9 @@ components:
         krnKrhname:
           type: string
         krhzweck:
-          type: string
-          enum:
-          - J
-          - S
-          - R
+          $ref: "#/components/schemas/Krhzweck"
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         sgtSiedlungsgebiet:
           type: number
         bpgBauprogramm:
@@ -4249,13 +4240,7 @@ components:
       type: object
       properties:
         antragstyp:
-          type: string
-          enum:
-          - A
-          - E
-          - F
-          - U
-          - V
+          $ref: "#/components/schemas/Antragstyp"
         antragsdatum:
           type: string
           format: date
@@ -4299,6 +4284,14 @@ components:
           type: number
         notizen:
           type: string
+    Antragstyp:
+      type: string
+      enum:
+      - A
+      - E
+      - F
+      - U
+      - V
     AntragResponseDTO:
       required:
       - anlagedatum
@@ -4334,13 +4327,7 @@ components:
         bezStadtbezirk:
           type: number
         antragstyp:
-          type: string
-          enum:
-          - A
-          - E
-          - F
-          - U
-          - V
+          $ref: "#/components/schemas/Antragstyp"
         antragsdatum:
           type: string
           format: date
@@ -4624,22 +4611,9 @@ components:
           type: integer
           format: int32
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         krhzweck:
-          type: string
-          enum:
-          - J
-          - S
-          - R
+          $ref: "#/components/schemas/Krhzweck"
         kripplatz:
           minimum: 0
           type: number
@@ -4898,13 +4872,7 @@ components:
           minLength: 1
           type: string
         antragstyp:
-          type: string
-          enum:
-          - A
-          - E
-          - F
-          - U
-          - V
+          $ref: "#/components/schemas/Antragstyp"
         antragsdatum:
           type: string
           format: date
@@ -5305,7 +5273,6 @@ components:
       required:
       - bauprogramme
       - foerderbereiche
-      - krisofps
       - kurzbezeichnungen
       - siedlungsgebiete
       - stadtbezirke
@@ -5333,19 +5300,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
         siedlungsgebiete:
           type: array
           items:
@@ -5424,16 +5378,7 @@ components:
         vn:
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         sgt:
           pattern: ^\d*$
           type: string
@@ -5443,11 +5388,13 @@ components:
         type:
           $ref: "#/components/schemas/ReportFormat"
         sort:
-          type: string
-          enum:
-          - PROJEKTNUMMER
-          - STRASSEPROJNR
-          - FBPROJNR
+          $ref: "#/components/schemas/ReportProjektuebersichtMsSort"
+    ReportProjektuebersichtMsSort:
+      type: string
+      enum:
+      - PROJEKTNUMMER
+      - STRASSEPROJNR
+      - FBPROJNR
     ProjektBasicFormContextDTO:
       required:
       - pname
@@ -5540,16 +5487,18 @@ components:
         hh:
           type: boolean
         sort:
-          type: string
-          enum:
-          - PROJEKTNUMMER
-          - STRASSE
-          - FIPO
-          - FB_PROJEKTNUMMER
-          - FB_STRASSE_PROJEKTNUMMER
-          - FB_FIPO
+          $ref: "#/components/schemas/ReportHaushaltsplanungSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportHaushaltsplanungSort:
+      type: string
+      enum:
+      - PROJEKTNUMMER
+      - STRASSE
+      - FIPO
+      - FB_PROJEKTNUMMER
+      - FB_STRASSE_PROJEKTNUMMER
+      - FB_FIPO
     ReportFortsetzungsantragFormContext:
       required:
       - bezs
@@ -5631,12 +5580,14 @@ components:
           pattern: "^(?:[1-9]|1[0-7]|20)$"
           type: string
         sort:
-          type: string
-          enum:
-          - PUBLIKATION
-          - JAHR
-          - REFERAT
-          - REFERAT_JAHR
+          $ref: "#/components/schemas/ReportEuinformationSort"
+    ReportEuinformationSort:
+      type: string
+      enum:
+      - PUBLIKATION
+      - JAHR
+      - REFERAT
+      - REFERAT_JAHR
     ReportBewilligungAuszahlungProjektDTO:
       required:
       - projnr
@@ -5674,7 +5625,6 @@ components:
       - bpgs
       - fbs
       - krhs
-      - krisofps
       - kurzs
       - projekte
       - sbls
@@ -5718,19 +5668,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
     ReportAuswertungVerwendungsnachweisDTO:
       required:
       - type
@@ -5773,16 +5710,7 @@ components:
         win:
           type: boolean
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         sgt:
           pattern: ^\d*$
           type: string
@@ -5792,12 +5720,14 @@ components:
         type:
           $ref: "#/components/schemas/ReportFormat"
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTSTRASSE_PROJEKTNUMMER
-          - PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungVerwendungsnachweisSort"
+    ReportAuswertungVerwendungsnachweisSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTSTRASSE_PROJEKTNUMMER
+      - PROJEKTNUMMER
     ReportAuswertungTermineFormContext:
       required:
       - bezs
@@ -5865,10 +5795,12 @@ components:
         ueb:
           type: boolean
         sort:
-          type: string
-          enum:
-          - PROJEKTNUMMER
-          - TERMINE
+          $ref: "#/components/schemas/ReportAuswertungTermineSort"
+    ReportAuswertungTermineSort:
+      type: string
+      enum:
+      - PROJEKTNUMMER
+      - TERMINE
     ProjektKrisofpFormContextDTO:
       required:
       - jahr
@@ -5884,22 +5816,12 @@ components:
         pname:
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
     ReportAuswertungProjektFormContext:
       required:
       - bezs
       - bpgs
       - fbs
-      - krisofps
       - kurzs
       - projekte
       - sbls
@@ -5939,19 +5861,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
     ReportAuswertungProjekteDTO:
       required:
       - sort
@@ -5986,16 +5895,7 @@ components:
         bpg:
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         kauf:
           type: boolean
         offen:
@@ -6003,21 +5903,22 @@ components:
         relevant:
           type: boolean
         sort:
-          type: string
-          enum:
-          - STADTBEZIRK_STRASSE
-          - PROJEKTNUMMER
-          - STRASSE_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - FOERDERBEREICH_PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungProjekteSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungProjekteSort:
+      type: string
+      enum:
+      - STADTBEZIRK_STRASSE
+      - PROJEKTNUMMER
+      - STRASSE_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - FOERDERBEREICH_PROJEKTNUMMER
     ReportAuswertungIstausgabenFormContext:
       required:
       - bezs
       - fbs
       - krhs
-      - krisofps
       - kurzs
       - projs
       - sbls
@@ -6048,19 +5949,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
         krhs:
           type: array
           items:
@@ -6098,16 +5986,7 @@ components:
           minLength: 0
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         krh:
           type: string
         fag:
@@ -6115,23 +5994,23 @@ components:
         offen:
           type: boolean
         sort:
-          type: string
-          enum:
-          - STRASSE_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungIstausgabenSort"
+    ReportAuswertungIstausgabenSort:
+      type: string
+      enum:
+      - STRASSE_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTNUMMER
     ReportAuswertungBewilligungenFormContext:
       required:
       - bezs
       - bpgs
       - fbs
-      - krisofps
       - kurzs
       - projs
       - sbls
       - sgts
       - uas
-      - zuwendungen
       type: object
       properties:
         sbls:
@@ -6158,28 +6037,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
-        zuwendungen:
-          type: array
-          items:
-            type: string
-            enum:
-            - G
-            - R
-            - T
-            - V
         sgts:
           type: array
           items:
@@ -6188,6 +6045,13 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/BauprogrammFormContextDTO"
+    Bzuwart:
+      type: string
+      enum:
+      - G
+      - R
+      - T
+      - V
     ReportAuswertungBewilligungenDTO:
       required:
       - sort
@@ -6237,23 +6101,9 @@ components:
         bpg:
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         bzuwart:
-          type: string
-          enum:
-          - G
-          - R
-          - T
-          - V
+          $ref: "#/components/schemas/Bzuwart"
         fag:
           type: string
         erfolgt:
@@ -6261,20 +6111,21 @@ components:
         notizen:
           type: string
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM
-          - FOERDERBEREICH_STRASSE_PROJEKTNUMMER
-          - PROJEKTNUMMER_BEWILLIGTAM
-          - PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM
-          - BEWILLIGTAM
+          $ref: "#/components/schemas/ReportAuswertungBewilligungenSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungBewilligungenSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM
+      - FOERDERBEREICH_STRASSE_PROJEKTNUMMER
+      - PROJEKTNUMMER_BEWILLIGTAM
+      - PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM
+      - BEWILLIGTAM
     ReportAuswertungArchivFormContext:
       required:
       - bezs
       - fbs
-      - krisofps
       - kurzs
       - projs
       - uas
@@ -6300,19 +6151,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
     ReportAuswertungArchivDTO:
       required:
       - sort
@@ -6339,16 +6177,7 @@ components:
           minLength: 0
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         film:
           type: boolean
         filmohne:
@@ -6366,19 +6195,19 @@ components:
         mp:
           type: boolean
         sort:
-          type: string
-          enum:
-          - STRASSE_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTNUMMER
-          - NOTIZ
+          $ref: "#/components/schemas/ReportAuswertungArchivSort"
+    ReportAuswertungArchivSort:
+      type: string
+      enum:
+      - STRASSE_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTNUMMER
+      - NOTIZ
     ReportAuswertungAntraegeFormContext:
       required:
-      - antraege
       - bezs
       - bpgs
       - fbs
-      - krisofps
       - kurzs
       - projs
       - sbls
@@ -6410,29 +6239,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
-        antraege:
-          type: array
-          items:
-            type: string
-            enum:
-            - E
-            - V
-            - A
-            - F
-            - U
         sgts:
           type: array
           items:
@@ -6484,24 +6290,9 @@ components:
         bpg:
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         antragstyp:
-          type: string
-          enum:
-          - E
-          - V
-          - A
-          - F
-          - U
+          $ref: "#/components/schemas/Antragstyp"
         fag:
           type: string
         offen:
@@ -6509,14 +6300,16 @@ components:
         relevant:
           type: string
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER
-          - FOERDERBEREICH_STRASSE
-          - PROJEKTSTRASSE_PROJEKTNUMMER
-          - PROJEKTNUMMER
+          $ref: "#/components/schemas/ReportAuswertungAntraegeSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungAntraegeSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER
+      - FOERDERBEREICH_STRASSE
+      - PROJEKTSTRASSE_PROJEKTNUMMER
+      - PROJEKTNUMMER
     ReferatFormContextDTO:
       required:
       - bezeichnung
@@ -6535,7 +6328,6 @@ components:
       - bpgs
       - fbs
       - krhs
-      - krisofps
       - kurzs
       - projs
       - refs
@@ -6576,19 +6368,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
         sgts:
           type: array
           items:
@@ -6650,16 +6429,7 @@ components:
         bpg:
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         ref:
           type: string
         krh:
@@ -6675,23 +6445,24 @@ components:
         nichterh:
           type: string
         sort:
-          type: string
-          enum:
-          - FOERDERBEREICH_PROJEKTNUMMER_ADATUM
-          - FOERDERBEREICH_EDATUM
-          - FOERDERBEREICH_ADATUM
-          - FOERDERBEREICH_PROJEKTSTRASSE_ADATUM
-          - PROJEKTNUMMER_ADATUM
-          - EDATUM
-          - ADATUM
-          - PROJEKTSTRASSE
+          $ref: "#/components/schemas/ReportAuswertungAbrufeSort"
         type:
           $ref: "#/components/schemas/ReportFormat"
+    ReportAuswertungAbrufeSort:
+      type: string
+      enum:
+      - FOERDERBEREICH_PROJEKTNUMMER_ADATUM
+      - FOERDERBEREICH_EDATUM
+      - FOERDERBEREICH_ADATUM
+      - FOERDERBEREICH_PROJEKTSTRASSE_ADATUM
+      - PROJEKTNUMMER_ADATUM
+      - EDATUM
+      - ADATUM
+      - PROJEKTSTRASSE
     ReportAusstehendeBewilligungenFbFormContext:
       required:
       - bezs
       - fbs
-      - krisofps
       - kurzs
       - projs
       - uas
@@ -6717,19 +6488,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
     ReportAusstehendeBewilligungenFbDTO:
       type: object
       properties:
@@ -6764,16 +6522,7 @@ components:
           minLength: 0
           type: string
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         fag:
           type: boolean
         notiz:
@@ -6782,10 +6531,8 @@ components:
           type: boolean
     ReportAusstehendeBewilligungenFormContext:
       required:
-      - antraege
       - bezs
       - fbs
-      - krisofps
       - kurzs
       - sbls
       - uas
@@ -6815,29 +6562,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
-        antraege:
-          type: array
-          items:
-            type: string
-            enum:
-            - E
-            - V
-            - A
-            - F
-            - U
     ReportAusstehendeBewilligungenDTO:
       type: object
       properties:
@@ -6878,24 +6602,9 @@ components:
         notiz:
           type: boolean
         krisofp:
-          type: string
-          enum:
-          - F
-          - K
-          - S
-          - V
-          - W
-          - X
-          - "Y"
-          - Z
+          $ref: "#/components/schemas/Krisofp"
         antragstyp:
-          type: string
-          enum:
-          - E
-          - V
-          - A
-          - F
-          - U
+          $ref: "#/components/schemas/Antragstyp"
     ReportAnnahmeAnordnungSapDTO:
       required:
       - projnr
@@ -6973,8 +6682,6 @@ components:
       - bpgs
       - fbs
       - krhs
-      - krhzwecks
-      - krisofps
       - kurzs
       - projekte
       - sgts
@@ -7013,27 +6720,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
-        krisofps:
-          type: array
-          items:
-            type: string
-            enum:
-            - F
-            - K
-            - S
-            - V
-            - W
-            - X
-            - "Y"
-            - Z
-        krhzwecks:
-          type: array
-          items:
-            type: string
-            enum:
-            - J
-            - S
-            - R
     PagedModelKurzbezeichnungResponseDTO:
       required:
       - content

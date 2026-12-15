@@ -28,6 +28,10 @@ import type { GetReportAuswertungProjektRequest } from "@/apis/generated/foerder
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import {
+  ReportAuswertungProjekteSort,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import ReportAuswertungProjekteForm from "@/components/forms/report/ReportAuswertungProjekteForm.vue";
@@ -55,8 +59,8 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungProjektRequest> = {
     kauf: false,
     offen: false,
     relevant: false,
-    sort: "PROJEKTNUMMER",
-    type: "PDF",
+    sort: ReportAuswertungProjekteSort.PROJEKTNUMMER,
+    type: ReportFormat.PDF,
   },
 };
 

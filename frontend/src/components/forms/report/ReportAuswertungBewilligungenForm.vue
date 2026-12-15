@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungbewilligungenformcontext"
+    :disabled="!reportAuswertungBewilligungenFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row align="center">
@@ -76,7 +76,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportauswertungbewilligungenformcontext?.sbls ?? []"
+          :items="reportAuswertungBewilligungenFormContext?.sbls ?? []"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -95,7 +95,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungbewilligungenformcontext?.bezs ?? []"
+          :items="reportAuswertungBewilligungenFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -115,7 +115,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungbewilligungenformcontext?.fbs ?? []"
+          :items="reportAuswertungBewilligungenFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -132,7 +132,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungbewilligungenformcontext?.uas ?? []"
+          :items="reportAuswertungBewilligungenFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -149,7 +149,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungbewilligungenformcontext?.kurzs ?? []"
+          :items="reportAuswertungBewilligungenFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -166,7 +166,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportauswertungbewilligungenformcontext?.projs"
+          :items="reportAuswertungBewilligungenFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -259,9 +259,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungbewilligungenformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
           "
@@ -278,9 +276,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bzuwart"
-          :items="reportauswertungbewilligungenformcontext?.zuwendungen"
-          :item-title="getBzuwartTitle"
-          :item-value="getBzuwartValue"
+          :items="bzuwartList"
           :validation-attribute-map="
             ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
           "
@@ -297,7 +293,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sgt"
-          :items="reportauswertungbewilligungenformcontext?.sgts ?? []"
+          :items="reportAuswertungBewilligungenFormContext?.sgts ?? []"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
           :validation-attribute-map="
@@ -315,7 +311,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bpg"
-          :items="reportauswertungbewilligungenformcontext?.bpgs ?? []"
+          :items="reportAuswertungBewilligungenFormContext?.bpgs ?? []"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
           :validation-attribute-map="
@@ -333,13 +329,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.type"
-          :items="formatOptions"
-          item-title="title"
-          item-value="value"
-          :label="t('domain.report.common.reportType.modelName')"
-          variant="outlined"
+          :items="reportFormatList"
+          :label="t('domain.report.common.reportFormat')"
           density="comfortable"
         />
       </v-col>
@@ -348,13 +341,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>
@@ -371,8 +361,6 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAuswertungBewilligungenFormContext,
-  ReportAuswertungBewilligungenFormContextKrisofpsEnum,
-  ReportAuswertungBewilligungenFormContextZuwendungenEnum,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -384,15 +372,23 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify/framework";
 
-import { ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap,
+  ReportAuswertungBewilligungenSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmDateInput from "@/components/common/FmDateInput.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getBzuwartTitle } from "@/utils/bewilligungenUtils.ts";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import {
+  bzuwartList,
+  enumToList,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -404,8 +400,8 @@ const modelValue = defineModel<
   required: true,
 });
 
-const { reportauswertungbewilligungenformcontext } = defineProps<{
-  reportauswertungbewilligungenformcontext?: DeepReadonly<ReportAuswertungBewilligungenFormContext>;
+const { reportAuswertungBewilligungenFormContext } = defineProps<{
+  reportAuswertungBewilligungenFormContext?: DeepReadonly<ReportAuswertungBewilligungenFormContext>;
 }>();
 
 const emit = defineEmits<{
@@ -436,18 +432,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(
-  item: ReportAuswertungBewilligungenFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
-function getBzuwartValue(
-  item: ReportAuswertungBewilligungenFormContextZuwendungenEnum
-): string {
-  return item;
 }
 
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
@@ -491,51 +475,10 @@ watch(
   }
 );
 
-const sortOptions = [
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.fbProjektnummerBewilligtAm"
-    ),
-    value: "FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM",
-  },
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.fbProjektstrasseProjektNummer"
-    ),
-    value: "FOERDERBEREICH_STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.projektnummerBewilligtAm"
-    ),
-    value: "PROJEKTNUMMER_BEWILLIGTAM",
-  },
-  {
-    title: t(
-      "domain.report.auswertungBewilligungen.sortEnum.strasseProjektnummerBewilligtAm"
-    ),
-    value: "PROJEKTSTRASSE_PROJEKTNUMMER_BEWILLIGTAM",
-  },
-  {
-    title: t("domain.report.auswertungBewilligungen.sortEnum.bewilligtAm"),
-    value: "BEWILLIGTAM",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungBewilligungen.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungBewilligungenSort",
+  ReportAuswertungBewilligungenSort
+);
 
 const monat = computed<string | undefined>({
   get: () => modelValue.value.parameters?.monat,

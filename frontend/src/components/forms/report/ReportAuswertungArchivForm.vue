@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungarchivformcontext"
+    :disabled="!reportAuswertungArchivFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>
@@ -12,7 +12,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungarchivformcontext?.bezs ?? []"
+          :items="reportAuswertungArchivFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -32,7 +32,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungarchivformcontext?.fbs ?? []"
+          :items="reportAuswertungArchivFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -52,7 +52,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungarchivformcontext?.uas ?? []"
+          :items="reportAuswertungArchivFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -72,7 +72,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungarchivformcontext?.kurzs ?? []"
+          :items="reportAuswertungArchivFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -93,7 +93,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportauswertungarchivformcontext?.projs"
+          :items="reportAuswertungArchivFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -149,9 +149,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungarchivformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungArchivDTOPropertyValidationAttributesMap
           "
@@ -264,13 +262,10 @@
         cols="12"
         md="4"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="sortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>
@@ -285,7 +280,6 @@ import type {
   KurzbezeichnungFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAuswertungArchivFormContext,
-  ReportAuswertungArchivFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -295,13 +289,17 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungArchivDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungArchivDTOPropertyValidationAttributesMap,
+  ReportAuswertungArchivSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmDateInput from "@/components/common/FmDateInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { enumToList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -309,8 +307,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungArchivRequest>>({
   required: true,
 });
 
-const { reportauswertungarchivformcontext } = defineProps<{
-  reportauswertungarchivformcontext?: DeepReadonly<ReportAuswertungArchivFormContext>;
+const { reportAuswertungArchivFormContext } = defineProps<{
+  reportAuswertungArchivFormContext?: DeepReadonly<ReportAuswertungArchivFormContext>;
 }>();
 
 const emit = defineEmits<{
@@ -337,12 +335,6 @@ function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportAuswertungArchivFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
 function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
@@ -357,22 +349,8 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.strasseProjektnummer"),
-    value: "STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.fbStrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungArchiv.sortEnum.notiz"),
-    value: "NOTIZ",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungArchivSort",
+  ReportAuswertungArchivSort
+);
 </script>

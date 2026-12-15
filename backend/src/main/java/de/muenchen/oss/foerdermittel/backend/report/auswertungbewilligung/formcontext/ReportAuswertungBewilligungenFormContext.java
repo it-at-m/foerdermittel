@@ -1,10 +1,8 @@
 package de.muenchen.oss.foerdermittel.backend.report.auswertungbewilligung.formcontext;
 
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
@@ -20,8 +18,6 @@ public record ReportAuswertungBewilligungenFormContext(
         @NotNull List<UnterabschnittFormContextDTO> uas,
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
         @NotNull List<ProjektBasicFormContextDTO> projs,
-        @NotNull List<Krisofp> krisofps,
-        @NotNull List<Bzuwart> zuwendungen,
         @NotNull List<SiedlungsgebietFormContextDTO> sgts,
         @NotNull List<BauprogrammFormContextDTO> bpgs) {
 
@@ -32,8 +28,6 @@ public record ReportAuswertungBewilligungenFormContext(
         uas = List.copyOf(uas);
         kurzs = List.copyOf(kurzs);
         projs = List.copyOf(projs);
-        krisofps = List.copyOf(krisofps);
-        zuwendungen = List.copyOf(zuwendungen);
         sgts = List.copyOf(sgts);
         bpgs = List.copyOf(bpgs);
 
