@@ -254,7 +254,8 @@ class ProjektIntegrationTest {
 
         private static ProjektCreateDTO createProjektDTO(final String projnr) {
             return new ProjektCreateDTO(projnr, 99, "KB1", "L", 26, 0, 1, 99, null, 1, "Projektname",
-                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null);
+                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null);
         }
 
         private static ProjektCreateDTO createProjektDTO(final String projnr, final String kurzbez) {
@@ -263,7 +264,8 @@ class ProjektIntegrationTest {
 
         private static ProjektCreateDTO createProjektDTO(final String projnr, final String kurzbez, final String pname) {
             return new ProjektCreateDTO(projnr, 99, kurzbez, "L", 26, 0, 1, 99, null, 1, pname,
-                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null);
+                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null);
         }
 
         private static Stream<Arguments> invalidInputRequests() {
@@ -374,8 +376,9 @@ class ProjektIntegrationTest {
     class UpdateProjekt {
 
         private static ProjektUpdateDTO createValidProjektUpdateDTO() {
-            return new ProjektUpdateDTO("Neuer Projektname", "Neue Projektstraße 1", 99, 99, null, "KB1", 1,
-                    "Test", true, false, null, null, null, "Aktualisierte Notiz", 1, null, null);
+            return new ProjektUpdateDTO(99, "KB1", 99, null, 1, "Neuer Projektname", "Neue Projektstraße 1",
+                    "Test", true, false, "Aktualisierte Notiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null);
         }
 
         @Test
