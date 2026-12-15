@@ -8,10 +8,10 @@
         :form-ref="reportAuswertungTermineFormRef"
       >
         <template #form="{ item, updateValidity }">
-          <reportauswertungtermineform
+          <report-auswertung-termine-form
             ref="reportAuswertungTermineForm"
             :model-value="item"
-            :reportauswertungtermineformcontext="
+            :report-auswertung-termine-form-context="
               reportAuswertungTermineFormContext
             "
             @is-valid="updateValidity"
@@ -31,7 +31,7 @@ import { useI18n } from "vue-i18n";
 import { ReportAuswertungTermineSort } from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
-import reportauswertungtermineform from "@/components/forms/report/ReportAuswertungTermineForm.vue";
+import ReportAuswertungTermineForm from "@/components/forms/report/ReportAuswertungTermineForm.vue";
 import { useReportAuswertungTermineApi } from "@/composables/api/report/useReportAuswertungTermineApi";
 import { Role } from "@/types/Role";
 
@@ -66,7 +66,7 @@ const reportAuswertungTermineFormContext = computed(
 );
 
 type ReportAuswertungTermineFormRef = InstanceType<
-  typeof reportauswertungtermineform
+  typeof ReportAuswertungTermineForm
 >;
 
 const reportAuswertungTermineFormRef =

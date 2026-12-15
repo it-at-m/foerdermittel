@@ -8,10 +8,10 @@
         :form-ref="reportAuswertungArchivFormRef"
       >
         <template #form="{ item, updateValidity }">
-          <reportauswertungarchivform
+          <report-auswertung-archiv-form
             ref="reportAuswertungArchivForm"
             :model-value="item"
-            :reportauswertungarchivformcontext="
+            :report-auswertung-archiv-form-context="
               reportAuswertungArchivFormContext
             "
             @is-valid="updateValidity"
@@ -31,7 +31,7 @@ import { useI18n } from "vue-i18n";
 import { ReportAuswertungArchivSort } from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
-import reportauswertungarchivform from "@/components/forms/report/ReportAuswertungArchivForm.vue";
+import ReportAuswertungArchivForm from "@/components/forms/report/ReportAuswertungArchivForm.vue";
 import { useReportAuswertungArchivApi } from "@/composables/api/report/useReportAuswertungArchivApi";
 import { Role } from "@/types/Role";
 
@@ -69,7 +69,7 @@ const reportAuswertungArchivFormContext = computed(
 );
 
 type ReportAuswertungArchivFormRef = InstanceType<
-  typeof reportauswertungarchivform
+  typeof ReportAuswertungArchivForm
 >;
 
 const reportAuswertungArchivFormRef =

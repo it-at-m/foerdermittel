@@ -8,10 +8,10 @@
         :form-ref="reportAusstehendeBewilligungenFbFormRef"
       >
         <template #form="{ item, updateValidity }">
-          <reportausstehende-bewilligungen-fbform
+          <report-ausstehende-bewilligungen-fb-form
             ref="reportAusstehendeBewilligungenFbForm"
             :model-value="item"
-            :reportausstehende-bewilligungen-fbformcontext="
+            :report-ausstehende-bewilligungen-fb-form-context="
               reportAusstehendeBewilligungenFbFormContext
             "
             @is-valid="updateValidity"
@@ -33,6 +33,7 @@ import ReportCard from "@/components/common/ReportCard.vue";
 import reportausstehendeBewilligungenFbform from "@/components/forms/report/ReportAusstehendeBewilligungenFbForm.vue";
 import { useReportAusstehendeBewilligungenFbApi } from "@/composables/api/report/useReportAusstehendeBewilligungenFbApi";
 import { Role } from "@/types/Role";
+import ReportAusstehendeBewilligungenFbForm from "@/components/forms/report/ReportAusstehendeBewilligungenFbForm.vue";
 
 definePage({
   meta: {

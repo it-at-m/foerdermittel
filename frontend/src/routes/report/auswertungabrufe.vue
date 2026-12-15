@@ -11,7 +11,7 @@
           <report-auswertung-abrufe-form
             ref="reportAuswertungAbrufeForm"
             :model-value="item"
-            :reportauswertungabrufeformcontext="
+            :report-auswertung-abrufe-form-context="
               reportAuswertungAbrufeFormContext
             "
             @is-valid="updateValidity"

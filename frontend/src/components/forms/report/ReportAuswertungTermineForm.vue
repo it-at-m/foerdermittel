@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungtermineformcontext"
+    :disabled="!reportAuswertungTermineFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row align="center">
@@ -46,7 +46,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportauswertungtermineformcontext?.sbls ?? []"
+          :items="reportAuswertungTermineFormContext?.sbls ?? []"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -66,7 +66,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungtermineformcontext?.bezs ?? []"
+          :items="reportAuswertungTermineFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -87,7 +87,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungtermineformcontext?.fbs ?? []"
+          :items="reportAuswertungTermineFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -105,7 +105,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungtermineformcontext?.uas ?? []"
+          :items="reportAuswertungTermineFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -123,7 +123,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungtermineformcontext?.kurzs ?? []"
+          :items="reportAuswertungTermineFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -245,8 +245,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungTermineRequest>>({
   required: true,
 });
 
-const { reportauswertungtermineformcontext } = defineProps<{
-  reportauswertungtermineformcontext?: DeepReadonly<ReportAuswertungTermineFormContext>;
+const { reportAuswertungTermineFormContext } = defineProps<{
+  reportAuswertungTermineFormContext?: DeepReadonly<ReportAuswertungTermineFormContext>;
 }>();
 
 const emit = defineEmits<{

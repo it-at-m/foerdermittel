@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungIstausgabenformcontext"
+    :disabled="!reportAuswertungIstausgabenFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>
@@ -28,7 +28,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportauswertungIstausgabenformcontext?.sbls ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.sbls ?? []"
           :item-title="getStadtbezirkslisteTitle"
           item-value="stadtbezirksliste"
           :validation-attribute-map="
@@ -48,7 +48,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungIstausgabenformcontext?.bezs ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -68,7 +68,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungIstausgabenformcontext?.fbs ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -89,7 +89,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungIstausgabenformcontext?.uas ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -109,7 +109,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungIstausgabenformcontext?.kurzs ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -145,7 +145,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krh"
-          :items="reportauswertungIstausgabenformcontext?.krhs"
+          :items="reportAuswertungIstausgabenFormContext?.krhs"
           :item-title="getKrankenhausTitle"
           item-value="krhname"
           :validation-attribute-map="
@@ -166,7 +166,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportauswertungIstausgabenformcontext?.projs"
+          :items="reportAuswertungIstausgabenFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -292,8 +292,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungIstausgabenRequest>>({
   required: true,
 });
 
-const { reportauswertungIstausgabenformcontext } = defineProps<{
-  reportauswertungIstausgabenformcontext?: DeepReadonly<ReportAuswertungIstausgabenFormContext>;
+const { reportAuswertungIstausgabenFormContext } = defineProps<{
+  reportAuswertungIstausgabenFormContext?: DeepReadonly<ReportAuswertungIstausgabenFormContext>;
 }>();
 
 const emit = defineEmits<{

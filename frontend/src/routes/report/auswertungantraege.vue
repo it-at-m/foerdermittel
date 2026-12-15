@@ -11,7 +11,7 @@
           <report-auswertung-antraege-form
             ref="reportAuswertungAntraegeForm"
             :model-value="item"
-            :reportauswertungantraegeformcontext="
+            :report-auswertung-antraege-form-context="
               reportAuswertungAntraegeFormContext
             "
             @is-valid="updateValidity"
