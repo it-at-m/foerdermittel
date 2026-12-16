@@ -16,7 +16,7 @@ final class FieldAccess {
     }
 
     /// The expected type must be a reference type; primitive fields use their boxed type.
-    static <T> FieldValues<T> read(final Object bean, final Field field, final String referenceName, final Class<T> expectedType) {
+    /* default */ static <T> FieldValues<T> read(final Object bean, final Field field, final String referenceName, final Class<T> expectedType) {
         if (expectedType.isPrimitive()) {
             throw new IllegalArgumentException("Use the boxed type for primitive fields");
         }
@@ -27,14 +27,14 @@ final class FieldAccess {
     }
 
     /// Reads two instance fields without requiring them to have the same type.
-    static FieldValues<Object> read(final Object bean, final Field field, final String referenceName) {
+    /* default */ static FieldValues<Object> read(final Object bean, final Field field, final String referenceName) {
         final Field referenceField = findField(field.getDeclaringClass(), referenceName);
         requireInstanceField(field);
         requireInstanceField(referenceField);
         return new FieldValues<>(readValue(bean, field, Object.class), readValue(bean, referenceField, Object.class));
     }
 
-    static Field findField(final Class<?> type, final String name) {
+    /* default */ static Field findField(final Class<?> type, final String name) {
         for (Class<?> current = type; current != null; current = current.getSuperclass()) {
             try {
                 return current.getDeclaredField(name);
@@ -71,6 +71,6 @@ final class FieldAccess {
         }
     }
 
-    record FieldValues<T>(T value, T reference) {
+    /* default */ record FieldValues<T>(T value, T reference) {
     }
 }
