@@ -3,7 +3,6 @@ package de.muenchen.oss.foerdermittel.backend.report.auswertungprojekt.formconte
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektKrisofpFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
@@ -21,8 +20,7 @@ public record ReportAuswertungProjektFormContext(
         @NotNull List<UnterabschnittFormContextDTO> uas,
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
         @NotNull List<BauprogrammFormContextDTO> bpgs,
-        @NotNull List<SiedlungsgebietFormContextDTO> sgts,
-        @NotNull List<Krisofp> krisofps) {
+        @NotNull List<SiedlungsgebietFormContextDTO> sgts) {
     public ReportAuswertungProjektFormContext {
         projekte = List.copyOf(projekte);
         fbs = List.copyOf(fbs);
@@ -32,7 +30,5 @@ public record ReportAuswertungProjektFormContext(
         kurzs = List.copyOf(kurzs);
         bpgs = List.copyOf(bpgs);
         sgts = List.copyOf(sgts);
-        krisofps = List.copyOf(krisofps);
-
     }
 }

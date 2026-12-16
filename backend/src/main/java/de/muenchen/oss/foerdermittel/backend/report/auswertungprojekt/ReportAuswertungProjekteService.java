@@ -3,7 +3,6 @@ package de.muenchen.oss.foerdermittel.backend.report.auswertungprojekt;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
-import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.report.GeneratedReport;
 import de.muenchen.oss.foerdermittel.backend.report.ReportService;
@@ -18,7 +17,6 @@ import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietServ
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkService;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.ListennameStadtbezirkslisteService;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittService;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -81,7 +79,6 @@ public class ReportAuswertungProjekteService {
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
                 bauprogrammService.getBauprogrammFormContextDTOs(),
-                siedlungsgebietService.getSiedlungsgebietFormContextDTOs(),
-                List.of(Krisofp.values()));
+                siedlungsgebietService.getSiedlungsgebietFormContextDTOs());
     }
 }

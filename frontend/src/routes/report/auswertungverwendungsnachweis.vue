@@ -28,6 +28,10 @@ import type { GetReportAuswertungVerwendungsnachweisRequest } from "@/apis/gener
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import {
+  ReportAuswertungVerwendungsnachweisSort,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import ReportAuswertungVerwendungsnachweisForm from "@/components/forms/report/ReportAuswertungVerwendungsnachweisForm.vue";
@@ -57,8 +61,8 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungVerwendungsnachweisRequest
       notizen: false,
       win: false,
       ohneschluss: false,
-      sort: "FOERDERBEREICH_PROJEKTNUMMER",
-      type: "PDF",
+      sort: ReportAuswertungVerwendungsnachweisSort.FOERDERBEREICH_PROJEKTNUMMER,
+      type: ReportFormat.PDF,
     },
   };
 

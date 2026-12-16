@@ -54,17 +54,21 @@
           "
           validation-attribute-key="publikation"
           :label="t('domain.report.euinformation.publikation')"
+          density="comfortable"
           clearable
         />
       </v-col>
 
       <v-col md="6">
-        <v-select
+        <fm-autocomplete
           v-model="modelValue.parameters!.referatId"
           :items="referatOptions"
-          item-value="value"
+          :validation-attribute-map="
+            ReportEuinformationDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="referatId"
           :label="t('domain.report.euinformation.referat')"
-          variant="outlined"
+          density="comfortable"
           clearable
         />
       </v-col>
@@ -82,17 +86,17 @@
           "
           validation-attribute-key="inhalt"
           :label="t('domain.report.euinformation.inhalt')"
+          density="comfortable"
           clearable
         />
       </v-col>
 
       <v-col md="6">
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="sortOptions"
-          item-value="value"
-          :label="t('common.word.sort')"
-          variant="outlined"
+          :label="t('domain.report.common.reportSort')"
+          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -112,11 +116,16 @@ import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
-import { ReportEuinformationDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportEuinformationDTOPropertyValidationAttributesMap,
+  ReportEuinformationSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
+import { enumToList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -226,24 +235,10 @@ const referatOptions = [
   },
 ];
 
-const sortOptions = [
-  {
-    title: t("domain.report.euinformation.sortEnum.publikation"),
-    value: "PUBLIKATION",
-  },
-  {
-    title: t("domain.report.euinformation.sortEnum.jahr"),
-    value: "JAHR",
-  },
-  {
-    title: t("domain.report.euinformation.sortEnum.referat"),
-    value: "REFERAT",
-  },
-  {
-    title: t("domain.report.euinformation.sortEnum.referatJahr"),
-    value: "REFERAT_JAHR",
-  },
-];
+const sortOptions = enumToList(
+  "reportEuinformationSort",
+  ReportEuinformationSort
+);
 
 const jahrVonAdditionalRules = computed(() => {
   const jahrBis = modelValue.value.parameters?.jahrBis;

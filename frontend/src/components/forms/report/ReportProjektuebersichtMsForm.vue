@@ -153,9 +153,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportProjektuebersichtMsFormContext?.krisofps ?? []"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
           "
@@ -208,13 +206,10 @@
         cols="12"
         md="3"
       >
-        <v-select
-          v-model="modelValue.parameters!.sort"
-          :items="sortOptions"
-          item-title="title"
-          item-value="value"
-          :label="t('domain.report.common.reportSort')"
-          variant="outlined"
+        <fm-select
+          v-model="modelValue.parameters!.type"
+          :items="formatOptions"
+          :label="t('domain.report.common.reportFormat')"
           density="comfortable"
         />
       </v-col>
@@ -223,13 +218,10 @@
         cols="12"
         md="3"
       >
-        <v-select
-          v-model="modelValue.parameters!.type"
-          :items="formatOptions"
-          item-title="title"
-          item-value="value"
-          :label="t('domain.report.common.reportType.modelName')"
-          variant="outlined"
+        <fm-select
+          v-model="modelValue.parameters!.sort"
+          :items="sortOptions"
+          :label="t('domain.report.common.reportSort')"
           density="comfortable"
         />
       </v-col>
@@ -245,7 +237,6 @@ import type {
   KurzbezeichnungFormContextDTO,
   ListennameStadtbezirkslisteFormContextDTO,
   ReportProjektuebersichtMsFormContext,
-  ReportProjektuebersichtMsFormContextKrisofpsEnum,
   SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
@@ -256,12 +247,22 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportProjektuebersichtMsDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportFormat,
+  ReportProjektuebersichtMsDTOPropertyValidationAttributesMap,
+  ReportProjektuebersichtMsSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import {
+  enumToList,
+  getEnumOptions,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -303,12 +304,6 @@ function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportProjektuebersichtMsFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
   return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
 }
@@ -327,29 +322,13 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t("domain.report.projektUebersichtMs.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.projektUebersichtMs.sortEnum.strasseProjektnummer"),
-    value: "STRASSEPROJNR",
-  },
-  {
-    title: t("domain.report.projektUebersichtMs.sortEnum.fbProjektnummer"),
-    value: "FBPROJNR",
-  },
-];
+const sortOptions = enumToList(
+  "reportProjektuebersichtMsSort",
+  ReportProjektuebersichtMsSort
+);
 
-const formatOptions = [
-  {
-    title: t("domain.report.common.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
-  },
-];
+const formatOptions = getEnumOptions(reportFormatList, [
+  ReportFormat.PDF,
+  ReportFormat.EXCEL,
+]);
 </script>
