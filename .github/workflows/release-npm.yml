@@ -19,7 +19,7 @@ on:
         default: frontend
         options: # Add or modify paths according to your project structure
           - frontend
-
+          
 jobs:
   release-npm-artifact:
     runs-on: ubuntu-latest
@@ -41,6 +41,12 @@ jobs:
         uses: it-at-m/lhm_actions/action-templates/actions/action-npm-build@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
         with:
           app-path: ${{ inputs.app-path }}
+      # necessary to publish to npm registry
+      # docs: https://it-at-m.github.io/lhm_actions/workflows.html#npm
+      # - id: publish
+      #   shell: bash
+      #   working-directory: ./${{ inputs.app-path }}
+      #   run: npm publish --provenance --access public
 
   release-npm-image:
     needs: release-npm-artifact
@@ -69,5 +75,7 @@ jobs:
       - uses: it-at-m/lhm_actions/action-templates/actions/action-create-github-release@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
         with:
           artifact-name: ${{ needs.release-npm-artifact.outputs.ARTIFACT_NAME }}
+          artifact-path: ${{ needs.release-npm-artifact.outputs.ARTIFACT_NAME }}.zip
+          skip-artifact-decompress: true
           tag-name: ${{ inputs.app-path }}-${{ needs.release-npm-artifact.outputs.ARTIFACT_VERSION }}
           generate-release-notes: true

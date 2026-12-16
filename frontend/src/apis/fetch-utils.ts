@@ -156,7 +156,7 @@ export function getSecurityHeaders(): HeadersInit {
 
 /**
  * Returns the XSRF-TOKEN.
- * @returns {string}
+ * @returns {string|string}
  */
 function getXSRFToken(): string {
   const help = document.cookie.match(
