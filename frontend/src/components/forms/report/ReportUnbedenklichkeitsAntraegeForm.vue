@@ -20,6 +20,7 @@
           :label="t('domain.report.common.jahrVon')"
           density="comfortable"
           control-variant="hidden"
+          clearable
         />
       </v-col>
       <v-col
@@ -37,6 +38,7 @@
           :label="t('domain.report.common.jahrBis')"
           density="comfortable"
           control-variant="hidden"
+          clearable
         />
       </v-col>
 
@@ -168,6 +170,7 @@
           validation-attribute-key="pstrasse"
           :label="t('domain.report.common.pstrasse')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -184,6 +187,7 @@
           validation-attribute-key="pname"
           :label="t('domain.report.common.pname')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
@@ -194,7 +198,7 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.notiz"
-          :label="t('domain.report.common.notiz')"
+          :label="t('domain.report.unbedenklichkeitsAntraege.notiz')"
           density="compact"
         />
       </v-col>
@@ -225,7 +229,7 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.frist"
-          :label="t('domain.report.common.frist')"
+          :label="t('domain.report.unbedenklichkeitsAntraege.frist')"
           density="compact"
         />
       </v-col>
@@ -236,7 +240,7 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.unbed"
-          :label="t('domain.report.common.unbed')"
+          :label="t('domain.report.unbedenklichkeitsAntraege.unbed')"
           density="compact"
         />
       </v-col>
@@ -249,9 +253,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungantraegeformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportUnbedenklichkeitsAntraegeDTOPropertyValidationAttributesMap
           "
@@ -267,21 +269,19 @@
 
 <script setup lang="ts">
 import type {
-  BauprogrammFormContextDTO,
   FoerderbereichFormContextDTO,
   GetReportUnbedenklichkeitsAntraegeRequest,
   KurzbezeichnungFormContextDTO,
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportUnbedenklichkeitsAntraegeFormContext,
-  SiedlungsgebietFormContextDTO,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
-import { computed, useTemplateRef, watch } from "vue";
+import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRules } from "vuetify";
 
@@ -291,7 +291,7 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -337,28 +337,8 @@ function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportUnbedenklichkeitsAntraegeFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
-function getAntraegeValue(
-  item: ReportUnbedenklichkeitsAntraegeFormContextAntraegeEnum
-): string {
-  return item;
-}
-
-function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
-  return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
-}
-
 function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
-}
-
-function getBauprogrammTitle(item: BauprogrammFormContextDTO) {
-  return item ? `${item.bauprogramm} (${item.bezeichnung})` : "";
 }
 
 const formRef = useTemplateRef<VForm>("form");
@@ -370,59 +350,6 @@ async function validate() {
 defineExpose({
   validate,
 });
-
-const filteredSortOptions = computed(() => {
-  if (modelValue.value.parameters?.type === "PDF") {
-    return sortOptions.slice(0, 2);
-  }
-
-  return sortOptions;
-});
-
-watch(
-  () => modelValue.value.parameters?.type,
-  (type) => {
-    const parameters = modelValue.value.parameters;
-
-    if (type === "PDF" && parameters) {
-      parameters.sort = "FOERDERBEREICH_PROJEKTNUMMER";
-    }
-  }
-);
-
-const sortOptions = [
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.fbProjektnummer"),
-    value: "FOERDERBEREICH_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.fbProjektstrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.strasseProjektnummer"),
-    value: "PROJEKTSTRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungAntraege.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungAntraege.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.common.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.common.reportType.excel"),
-    value: "EXCEL",
-  },
-];
 
 const jahrVonAdditionalRules = computed(() => {
   const jahrBis = modelValue.value.parameters?.jahrBis;

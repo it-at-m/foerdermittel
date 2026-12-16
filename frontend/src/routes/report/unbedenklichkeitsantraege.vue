@@ -8,7 +8,7 @@
         :form-ref="reportUnbedenklichkeitsAntraegeFormRef"
       >
         <template #form="{ item, updateValidity }">
-          <report-auswertung-antraege-form
+          <report-unbedenklichkeits-antraege-form
             ref="reportUnbedenklichkeitsAntraegeForm"
             :model-value="item"
             :reportauswertungantraegeformcontext="
@@ -47,7 +47,7 @@ definePage({
 const { t } = useI18n();
 
 const title = t("common.generics.reportTitle", [
-  t("domain.report.auswertungAntraege.modelName", 1),
+  t("domain.report.unbedenklichkeitsAntraege.modelName", 1),
 ]);
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportUnbedenklichkeitsAntraegeRequest> =

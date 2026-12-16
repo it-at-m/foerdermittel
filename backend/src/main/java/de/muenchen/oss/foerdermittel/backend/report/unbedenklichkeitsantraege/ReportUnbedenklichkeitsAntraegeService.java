@@ -1,6 +1,5 @@
 package de.muenchen.oss.foerdermittel.backend.report.unbedenklichkeitsantraege;
 
-import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;

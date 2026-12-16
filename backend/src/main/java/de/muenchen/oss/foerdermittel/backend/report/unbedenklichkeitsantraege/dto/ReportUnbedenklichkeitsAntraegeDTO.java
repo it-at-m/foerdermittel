@@ -4,6 +4,7 @@ import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record ReportUnbedenklichkeitsAntraegeDTO(
@@ -20,11 +21,11 @@ public record ReportUnbedenklichkeitsAntraegeDTO(
         @Size(max = 30) String pname,
         @Size(max = 7) String projnr,
 
-        boolean notiz,
-        boolean fag,
-        boolean offen,
-        boolean frist,
-        boolean unbed,
+        @NotNull Boolean notiz,
+        @NotNull Boolean fag,
+        @NotNull Boolean offen,
+        @NotNull Boolean frist,
+        @NotNull Boolean unbed,
 
         Krisofp krisofp) {
 }
