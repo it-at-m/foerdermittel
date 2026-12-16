@@ -3936,12 +3936,11 @@ components:
           type: boolean
     BewilligungUpdateDTO:
       required:
-      - bdatum
-      - bzuwart
-      - bzuwendungD
-      - bzuwendungK
-      - bzuwendungZ
-      - krw
+      - afsatz
+      - bfsatz
+      - bzwfkosten
+      - geskonnex
+      - geszuwendungen
       type: object
       properties:
         afsatz:
@@ -3949,6 +3948,7 @@ components:
         bfsatz:
           type: number
         bzwfkosten:
+          minimum: 0
           type: number
         bzuwendungZ:
           type: number
@@ -3957,8 +3957,10 @@ components:
         bzuwendungK:
           type: number
         geszuwendungen:
+          minimum: 0
           type: number
         geskonnex:
+          minimum: 0
           type: number
         baktenzeichen:
           maxLength: 20
@@ -4006,19 +4008,13 @@ components:
       - asuD
       - asuK
       - asuZ
-      - bdatum
       - bfsatz
-      - bzuwart
-      - bzuwendungD
-      - bzuwendungK
-      - bzuwendungZ
       - bzwfkosten
       - fobFb
       - geskonnex
       - geskosten
       - geszuwendungen
       - id
-      - krw
       - pname
       - projnr
       - pstrasse
@@ -4715,13 +4711,12 @@ components:
           type: boolean
     BewilligungCreateDTO:
       required:
+      - afsatz
       - antId
-      - bdatum
-      - bzuwart
-      - bzuwendungD
-      - bzuwendungK
-      - bzuwendungZ
-      - krw
+      - bfsatz
+      - bzwfkosten
+      - geskonnex
+      - geszuwendungen
       - projnr
       type: object
       properties:
@@ -4735,6 +4730,7 @@ components:
         bfsatz:
           type: number
         bzwfkosten:
+          minimum: 0
           type: number
         bzuwendungZ:
           type: number
@@ -4743,8 +4739,10 @@ components:
         bzuwendungK:
           type: number
         geszuwendungen:
+          minimum: 0
           type: number
         geskonnex:
+          minimum: 0
           type: number
         baktenzeichen:
           maxLength: 20
@@ -6986,8 +6984,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/AntragBasicFormContextDTO"
-        letzteBewilligung:
-          $ref: "#/components/schemas/BewilligungResponseDTO"
     PagedModelBauprogrammResponseDTO:
       required:
       - content
