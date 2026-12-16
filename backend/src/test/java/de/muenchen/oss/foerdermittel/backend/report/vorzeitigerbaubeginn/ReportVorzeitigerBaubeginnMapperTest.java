@@ -2,7 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.report.vorzeitigerbaubeginn;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import de.muenchen.oss.foerdermittel.backend.projekt.Antragstyp;
+import de.muenchen.oss.foerdermittel.backend.antrag.Antragstyp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.report.vorzeitigerbaubeginn.dto.ReportVorzeitigerBaubeginnDTO;
 import de.muenchen.oss.foerdermittel.backend.report.vorzeitigerbaubeginn.dto.ReportVorzeitigerBaubeginnMapper;
