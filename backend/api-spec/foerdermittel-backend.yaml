@@ -3167,13 +3167,6 @@ paths:
       tags:
       - bewilligung-controller
       operationId: getBewilligungFormContext
-      parameters:
-      - name: antId
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
       responses:
         "200":
           description: OK
@@ -3944,8 +3937,16 @@ components:
       type: object
       properties:
         afsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 1
+          exclusiveMinimum: false
           type: number
         bfsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 1
+          exclusiveMinimum: false
           type: number
         bzwfkosten:
           minimum: 0
@@ -4726,8 +4727,16 @@ components:
         projnr:
           type: string
         afsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 1
+          exclusiveMinimum: false
           type: number
         bfsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 1
+          exclusiveMinimum: false
           type: number
         bzwfkosten:
           minimum: 0
@@ -6934,7 +6943,6 @@ components:
     AntragBasicFormContextDTO:
       required:
       - antId
-      - antragsdatum
       - antragstyp
       - asuD
       - asuK
