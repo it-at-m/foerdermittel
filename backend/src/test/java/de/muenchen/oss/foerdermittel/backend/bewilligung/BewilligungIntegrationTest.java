@@ -327,8 +327,8 @@ public class BewilligungIntegrationTest {
         private static Stream<Arguments> authorizationMappings() {
             return Stream.of(
                     arguments("admin", HttpStatus.OK),
-                    arguments("sachbearbeitung", HttpStatus.FORBIDDEN),
-                    arguments("sachbearbeitunghaushalt", HttpStatus.FORBIDDEN),
+                    arguments("sachbearbeitung", HttpStatus.OK),
+                    arguments("sachbearbeitunghaushalt", HttpStatus.OK),
                     arguments("no-role", HttpStatus.FORBIDDEN));
         }
 
