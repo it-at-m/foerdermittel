@@ -4950,6 +4950,9 @@ components:
           type: string
           description: ""
     ReportVorzeitigerBaubeginnDTO:
+      required:
+      - fag
+      - notiz
       type: object
       properties:
         jahrVon:
