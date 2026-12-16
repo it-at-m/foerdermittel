@@ -24,7 +24,7 @@ public class ReportUnbedenklichkeitsAntraegeMapper {
         parameters.put("P_PSTRASSE", ReportControllerUtil.toLikeParameter(dto.pstrasse()));
         parameters.put("P_PNAME", ReportControllerUtil.toLikeParameter(dto.pname()));
         parameters.put("P_PROJNR", ReportControllerUtil.toTrimmedStringOrNull(dto.projnr()));
-        parameters.put("P_NOTIZ", dto.offen() ? "1" : "0");
+        parameters.put("P_NOTIZ", dto.notiz() ? "1" : "0");
         parameters.put("P_FAG", dto.fag() ? "1" : "0");
         parameters.put("P_OFFEN", dto.offen() ? "1" : "0");
         parameters.put("P_NUR_FRIST", dto.frist() ? "1" : "0");
