@@ -95,9 +95,6 @@ public class ReportUnbedenklichkeitsAntraegeIntegrationTest {
     @Nested
     class GetReportAuswertungantraege {
 
-        private static final String VALID_SORT = "PROJEKTNUMMER";
-        private static final String VALID_TYPE = "PDF";
-
         @BeforeEach
         void setUp() {
             final Foerderbereich foerderbereich = new Foerderbereich(BigDecimal.valueOf(99), "Test", false, false,
@@ -161,8 +158,11 @@ public class ReportUnbedenklichkeitsAntraegeIntegrationTest {
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
                             .queryParam("jahrVon", "NOTFOUND")
-                            .queryParam("sort", VALID_SORT)
-                            .queryParam("type", VALID_TYPE)
+                            .queryParam("notiz", true)
+                            .queryParam("fag", true)
+                            .queryParam("offen", true)
+                            .queryParam("frist", true)
+                            .queryParam("unbed", true)
                             .build())
                     .header(HttpHeaders.AUTHORIZATION, "Bearer sachbearbeitung")
                     .exchange()
@@ -179,8 +179,6 @@ public class ReportUnbedenklichkeitsAntraegeIntegrationTest {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(REPORT_PATH)
-                            .queryParam("sort", VALID_SORT)
-                            .queryParam("type", VALID_TYPE)
                             .queryParam("notiz", true)
                             .queryParam("fag", true)
                             .queryParam("offen", true)
@@ -204,31 +202,25 @@ public class ReportUnbedenklichkeitsAntraegeIntegrationTest {
         }
 
         private static Stream<Arguments> invalidInputRequests() {
-            return Stream.of(
-                    Arguments.of(
-                            null,
-                            VALID_TYPE),
-                    Arguments.of(
-                            VALID_SORT,
-                            null));
+            return Stream.of(Arguments.of("notiz"),
+                    Arguments.of("fag"),
+                    Arguments.of("offen"),
+                    Arguments.of("frist"),
+                    Arguments.of("unbed"));
         }
 
-        @ParameterizedTest(name = "{0}")
+        @ParameterizedTest(name = "Missing required parameter: {0}")
         @MethodSource("invalidInputRequests")
-        void givenInvalidInput_thenReturnBadRequest(
-                final String sort,
-                final String type) {
+        void givenMissingRequiredParameter_thenReturnBadRequest(
+                final String missingParameter) {
 
             restTestClient.get()
                     .uri(uriBuilder -> {
                         uriBuilder.path(REPORT_PATH);
 
-                        if (sort != null) {
-                            uriBuilder.queryParam("sort", sort);
-                        }
-                        if (type != null) {
-                            uriBuilder.queryParam("type", type);
-                        }
+                        Stream.of("notiz", "fag", "offen", "frist", "unbed")
+                                .filter(parameter -> !parameter.equals(missingParameter))
+                                .forEach(parameter -> uriBuilder.queryParam(parameter, true));
 
                         return uriBuilder.build();
                     })
