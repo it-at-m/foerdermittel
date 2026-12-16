@@ -11,6 +11,8 @@ import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
+import de.muenchen.oss.foerdermittel.backend.validation.NotNullIfField;
+import de.muenchen.oss.foerdermittel.backend.validation.ValidateFieldRelations;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -41,6 +43,7 @@ import org.hibernate.type.SqlTypes;
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
+@ValidateFieldRelations
 @SuppressWarnings("PMD.TooManyFields")
 @Table(name = "projekte")
 public class Projekt extends AuditableEntity implements Serializable {
@@ -167,10 +170,12 @@ public class Projekt extends AuditableEntity implements Serializable {
 
     private LocalDate baumitteilung;
 
+    @NotNullIfField(field = "baubeendet")
     private LocalDate bauende;
 
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @NotNullIfField(field = "bauende")
     @Column(columnDefinition = "projekte_baubeendet")
     private Baubeendet baubeendet;
 

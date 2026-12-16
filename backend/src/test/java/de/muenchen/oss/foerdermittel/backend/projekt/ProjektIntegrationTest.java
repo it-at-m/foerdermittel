@@ -29,6 +29,7 @@ import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkRepository;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittRepository;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -287,6 +288,24 @@ class ProjektIntegrationTest {
         }
 
         @Test
+        void givenBauendeWithoutBaubeendet_thenReturnBadRequest() {
+            final ProjektCreateDTO requestDTO = new ProjektCreateDTO(NON_PROJNR, 99, "KB1", "L", 26, 0, 1,
+                    99, null, 1, "Projektname", "Projektstraße 1", "Test", true, false, "Testnotiz",
+                    1, null, null, null, null, null, null, null, null, null, null,
+                    LocalDate.of(2026, 1, 10), null, null, null, null);
+
+            restTestClient.post()
+                    .uri("/projekte")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(requestDTO)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .exchange()
+                    .expectStatus().isBadRequest();
+
+            assertThat(projektRepository.findById(NON_PROJNR)).isEmpty();
+        }
+
+        @Test
         void givenEntityNotExists_thenEntityIsSaved() {
             final ProjektCreateDTO requestDTO = createProjektDTO(NON_PROJNR);
 
@@ -389,6 +408,26 @@ class ProjektIntegrationTest {
             return new ProjektUpdateDTO(99, "KB1", 99, null, 1, "Neuer Projektname", "Neue Projektstraße 1",
                     "Test", true, false, "Aktualisierte Notiz", 1, null, null, null, null, null,
                     null, null, null, null, null, null, null, null, null, null);
+        }
+
+        @Test
+        void givenBaubeendetWithoutBauende_thenReturnBadRequest() {
+            final ProjektUpdateDTO requestDTO = new ProjektUpdateDTO(99, "KB1", 99, null, 1, "Neuer Projektname",
+                    "Neue Projektstraße 1", "Test", true, false, "Aktualisierte Notiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, Baubeendet.E, null, null, null);
+
+            restTestClient.put()
+                    .uri("/projekte/{id}", EXISTING_PROJNR)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(requestDTO)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .exchange()
+                    .expectStatus().isBadRequest();
+
+            final Projekt saved = projektRepository.findById(EXISTING_PROJNR).orElseThrow();
+            assertThat(saved.getBauende()).isNull();
+            assertThat(saved.getBaubeendet()).isNull();
+            assertThat(saved.getPname()).isEqualTo("Projektname");
         }
 
         @Test

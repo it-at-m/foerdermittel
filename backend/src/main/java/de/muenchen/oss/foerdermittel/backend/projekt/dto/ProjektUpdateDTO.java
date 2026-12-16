@@ -5,6 +5,8 @@ import de.muenchen.oss.foerdermittel.backend.projekt.Baubeendet;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krhzweck;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Psbauref;
+import de.muenchen.oss.foerdermittel.backend.validation.NotNullIfField;
+import de.muenchen.oss.foerdermittel.backend.validation.ValidateFieldRelations;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -14,6 +16,7 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@ValidateFieldRelations
 public record ProjektUpdateDTO(
         // Required fields
         @NotNull @Max(99) Integer fobFb,
@@ -42,8 +45,8 @@ public record ProjektUpdateDTO(
         LocalDate bauvergabe1,
         LocalDate baubeginn,
         LocalDate baumitteilung,
-        LocalDate bauende,
-        Baubeendet baubeendet,
+        @NotNullIfField(field = "baubeendet") LocalDate bauende,
+        @NotNullIfField(field = "bauende") Baubeendet baubeendet,
         @Size(max = 2) String psbaubuch,
         Psbauref psbauref,
         @Size(max = 6) String psbaunr) {

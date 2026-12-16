@@ -5,7 +5,7 @@ import jakarta.validation.ConstraintValidatorContext;
 import java.lang.reflect.Field;
 
 /// Applies field relation metadata and reports violations on the annotated fields.
-@SuppressWarnings({ "PMD.CognitiveComplexity", "PMD.CyclomaticComplexity" })
+@SuppressWarnings({ "PMD.CognitiveComplexity", "PMD.CyclomaticComplexity", "PMD.NPathComplexity" })
 public class FieldRelationsValidator implements ConstraintValidator<ValidateFieldRelations, Object> {
 
     @Override
