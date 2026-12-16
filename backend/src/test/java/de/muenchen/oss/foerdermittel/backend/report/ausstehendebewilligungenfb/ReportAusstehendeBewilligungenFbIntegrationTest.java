@@ -99,6 +99,17 @@ class ReportAusstehendeBewilligungenFbIntegrationTest {
     class GetReportAusstehendeBewilligungenFb {
 
         @Test
+        void givenReversedYears_thenReturnBadRequest() {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
+                            .queryParam("jahrVon", 2025)
+                            .queryParam("jahrBis", 2024)
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange().expectStatus().isBadRequest();
+        }
+
+        @Test
         void givenMissingSort_thenReturnPdf() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder

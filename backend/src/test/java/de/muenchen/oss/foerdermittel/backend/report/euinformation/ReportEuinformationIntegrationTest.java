@@ -52,6 +52,18 @@ class ReportEuinformationIntegrationTest {
     class GetReportEuinformationen {
 
         @Test
+        void givenReversedYears_thenReturnBadRequest() {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
+                            .queryParam("jahrVon", 2025)
+                            .queryParam("jahrBis", 2024)
+                            .queryParam("sort", "JAHR")
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange().expectStatus().isBadRequest();
+        }
+
+        @Test
         void givenMissingParameters_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(REPORT_PATH)
