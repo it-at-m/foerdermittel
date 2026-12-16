@@ -6,8 +6,7 @@ import java.util.List;
 
 public record BewilligungFormContext(
         List<BewilligungResponseDTO> bewilligungen,
-        List<AntragBasicFormContextDTO> antraege,
-        BewilligungResponseDTO letzteBewilligung) {
+        List<AntragBasicFormContextDTO> antraege) {
 
     public BewilligungFormContext {
         bewilligungen = List.copyOf(bewilligungen);

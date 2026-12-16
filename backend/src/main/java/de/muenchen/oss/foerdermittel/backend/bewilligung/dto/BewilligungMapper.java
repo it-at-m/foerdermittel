@@ -6,6 +6,7 @@ import de.muenchen.oss.foerdermittel.backend.bewilligung.Bewilligung_;
 import de.muenchen.oss.foerdermittel.backend.common.ReferenceMapper;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt_;
 import java.util.List;
+
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -16,7 +17,7 @@ public abstract class BewilligungMapper {
     @Mapping(source = Bewilligung_.PROJEKT + "." + Projekt_.PROJNR, target = "projnr")
     @Mapping(source = Bewilligung_.PROJEKT + "." + Projekt_.PNAME, target = "pname")
     @Mapping(source = Bewilligung_.PROJEKT + "." + Projekt_.PSTRASSE, target = "pstrasse")
-    @Mapping(source = Bewilligung_.PROJEKT + "." + Projekt_.FOB_FB + "." + "fb", target = "fobFb")
+    @Mapping(source = Bewilligung_.PROJEKT + "." + Projekt_.FOB_FB + ".fb", target = "fobFb")
     @Mapping(source = Bewilligung_.ANTRAG + "." + Antrag_.ID, target = "antId")
     @Mapping(source = Bewilligung_.ANTRAG + "." + Antrag_.ANTRAGSDATUM, target = "antragsdatum")
     @Mapping(source = Bewilligung_.ANTRAG + "." + Antrag_.ANTRAGSTYP, target = "antragstyp")

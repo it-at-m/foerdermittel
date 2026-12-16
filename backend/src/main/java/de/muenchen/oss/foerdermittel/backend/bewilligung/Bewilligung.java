@@ -73,7 +73,7 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Column(precision = 8, scale = 2, nullable = false)
     private BigDecimal bfsatz;
 
-    @Column(precision = 10)
+    @Column(precision = 10, nullable = false)
     private BigDecimal bzwfkosten;
 
     @Column(name = "bzuwendung_z", precision = 10)
@@ -85,10 +85,10 @@ public class Bewilligung extends AuditableEntity implements Serializable {
     @Column(name = "bzuwendung_k", precision = 10)
     private BigDecimal bzuwendungK;
 
-    @Column(precision = 10)
+    @Column(precision = 10, nullable = false)
     private BigDecimal geszuwendungen;
 
-    @Column(precision = 10)
+    @Column(precision = 10, nullable = false)
     private BigDecimal geskonnex;
 
     private String baktenzeichen;
