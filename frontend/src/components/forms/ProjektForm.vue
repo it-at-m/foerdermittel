@@ -1,54 +1,37 @@
 <template>
   <v-sheet>
-    <v-tabs v-model="tab">
+    <v-tabs
+      v-model="tab"
+      grow
+    >
       <v-tab
-        :value="ProjektTab.ALLGEMEIN"
-        :class="{
-          'text-error': getTabValidity(ProjektTab.ALLGEMEIN) === false,
-        }"
+        v-for="item in tabs"
+        :key="item.value"
+        :value="item.value"
+        :class="{ 'text-error': getTabValidity(item.value) === false }"
       >
-        {{ t("component.projektForm.steps.allgemein") }}
-      </v-tab>
-      <v-tab
-        :value="ProjektTab.BAUSTAND"
-        :class="{ 'text-error': getTabValidity(ProjektTab.BAUSTAND) === false }"
-      >
-        {{ t("component.projektForm.steps.baustand") }}
+        {{ t(item.titleKey) }}
       </v-tab>
     </v-tabs>
+
     <v-divider />
 
     <!-- Eager windows keep fields on unvisited tabs registered with their forms. -->
     <v-tabs-window v-model="tab">
       <v-tabs-window-item
-        :value="ProjektTab.ALLGEMEIN"
+        v-for="item in tabs"
+        :key="item.value"
+        :value="item.value"
         eager
       >
         <v-sheet class="pa-6">
           <v-form
-            :ref="ProjektTab.ALLGEMEIN"
+            :ref="(instance) => setFormRef(item.value, instance)"
             :readonly="displayMode === InputDisplayMode.READ"
-            @update:model-value="formValidity[ProjektTab.ALLGEMEIN] = $event"
+            @update:model-value="formValidity[item.value] = $event"
           >
-            <projekt-allgemein-tab
-              v-model="modelValue"
-              :display-mode="displayMode"
-              :projekt-form-context="projektFormContext"
-            />
-          </v-form>
-        </v-sheet>
-      </v-tabs-window-item>
-      <v-tabs-window-item
-        :value="ProjektTab.BAUSTAND"
-        eager
-      >
-        <v-sheet class="pa-6">
-          <v-form
-            :ref="ProjektTab.BAUSTAND"
-            :readonly="displayMode === InputDisplayMode.READ"
-            @update:model-value="formValidity[ProjektTab.BAUSTAND] = $event"
-          >
-            <projekt-baustand-tab
+            <component
+              :is="item.component"
               v-model="modelValue"
               :display-mode="displayMode"
               :projekt-form-context="projektFormContext"
@@ -65,10 +48,10 @@ import type {
   ProjektFormContext,
   ProjektResponseDTO,
 } from "@/apis/generated/foerdermittel-backend";
-import type { DeepReadonly } from "vue";
+import type { ComponentPublicInstance, DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
-import { computed, reactive, ref, useTemplateRef, watch } from "vue";
+import { computed, reactive, ref, shallowRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import ProjektAllgemeinTab from "@/components/forms/projekt/ProjektAllgemeinTab.vue";
@@ -89,15 +72,35 @@ enum ProjektTab {
   BAUSTAND = "baustand",
 }
 
+const tabs = [
+  {
+    value: ProjektTab.ALLGEMEIN,
+    titleKey: "component.projektForm.steps.allgemein",
+    component: ProjektAllgemeinTab,
+  },
+  {
+    value: ProjektTab.BAUSTAND,
+    titleKey: "component.projektForm.steps.baustand",
+    component: ProjektBaustandTab,
+  },
+] as const;
+
 const tab = ref<ProjektTab>(ProjektTab.ALLGEMEIN);
 const formRefs = {
-  [ProjektTab.ALLGEMEIN]: useTemplateRef<VForm>(ProjektTab.ALLGEMEIN),
-  [ProjektTab.BAUSTAND]: useTemplateRef<VForm>(ProjektTab.BAUSTAND),
+  [ProjektTab.ALLGEMEIN]: shallowRef<VForm | null>(null),
+  [ProjektTab.BAUSTAND]: shallowRef<VForm | null>(null),
 };
 const formValidity = reactive<Record<ProjektTab, boolean | null>>({
   [ProjektTab.ALLGEMEIN]: null,
   [ProjektTab.BAUSTAND]: null,
 });
+
+function setFormRef(
+  tab: ProjektTab,
+  instance: Element | ComponentPublicInstance | null
+) {
+  formRefs[tab].value = instance as VForm | null;
+}
 
 watch(
   tab,
