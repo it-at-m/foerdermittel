@@ -40,7 +40,8 @@ class DateBeforeFieldValidatorTest {
 
     @ParameterizedTest
     @MethodSource("dateComparisons")
-    void comparesDates(final String fieldName, final LocalDate reference, final LocalDate value, final boolean expected)
+    void givenDatesAndComparisonMode_thenReturnExpectedValidity(
+            final String fieldName, final LocalDate reference, final LocalDate value, final boolean expected)
             throws NoSuchFieldException {
         assertEquals(expected, validate(new Dates(reference, value, value), fieldName));
     }
@@ -62,12 +63,12 @@ class DateBeforeFieldValidatorTest {
     }
 
     @Test
-    void readsInheritedPrivateReference() throws NoSuchFieldException {
+    void givenInheritedPrivateReference_thenValidateDate() throws NoSuchFieldException {
         assertTrue(validate(new Child(DATE, DATE.minusDays(1)), "value"));
     }
 
     @Test
-    void rejectsInvalidConfigurationEvenWhenValuesAreNull() {
+    void givenInvalidConfigurationAndNullValues_thenThrowValidationException() {
         assertThrows(ValidationException.class, () -> validate(new MissingReference(null), "value"));
         assertThrows(ValidationException.class, () -> validate(new WrongReference(null, null), "value"));
         assertThrows(ValidationException.class, () -> validate(new WrongValue(null, null), "value"));
@@ -75,7 +76,7 @@ class DateBeforeFieldValidatorTest {
     }
 
     @Test
-    void validatesBeforeDatesAndReportsEachFieldWithItsOwnMessage() {
+    void givenInvalidBeforeDates_thenReportEachFieldWithItsOwnMessage() {
         final Set<ConstraintViolation<BeforeDto>> violations = beanValidator.validate(
                 new BeforeDto(DATE, DATE.plusDays(1), DATE));
 
@@ -87,7 +88,7 @@ class DateBeforeFieldValidatorTest {
     }
 
     @Test
-    void supportsBeforeRelationsInInheritedFieldsAndNestedBeans() {
+    void givenInvalidInheritedAndNestedBeforeDates_thenReportPropertyPaths() {
         final Set<ConstraintViolation<BeforeChildDto>> inherited = beanValidator.validate(new BeforeChildDto(DATE, DATE.plusDays(1)));
         assertEquals(1, inherited.size());
         assertEquals("before", inherited.iterator().next().getPropertyPath().toString());

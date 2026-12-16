@@ -41,7 +41,8 @@ class DateAfterFieldValidatorTest {
 
     @ParameterizedTest
     @MethodSource("dateComparisons")
-    void comparesDates(final String fieldName, final LocalDate reference, final LocalDate value, final boolean expected)
+    void givenDatesAndComparisonMode_thenReturnExpectedValidity(
+            final String fieldName, final LocalDate reference, final LocalDate value, final boolean expected)
             throws NoSuchFieldException {
         assertEquals(expected, validate(new Dates(reference, value, value), fieldName));
     }
@@ -63,12 +64,12 @@ class DateAfterFieldValidatorTest {
     }
 
     @Test
-    void readsInheritedPrivateReference() throws NoSuchFieldException {
+    void givenInheritedPrivateReference_thenValidateDate() throws NoSuchFieldException {
         assertTrue(validate(new Child(DATE, DATE.plusDays(1)), "value"));
     }
 
     @Test
-    void rejectsInvalidConfigurationEvenWhenValuesAreNull() {
+    void givenInvalidConfigurationAndNullValues_thenThrowValidationException() {
         assertThrows(ValidationException.class, () -> validate(new MissingReference(null), "value"));
         assertThrows(ValidationException.class, () -> validate(new WrongReference(null, null), "value"));
         assertThrows(ValidationException.class, () -> validate(new WrongValue(null, null), "value"));
@@ -76,7 +77,7 @@ class DateAfterFieldValidatorTest {
     }
 
     @Test
-    void validatesRecordDatesAndReportsEachField() {
+    void givenInvalidRecordDates_thenReportEachField() {
         final Set<ConstraintViolation<DateDto>> violations = beanValidator.validate(
                 new DateDto(DATE, DATE.minusDays(1), DATE));
 
@@ -90,7 +91,7 @@ class DateAfterFieldValidatorTest {
     }
 
     @Test
-    void appliesBeforeAndAfterRelationsTogether() {
+    void givenInvalidBeforeAndAfterRelations_thenReportBothFields() {
         final Set<ConstraintViolation<MixedDto>> violations = beanValidator.validate(
                 new MixedDto(DATE, DATE.minusDays(1), DATE.plusDays(1)));
         assertEquals(2, violations.size());
@@ -100,7 +101,7 @@ class DateAfterFieldValidatorTest {
     }
 
     @Test
-    void appliesBothAnnotationsOnTheSameField() {
+    void givenBothAnnotationsOnInvalidField_thenReportBothViolations() {
         final Set<ConstraintViolation<BoundedDto>> violations = beanValidator.validate(
                 new BoundedDto(DATE.plusDays(1), DATE.minusDays(1), DATE));
         assertEquals(2, violations.size());
@@ -111,14 +112,14 @@ class DateAfterFieldValidatorTest {
     }
 
     @Test
-    void supportsInheritedPrivateFields() {
+    void givenInvalidInheritedPrivateField_thenReportViolation() {
         final Set<ConstraintViolation<ChildDto>> violations = beanValidator.validate(new ChildDto(DATE, DATE.minusDays(1)));
         assertEquals(1, violations.size());
         assertEquals("end", violations.iterator().next().getPropertyPath().toString());
     }
 
     @Test
-    void supportsCascadedValidationAndNestedPropertyPaths() {
+    void givenInvalidNestedDates_thenReportNestedPropertyPath() {
         final Set<ConstraintViolation<Wrapper>> violations = beanValidator.validate(
                 new Wrapper(new DateDto(DATE, DATE.minusDays(1), DATE.plusDays(1))));
         assertEquals(1, violations.size());
@@ -126,7 +127,7 @@ class DateAfterFieldValidatorTest {
     }
 
     @Test
-    void classConstraintControlsValidationGroups() {
+    void givenClassConstraintWithValidationGroup_thenValidateOnlyThatGroup() {
         final GroupedDto dto = new GroupedDto(DATE, DATE.minusDays(1));
         assertTrue(beanValidator.validate(dto).isEmpty());
         assertEquals(1, beanValidator.validate(dto, Extended.class).size());

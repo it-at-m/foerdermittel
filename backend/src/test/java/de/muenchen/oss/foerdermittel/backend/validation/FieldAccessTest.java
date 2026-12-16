@@ -10,20 +10,20 @@ import org.junit.jupiter.api.Test;
 class FieldAccessTest {
 
     @Test
-    void findsDeclaredAndInheritedFieldsAndPrefersTheNearestDeclaration() {
+    void givenDeclaredAndInheritedFields_thenFindNearestDeclaration() {
         assertEquals(Child.class, FieldAccess.findField(Child.class, "shared").getDeclaringClass());
         assertEquals(Parent.class, FieldAccess.findField(Child.class, "inherited").getDeclaringClass());
     }
 
     @Test
-    void throwsForMissingField() {
+    void givenMissingField_thenThrowValidationException() {
         final ValidationException exception = assertThrows(ValidationException.class,
                 () -> FieldAccess.findField(Child.class, "missing"));
         assertEquals("Cannot find field 'missing' on " + Child.class.getName(), exception.getMessage());
     }
 
     @Test
-    void readsBoxedAndPrimitiveFields() throws NoSuchFieldException {
+    void givenBoxedAndPrimitiveFields_thenReadValues() throws NoSuchFieldException {
         final NumericFields bean = new NumericFields(5, 3);
         final FieldAccess.FieldValues<Integer> values = FieldAccess.read(
                 bean, NumericFields.class.getDeclaredField("boxed"), "primitive", Integer.class);
@@ -33,7 +33,7 @@ class FieldAccessTest {
     }
 
     @Test
-    void readsNullValues() throws NoSuchFieldException {
+    void givenNullFields_thenReadNullValues() throws NoSuchFieldException {
         final FieldAccess.FieldValues<String> values = FieldAccess.read(
                 new Child(), Child.class.getDeclaredField("shared"), "inherited", String.class);
 
@@ -42,7 +42,7 @@ class FieldAccessTest {
     }
 
     @Test
-    void rejectsWrongTypesAndStaticFieldsEvenWhenValuesAreNull() {
+    void givenWrongTypesAndStaticFieldsWithNullValues_thenThrowValidationException() {
         final Child bean = new Child();
         assertThrows(ValidationException.class, () -> FieldAccess.read(
                 bean, Child.class.getDeclaredField("shared"), "number", String.class));
@@ -53,7 +53,7 @@ class FieldAccessTest {
     }
 
     @Test
-    void rejectsPrimitiveExpectedTypes() {
+    void givenPrimitiveExpectedType_thenThrowIllegalArgumentException() {
         final NumericFields bean = new NumericFields(5, 3);
         assertThrows(IllegalArgumentException.class, () -> FieldAccess.read(
                 bean, NumericFields.class.getDeclaredField("primitive"), "boxed", int.class));

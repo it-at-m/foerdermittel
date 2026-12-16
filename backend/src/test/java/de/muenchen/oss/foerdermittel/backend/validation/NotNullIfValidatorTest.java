@@ -35,7 +35,7 @@ class NotNullIfValidatorTest {
     }
 
     @Test
-    void allowsAllCombinationsExceptNullValueWithNonNullReference() {
+    void givenReferenceAndValueCombinations_thenRejectOnlyNullValueWithNonNullReference() {
         assertTrue(validator.validate(new ConditionalDto(null, null)).isEmpty());
         assertTrue(validator.validate(new ConditionalDto(null, "value")).isEmpty());
         assertTrue(validator.validate(new ConditionalDto(1, "value")).isEmpty());
@@ -49,7 +49,7 @@ class NotNullIfValidatorTest {
     }
 
     @Test
-    void acceptsDifferentFieldTypesAndReportsEachCustomMessage() {
+    void givenDifferentFieldTypesWithNullValues_thenReportEachCustomMessage() {
         final Set<ConstraintViolation<MultipleDto>> violations = validator.validate(new MultipleDto(DATE, null, null));
         assertEquals(2, violations.size());
         assertEquals(Set.of("name", "count"), violations.stream()
@@ -61,14 +61,14 @@ class NotNullIfValidatorTest {
     }
 
     @Test
-    void primitiveReferenceIsAlwaysNonNullAndPrimitiveValueIsAlwaysPresent() {
+    void givenPrimitiveReferenceAndValue_thenRejectOnlyNullValue() {
         final Set<ConstraintViolation<PrimitiveDto>> violations = validator.validate(new PrimitiveDto(0, null, 0));
         assertEquals(1, violations.size());
         assertEquals("value", violations.iterator().next().getPropertyPath().toString());
     }
 
     @Test
-    void supportsInheritedPrivateFieldsAndNestedPaths() {
+    void givenInvalidInheritedAndNestedFields_thenReportPropertyPaths() {
         final Set<ConstraintViolation<ChildDto>> inherited = validator.validate(new ChildDto("reference", null));
         assertEquals(1, inherited.size());
         assertEquals("value", inherited.iterator().next().getPropertyPath().toString());
@@ -79,7 +79,7 @@ class NotNullIfValidatorTest {
     }
 
     @Test
-    void worksAlongsideDateRelations() {
+    void givenInvalidDateAndNotNullRelations_thenReportBothFields() {
         final Set<ConstraintViolation<CombinedDto>> violations = validator.validate(
                 new CombinedDto(DATE, DATE.minusDays(1), null));
         assertEquals(Set.of("end", "description"), violations.stream()
@@ -88,14 +88,14 @@ class NotNullIfValidatorTest {
     }
 
     @Test
-    void classConstraintControlsValidationGroups() {
+    void givenClassConstraintWithValidationGroup_thenValidateOnlyThatGroup() {
         final GroupedDto dto = new GroupedDto("reference", null);
         assertTrue(validator.validate(dto).isEmpty());
         assertEquals(1, validator.validate(dto, Extended.class).size());
     }
 
     @Test
-    void rejectsMissingAndStaticFields() {
+    void givenMissingAndStaticFields_thenThrowValidationException() {
         assertThrows(ValidationException.class, () -> validator.validate(new MissingReference("present")));
         assertThrows(ValidationException.class, () -> validator.validate(new StaticReference()));
         assertThrows(ValidationException.class, () -> validator.validate(new StaticAnnotatedField()));
