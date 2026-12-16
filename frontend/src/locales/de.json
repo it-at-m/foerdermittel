@@ -581,6 +581,12 @@
     }
   },
   "component": {
+    "projektForm": {
+      "steps": {
+        "allgemein": "Allgemein",
+        "baustand": "Baustand"
+      }
+    },
     "theNavigationDrawer": {
       "pin": "Navigationsleiste anheften",
       "unpin": "Navigationsleiste lösen",
