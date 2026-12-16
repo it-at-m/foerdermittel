@@ -39,7 +39,7 @@ public class BewilligungService {
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
-    public BewilligungFormContext getBewilligungFormContext(final Long antId) {
+    public BewilligungFormContext getBewilligungFormContext() {
         log.info("Get Bewilligung form context");
 
         return new BewilligungFormContext(

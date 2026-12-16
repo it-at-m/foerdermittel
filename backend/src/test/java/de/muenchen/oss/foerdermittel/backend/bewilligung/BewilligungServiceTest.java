@@ -122,7 +122,7 @@ class BewilligungServiceTest {
         void givenFormContextData_thenReturnFormContext() {
             when(antragRepository.findAllBasic()).thenReturn(List.of());
 
-            final BewilligungFormContext result = unitUnderTest.getBewilligungFormContext(null);
+            final BewilligungFormContext result = unitUnderTest.getBewilligungFormContext();
 
             assertThat(result.antraege()).isEmpty();
             assertThat(result.bewilligungen()).isEmpty();

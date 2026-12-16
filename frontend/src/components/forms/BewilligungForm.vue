@@ -81,9 +81,8 @@
           "
           validation-attribute-key="antId"
           :additional-rules="[requiredProjektAndAntragRule]"
-          :disabled="
-            !modelValue.projnr || displayMode === InputDisplayMode.EDIT
-          "
+          :disabled="!modelValue.projnr"
+          disable-edit
           required
           density="comfortable"
         />

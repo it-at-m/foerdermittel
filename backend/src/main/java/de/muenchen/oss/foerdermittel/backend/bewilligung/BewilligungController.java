@@ -23,7 +23,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -51,11 +50,11 @@ public class BewilligungController {
 
     @GetMapping("/form-context")
     @ResponseStatus(HttpStatus.OK)
-    public BewilligungFormContext getBewilligungFormContext(
-            @RequestParam(required = false) final Long antId) {
+    public BewilligungFormContext getBewilligungFormContext() {
 
-        return bewilligungService.getBewilligungFormContext(antId);
+        return bewilligungService.getBewilligungFormContext();
     }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public BewilligungResponseDTO createBewilligung(
