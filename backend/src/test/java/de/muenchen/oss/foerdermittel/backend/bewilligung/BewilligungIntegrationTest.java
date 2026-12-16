@@ -25,7 +25,6 @@ import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungRepo
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektRepository;
-import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietRepository;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
@@ -170,10 +169,10 @@ public class BewilligungIntegrationTest {
         antrag.setProjekt(projektRepository.findById(EXISTING_PROJNR).orElseThrow());
         antrag.setAntragstyp(Antragstyp.E);
         antrag.setAntragsdatum(DATUM);
-        antrag.setGeskosten(BigDecimal.valueOf(500_000));
-        antrag.setZwfkosten(BigDecimal.valueOf(250_000));
+        antrag.setGeskosten(BigDecimal.valueOf(500000));
+        antrag.setZwfkosten(BigDecimal.valueOf(250000));
         antrag.setVorzbeg(false);
-        antrag.setAsuZ(BigDecimal.valueOf(250_000));
+        antrag.setAsuZ(BigDecimal.valueOf(250000));
         antrag.setAsuD(BigDecimal.ZERO);
         antrag.setAsuK(BigDecimal.ZERO);
         antrag.setBvorSuZ(BigDecimal.ZERO);
@@ -192,12 +191,12 @@ public class BewilligungIntegrationTest {
                 EXISTING_PROJNR,
                 BigDecimal.ONE,
                 BigDecimal.valueOf(2),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(20_000),
-                BigDecimal.valueOf(100_000),
-                BigDecimal.valueOf(10_000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(20000),
+                BigDecimal.valueOf(100000),
+                BigDecimal.valueOf(10000),
                 "00001",
                 "Test",
                 LocalDate.of(2026, 12, 23),
@@ -209,12 +208,12 @@ public class BewilligungIntegrationTest {
         return new BewilligungUpdateDTO(
                 BigDecimal.ONE,
                 BigDecimal.valueOf(2),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(20_000),
-                BigDecimal.valueOf(10_000),
-                BigDecimal.valueOf(20_000),
-                BigDecimal.valueOf(100_000),
-                BigDecimal.valueOf(10_000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(20000),
+                BigDecimal.valueOf(10000),
+                BigDecimal.valueOf(20000),
+                BigDecimal.valueOf(100000),
+                BigDecimal.valueOf(10000),
                 "00001",
                 "Geändert",
                 LocalDate.of(2026, 12, 25),
@@ -303,8 +302,7 @@ public class BewilligungIntegrationTest {
         @Test
         void givenEntitiesExist_thenReturnCorrectFormContext() {
             final Antrag antrag = createExistingAntrag();
-            final BewilligungResponseDTO bewilligung =
-                    createExistingBewilligung(antrag.getId());
+            final BewilligungResponseDTO bewilligung = createExistingBewilligung(antrag.getId());
 
             final BewilligungFormContext result = restTestClient.get()
                     .uri("/bewilligungen/form-context")
@@ -379,12 +377,12 @@ public class BewilligungIntegrationTest {
                     NON_EXISTING_PROJNR,
                     BigDecimal.ONE,
                     BigDecimal.valueOf(2),
-                    BigDecimal.valueOf(10_000),
-                    BigDecimal.valueOf(10_000),
-                    BigDecimal.valueOf(10_000),
-                    BigDecimal.valueOf(20_000),
-                    BigDecimal.valueOf(100_000),
-                    BigDecimal.valueOf(10_000),
+                    BigDecimal.valueOf(10000),
+                    BigDecimal.valueOf(10000),
+                    BigDecimal.valueOf(10000),
+                    BigDecimal.valueOf(20000),
+                    BigDecimal.valueOf(100000),
+                    BigDecimal.valueOf(10000),
                     "00001",
                     "Test",
                     LocalDate.of(2026, 12, 23),
