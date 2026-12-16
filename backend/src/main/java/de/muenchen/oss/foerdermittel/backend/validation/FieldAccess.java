@@ -26,6 +26,14 @@ final class FieldAccess {
         return new FieldValues<>(readValue(bean, field, expectedType), readValue(bean, referenceField, expectedType));
     }
 
+    /// Reads two instance fields without requiring them to have the same type.
+    static FieldValues<Object> read(final Object bean, final Field field, final String referenceName) {
+        final Field referenceField = findField(field.getDeclaringClass(), referenceName);
+        requireInstanceField(field);
+        requireInstanceField(referenceField);
+        return new FieldValues<>(readValue(bean, field, Object.class), readValue(bean, referenceField, Object.class));
+    }
+
     static Field findField(final Class<?> type, final String name) {
         for (Class<?> current = type; current != null; current = current.getSuperclass()) {
             try {
@@ -42,6 +50,13 @@ final class FieldAccess {
         if (fieldType != expectedType || Modifier.isStatic(field.getModifiers())) {
             throw new ValidationException("Field '" + field.getName() + "' on "
                     + field.getDeclaringClass().getName() + " must be an instance field of type " + expectedType.getSimpleName());
+        }
+    }
+
+    private static void requireInstanceField(final Field field) {
+        if (Modifier.isStatic(field.getModifiers())) {
+            throw new ValidationException("Field '" + field.getName() + "' on "
+                    + field.getDeclaringClass().getName() + " must be an instance field");
         }
     }
 
