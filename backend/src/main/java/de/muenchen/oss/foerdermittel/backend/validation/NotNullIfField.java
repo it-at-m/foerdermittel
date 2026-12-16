@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
 /// as a template of that class-level constraint, not of this annotation.
 @Target(ElementType.FIELD)
 @Retention(RetentionPolicy.RUNTIME)
-public @interface NotNullIf {
+public @interface NotNullIfField {
     String message() default "{jakarta.validation.constraints.NotNull.message}";
 
     String field();

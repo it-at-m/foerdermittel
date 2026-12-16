@@ -18,7 +18,7 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-class NotNullIfValidatorTest {
+class NotNullIfFieldValidatorTest {
     private static final LocalDate DATE = LocalDate.of(2026, 1, 10);
     private static ValidatorFactory factory;
     private static Validator validator;
@@ -102,7 +102,7 @@ class NotNullIfValidatorTest {
     }
 
     @ValidateFieldRelations
-    private record ConditionalDto(Integer reference, @NotNullIf(field = "reference") String value) {
+    private record ConditionalDto(Integer reference, @NotNullIfField(field = "reference") String value) {
     }
 
     private record StandardNotNull(@NotNull String value) {
@@ -110,13 +110,13 @@ class NotNullIfValidatorTest {
 
     @ValidateFieldRelations
     private record MultipleDto(LocalDate reference,
-            @NotNullIf(field = "reference", message = "Name required") String name,
-            @NotNullIf(field = "reference", message = "Count required") Integer count) {
+            @NotNullIfField(field = "reference", message = "Name required") String name,
+            @NotNullIfField(field = "reference", message = "Count required") Integer count) {
     }
 
     @ValidateFieldRelations
-    private record PrimitiveDto(int reference, @NotNullIf(field = "reference") String value,
-            @NotNullIf(field = "reference") int primitiveValue) {
+    private record PrimitiveDto(int reference, @NotNullIfField(field = "reference") String value,
+            @NotNullIfField(field = "reference") int primitiveValue) {
     }
 
     private static class ParentDto {
@@ -129,7 +129,7 @@ class NotNullIfValidatorTest {
 
     @ValidateFieldRelations
     private static class ChildDto extends ParentDto {
-        @NotNullIf(field = "reference")
+        @NotNullIfField(field = "reference")
         private final Integer value;
 
         private ChildDto(final String reference, final Integer value) {
@@ -143,31 +143,31 @@ class NotNullIfValidatorTest {
 
     @ValidateFieldRelations
     private record CombinedDto(LocalDate start, @DateAfterField(field = "start") LocalDate end,
-            @NotNullIf(field = "start") String description) {
+            @NotNullIfField(field = "start") String description) {
     }
 
     private interface Extended {
     }
 
     @ValidateFieldRelations(groups = Extended.class)
-    private record GroupedDto(String reference, @NotNullIf(field = "reference") String value) {
+    private record GroupedDto(String reference, @NotNullIfField(field = "reference") String value) {
     }
 
     @ValidateFieldRelations
-    private record MissingReference(@NotNullIf(field = "missing") String value) {
+    private record MissingReference(@NotNullIfField(field = "missing") String value) {
     }
 
     @ValidateFieldRelations
     private static class StaticReference {
         private static String reference;
-        @NotNullIf(field = "reference")
+        @NotNullIfField(field = "reference")
         private String value;
     }
 
     @ValidateFieldRelations
     private static class StaticAnnotatedField {
         private String reference;
-        @NotNullIf(field = "reference")
+        @NotNullIfField(field = "reference")
         private static String value;
     }
 }

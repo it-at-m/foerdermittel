@@ -2,10 +2,10 @@ package de.muenchen.oss.foerdermittel.backend.validation;
 
 import java.lang.reflect.Field;
 
-/// Evaluates [NotNullIf] metadata for the field relations constraint.
-public class NotNullIfValidator {
+/// Evaluates [NotNullIfField] metadata for the field relations constraint.
+public class NotNullIfFieldValidator {
 
-    boolean isValid(final Object bean, final Field field, final NotNullIf annotation) {
+    boolean isValid(final Object bean, final Field field, final NotNullIfField annotation) {
         final FieldAccess.FieldValues<Object> values = FieldAccess.read(bean, field, annotation.field());
         return values.reference() == null || values.value() != null;
     }

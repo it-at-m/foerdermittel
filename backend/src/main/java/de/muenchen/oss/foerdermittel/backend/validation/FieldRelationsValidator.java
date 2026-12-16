@@ -9,7 +9,7 @@ public class FieldRelationsValidator implements ConstraintValidator<ValidateFiel
 
     private final DateAfterFieldValidator dateAfterFieldValidator = new DateAfterFieldValidator();
     private final DateBeforeFieldValidator dateBeforeFieldValidator = new DateBeforeFieldValidator();
-    private final NotNullIfValidator notNullIfValidator = new NotNullIfValidator();
+    private final NotNullIfFieldValidator notNullIfFieldValidator = new NotNullIfFieldValidator();
 
     @Override
     public boolean isValid(final Object bean, final ConstraintValidatorContext context) {
@@ -36,12 +36,12 @@ public class FieldRelationsValidator implements ConstraintValidator<ValidateFiel
                     addViolation(context, field, before.message());
                     valid = false;
                 }
-                final NotNullIf notNullIf = field.getAnnotation(NotNullIf.class);
-                if (notNullIf != null && !notNullIfValidator.isValid(bean, field, notNullIf)) {
+                final NotNullIfField notNullIfField = field.getAnnotation(NotNullIfField.class);
+                if (notNullIfField != null && !notNullIfFieldValidator.isValid(bean, field, notNullIfField)) {
                     if (valid) {
                         context.disableDefaultConstraintViolation();
                     }
-                    addViolation(context, field, notNullIf.message());
+                    addViolation(context, field, notNullIfField.message());
                     valid = false;
                 }
             }
