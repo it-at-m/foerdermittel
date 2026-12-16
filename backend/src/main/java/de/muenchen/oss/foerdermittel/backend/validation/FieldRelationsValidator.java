@@ -41,6 +41,22 @@ public class FieldRelationsValidator implements ConstraintValidator<ValidateFiel
                     addViolation(context, field, notNullIfField.message());
                     valid = false;
                 }
+                final LargerThanField larger = field.getAnnotation(LargerThanField.class);
+                if (larger != null && !LargerThanFieldValidator.isValid(bean, field, larger)) {
+                    if (valid) {
+                        context.disableDefaultConstraintViolation();
+                    }
+                    addViolation(context, field, larger.message());
+                    valid = false;
+                }
+                final SmallerThanField smaller = field.getAnnotation(SmallerThanField.class);
+                if (smaller != null && !SmallerThanFieldValidator.isValid(bean, field, smaller)) {
+                    if (valid) {
+                        context.disableDefaultConstraintViolation();
+                    }
+                    addViolation(context, field, smaller.message());
+                    valid = false;
+                }
             }
         }
         return valid;

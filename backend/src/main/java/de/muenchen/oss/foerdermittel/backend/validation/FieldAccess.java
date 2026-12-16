@@ -3,6 +3,7 @@ package de.muenchen.oss.foerdermittel.backend.validation;
 import jakarta.validation.ValidationException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.math.BigDecimal;
 import java.util.Map;
 
 /// Reads and validates fields used by relation metadata.
@@ -34,6 +35,19 @@ final class FieldAccess {
         return new FieldValues<>(readValue(bean, field, Object.class), readValue(bean, referenceField, Object.class));
     }
 
+    /// Compares numeric fields without converting integral or decimal values to double.
+    /* default */ static Integer compareNumbers(final Object bean, final Field field, final String referenceName) {
+        final FieldValues<Number> values = read(bean, field, referenceName, Number.class);
+        if (values.value() == null || values.reference() == null) {
+            return null;
+        }
+        try {
+            return new BigDecimal(values.value().toString()).compareTo(new BigDecimal(values.reference().toString()));
+        } catch (NumberFormatException e) {
+            throw new ValidationException("Numeric fields must contain finite decimal values", e);
+        }
+    }
+
     /* default */ static Field findField(final Class<?> type, final String name) {
         for (Class<?> current = type; current != null; current = current.getSuperclass()) {
             try {
@@ -47,7 +61,7 @@ final class FieldAccess {
 
     private static void requireFieldType(final Field field, final Class<?> expectedType) {
         final Class<?> fieldType = BOXED_TYPES.getOrDefault(field.getType(), field.getType());
-        if (fieldType != expectedType || Modifier.isStatic(field.getModifiers())) {
+        if (!expectedType.isAssignableFrom(fieldType) || Modifier.isStatic(field.getModifiers())) {
             throw new ValidationException("Field '" + field.getName() + "' on "
                     + field.getDeclaringClass().getName() + " must be an instance field of type " + expectedType.getSimpleName());
         }
