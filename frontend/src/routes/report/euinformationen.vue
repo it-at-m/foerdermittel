@@ -28,6 +28,7 @@ import type { GetReportEuinformationenRequest } from "@/apis/generated/foerdermi
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import { ReportEuinformationSort } from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import ReportEuinformationenForm from "@/components/forms/report/ReportEuinformationenForm.vue";
@@ -52,7 +53,7 @@ const title = t("common.generics.reportTitle", [t(domainKey, 2)]);
 const EMPTY_FORM_TEMPLATE: Partial<GetReportEuinformationenRequest> = {
   parameters: {
     referatId: "20",
-    sort: "PUBLIKATION",
+    sort: ReportEuinformationSort.PUBLIKATION,
   },
 };
 

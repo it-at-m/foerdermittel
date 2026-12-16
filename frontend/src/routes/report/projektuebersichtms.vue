@@ -28,6 +28,10 @@ import type { GetReportProjektuebersichtMsRequest } from "@/apis/generated/foerd
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import {
+  ReportFormat,
+  ReportProjektuebersichtMsSort,
+} from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
 import ReportProjektuebersichtMsForm from "@/components/forms/report/ReportProjektuebersichtMsForm.vue";
@@ -61,8 +65,8 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportProjektuebersichtMsRequest> = {
     vn: "",
     sgt: "",
     bpg: "",
-    sort: "FBPROJNR",
-    type: "PDF",
+    sort: ReportProjektuebersichtMsSort.FBPROJNR,
+    type: ReportFormat.PDF,
   },
 };
 

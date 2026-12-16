@@ -105,23 +105,21 @@
     </v-row>
     <v-row>
       <v-col cols="12">
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.type"
-          :items="formatOptions"
-          item-value="value"
-          label="Format"
-          variant="outlined"
+          :items="reportFormatList"
+          :label="t('domain.report.common.reportFormat')"
+          density="comfortable"
         />
       </v-col>
     </v-row>
     <v-row>
       <v-col cols="12">
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
-          item-value="value"
-          :label="t('common.word.sort')"
-          variant="outlined"
+          :label="t('domain.report.common.reportSort')"
+          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -143,8 +141,13 @@ import type { VForm } from "vuetify/components";
 import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportHaushaltsplanungDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportHaushaltsplanungDTOPropertyValidationAttributesMap,
+  ReportHaushaltsplanungSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
+import { enumToList, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -231,45 +234,8 @@ watch(
   }
 );
 
-const sortOptions = [
-  {
-    title: t("domain.report.haushaltsplanung.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.sortEnum.strasse"),
-    value: "STRASSE",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.sortEnum.fipo"),
-    value: "FIPO",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.sortEnum.fbProjektnummer"),
-    value: "FB_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.sortEnum.fbStrasseProjektnummer"),
-    value: "FB_STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.sortEnum.fbFipo"),
-    value: "FB_FIPO",
-  },
-];
-
-const formatOptions = [
-  {
-    title: t("domain.report.haushaltsplanung.type.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.type.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-  {
-    title: t("domain.report.haushaltsplanung.type.excel"),
-    value: "EXCEL",
-  },
-];
+const sortOptions = enumToList(
+  "reportHaushaltsplanungSort",
+  ReportHaushaltsplanungSort
+);
 </script>

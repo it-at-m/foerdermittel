@@ -185,8 +185,6 @@ class ProjektServiceTest {
             assertThat(result.bpgs()).isEqualTo(bpgs);
             assertThat(result.sgts()).isEqualTo(sgts);
             assertThat(result.krhs()).isEqualTo(krhs);
-            assertThat(result.krisofps()).containsExactly(Krisofp.values());
-            assertThat(result.krhzwecks()).containsExactly(Krhzweck.values());
 
             verify(projektRepository).findAll();
             verify(projektMapper).toFormContext(projekte);

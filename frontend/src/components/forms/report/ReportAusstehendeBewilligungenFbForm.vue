@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportausstehendeBewilligungenFbformcontext"
+    :disabled="!reportAusstehendeBewilligungenFbFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row align="center">
@@ -49,7 +49,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportausstehendeBewilligungenFbformcontext?.bezs ?? []"
+          :items="reportAusstehendeBewilligungenFbFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -67,7 +67,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportausstehendeBewilligungenFbformcontext?.fbs ?? []"
+          :items="reportAusstehendeBewilligungenFbFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -85,7 +85,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportausstehendeBewilligungenFbformcontext?.uas ?? []"
+          :items="reportAusstehendeBewilligungenFbFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -103,7 +103,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportausstehendeBewilligungenFbformcontext?.kurzs ?? []"
+          :items="reportAusstehendeBewilligungenFbFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -121,7 +121,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportausstehendeBewilligungenFbformcontext?.projs"
+          :items="reportAusstehendeBewilligungenFbFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -172,9 +172,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportausstehendeBewilligungenFbformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
@@ -227,7 +225,6 @@ import type {
   KurzbezeichnungFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAusstehendeBewilligungenFbFormContext,
-  ReportAusstehendeBewilligungenFbFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -244,7 +241,7 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -256,8 +253,8 @@ const modelValue = defineModel<
   required: true,
 });
 
-const { reportausstehendeBewilligungenFbformcontext } = defineProps<{
-  reportausstehendeBewilligungenFbformcontext?: DeepReadonly<ReportAusstehendeBewilligungenFbFormContext>;
+const { reportAusstehendeBewilligungenFbFormContext } = defineProps<{
+  reportAusstehendeBewilligungenFbFormContext?: DeepReadonly<ReportAusstehendeBewilligungenFbFormContext>;
 }>();
 
 const emit = defineEmits<{
@@ -282,12 +279,6 @@ function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
 
 function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
   return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
-}
-
-function getKrisofpValue(
-  item: ReportAusstehendeBewilligungenFbFormContextKrisofpsEnum
-): string {
-  return item;
 }
 
 function getProjektTitle(item: ProjektBasicFormContextDTO) {
