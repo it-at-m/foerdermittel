@@ -1,0 +1,22 @@
+package de.muenchen.oss.foerdermittel.backend.validation;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+/// Declares a relation between two LocalDate fields on a type annotated with
+/// [ValidateFieldRelations]. Null values are not compared.
+///
+/// This is metadata, not a standalone Jakarta constraint. Validation groups
+/// are configured on [ValidateFieldRelations]. Its message is interpolated
+/// as a template of that class-level constraint, not of this annotation.
+@Target(ElementType.FIELD)
+@Retention(RetentionPolicy.RUNTIME)
+public @interface DateAfterField {
+    String message() default "The date must be on or after the referenced date.";
+
+    String field();
+
+    boolean allowEqual() default true;
+}
