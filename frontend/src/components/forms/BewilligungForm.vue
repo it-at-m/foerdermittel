@@ -81,7 +81,7 @@
           "
           validation-attribute-key="antId"
           :additional-rules="[requiredProjektAndAntragRule]"
-          :disabled="!modelValue.projnr"
+          :disabled="!modelValue.projnr || displayMode === InputDisplayMode.EDIT"
           required
           density="comfortable"
         />
@@ -472,18 +472,21 @@ const selectedProjekt = computed(() =>
 
 // Autocomplete Antrag
 const antragItems = computed(() =>
-  antraege.value
-    .filter((antrag) => antrag.projnr === modelValue.value.projnr)
-    .map((antrag) => ({
-      antId: antrag.antId,
-      antragstyp: antrag.antragstyp,
-      displayName: `${antrag.antId} (${
-        antragstypList
-          .find(({ value }) => value === antrag.antragstyp)
-          ?.title.split(": ")
-          .at(-1) ?? antrag.antragstyp
-      })`,
-    }))
+    antraege.value
+        .filter(
+            (antrag) =>
+                antrag.projnr === modelValue.value.projnr &&
+                (displayMode !== InputDisplayMode.CREATE ||
+                    !bewilligungen.value.some((b) => b.antId === antrag.antId))
+        )
+        .map((antrag) => ({
+          antId: antrag.antId,
+          antragstyp: antrag.antragstyp,
+          displayName: `${antrag.antId} (${
+              antragstypList.find(({ value }) => value === antrag.antragstyp)?.title.split(": ").at(-1) ??
+              antrag.antragstyp
+          })`,
+        }))
 );
 
 // Get the selected Antrag

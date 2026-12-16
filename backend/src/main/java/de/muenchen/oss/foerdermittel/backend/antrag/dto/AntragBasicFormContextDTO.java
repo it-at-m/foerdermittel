@@ -9,7 +9,7 @@ import java.time.LocalDate;
 public record AntragBasicFormContextDTO(
         @NotNull Long antId,
         @NotNull Antragstyp antragstyp,
-        @NotNull LocalDate antragsdatum,
+        LocalDate antragsdatum,
         @NotNull BigDecimal geskosten,
         @NotNull BigDecimal zwfkosten,
         @NotNull BigDecimal asuZ,

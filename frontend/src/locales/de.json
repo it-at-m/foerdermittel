@@ -150,7 +150,7 @@
       "aenderungdatum": "Letzte Änderung am",
       "details": "Weitere Details",
       "validation": {
-        "ProjektAntragRequired": "Dieses Feld is erforderlich"
+        "ProjektAntragRequired": "Dieses Feld ist erforderlich"
       }
     },
     "abruf": {

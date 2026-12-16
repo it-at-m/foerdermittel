@@ -2,6 +2,8 @@ package de.muenchen.oss.foerdermittel.backend.bewilligung.dto;
 
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Bzuwart;
 import de.muenchen.oss.foerdermittel.backend.bewilligung.Krw;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -11,8 +13,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record BewilligungUpdateDTO(
-        @NotNull @PositiveOrZero @Digits(integer = 3, fraction = 2) BigDecimal afsatz,
-        @NotNull @PositiveOrZero @Digits(integer = 3, fraction = 2) BigDecimal bfsatz,
+        @NotNull @DecimalMin("1") @DecimalMax("100") @Digits(integer = 3, fraction = 2) BigDecimal afsatz,
+        @NotNull @DecimalMin("1") @DecimalMax("100") @Digits(integer = 3, fraction = 2) BigDecimal bfsatz,
         @NotNull @PositiveOrZero @Digits(integer = 10, fraction = 0) BigDecimal bzwfkosten,
         @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungZ,
         @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungD,

@@ -37,7 +37,7 @@ public class BewilligungService {
                 .map(bewilligungMapper::toDTO);
     }
 
-    @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
+    @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
     public BewilligungFormContext getBewilligungFormContext(final Long antId) {
         log.info("Get Bewilligung form context");

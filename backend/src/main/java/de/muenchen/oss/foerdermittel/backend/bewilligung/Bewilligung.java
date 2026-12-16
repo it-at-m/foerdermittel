@@ -121,6 +121,7 @@ public class Bewilligung extends AuditableEntity implements Serializable {
                     "Eine Bewilligung benötigt einen Antrag mit Projekt und Projektnummer");
         }
 
+        this.projekt = antrag.getProjekt();
         this.projnr = antrag.getProjekt().getProjnr();
     }
 
