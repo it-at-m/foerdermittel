@@ -1,6 +1,7 @@
 <template>
   <v-form
     ref="form"
+    :disabled="!reportAuswertungVerwendungsnachweisFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>
@@ -297,11 +298,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.krisofps ?? []
-          "
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
           "
@@ -315,13 +312,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.type"
           :items="formatOptions"
-          item-title="title"
-          item-value="value"
-          :label="t('domain.report.common.reportType.modelName')"
-          variant="outlined"
+          :label="t('domain.report.common.reportFormat')"
           density="comfortable"
         />
       </v-col>
@@ -329,11 +323,9 @@
         cols="12"
         md="3"
       >
-        <fm-autocomplete
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="filteredSortOptions"
-          item-value="value"
-          item-title="title"
           :label="t('domain.report.common.reportSort')"
           density="comfortable"
         />
@@ -362,15 +354,22 @@ import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import {
-  ReportAuswertungVerwendungsnachweisDTOKrisofpEnum,
   ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap,
+  ReportAuswertungVerwendungsnachweisSort,
+  ReportFormat,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode.ts";
-import { getKrisofpTitle } from "@/utils/krisofpUtils.ts";
+import {
+  enumToList,
+  getEnumOptions,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -438,12 +437,6 @@ function getKrankenhausTitle(item: KrankenhausFormContextDTO) {
   return item ? `${item.krhname} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportAuswertungVerwendungsnachweisDTOKrisofpEnum
-): string {
-  return item;
-}
-
 const filteredSortOptions = computed(() => {
   if (modelValue.value.parameters?.type === "PDF") {
     return sortOptions.slice(0, 2);
@@ -463,41 +456,13 @@ watch(
   }
 );
 
-const sortOptions = [
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.fbProjektnummer"
-    ),
-    value: "FOERDERBEREICH_PROJEKTNUMMER",
-  },
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.fbProjektstrasse"
-    ),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.strasseProjektnummer"
-    ),
-    value: "PROJEKTSTRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t(
-      "domain.report.auswertungVerwendungsnachweis.sortEnum.projektnummer"
-    ),
-    value: "PROJEKTNUMMER",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungVerwendungsnachweisSort",
+  ReportAuswertungVerwendungsnachweisSort
+);
 
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungVerwendungsnachweis.reportType.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.auswertungVerwendungsnachweis.reportType.pdfFlat"),
-    value: "PDF_FLAT",
-  },
-];
+const formatOptions = getEnumOptions(reportFormatList, [
+  ReportFormat.PDF,
+  ReportFormat.PDF_FLAT,
+]);
 </script>

@@ -8,10 +8,10 @@
         :form-ref="reportAuswertungBewilligungenFormRef"
       >
         <template #form="{ item, updateValidity }">
-          <reportauswertungbewilligungenform
+          <report-auswertung-bewilligungen-form
             ref="reportAuswertungBewilligungenForm"
             :model-value="item"
-            :reportauswertungbewilligungenformcontext="
+            :report-auswertung-bewilligungen-form-context="
               reportAuswertungBewilligungenFormContext
             "
             @is-valid="updateValidity"
@@ -28,9 +28,13 @@ import type { GetReportAuswertungBewilligungenRequest } from "@/apis/generated/f
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
+import {
+  ReportAuswertungBewilligungenSort,
+  ReportFormat,
+} from "@/apis/generated/foerdermittel-backend";
 import BaseView from "@/components/common/BaseView.vue";
 import ReportCard from "@/components/common/ReportCard.vue";
-import reportauswertungbewilligungenform from "@/components/forms/report/ReportAuswertungBewilligungenForm.vue";
+import ReportAuswertungBewilligungenForm from "@/components/forms/report/ReportAuswertungBewilligungenForm.vue";
 import { useReportAuswertungBewilligungenApi } from "@/composables/api/report/useReportAuswertungBewilligungenApi";
 import { Role } from "@/types/Role";
 
@@ -65,8 +69,8 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungBewilligungenRequest> = {
     fag: "0",
     erfolgt: "0",
     notizen: "0",
-    sort: "FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM",
-    type: "PDF",
+    sort: ReportAuswertungBewilligungenSort.FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM,
+    type: ReportFormat.PDF,
   },
 };
 
@@ -77,7 +81,7 @@ const reportAuswertungBewilligungenFormContext = computed(
 );
 
 type ReportAuswertungBewilligungenFormRef = InstanceType<
-  typeof reportauswertungbewilligungenform
+  typeof ReportAuswertungBewilligungenForm
 >;
 
 const reportAuswertungBewilligungenFormRef =

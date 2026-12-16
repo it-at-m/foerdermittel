@@ -1,6 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.report.auswertungantrag.dto;
 
-import de.muenchen.oss.foerdermittel.backend.projekt.Antragstyp;
+import de.muenchen.oss.foerdermittel.backend.antrag.Antragstyp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.report.ReportFormat;
 import jakarta.validation.constraints.Digits;

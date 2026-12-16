@@ -4,7 +4,6 @@ import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormCont
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.dto.FoerderbereichFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.dto.KrankenhausFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.dto.KurzbezeichnungFormContextDTO;
-import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.dto.ProjektBasicFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.dto.SiedlungsgebietFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.dto.StadtbezirkFormContextDTO;
@@ -23,8 +22,7 @@ public record ReportAuswertungVerwendungsnachweisFormContext(
         @NotNull List<KurzbezeichnungFormContextDTO> kurzs,
         @NotNull List<BauprogrammFormContextDTO> bpgs,
         @NotNull List<SiedlungsgebietFormContextDTO> sgts,
-        @NotNull List<KrankenhausFormContextDTO> krhs,
-        @NotNull List<Krisofp> krisofps) {
+        @NotNull List<KrankenhausFormContextDTO> krhs) {
     public ReportAuswertungVerwendungsnachweisFormContext {
         projekte = List.copyOf(projekte);
         fbs = List.copyOf(fbs);
@@ -35,8 +33,6 @@ public record ReportAuswertungVerwendungsnachweisFormContext(
         bpgs = List.copyOf(bpgs);
         sgts = List.copyOf(sgts);
         krhs = List.copyOf(krhs);
-        krisofps = List.copyOf(krisofps);
-
     }
 
 }

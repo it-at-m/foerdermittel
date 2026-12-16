@@ -1,7 +1,7 @@
 <template>
   <v-form
     ref="form"
-    :disabled="!reportauswertungIstausgabenformcontext"
+    :disabled="!reportAuswertungIstausgabenFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row>
@@ -28,7 +28,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportauswertungIstausgabenformcontext?.sbls ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.sbls ?? []"
           :item-title="getStadtbezirkslisteTitle"
           item-value="stadtbezirksliste"
           :validation-attribute-map="
@@ -48,7 +48,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportauswertungIstausgabenformcontext?.bezs ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.bezs ?? []"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -68,7 +68,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportauswertungIstausgabenformcontext?.fbs ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.fbs ?? []"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -89,7 +89,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportauswertungIstausgabenformcontext?.uas ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.uas ?? []"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -109,7 +109,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportauswertungIstausgabenformcontext?.kurzs ?? []"
+          :items="reportAuswertungIstausgabenFormContext?.kurzs ?? []"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -128,9 +128,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="reportauswertungIstausgabenformcontext?.krisofps"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
           "
@@ -147,7 +145,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krh"
-          :items="reportauswertungIstausgabenformcontext?.krhs"
+          :items="reportAuswertungIstausgabenFormContext?.krhs"
           :item-title="getKrankenhausTitle"
           item-value="krhname"
           :validation-attribute-map="
@@ -168,7 +166,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportauswertungIstausgabenformcontext?.projs"
+          :items="reportAuswertungIstausgabenFormContext?.projs"
           :item-title="getProjektTitle"
           item-value="projnr"
           :validation-attribute-map="
@@ -247,13 +245,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="sortOptions"
-          item-title="title"
-          item-value="value"
           :label="t('domain.report.common.reportSort')"
-          variant="outlined"
           density="comfortable"
         />
       </v-col>
@@ -270,7 +265,6 @@ import type {
   ListennameStadtbezirkslisteFormContextDTO,
   ProjektBasicFormContextDTO,
   ReportAuswertungIstausgabenFormContext,
-  ReportAuswertungIstausgabenFormContextKrisofpsEnum,
   StadtbezirkFormContextDTO,
   UnterabschnittFormContextDTO,
 } from "@/apis/generated/foerdermittel-backend";
@@ -280,13 +274,17 @@ import type { VForm } from "vuetify/components";
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import {
+  ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap,
+  ReportAuswertungIstausgabenSort,
+} from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils";
+import { enumToList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -294,8 +292,8 @@ const modelValue = defineModel<Partial<GetReportAuswertungIstausgabenRequest>>({
   required: true,
 });
 
-const { reportauswertungIstausgabenformcontext } = defineProps<{
-  reportauswertungIstausgabenformcontext?: DeepReadonly<ReportAuswertungIstausgabenFormContext>;
+const { reportAuswertungIstausgabenFormContext } = defineProps<{
+  reportAuswertungIstausgabenFormContext?: DeepReadonly<ReportAuswertungIstausgabenFormContext>;
 }>();
 
 const emit = defineEmits<{
@@ -332,12 +330,6 @@ function getKrankenhausTitle(item: KrankenhausFormContextDTO) {
   return item ? `${item.krhname} (${item.bezeichnung})` : "";
 }
 
-function getKrisofpValue(
-  item: ReportAuswertungIstausgabenFormContextKrisofpsEnum
-): string {
-  return item;
-}
-
 function getProjektTitle(item: ProjektBasicFormContextDTO) {
   return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
 }
@@ -352,20 +344,8 @@ defineExpose({
   validate,
 });
 
-const sortOptions = [
-  {
-    title: t(
-      "domain.report.auswertungIstausgaben.sortEnum.strasseProjektnummer"
-    ),
-    value: "STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungIstausgaben.sortEnum.fbStrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungIstausgaben.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-];
+const sortOptions = enumToList(
+  "reportAuswertungIstausgabenSort",
+  ReportAuswertungIstausgabenSort
+);
 </script>

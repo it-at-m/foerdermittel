@@ -1,6 +1,7 @@
 <template>
   <v-form
     ref="form"
+    :disabled="!reportAuswertungProjektFormContext"
     @update:model-value="onValidityChanged"
   >
     <v-row align="center">
@@ -208,9 +209,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="props.reportAuswertungProjektFormContext?.krisofps ?? []"
-          :item-title="getKrisofpTitle"
-          :item-value="getKrisofpValue"
+          :items="krisofpList"
           :validation-attribute-map="
             ReportAuswertungProjekteDTOPropertyValidationAttributesMap
           "
@@ -263,12 +262,10 @@
         cols="12"
         md="3"
       >
-        <v-select
+        <fm-select
           v-model="modelValue.parameters!.type"
           :items="formatOptions"
-          item-value="value"
-          label="Format"
-          variant="outlined"
+          :label="t('domain.report.common.reportFormat')"
           density="comfortable"
         />
       </v-col>
@@ -276,12 +273,10 @@
         cols="12"
         md="3"
       >
-        <fm-autocomplete
+        <fm-select
           v-model="modelValue.parameters!.sort"
           :items="sortOptions"
-          item-value="value"
-          item-title="title"
-          :label="t('domain.report.auswertungProjekt.sortierung')"
+          :label="t('domain.report.common.reportSort')"
           density="comfortable"
         />
       </v-col>
@@ -304,19 +299,26 @@ import type {
 import type { DeepReadonly } from "vue";
 import type { VForm } from "vuetify/components";
 
-import { computed, useTemplateRef } from "vue";
+import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import {
-  ProjektKrisofpFormContextDTOKrisofpEnum,
   ReportAuswertungProjekteDTOPropertyValidationAttributesMap,
+  ReportAuswertungProjekteSort,
+  ReportFormat,
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { getKrisofpTitle } from "@/utils/krisofpUtils.ts";
+import {
+  enumToList,
+  getEnumOptions,
+  krisofpList,
+  reportFormatList,
+} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -347,12 +349,6 @@ async function validate() {
 defineExpose({
   validate,
 });
-
-function getKrisofpValue(
-  item: ProjektKrisofpFormContextDTOKrisofpEnum
-): string {
-  return item;
-}
 
 function getFoerderbereichTitle(item: FoerderbereichFormContextDTO) {
   return item ? `${item.fb} (${item.bezeichnung})` : "";
@@ -387,38 +383,13 @@ function getBauprogrammTitle(item: BauprogrammFormContextDTO) {
   return item ? `${item.bauprogramm} (${item.bezeichnung})` : "";
 }
 
-const sortOptions = computed(() => [
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.stadtbezirkStrasse"),
-    value: "STADTBEZIRK_STRASSE",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.projektnummer"),
-    value: "PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.strasseProjektnummer"),
-    value: "STRASSE_PROJEKTNUMMER",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.sortEnum.foerderbereichStrasse"),
-    value: "FOERDERBEREICH_STRASSE",
-  },
-  {
-    title: t(
-      "domain.report.auswertungProjekt.sortEnum.foerderbereichProjektnummer"
-    ),
-    value: "FOERDERBEREICH_PROJEKTNUMMER",
-  },
+const sortOptions = enumToList(
+  "reportAuswertungProjekteSort",
+  ReportAuswertungProjekteSort
+);
+
+const formatOptions = getEnumOptions(reportFormatList, [
+  ReportFormat.PDF,
+  ReportFormat.EXCEL,
 ]);
-const formatOptions = [
-  {
-    title: t("domain.report.auswertungProjekt.type.pdf"),
-    value: "PDF",
-  },
-  {
-    title: t("domain.report.auswertungProjekt.type.excel"),
-    value: "EXCEL",
-  },
-];
 </script>
