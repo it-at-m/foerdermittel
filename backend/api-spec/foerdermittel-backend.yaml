@@ -3167,6 +3167,13 @@ paths:
       tags:
       - bewilligung-controller
       operationId: getBewilligungFormContext
+      parameters:
+      - name: antId
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
       responses:
         "200":
           description: OK
