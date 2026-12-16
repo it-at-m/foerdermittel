@@ -5,11 +5,8 @@ import jakarta.validation.ConstraintValidatorContext;
 import java.lang.reflect.Field;
 
 /// Applies field relation metadata and reports violations on the annotated fields.
+@SuppressWarnings({"PMD.CognitiveComplexity", "PMD.CyclomaticComplexity"})
 public class FieldRelationsValidator implements ConstraintValidator<ValidateFieldRelations, Object> {
-
-    private final DateAfterFieldValidator dateAfterFieldValidator = new DateAfterFieldValidator();
-    private final DateBeforeFieldValidator dateBeforeFieldValidator = new DateBeforeFieldValidator();
-    private final NotNullIfFieldValidator notNullIfFieldValidator = new NotNullIfFieldValidator();
 
     @Override
     public boolean isValid(final Object bean, final ConstraintValidatorContext context) {
@@ -21,7 +18,7 @@ public class FieldRelationsValidator implements ConstraintValidator<ValidateFiel
         for (Class<?> type = bean.getClass(); type != null; type = type.getSuperclass()) {
             for (final Field field : type.getDeclaredFields()) {
                 final DateAfterField after = field.getAnnotation(DateAfterField.class);
-                if (after != null && !dateAfterFieldValidator.isValid(bean, field, after)) {
+                if (after != null && !DateAfterFieldValidator.isValid(bean, field, after)) {
                     if (valid) {
                         context.disableDefaultConstraintViolation();
                     }
@@ -29,7 +26,7 @@ public class FieldRelationsValidator implements ConstraintValidator<ValidateFiel
                     valid = false;
                 }
                 final DateBeforeField before = field.getAnnotation(DateBeforeField.class);
-                if (before != null && !dateBeforeFieldValidator.isValid(bean, field, before)) {
+                if (before != null && !DateBeforeFieldValidator.isValid(bean, field, before)) {
                     if (valid) {
                         context.disableDefaultConstraintViolation();
                     }
@@ -37,7 +34,7 @@ public class FieldRelationsValidator implements ConstraintValidator<ValidateFiel
                     valid = false;
                 }
                 final NotNullIfField notNullIfField = field.getAnnotation(NotNullIfField.class);
-                if (notNullIfField != null && !notNullIfFieldValidator.isValid(bean, field, notNullIfField)) {
+                if (notNullIfField != null && !NotNullIfFieldValidator.isValid(bean, field, notNullIfField)) {
                     if (valid) {
                         context.disableDefaultConstraintViolation();
                     }
@@ -49,7 +46,7 @@ public class FieldRelationsValidator implements ConstraintValidator<ValidateFiel
         return valid;
     }
 
-    private void addViolation(final ConstraintValidatorContext context, final Field field, final String message) {
+    private static void addViolation(final ConstraintValidatorContext context, final Field field, final String message) {
         context.buildConstraintViolationWithTemplate(message)
                 .addPropertyNode(field.getName())
                 .addConstraintViolation();

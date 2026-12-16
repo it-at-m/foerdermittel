@@ -25,7 +25,6 @@ class DateBeforeFieldValidatorTest {
     private static final LocalDate DATE = LocalDate.of(2026, 1, 10);
     private static ValidatorFactory factory;
     private static Validator beanValidator;
-    private final DateBeforeFieldValidator validator = new DateBeforeFieldValidator();
 
     @BeforeAll
     static void setUp() {
@@ -101,7 +100,7 @@ class DateBeforeFieldValidatorTest {
 
     private boolean validate(final Object bean, final String fieldName) throws NoSuchFieldException {
         final Field field = bean.getClass().getDeclaredField(fieldName);
-        return validator.isValid(bean, field, field.getAnnotation(DateBeforeField.class));
+        return DateBeforeFieldValidator.isValid(bean, field, field.getAnnotation(DateBeforeField.class));
     }
 
     private record Dates(LocalDate reference,

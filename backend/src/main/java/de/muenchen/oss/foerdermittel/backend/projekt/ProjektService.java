@@ -30,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional
+@SuppressWarnings("PMD.CouplingBetweenObjects")
 public class ProjektService {
 
     private final ProjektRepository projektRepository;
