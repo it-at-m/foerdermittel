@@ -142,8 +142,9 @@ import BaseView from "@/components/common/BaseView.vue";
 import CrudCard from "@/components/common/CrudCard.vue";
 import BewilligungForm from "@/components/forms/BewilligungForm.vue";
 import { useBewilligungApi } from "@/composables/api/useBewilligungApi";
+import { DialogWidth } from "@/types/DialogWidth.ts";
 import { Role } from "@/types/Role";
-import {DialogWidth} from "@/types/DialogWidth.ts";
+import { antragstypList, bzuwartList, krwList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
@@ -192,11 +193,12 @@ const headers: DataTableHeader[] = [
 const getBewilligungenDetails = (item: BewilligungResponseDTO) => [
   {
     label: t("model.bewilligung.bzuwart"),
-    value: item.bzuwart || "—",
+    value:
+      bzuwartList.find(({ value }) => value === item.bzuwart)?.title || "—",
   },
   {
     label: t("model.bewilligung.krw"),
-    value: item.krw || "—",
+    value: krwList.find(({ value }) => value === item.krw)?.title || "—",
   },
   {
     label: t("model.bewilligung.baktenzeichen"),
@@ -243,7 +245,9 @@ const getAntragDetails = (item: BewilligungResponseDTO) => [
   },
   {
     label: t("model.bewilligung.antragstyp"),
-    value: item.antragstyp || "—",
+    value:
+      antragstypList.find(({ value }) => value === item.antragstyp)?.title ||
+      "—",
   },
   {
     label: t("model.bewilligung.zwfkosten"),
@@ -270,17 +274,17 @@ const getAntragDetails = (item: BewilligungResponseDTO) => [
 const EMPTY_ITEM_TEMPLATE: Partial<BewilligungResponseDTO> = {
   antId: undefined,
   projnr: "",
-  afsatz: undefined,
-  bfsatz: undefined,
-  bzwfkosten: undefined,
-  bzuwendungZ: undefined,
-  bzuwendungD: undefined,
-  bzuwendungK: undefined,
+  afsatz: 0,
+  bfsatz: 0,
+  bzwfkosten: 0,
+  bzuwendungZ: 0,
+  bzuwendungD: 0,
+  bzuwendungK: 0,
   bdatum: undefined,
   bzuwart: undefined,
   krw: undefined,
-  geskonnex: undefined,
-  geszuwendungen: undefined,
+  geskonnex: 0,
+  geszuwendungen: 0,
   baktenzeichen: "",
   notizen: "",
 };

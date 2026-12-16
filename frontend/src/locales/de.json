@@ -148,7 +148,10 @@
       "anlagevon": "von",
       "aenderungvon": "von",
       "aenderungdatum": "Letzte Änderung am",
-      "details": "Weitere Details"
+      "details": "Weitere Details",
+      "validation": {
+        "ProjektAntragRequired": "Dieses Feld is erforderlich"
+      }
     },
     "abruf": {
       "modelName": "Abruf | Abrufe"

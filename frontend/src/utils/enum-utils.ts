@@ -5,8 +5,8 @@ import {
   Bzuwart,
   Krhzweck,
   Krisofp,
+  Krw,
   ReportFormat,
-  Krw
 } from "@/apis/generated/foerdermittel-backend/models";
 import i18n from "@/plugins/i18n";
 
@@ -34,13 +34,13 @@ export function enumToList<T extends EnumObject>(
 
 export const antragstypList = enumToList("antragstyp", Antragstyp, true);
 
-export const bzuwartList = enumToList("bzuwart", Bzuwart, true);
+export const bzuwartList = enumToList("bzuwart", Bzuwart);
 
 export const krhzweckList = enumToList("krhzweck", Krhzweck);
 
 export const krisofpList = enumToList("krisofp", Krisofp, true);
 
-export const krwList = enumToList("krw", Krw, true);
+export const krwList = enumToList("krw", Krw);
 
 export const reportFormatList = enumToList("reportFormat", ReportFormat);
 
