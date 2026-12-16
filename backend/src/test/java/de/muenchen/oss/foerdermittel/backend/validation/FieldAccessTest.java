@@ -42,7 +42,7 @@ class FieldAccessTest {
     }
 
     @Test
-    void rejectsWrongTypesAndStaticFieldsEvenWhenValuesAreNull()n {
+    void rejectsWrongTypesAndStaticFieldsEvenWhenValuesAreNull() {
         final Child bean = new Child();
         assertThrows(ValidationException.class, () -> FieldAccess.read(
                 bean, Child.class.getDeclaredField("shared"), "number", String.class));
