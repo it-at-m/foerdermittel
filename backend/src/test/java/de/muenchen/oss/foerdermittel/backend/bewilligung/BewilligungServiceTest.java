@@ -1,4 +1,3 @@
-
 package de.muenchen.oss.foerdermittel.backend.bewilligung;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -186,17 +185,7 @@ class BewilligungServiceTest {
 
             assertThat(unitUnderTest.createBewilligung(dto)).isSameAs(response);
 
-            assertThat(bewilligung.getAfsatz()).isEqualByComparingTo("3");
-            assertThat(bewilligung.getBfsatz()).isEqualByComparingTo("4");
-            assertThat(bewilligung.getBzwfkosten()).isEqualByComparingTo("30000");
-            assertThat(bewilligung.getBzuwendungZ()).isEqualByComparingTo("30000");
-            assertThat(bewilligung.getBzuwendungD()).isEqualByComparingTo("40000");
-            assertThat(bewilligung.getBzuwendungK()).isEqualByComparingTo("50000");
-            assertThat(bewilligung.getGeszuwendungen()).isEqualByComparingTo("200000");
-            assertThat(bewilligung.getGeskonnex()).isEqualByComparingTo("30000");
-            assertThat(bewilligung.getBzuwart()).isEqualTo(Bzuwart.T);
-            assertThat(bewilligung.getKrw()).isEqualTo(Krw.H);
-
+            verify(bewilligungMapper).copyValues(letzteBewilligung, bewilligung);
             verify(bewilligungRepository).findFirstByAntragIdOrderByIdDesc(ANTID);
             verify(bewilligungRepository).insert(bewilligung, true);
         }
@@ -221,6 +210,8 @@ class BewilligungServiceTest {
 
             assertThat(bewilligung.getAfsatz()).isEqualByComparingTo("1");
             assertThat(bewilligung.getBfsatz()).isEqualByComparingTo("2");
+
+            verify(bewilligungMapper).copyValues(letzteBewilligung, bewilligung);
         }
     }
 

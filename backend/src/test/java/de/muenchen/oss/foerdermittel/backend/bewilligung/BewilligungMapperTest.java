@@ -223,4 +223,71 @@ class BewilligungMapperTest {
             assertMappedFields(target);
         }
     }
+
+    @Nested
+    class CopyValues {
+
+        @Test
+        void givenSource_thenCopySpecifiedFields() {
+            final Bewilligung source = new Bewilligung();
+            source.setAfsatz(BigDecimal.valueOf(3));
+            source.setBfsatz(BigDecimal.valueOf(4));
+            source.setBzwfkosten(BigDecimal.valueOf(30000));
+            source.setBzuwendungZ(BigDecimal.valueOf(30000));
+            source.setBzuwendungD(BigDecimal.valueOf(40000));
+            source.setBzuwendungK(BigDecimal.valueOf(50000));
+            source.setGeszuwendungen(BigDecimal.valueOf(200000));
+            source.setGeskonnex(BigDecimal.valueOf(30000));
+            source.setBzuwart(Bzuwart.T);
+            source.setKrw(Krw.H);
+
+            final Bewilligung target = new Bewilligung();
+            target.setId(1L);
+
+            mapper.copyValues(source, target);
+
+            assertThat(target.getId()).isEqualTo(1L);
+            assertThat(target.getAfsatz()).isEqualTo(BigDecimal.valueOf(3));
+            assertThat(target.getBfsatz()).isEqualTo(BigDecimal.valueOf(4));
+            assertThat(target.getBzwfkosten()).isEqualTo(BigDecimal.valueOf(30000));
+            assertThat(target.getBzuwendungZ()).isEqualTo(BigDecimal.valueOf(30000));
+            assertThat(target.getBzuwendungD()).isEqualTo(BigDecimal.valueOf(40000));
+            assertThat(target.getBzuwendungK()).isEqualTo(BigDecimal.valueOf(50000));
+            assertThat(target.getGeszuwendungen()).isEqualTo(BigDecimal.valueOf(200000));
+            assertThat(target.getGeskonnex()).isEqualTo(BigDecimal.valueOf(30000));
+            assertThat(target.getBzuwart()).isEqualTo(Bzuwart.T);
+            assertThat(target.getKrw()).isEqualTo(Krw.H);
+        }
+
+        @Test
+        void givenNullSourceValues_thenKeepTargetValues() {
+            final Bewilligung source = new Bewilligung();
+
+            final Bewilligung target = new Bewilligung();
+            target.setAfsatz(BigDecimal.valueOf(1));
+            target.setBfsatz(BigDecimal.valueOf(2));
+            target.setBzwfkosten(BigDecimal.valueOf(10000));
+            target.setBzuwendungZ(BigDecimal.valueOf(10000));
+            target.setBzuwendungD(BigDecimal.valueOf(20000));
+            target.setBzuwendungK(BigDecimal.valueOf(30000));
+            target.setGeszuwendungen(BigDecimal.valueOf(100000));
+            target.setGeskonnex(BigDecimal.valueOf(10000));
+            target.setBzuwart(Bzuwart.T);
+            target.setKrw(Krw.H);
+
+            mapper.copyValues(source, target);
+
+            assertThat(target.getAfsatz()).isEqualByComparingTo("1");
+            assertThat(target.getBfsatz()).isEqualByComparingTo("2");
+            assertThat(target.getBzwfkosten()).isEqualByComparingTo("10000");
+            assertThat(target.getBzuwendungZ()).isEqualByComparingTo("10000");
+            assertThat(target.getBzuwendungD()).isEqualByComparingTo("20000");
+            assertThat(target.getBzuwendungK()).isEqualByComparingTo("30000");
+            assertThat(target.getGeszuwendungen()).isEqualByComparingTo("100000");
+            assertThat(target.getGeskonnex()).isEqualByComparingTo("10000");
+            assertThat(target.getBzuwart()).isEqualTo(Bzuwart.T);
+            assertThat(target.getKrw()).isEqualTo(Krw.H);
+        }
+    }
+
 }

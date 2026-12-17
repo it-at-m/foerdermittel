@@ -392,13 +392,15 @@ public class BewilligungIntegrationTest {
         }
 
         @Test
-        void givenSecondBewilligungForSameAntrag_thenReturnConflict() {
+        void givenSecondBewilligungForSameAntrag_thenCreateSuccessfully() {
             final Antrag antrag = createExistingAntrag();
             createExistingBewilligung(antrag.getId());
 
             post(createRequest(antrag.getId()))
                     .expectStatus()
-                    .isEqualTo(HttpStatus.CONFLICT);
+                    .isCreated();
+
+            assertThat(bewilligungRepository.findAll()).hasSize(2);
         }
     }
 
