@@ -22,7 +22,6 @@
             ref="bewilligungForm"
             :model-value="item"
             :bewilligung-form-context="bewilligungFormContext"
-            :antraege="antraege"
             :display-mode="inputDisplayMode"
             @is-valid="updateValidity"
           />
@@ -295,7 +294,6 @@ const bewilligungFormContext = computed(
   () => bewilligungApi.context?.data.value as BewilligungFormContext | undefined
 );
 
-const antraege = computed(() => bewilligungFormContext.value?.antraege ?? []);
 type BewilligungFormType = InstanceType<typeof BewilligungForm>;
 
 const bewilligungFormRef =

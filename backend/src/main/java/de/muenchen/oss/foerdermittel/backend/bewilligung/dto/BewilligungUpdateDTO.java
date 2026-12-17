@@ -13,8 +13,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public record BewilligungUpdateDTO(
-        @NotNull @DecimalMin("1") @DecimalMax("100") @Digits(integer = 3, fraction = 2) BigDecimal afsatz,
-        @NotNull @DecimalMin("1") @DecimalMax("100") @Digits(integer = 3, fraction = 2) BigDecimal bfsatz,
+        @NotNull @DecimalMin("0") @DecimalMax("100") @Digits(integer = 3, fraction = 2) BigDecimal afsatz,
+        @NotNull @DecimalMin("0") @DecimalMax("100") @Digits(integer = 3, fraction = 2) BigDecimal bfsatz,
         @NotNull @PositiveOrZero @Digits(integer = 10, fraction = 0) BigDecimal bzwfkosten,
         @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungZ,
         @Digits(integer = 10, fraction = 0) BigDecimal bzuwendungD,

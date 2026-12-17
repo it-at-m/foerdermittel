@@ -12,11 +12,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Slf4j
@@ -49,28 +47,15 @@ public class BewilligungService {
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     public BewilligungResponseDTO createBewilligung(final BewilligungCreateDTO bewilligungCreateDTO) {
-        validateAntragHasNoBewilligung(bewilligungCreateDTO.antId());
 
         final Bewilligung bewilligung = bewilligungMapper.toEntity(bewilligungCreateDTO);
 
         copyLastBewilligungValues(bewilligung, bewilligungCreateDTO.antId());
 
-        validateBewilligung(bewilligung);
-
         log.debug("Create Bewilligung: {}", bewilligung);
 
         final Bewilligung saved = bewilligungRepository.insert(bewilligung, true);
         return bewilligungMapper.toDTO(saved);
-    }
-
-    private void validateBewilligung(final Bewilligung bewilligung) {
-        if (bewilligung.getAfsatz() == null
-                || bewilligung.getBfsatz() == null
-                || bewilligung.getBzwfkosten() == null
-                || bewilligung.getGeszuwendungen() == null
-                || bewilligung.getGeskonnex() == null) {
-            throw new IllegalArgumentException("Bitte alle Pflichtfelder der Bewilligung ausfüllen.");
-        }
     }
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
@@ -94,47 +79,8 @@ public class BewilligungService {
         bewilligungRepository.delete(bewilligung);
     }
 
-    private void validateAntragHasNoBewilligung(final Long antId) {
-        if (bewilligungRepository.existsByAntragId(antId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Für diesen Antrag existiert bereits eine Bewilligung.");
-        }
-    }
-
-    @SuppressWarnings("PMD.CognitiveComplexity")
     private void copyLastBewilligungValues(final Bewilligung bewilligung, final Long antId) {
         bewilligungRepository.findFirstByAntragIdOrderByIdDesc(antId)
-                .ifPresent(letzte -> {
-                    if (bewilligung.getAfsatz() == null) {
-                        bewilligung.setAfsatz(letzte.getAfsatz());
-                    }
-                    if (bewilligung.getBfsatz() == null) {
-                        bewilligung.setBfsatz(letzte.getBfsatz());
-                    }
-                    if (bewilligung.getBzwfkosten() == null) {
-                        bewilligung.setBzwfkosten(letzte.getBzwfkosten());
-                    }
-                    if (bewilligung.getBzuwendungZ() == null) {
-                        bewilligung.setBzuwendungZ(letzte.getBzuwendungZ());
-                    }
-                    if (bewilligung.getBzuwendungD() == null) {
-                        bewilligung.setBzuwendungD(letzte.getBzuwendungD());
-                    }
-                    if (bewilligung.getBzuwendungK() == null) {
-                        bewilligung.setBzuwendungK(letzte.getBzuwendungK());
-                    }
-                    if (bewilligung.getGeszuwendungen() == null) {
-                        bewilligung.setGeszuwendungen(letzte.getGeszuwendungen());
-                    }
-                    if (bewilligung.getGeskonnex() == null) {
-                        bewilligung.setGeskonnex(letzte.getGeskonnex());
-                    }
-                    if (bewilligung.getBzuwart() == null) {
-                        bewilligung.setBzuwart(letzte.getBzuwart());
-                    }
-                    if (bewilligung.getKrw() == null) {
-                        bewilligung.setKrw(letzte.getKrw());
-                    }
-                });
+                .ifPresent(letzte -> bewilligungMapper.copyValues(letzte, bewilligung));
     }
 }

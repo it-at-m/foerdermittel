@@ -23,7 +23,7 @@
           "
           validation-attribute-key="projnr"
           :additional-rules="[projektExists]"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          disable-edit
           density="comfortable"
         />
       </v-col>
@@ -82,6 +82,7 @@
           validation-attribute-key="antId"
           :additional-rules="[requiredProjektAndAntragRule]"
           :disabled="!modelValue.projnr"
+          disable-edit
           required
           density="comfortable"
         />
@@ -330,7 +331,7 @@
 
       <v-col cols="3">
         <fm-autocomplete
-          :model-value="modelValue.bzuwart ?? null"
+          v-model="modelValue.bzuwart"
           :items="bzuwartList"
           :display-mode="displayMode"
           :validation-attribute-map="
@@ -341,15 +342,12 @@
           :disabled="!hasProjektAndAntrag"
           density="comfortable"
           clearable
-          @update:model-value="
-            (value) => (modelValue.bzuwart = value ?? undefined)
-          "
         />
       </v-col>
 
       <v-col cols="3">
         <fm-autocomplete
-          :model-value="modelValue.krw ?? null"
+          v-model="modelValue.krw"
           :items="krwList"
           :display-mode="displayMode"
           :validation-attribute-map="
@@ -360,7 +358,6 @@
           :disabled="!hasProjektAndAntrag"
           density="comfortable"
           clearable
-          @update:model-value="(value) => (modelValue.krw = value ?? undefined)"
         />
       </v-col>
     </v-row>
@@ -431,7 +428,6 @@ async function validate() {
 
 defineExpose({ validate });
 
-// Get available applications and existing approvals
 const antraege = computed(() => bewilligungFormContext.antraege ?? []);
 
 const bewilligungen = computed(
@@ -488,7 +484,11 @@ const antragItems = computed(() =>
 
 // Get the selected Antrag
 const selectedAntrag = computed(() =>
-  antraege.value.find((antrag) => antrag.antId === modelValue.value.antId)
+  antraege.value.find(
+    (antrag) =>
+      antrag.antId === modelValue.value.antId &&
+      antrag.projnr === modelValue.value.projnr
+  )
 );
 
 // Clear all fields that depend on the selected Antrag
@@ -511,37 +511,31 @@ function clearBewilligungFields() {
 }
 
 // Reset the application and dependent fields when the project changes
+// Prefill fields with data from the latest Bewilligung for the selected Antrag
 watch(
-  () => modelValue.value.projnr,
-  () => {
-    if (displayMode === InputDisplayMode.CREATE) {
-      modelValue.value.antId = undefined;
-      clearBewilligungFields();
+  [() => modelValue.value.projnr, () => modelValue.value.antId],
+  ([projnr, antId], [oldProjnr, oldAntId]) => {
+    if (projnr !== oldProjnr) {
+      if (displayMode === InputDisplayMode.CREATE) {
+        modelValue.value.antId = undefined;
+        clearBewilligungFields();
+      } else if (!antragItems.value.some((antrag) => antrag.antId === antId)) {
+        modelValue.value.antId = undefined;
+      }
+
       return;
     }
 
-    if (
-      !antragItems.value.some(
-        (antrag) => antrag.antId === modelValue.value.antId
-      )
-    ) {
-      modelValue.value.antId = undefined;
+    if (displayMode !== InputDisplayMode.CREATE || antId === oldAntId) {
+      return;
     }
-  }
-);
-
-// Prefill fields with data from the latest Bewilligung for the selected Antrag
-watch(
-  () => modelValue.value.antId,
-  (antId) => {
-    if (displayMode !== InputDisplayMode.CREATE) return;
 
     clearBewilligungFields();
 
     if (antId == null) return;
 
     const letzteBewilligung = [...bewilligungen.value]
-      .filter((b) => b.antId === antId)
+      .filter((bewilligung) => bewilligung.antId === antId)
       .sort((a, b) => Number(b.id) - Number(a.id))[0];
 
     if (!letzteBewilligung) return;
