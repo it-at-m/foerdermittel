@@ -9,15 +9,17 @@
         cols="12"
         md="2"
       >
-        <fm-text-field
+        <fm-number-input
           v-model="modelValue.parameters!.jahr"
           :display-mode="InputDisplayMode.EDIT"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
           "
           validation-attribute-key="jahr"
-          :label="t('domain.report.common.jahr')"
+          :label="t('domain.report.projektUebersichtMs.jahr')"
           density="comfortable"
+          control-variant="hidden"
+          clearable
         />
       </v-col>
 
@@ -30,8 +32,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
           :label="t('domain.report.projektUebersichtMs.offen')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -43,8 +43,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.vn"
           :label="t('domain.report.projektUebersichtMs.vn')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -68,6 +66,7 @@
           validation-attribute-key="kurzbez"
           :label="t('domain.report.projektUebersichtMs.sbl')"
           density="comfortable"
+          clearable
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -87,6 +86,7 @@
           validation-attribute-key="stadtbezirk"
           :label="t('domain.report.projektUebersichtMs.bez')"
           density="comfortable"
+          clearable
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -106,6 +106,7 @@
           validation-attribute-key="fb"
           :label="t('domain.report.projektUebersichtMs.fb')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -124,6 +125,7 @@
           validation-attribute-key="ua"
           :label="t('domain.report.projektUebersichtMs.ua')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
@@ -144,6 +146,7 @@
           validation-attribute-key="kurz"
           :label="t('domain.report.projektUebersichtMs.kurz')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -179,6 +182,7 @@
           validation-attribute-key="sgt"
           :label="t('domain.report.projektUebersichtMs.sgt')"
           density="comfortable"
+          clearable
         />
       </v-col>
 
@@ -197,6 +201,7 @@
           validation-attribute-key="bpg"
           :label="t('domain.report.projektUebersichtMs.bpg')"
           density="comfortable"
+          clearable
         />
       </v-col>
     </v-row>
@@ -254,8 +259,8 @@ import {
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
+import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
-import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import {
   enumToList,

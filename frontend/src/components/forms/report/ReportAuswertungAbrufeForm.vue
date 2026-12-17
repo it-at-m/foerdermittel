@@ -236,8 +236,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
           :label="t('domain.report.common.fag')"
-          true-value="1"
-          false-value="0"
           density="compact"
           clearable
         />
@@ -250,8 +248,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
           :label="t('domain.report.common.offen')"
-          true-value="1"
-          false-value="0"
           density="compact"
           clearable
         />
@@ -264,8 +260,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.ohnebewill"
           :label="t('domain.report.common.ohnebewill')"
-          true-value="1"
-          false-value="0"
           density="compact"
           clearable
         />
@@ -278,8 +272,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.erh"
           :label="t('domain.report.auswertungAbrufe.erh')"
-          true-value="1"
-          false-value="0"
           density="compact"
           clearable
         />
@@ -292,8 +284,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.nichterh"
           :label="t('domain.report.auswertungAbrufe.nichtErh')"
-          true-value="1"
-          false-value="0"
           density="compact"
           clearable
         />

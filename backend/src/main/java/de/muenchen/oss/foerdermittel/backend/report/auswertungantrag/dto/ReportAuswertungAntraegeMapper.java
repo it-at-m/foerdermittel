@@ -26,18 +26,17 @@ public class ReportAuswertungAntraegeMapper {
         parameters.put("P_BEZ", ReportControllerUtil.toTrimmedStringOrNull(dto.bez()));
         parameters.put("P_PSTRASSE", ReportControllerUtil.toLikeParameter(dto.pstrasse()));
         parameters.put("P_PNAME", ReportControllerUtil.toLikeParameter(dto.pname()));
-
+        parameters.put("P_PROJNR", ReportControllerUtil.toTrimmedStringOrNull(dto.projnr()));
         parameters.put(
                 "P_KRISOFP",
                 dto.krisofp() != null
                         ? dto.krisofp().name()
                         : null);
 
-        parameters.put("P_OFFEN", ReportControllerUtil.toTrimmedStringOrNull(dto.offen()));
-        parameters.put("P_RELEVANT", ReportControllerUtil.toTrimmedStringOrNull(dto.relevant()));
-        parameters.put("P_PROJNR", ReportControllerUtil.toTrimmedStringOrNull(dto.projnr()));
+        parameters.put("P_OFFEN", dto.offen() ? "1" : "0");
+        parameters.put("P_RELEVANT", dto.relevant() ? "1" : "0");
+        parameters.put("P_FAG", dto.fag() ? "1" : "0");
         parameters.put("P_ATYP", dto.antragstyp() != null ? dto.antragstyp().name() : null);
-        parameters.put("P_FAG", ReportControllerUtil.toTrimmedStringOrNull(dto.fag()));
 
         return parameters;
     }

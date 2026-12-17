@@ -32,8 +32,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
           :label="t('domain.report.auswertungProjekt.offen')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -45,8 +43,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.kauf"
           :label="t('domain.report.auswertungProjekt.kauf')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -58,8 +54,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.relevant"
           :label="t('domain.report.auswertungProjekt.relevant')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>

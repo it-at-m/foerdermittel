@@ -56,19 +56,9 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungBewilligungenRequest> = {
   parameters: {
-    sbl: "",
-    bez: "",
-    fb: "",
-    ua: "",
-    kurz: "",
-    pname: "",
-    pstrasse: "",
-    projnr: "",
-    sgt: "",
-    bpg: "",
-    fag: "0",
-    erfolgt: "0",
-    notizen: "0",
+    fag: false,
+    erfolgt: false,
+    notizen: false,
     sort: ReportAuswertungBewilligungenSort.FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM,
     type: ReportFormat.PDF,
   },

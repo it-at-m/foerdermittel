@@ -5020,13 +5020,17 @@ components:
       - EXCEL
     ReportProjektuebersichtMsDTO:
       required:
+      - offen
       - sort
       - type
+      - vn
       type: object
       properties:
         jahr:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         sbl:
           type: string
         bez:
@@ -5040,9 +5044,9 @@ components:
         kurz:
           type: string
         offen:
-          type: string
+          type: boolean
         vn:
-          type: string
+          type: boolean
         krisofp:
           $ref: "#/components/schemas/Krisofp"
         sgt:
@@ -5181,6 +5185,8 @@ components:
             $ref: "#/components/schemas/StadtbezirkFormContextDTO"
     ReportFortsetzungsantragDTO:
       required:
+      - fag
+      - ofPro
       - type
       type: object
       properties:
@@ -5191,9 +5197,9 @@ components:
           pattern: "^([0-9]|[1-9][0-9])?$"
           type: string
         fag:
-          type: string
+          type: boolean
         ofPro:
-          type: string
+          type: boolean
         type:
           $ref: "#/components/schemas/ReportFormat"
     PublikationFormContextDTO:
@@ -5529,6 +5535,9 @@ components:
             $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
     ReportAuswertungProjekteDTO:
       required:
+      - kauf
+      - offen
+      - relevant
       - sort
       - type
       type: object
@@ -5720,6 +5729,9 @@ components:
       - V
     ReportAuswertungBewilligungenDTO:
       required:
+      - erfolgt
+      - fag
+      - notizen
       - sort
       - type
       type: object
@@ -5771,11 +5783,11 @@ components:
         bzuwart:
           $ref: "#/components/schemas/Bzuwart"
         fag:
-          type: string
+          type: boolean
         erfolgt:
-          type: string
+          type: boolean
         notizen:
-          type: string
+          type: boolean
         sort:
           $ref: "#/components/schemas/ReportAuswertungBewilligungenSort"
         type:
@@ -5915,6 +5927,9 @@ components:
             $ref: "#/components/schemas/BauprogrammFormContextDTO"
     ReportAuswertungAntraegeDTO:
       required:
+      - fag
+      - offen
+      - relevant
       - sort
       - type
       type: object
@@ -5960,11 +5975,11 @@ components:
         antragstyp:
           $ref: "#/components/schemas/Antragstyp"
         fag:
-          type: string
+          type: boolean
         offen:
-          type: string
+          type: boolean
         relevant:
-          type: string
+          type: boolean
         sort:
           $ref: "#/components/schemas/ReportAuswertungAntraegeSort"
         type:
@@ -6044,6 +6059,11 @@ components:
             $ref: "#/components/schemas/BauprogrammFormContextDTO"
     ReportAuswertungAbrufeDTO:
       required:
+      - erh
+      - fag
+      - nichterh
+      - offen
+      - ohnebewill
       - sort
       - type
       type: object
@@ -6101,15 +6121,15 @@ components:
         krh:
           type: string
         fag:
-          type: string
+          type: boolean
         offen:
-          type: string
+          type: boolean
         ohnebewill:
-          type: string
+          type: boolean
         erh:
-          type: string
+          type: boolean
         nichterh:
-          type: string
+          type: boolean
         sort:
           $ref: "#/components/schemas/ReportAuswertungAbrufeSort"
         type:

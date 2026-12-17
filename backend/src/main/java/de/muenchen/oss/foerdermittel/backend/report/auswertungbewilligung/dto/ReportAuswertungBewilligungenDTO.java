@@ -32,9 +32,9 @@ public record ReportAuswertungBewilligungenDTO(
         Krisofp krisofp,
         Bzuwart bzuwart,
 
-        String fag,
-        String erfolgt,
-        String notizen,
+        @NotNull Boolean fag,
+        @NotNull Boolean erfolgt,
+        @NotNull Boolean notizen,
 
         @NotNull ReportAuswertungBewilligungenSort sort,
 

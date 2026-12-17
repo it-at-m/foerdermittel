@@ -52,10 +52,8 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportFortsetzungsantragRequest> = {
   parameters: {
-    sbl: "",
-    bez: "",
-    fag: "1",
-    ofPro: "1",
+    fag: true,
+    ofPro: true,
     type: ReportFormat.PDF,
   },
 };

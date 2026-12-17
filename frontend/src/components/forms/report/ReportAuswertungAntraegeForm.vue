@@ -195,8 +195,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
           :label="t('domain.report.common.offen')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -208,8 +206,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
           :label="t('domain.report.common.fag')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>
@@ -221,8 +217,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.relevant"
           :label="t('domain.report.common.relevant')"
-          true-value="1"
-          false-value="0"
           density="compact"
         />
       </v-col>

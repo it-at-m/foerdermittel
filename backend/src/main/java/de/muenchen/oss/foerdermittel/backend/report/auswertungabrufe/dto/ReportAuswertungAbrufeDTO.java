@@ -30,11 +30,11 @@ public record ReportAuswertungAbrufeDTO(
         String ref,
         String krh,
 
-        String fag,
-        String offen,
-        String ohnebewill,
-        String erh,
-        String nichterh,
+        @NotNull Boolean fag,
+        @NotNull Boolean offen,
+        @NotNull Boolean ohnebewill,
+        @NotNull Boolean erh,
+        @NotNull Boolean nichterh,
 
         @NotNull ReportAuswertungAbrufeSort sort,
 
