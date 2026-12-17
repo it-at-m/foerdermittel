@@ -188,7 +188,7 @@ const EMPTY_ITEM_TEMPLATE: Partial<ProjektResponseDTO> = {
   baubeendet: undefined,
   psbaubuch: "",
   psbaunr: "",
-  psbauref: undefined
+  psbauref: undefined,
 };
 
 const FILTER_DEFAULT: Partial<ProjektFilter> = {
