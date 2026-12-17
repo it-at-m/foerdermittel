@@ -185,7 +185,6 @@ function getBauleitungTitle(item: BauleitungFormContextDTO) {
   return item ? `${item.bauleitung ?? ""} (${item.bezeichnung})` : "";
 }
 
-// TODO KLÄREN WARUM AUTOCOMPLETE UND SELECT AUF EMPTY STRING MAPPT BEIM CLEAREN
 const bauendeAdditionalRules = computed(() => {
   const baubeendet = modelValue.value.baubeendet;
   const rule = baubeendet != null && rules.required();
