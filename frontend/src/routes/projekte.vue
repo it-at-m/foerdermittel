@@ -15,6 +15,7 @@
         should-load-form-context
         :expandable="true"
         :dialog-width="DialogWidth.LARGE"
+        :dialog-height="950"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <projekt-form

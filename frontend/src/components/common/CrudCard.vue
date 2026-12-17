@@ -2,6 +2,11 @@
   <v-dialog
     :model-value="showDialog"
     :max-width="dialogWidth"
+    v-bind="
+      dialogMode === 'write' && dialogHeight !== undefined
+        ? { height: dialogHeight }
+        : {}
+    "
   >
     <confirm-card
       v-if="dialogMode === 'write'"
@@ -195,6 +200,7 @@ const {
   enableActions = true,
   expandable = false,
   dialogWidth = DialogWidth.MEDIUM,
+  dialogHeight,
   shouldLoadFormContext = false,
   handleCreate,
   handleUpdate,
@@ -218,6 +224,7 @@ const {
   enableActions?: boolean;
   expandable?: boolean;
   dialogWidth?: DialogWidth;
+  dialogHeight?: string | number;
   shouldLoadFormContext?: boolean;
   handleCreate?: (item: TGetResponse) => Awaitable<boolean | void>;
   handleUpdate?: (item: TGetResponse) => Awaitable<boolean | void>;
