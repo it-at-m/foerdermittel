@@ -11,7 +11,7 @@
         md="3"
       >
         <fm-autocomplete
-          v-model="modelValue.projnr"
+          :model-value="modelValue.projnr"
           :items="projektItems"
           item-title="displayName"
           item-value="projnr"
@@ -25,6 +25,7 @@
           :additional-rules="[projektExists]"
           disable-edit
           density="comfortable"
+          @update:model-value="modelValue.projnr = $event"
         />
       </v-col>
 
@@ -70,7 +71,7 @@
         md="3"
       >
         <fm-autocomplete
-          v-model="modelValue.antId"
+          :model-value="modelValue.antId"
           :items="antragItems"
           item-title="displayName"
           item-value="antId"
@@ -85,6 +86,7 @@
           disable-edit
           required
           density="comfortable"
+          @update:model-value="modelValue.antId = $event"
         />
       </v-col>
 
