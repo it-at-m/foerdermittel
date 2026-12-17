@@ -3946,13 +3946,13 @@ components:
         afsatz:
           maximum: 100
           exclusiveMaximum: false
-          minimum: 1
+          minimum: 0
           exclusiveMinimum: false
           type: number
         bfsatz:
           maximum: 100
           exclusiveMaximum: false
-          minimum: 1
+          minimum: 0
           exclusiveMinimum: false
           type: number
         bzwfkosten:
@@ -4736,13 +4736,13 @@ components:
         afsatz:
           maximum: 100
           exclusiveMaximum: false
-          minimum: 1
+          minimum: 0
           exclusiveMinimum: false
           type: number
         bfsatz:
           maximum: 100
           exclusiveMaximum: false
-          minimum: 1
+          minimum: 0
           exclusiveMinimum: false
           type: number
         bzwfkosten:
