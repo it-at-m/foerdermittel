@@ -24,7 +24,7 @@
         :value="item.value"
         eager
       >
-        <v-sheet class="pa-6">
+        <v-sheet class="pt-6">
           <v-form
             :ref="(instance) => setFormRef(item.value, instance)"
             :readonly="displayMode === InputDisplayMode.READ"
