@@ -1,10 +1,12 @@
 <template>
   <v-dialog
     :model-value="showDialog"
-    :max-width="dialogWidth"
     v-bind="
-      dialogMode === 'write' && dialogHeight !== undefined
-        ? { height: dialogHeight }
+      dialogMode === 'write'
+        ? {
+            maxWidth: dialogWidth,
+            ...(dialogHeight !== undefined ? { height: dialogHeight } : {}),
+          }
         : {}
     "
   >
