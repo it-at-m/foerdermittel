@@ -10,7 +10,7 @@
         :value="item.value"
         :class="{ 'text-error': getTabValidity(item.value) === false }"
       >
-        {{ t(item.titleKey) }}
+        {{ t(item.title) }}
       </v-tab>
     </v-tabs>
 
@@ -72,18 +72,18 @@ enum ProjektTab {
   BAUSTAND = "baustand",
 }
 
-const tabs = [
+const tabs = computed(() => [
   {
     value: ProjektTab.ALLGEMEIN,
-    titleKey: "component.projektForm.tabs.allgemein",
+    title: t("component.projektForm.tabs.allgemein"),
     component: ProjektAllgemeinTab,
   },
   {
     value: ProjektTab.BAUSTAND,
-    titleKey: "component.projektForm.tabs.baustand",
+    title: t("component.projektForm.tabs.baustand"),
     component: ProjektBaustandTab,
   },
-] as const;
+]);
 
 const tab = ref<ProjektTab>(ProjektTab.ALLGEMEIN);
 const formRefs = {
