@@ -582,7 +582,7 @@
   },
   "component": {
     "projektForm": {
-      "steps": {
+      "tabs": {
         "allgemein": "Allgemein",
         "baustand": "Baustand"
       }

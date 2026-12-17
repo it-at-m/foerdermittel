@@ -75,12 +75,12 @@ enum ProjektTab {
 const tabs = [
   {
     value: ProjektTab.ALLGEMEIN,
-    titleKey: "component.projektForm.steps.allgemein",
+    titleKey: "component.projektForm.tabs.allgemein",
     component: ProjektAllgemeinTab,
   },
   {
     value: ProjektTab.BAUSTAND,
-    titleKey: "component.projektForm.steps.baustand",
+    titleKey: "component.projektForm.tabs.baustand",
     component: ProjektBaustandTab,
   },
 ] as const;
