@@ -25,7 +25,8 @@
         item-value="ua"
         :item-title="getUnterabschnittTitle"
         :label="t('model.projekt.uasUa')"
-        :readonly="displayMode !== InputDisplayMode.CREATE"
+        :display-mode="displayMode"
+        disable-edit
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
@@ -46,7 +47,7 @@
           ProjektCreateDTOPropertyValidationAttributesMap
         "
         validation-attribute-key="jahr"
-        :readonly="displayMode !== InputDisplayMode.CREATE"
+        disable-edit
         density="comfortable"
         @update:model-value="updateNumberField('jahr', $event)"
         @blur="formatJahr"
@@ -65,7 +66,7 @@
           ProjektCreateDTOPropertyValidationAttributesMap
         "
         validation-attribute-key="lfdnr1"
-        :readonly="displayMode !== InputDisplayMode.CREATE"
+        disable-edit
         density="comfortable"
         @update:model-value="updateNumberField('lfdnr1', $event)"
         @blur="formatLfdnr1"
@@ -84,7 +85,7 @@
           ProjektCreateDTOPropertyValidationAttributesMap
         "
         validation-attribute-key="lfdnr2"
-        :readonly="displayMode !== InputDisplayMode.CREATE"
+        disable-edit
         density="comfortable"
         @update:model-value="updateNumberField('lfdnr2', $event)"
         @blur="formatLfdnr2"
