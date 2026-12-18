@@ -98,6 +98,26 @@ public class ReportAuswertungAbrufeIntegrationTest {
         private static final String VALID_SORT = "FOERDERBEREICH_PROJEKTNUMMER_ADATUM";
         private static final String VALID_TYPE = "PDF";
 
+        @ParameterizedTest
+        @MethodSource("yearRanges")
+        void givenReversedYears_thenReturnBadRequest(final String from, final String to) {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
+                            .queryParam(from, 2025)
+                            .queryParam(to, 2024)
+                            .queryParam("sort", VALID_SORT)
+                            .queryParam("type", VALID_TYPE)
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange().expectStatus().isBadRequest();
+        }
+
+        private static Stream<Arguments> yearRanges() {
+            return Stream.of(
+                    Arguments.of("jahrAbrufVon", "jahrAbrufBis"),
+                    Arguments.of("jahrErhaltVon", "jahrErhaltBis"));
+        }
+
         @BeforeEach
         void setUp() {
             final Foerderbereich foerderbereich = new Foerderbereich(BigDecimal.valueOf(99), "Test", false, false, false, false);
