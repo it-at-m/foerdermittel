@@ -8,31 +8,31 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.bauleitung"
-          :display-mode="displayMode"
-          disable-edit
-          uppercase
-          :validation-attribute-map="
-            BauleitungCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="bauleitung"
           :additional-rules="[
             rules['unique']!(
               bauleitungFormContext.bauleitungen,
               currentBauleitung
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.bauleitung.bauleitung')"
+          uppercase
+          validation-attribute-key="bauleitung"
+          :validation-attribute-map="
+            BauleitungCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.bauleitung.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             BauleitungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.bauleitung.bezeichnung')"
         />
       </v-col>
     </v-row>

@@ -8,28 +8,28 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.krhname"
-          :display-mode="displayMode"
-          disable-edit
-          uppercase
-          :validation-attribute-map="
-            KrankenhausCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="krhname"
           :additional-rules="[
             rules['unique']!(krankenhausFormContext.krhNamen, currentKrhName),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.krankenhaus.krhname')"
+          uppercase
+          validation-attribute-key="krhname"
+          :validation-attribute-map="
+            KrankenhausCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.krankenhaus.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             KrankenhausCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.krankenhaus.bezeichnung')"
         />
       </v-col>
     </v-row>

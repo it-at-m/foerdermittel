@@ -11,16 +11,16 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrVon"
+          :additional-rules="jahrVonAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.ausstehendeBewilligungenFb.jahrVon')"
+          validation-attribute-key="jahrVon"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrVon"
-          :additional-rules="jahrVonAdditionalRules"
-          :label="t('domain.report.ausstehendeBewilligungenFb.jahrVon')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
       <v-col
@@ -29,16 +29,16 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrBis"
+          :additional-rules="jahrBisAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.ausstehendeBewilligungenFb.jahrBis')"
+          validation-attribute-key="jahrBis"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrBis"
-          :additional-rules="jahrBisAdditionalRules"
-          :label="t('domain.report.ausstehendeBewilligungenFb.jahrBis')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
     </v-row>
@@ -49,16 +49,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportAusstehendeBewilligungenFbFormContext?.bezs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
+          :items="reportAusstehendeBewilligungenFbFormContext?.bezs ?? []"
+          :label="t('domain.report.ausstehendeBewilligungenFb.bez')"
+          validation-attribute-key="stadtbezirk"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="stadtbezirk"
-          :label="t('domain.report.ausstehendeBewilligungenFb.bez')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -67,16 +67,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportAusstehendeBewilligungenFbFormContext?.fbs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
+          :items="reportAusstehendeBewilligungenFbFormContext?.fbs ?? []"
+          :label="t('domain.report.common.fb')"
+          validation-attribute-key="fb"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="fb"
-          :label="t('domain.report.common.fb')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -85,16 +85,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportAusstehendeBewilligungenFbFormContext?.uas ?? []"
+          clearable
+          density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
+          :items="reportAusstehendeBewilligungenFbFormContext?.uas ?? []"
+          :label="t('domain.report.common.ua')"
+          validation-attribute-key="ua"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="ua"
-          :label="t('domain.report.common.ua')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -103,16 +103,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportAusstehendeBewilligungenFbFormContext?.kurzs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
+          :items="reportAusstehendeBewilligungenFbFormContext?.kurzs ?? []"
+          :label="t('domain.report.common.kurz')"
+          validation-attribute-key="kurz"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="kurz"
-          :label="t('domain.report.common.kurz')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -121,16 +121,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportAusstehendeBewilligungenFbFormContext?.projs"
+          clearable
+          density="comfortable"
           :item-title="getProjektTitle"
           item-value="projnr"
+          :items="reportAusstehendeBewilligungenFbFormContext?.projs"
+          :label="t('model.projekt.projnr')"
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :label="t('model.projekt.projnr')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -139,14 +139,14 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pstrasse"
+          clearable
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.common.pstrasse')"
+          validation-attribute-key="pstrasse"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pstrasse"
-          :label="t('domain.report.common.pstrasse')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -156,14 +156,14 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pname"
+          clearable
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.common.pname')"
+          validation-attribute-key="pname"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pname"
-          :label="t('domain.report.common.pname')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -172,14 +172,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
+          clearable
+          density="comfortable"
           :items="krisofpList"
+          :label="t('domain.report.common.krisofp')"
+          validation-attribute-key="krisofp"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="krisofp"
-          :label="t('domain.report.common.krisofp')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -190,8 +190,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
-          :label="t('domain.report.common.fag')"
           density="compact"
+          :label="t('domain.report.common.fag')"
         />
       </v-col>
       <v-col
@@ -200,8 +200,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.notiz"
-          :label="t('domain.report.ausstehendeBewilligungenFb.notiz')"
           density="compact"
+          :label="t('domain.report.ausstehendeBewilligungenFb.notiz')"
         />
       </v-col>
       <v-col
@@ -210,8 +210,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
-          :label="t('domain.report.common.offen')"
           density="compact"
+          :label="t('domain.report.common.offen')"
         />
       </v-col>
     </v-row>

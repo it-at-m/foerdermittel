@@ -8,31 +8,31 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.bereich"
-          :display-mode="displayMode"
-          disable-edit
-          uppercase
-          :validation-attribute-map="
-            StichwortbereichCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="bereich"
           :additional-rules="[
             rules['unique']!(
               stichwortbereichFormContext.bereiche,
               currentBereich
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.stichwortbereich.bereich')"
+          uppercase
+          validation-attribute-key="bereich"
+          :validation-attribute-map="
+            StichwortbereichCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.stichwortbereich.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             StichwortbereichCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.stichwortbereich.bezeichnung')"
         />
       </v-col>
     </v-row>

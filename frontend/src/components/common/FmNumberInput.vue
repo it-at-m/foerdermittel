@@ -21,11 +21,11 @@
   </v-number-input>
   <v-textarea
     v-else
-    :model-value="model"
-    :label="label"
     auto-grow
-    readonly
     hide-details
+    :label="label"
+    :model-value="model"
+    readonly
     variant="plain"
     v-bind="$attrs"
   />

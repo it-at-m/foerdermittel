@@ -8,30 +8,30 @@
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.fb"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            FoerderbereichCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="fb"
           :additional-rules="[
             rules['unique']!(
               foerderbereichFormContext.fbs,
               currentFoerderbereich
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.foerderbereich.fb')"
+          validation-attribute-key="fb"
+          :validation-attribute-map="
+            FoerderbereichCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.foerderbereich.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             FoerderbereichCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.foerderbereich.bezeichnung')"
         />
       </v-col>
     </v-row>

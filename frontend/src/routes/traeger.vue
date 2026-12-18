@@ -2,24 +2,24 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="traegerApi"
         :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
         :enable-actions="isAdmin"
-        :should-load-form-context="isAdmin"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
         :form-ref="traegerFormRef"
+        :handle-create="handleCreate"
+        :handle-delete="handleDelete"
+        :handle-update="handleUpdate"
+        :loading="baseViewLoading"
+        :should-load-form-context="isAdmin"
+        :table-headers="headers"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <traeger-form
             v-if="traegerFormContext"
             ref="traegerForm"
-            :model-value="item"
             :display-mode="inputDisplayMode"
+            :model-value="item"
             :traeger-form-context="traegerFormContext"
             @is-valid="updateValidity"
           />

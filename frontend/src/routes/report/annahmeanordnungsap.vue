@@ -2,10 +2,10 @@
   <base-view :title="t('domain.report.annahmeAnordnungSAP')">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportAnnahmeAnordnungSapApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportAnnahmeAnordnungSapFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-annahme-anordnung-sap-form

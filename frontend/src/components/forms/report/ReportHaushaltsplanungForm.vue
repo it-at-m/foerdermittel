@@ -11,14 +11,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.haushaltsjahr"
-          :items="haushaltsjahre"
           :item-title="getHaushaltsjahrTitle"
           item-value="haushaltsjahr"
+          :items="haushaltsjahre"
+          :label="t('model.haushaltsjahr.modelName')"
+          validation-attribute-key="haushaltsjahr"
           :validation-attribute-map="
             ReportHaushaltsplanungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="haushaltsjahr"
-          :label="t('model.haushaltsjahr.modelName')"
         />
       </v-col>
 
@@ -28,14 +28,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportHaushaltsplanungFormContext?.fbs"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
+          :items="reportHaushaltsplanungFormContext?.fbs"
+          :label="t('model.foerderbereich.modelName')"
+          validation-attribute-key="foerderbereich"
           :validation-attribute-map="
             ReportHaushaltsplanungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="foerderbereich"
-          :label="t('model.foerderbereich.modelName')"
         />
       </v-col>
     </v-row>
@@ -46,14 +46,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportHaushaltsplanungFormContext?.sbls"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
+          :items="reportHaushaltsplanungFormContext?.sbls"
+          :label="t('model.stadtbezirksliste.modelName')"
+          validation-attribute-key="kurzbez"
           :validation-attribute-map="
             ReportHaushaltsplanungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="kurzbez"
-          :label="t('model.stadtbezirksliste.modelName')"
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -63,14 +63,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportHaushaltsplanungFormContext?.bezs"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
+          :items="reportHaushaltsplanungFormContext?.bezs"
+          :label="t('model.stadtbezirk.modelName')"
+          validation-attribute-key="kurzbez"
           :validation-attribute-map="
             ReportHaushaltsplanungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="kurzbez"
-          :label="t('model.stadtbezirk.modelName')"
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -82,14 +82,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fipo"
-          :items="gefilterteFipos"
           :item-title="getFipoTitle"
           item-value="fipo"
+          :items="gefilterteFipos"
+          :label="t('domain.report.haushaltsplanung.fipo')"
+          validation-attribute-key="fipo"
           :validation-attribute-map="
             ReportHaushaltsplanungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="fipo"
-          :label="t('domain.report.haushaltsplanung.fipo')"
         />
       </v-col>
       <v-col
@@ -107,9 +107,9 @@
       <v-col cols="12">
         <fm-select
           v-model="modelValue.parameters!.type"
+          density="comfortable"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
-          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -117,9 +117,9 @@
       <v-col cols="12">
         <fm-select
           v-model="modelValue.parameters!.sort"
+          density="comfortable"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
-          density="comfortable"
         />
       </v-col>
     </v-row>

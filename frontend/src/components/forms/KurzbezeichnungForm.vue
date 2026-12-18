@@ -8,31 +8,31 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.kurzbez"
-          :display-mode="displayMode"
-          disable-edit
-          uppercase
-          :validation-attribute-map="
-            KurzbezeichnungCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzbez"
           :additional-rules="[
             rules['unique']!(
               kurzbezeichnungFormContext.kurzbezeichnungen,
               currentKurzbezeichnung
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.kurzbezeichnung.kurzbez')"
+          uppercase
+          validation-attribute-key="kurzbez"
+          :validation-attribute-map="
+            KurzbezeichnungCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.kurzbezeichnung.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             KurzbezeichnungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.kurzbezeichnung.bezeichnung')"
         />
       </v-col>
     </v-row>

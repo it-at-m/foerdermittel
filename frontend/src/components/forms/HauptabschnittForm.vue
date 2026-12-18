@@ -8,27 +8,27 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.ha"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            HauptabschnittCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="ha"
           :additional-rules="[
             rules['unique']!(hauptabschnittFormContext.has, currentHa),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.hauptabschnitt.ha')"
+          validation-attribute-key="ha"
+          :validation-attribute-map="
+            HauptabschnittCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.hauptabschnitt.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             HauptabschnittCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.hauptabschnitt.bezeichnung')"
         />
       </v-col>
     </v-row>

@@ -8,30 +8,30 @@
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bauprogramm"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            BauprogrammCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="bauprogramm"
           :additional-rules="[
             rules['unique']!(
               bauprogrammFormContext.bauprogramme,
               currentBauprogramm
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.bauprogramm.bauprogramm')"
+          validation-attribute-key="bauprogramm"
+          :validation-attribute-map="
+            BauprogrammCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.bauprogramm.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             BauprogrammCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.bauprogramm.bezeichnung')"
         />
       </v-col>
     </v-row>

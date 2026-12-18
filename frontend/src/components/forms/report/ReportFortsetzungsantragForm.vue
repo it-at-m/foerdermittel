@@ -11,14 +11,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportFortsetzungsantragFormContext?.sbls"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
+          :items="reportFortsetzungsantragFormContext?.sbls"
+          :label="t('model.stadtbezirksliste.modelName')"
+          validation-attribute-key="sbl"
           :validation-attribute-map="
             ReportFortsetzungsantragDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="sbl"
-          :label="t('model.stadtbezirksliste.modelName')"
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -28,14 +28,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportFortsetzungsantragFormContext?.bezs"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
+          :items="reportFortsetzungsantragFormContext?.bezs"
+          :label="t('model.stadtbezirk.modelName')"
+          validation-attribute-key="bez"
           :validation-attribute-map="
             ReportFortsetzungsantragDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bez"
-          :label="t('model.stadtbezirk.modelName')"
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -47,10 +47,10 @@
       >
         <v-checkbox
           v-model="modelValue.parameters!.fag"
+          false-value="0"
           item-value="fag"
           :label="t('domain.report.fortsetzungsAntrag.fag')"
           true-value="1"
-          false-value="0"
         />
       </v-col>
       <v-col
@@ -59,10 +59,10 @@
       >
         <v-checkbox
           v-model="modelValue.parameters!.ofPro"
+          false-value="0"
           item-value="ofPro"
           :label="t('domain.report.fortsetzungsAntrag.ofPro')"
           true-value="1"
-          false-value="0"
         />
       </v-col>
     </v-row>
@@ -70,9 +70,9 @@
       <v-col cols="12">
         <fm-select
           v-model="modelValue.parameters!.type"
+          density="comfortable"
           :items="formatOptions"
           :label="t('domain.report.common.reportFormat')"
-          density="comfortable"
         />
       </v-col>
     </v-row>

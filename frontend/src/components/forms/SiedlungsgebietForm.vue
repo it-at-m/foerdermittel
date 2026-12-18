@@ -8,30 +8,30 @@
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.siedlungsgebiet"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            SiedlungsgebietCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="siedlungsgebiet"
           :additional-rules="[
             rules['unique']!(
               siedlungsgebietFormContext.siedlungsgebiete,
               currentSiedlungsgebiet
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.siedlungsgebiet.siedlungsgebiet')"
+          validation-attribute-key="siedlungsgebiet"
+          :validation-attribute-map="
+            SiedlungsgebietCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.siedlungsgebiet.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             SiedlungsgebietCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.siedlungsgebiet.bezeichnung')"
         />
       </v-col>
     </v-row>

@@ -8,16 +8,16 @@
       <v-col cols="6">
         <fm-autocomplete
           v-model="modelValue.projnr"
-          :items="projektItems"
+          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          :display-mode="displayMode"
           item-title="displayName"
           item-value="projnr"
-          :display-mode="displayMode"
+          :items="projektItems"
           :label="t('model.termin.projnr')"
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             TerminCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
         />
       </v-col>
     </v-row>
@@ -26,10 +26,10 @@
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.termin"
+          clearable
           :display-mode="displayMode"
           :label="t('model.termin.termin')"
           :rules="[rules.required()]"
-          clearable
         />
       </v-col>
       <v-col cols="2">
@@ -45,11 +45,11 @@
         <fm-text-field
           v-model="modelValue.zustaendig"
           :display-mode="displayMode"
+          :label="t('model.termin.zustaendig')"
+          validation-attribute-key="zustaendig"
           :validation-attribute-map="
             TerminCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="zustaendig"
-          :label="t('model.termin.zustaendig')"
         />
       </v-col>
 
@@ -57,11 +57,11 @@
         <fm-text-field
           v-model="modelValue.telefon"
           :display-mode="displayMode"
+          :label="t('model.termin.telefon')"
+          validation-attribute-key="telefon"
           :validation-attribute-map="
             TerminCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="telefon"
-          :label="t('model.termin.telefon')"
         />
       </v-col>
     </v-row>

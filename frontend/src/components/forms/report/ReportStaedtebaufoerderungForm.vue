@@ -11,16 +11,16 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrVon"
+          :additional-rules="jahrVonAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.staedtebaufoerderung.jahrVon')"
+          validation-attribute-key="jahrVon"
           :validation-attribute-map="
             ReportStaedtebaufoerderungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrVon"
-          :additional-rules="jahrVonAdditionalRules"
-          :label="t('domain.report.staedtebaufoerderung.jahrVon')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
 
@@ -30,16 +30,16 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrBis"
+          :additional-rules="jahrBisAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.staedtebaufoerderung.jahrBis')"
+          validation-attribute-key="jahrBis"
           :validation-attribute-map="
             ReportStaedtebaufoerderungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrBis"
-          :additional-rules="jahrBisAdditionalRules"
-          :label="t('domain.report.staedtebaufoerderung.jahrBis')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
       <v-col
@@ -48,17 +48,17 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.traeger"
-          :items="reportStaedtebaufoerderungFormContext?.traeger"
+          clearable
+          density="comfortable"
+          :error-messages="traegerError"
           :item-title="getTraegerTitle"
           item-value="kurzform"
+          :items="reportStaedtebaufoerderungFormContext?.traeger"
+          :label="t('domain.report.staedtebaufoerderung.traeger')"
+          validation-attribute-key="traeger"
           :validation-attribute-map="
             ReportStaedtebaufoerderungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="traeger"
-          :label="t('domain.report.staedtebaufoerderung.traeger')"
-          :error-messages="traegerError"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -69,14 +69,14 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pname"
+          clearable
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.staedtebaufoerderung.pname')"
+          validation-attribute-key="pname"
           :validation-attribute-map="
             ReportStaedtebaufoerderungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pname"
-          :label="t('domain.report.staedtebaufoerderung.pname')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 

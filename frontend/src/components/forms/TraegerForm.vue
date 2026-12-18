@@ -8,27 +8,27 @@
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.kurzform"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            TraegerCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzform"
           :additional-rules="[
             rules['unique']!(traegerFormContext.kurzformen, currentTraeger),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.traeger.kurzform')"
+          validation-attribute-key="kurzform"
+          :validation-attribute-map="
+            TraegerCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.traeger.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             TraegerCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.traeger.bezeichnung')"
         />
       </v-col>
     </v-row>

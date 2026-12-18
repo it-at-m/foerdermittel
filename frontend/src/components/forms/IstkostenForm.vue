@@ -8,61 +8,61 @@
       <v-col cols="5">
         <fm-autocomplete
           v-model="modelValue.projnr"
-          :items="projektItems"
-          item-title="anzeige"
-          item-value="projnr"
-          :display-mode="displayMode"
-          :label="t('model.istkosten.projnr')"
-          :validation-attribute-map="
-            IstkostenCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="projnr"
           :disable-edit="displayMode === InputDisplayMode.EDIT"
+          :display-mode="displayMode"
           :error-messages="
             istkostenCombinationError ? [istkostenCombinationError] : []
+          "
+          item-title="anzeige"
+          item-value="projnr"
+          :items="projektItems"
+          :label="t('model.istkosten.projnr')"
+          validation-attribute-key="projnr"
+          :validation-attribute-map="
+            IstkostenCreateDTOPropertyValidationAttributesMap
           "
         />
       </v-col>
       <v-col cols="2">
         <fm-number-input
           v-model="modelValue.jahr"
+          :disable-edit="displayMode === InputDisplayMode.EDIT"
           :display-mode="displayMode"
+          :error-messages="istkostenCombinationError ? [''] : []"
           :label="t('model.istkosten.jahr')"
+          validation-attribute-key="jahr"
           :validation-attribute-map="
             IstkostenCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahr"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
-          :error-messages="istkostenCombinationError ? [''] : []"
         />
       </v-col>
       <v-col cols="2">
         <fm-autocomplete
           v-model="modelValue.monat"
+          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          :display-mode="displayMode"
+          :error-messages="istkostenCombinationError ? [''] : []"
           :items="monatOptions"
           :label="t('model.istkosten.monat')"
+          validation-attribute-key="monat"
           :validation-attribute-map="
             IstkostenCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="monat"
-          :display-mode="displayMode"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
-          :error-messages="istkostenCombinationError ? [''] : []"
         />
       </v-col>
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.istkosten"
-          :display-mode="displayMode"
-          prefix="€"
-          grouping
-          class="currency-input"
           :additional-rules="[rules.max!(999999999999)]"
+          class="currency-input"
+          :display-mode="displayMode"
+          grouping
+          :label="t('model.istkosten.modelName')"
+          prefix="€"
+          validation-attribute-key="istkosten"
           :validation-attribute-map="
             IstkostenCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="istkosten"
-          :label="t('model.istkosten.modelName')"
         />
       </v-col>
     </v-row>

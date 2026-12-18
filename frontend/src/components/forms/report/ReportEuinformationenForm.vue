@@ -11,31 +11,31 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrVon"
+          :additional-rules="jahrVonAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.euinformation.jahrVon')"
+          validation-attribute-key="jahrVon"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrVon"
-          :additional-rules="jahrVonAdditionalRules"
-          :label="t('domain.report.euinformation.jahrVon')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
       <v-col md="6">
         <fm-number-input
           v-model="modelValue.parameters!.jahrBis"
+          :additional-rules="jahrBisAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.euinformation.jahrBis')"
+          validation-attribute-key="jahrBis"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrBis"
-          :additional-rules="jahrBisAdditionalRules"
-          :label="t('domain.report.euinformation.jahrBis')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
     </v-row>
@@ -46,30 +46,30 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.publikation"
-          :items="reportEuinformationenFormContext?.publikationen"
+          clearable
+          density="comfortable"
           :item-title="getPublikationTitle"
           item-value="kurzform"
+          :items="reportEuinformationenFormContext?.publikationen"
+          :label="t('domain.report.euinformation.publikation')"
+          validation-attribute-key="publikation"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="publikation"
-          :label="t('domain.report.euinformation.publikation')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
       <v-col md="6">
         <fm-autocomplete
           v-model="modelValue.parameters!.referatId"
+          clearable
+          density="comfortable"
           :items="referatOptions"
+          :label="t('domain.report.euinformation.referat')"
+          validation-attribute-key="referatId"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="referatId"
-          :label="t('domain.report.euinformation.referat')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -80,23 +80,23 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.inhalt"
+          clearable
+          density="comfortable"
           :display-mode="InputDisplayMode.EDIT"
+          :label="t('domain.report.euinformation.inhalt')"
+          validation-attribute-key="inhalt"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="inhalt"
-          :label="t('domain.report.euinformation.inhalt')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
       <v-col md="6">
         <fm-select
           v-model="modelValue.parameters!.sort"
+          density="comfortable"
           :items="sortOptions"
           :label="t('domain.report.common.reportSort')"
-          density="comfortable"
         />
       </v-col>
     </v-row>
