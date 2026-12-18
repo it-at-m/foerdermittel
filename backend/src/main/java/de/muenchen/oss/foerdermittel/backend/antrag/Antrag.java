@@ -2,6 +2,8 @@ package de.muenchen.oss.foerdermittel.backend.antrag;
 
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
+import de.muenchen.oss.foerdermittel.backend.validation.NotNullIfField;
+import de.muenchen.oss.foerdermittel.backend.validation.ValidateFieldRelations;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -25,6 +27,7 @@ import org.hibernate.annotations.JdbcType;
 import org.hibernate.dialect.type.PostgreSQLEnumJdbcType;
 
 @Entity
+@ValidateFieldRelations
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
@@ -81,6 +84,7 @@ public class Antrag extends AuditableEntity {
     private LocalDate unbeddat;
 
     /// Antrag auf Unbedenklichkeit erteilt am
+    @NotNullIfField(field = "unbedbis", message = "unbedbis requires unbedja")
     private LocalDate unbedja;
 
     /// Antrag auf Unbedenklichkeit befristet bis

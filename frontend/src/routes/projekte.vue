@@ -15,6 +15,7 @@
         should-load-form-context
         :expandable="true"
         :dialog-width="DialogWidth.LARGE"
+        :dialog-height="950"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <projekt-form
@@ -178,6 +179,16 @@ const EMPTY_ITEM_TEMPLATE: Partial<ProjektResponseDTO> = {
   bpgBauprogramm: undefined,
   krisofp: undefined,
   krhzweck: undefined,
+  bauleitung: undefined,
+  bauleitungkontakt: "",
+  bauvergabe1: undefined,
+  baubeginn: undefined,
+  baumitteilung: undefined,
+  bauende: undefined,
+  baubeendet: undefined,
+  psbaubuch: "",
+  psbaunr: "",
+  psbauref: undefined,
 };
 
 const FILTER_DEFAULT: Partial<ProjektFilter> = {

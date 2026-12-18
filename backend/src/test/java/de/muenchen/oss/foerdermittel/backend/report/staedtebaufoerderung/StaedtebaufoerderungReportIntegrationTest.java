@@ -52,6 +52,28 @@ public class StaedtebaufoerderungReportIntegrationTest {
     class GetReportStaedtebaufoerderung {
 
         @Test
+        void givenReversedYears_thenReturnBadRequest() {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
+                            .queryParam("jahrVon", 2025)
+                            .queryParam("jahrBis", 2024)
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange().expectStatus().isBadRequest();
+        }
+
+        @Test
+        void givenEqualYears_thenReturnOk() {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
+                            .queryParam("jahrVon", 2025)
+                            .queryParam("jahrBis", 2025)
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange().expectStatus().isOk();
+        }
+
+        @Test
         void givenMissingParameters_thenReturnOk() {
             restTestClient.get()
                     .uri(REPORT_PATH)

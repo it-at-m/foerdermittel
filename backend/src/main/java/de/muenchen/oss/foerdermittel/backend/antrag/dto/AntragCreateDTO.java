@@ -1,6 +1,8 @@
 package de.muenchen.oss.foerdermittel.backend.antrag.dto;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antragstyp;
+import de.muenchen.oss.foerdermittel.backend.validation.NotNullIfField;
+import de.muenchen.oss.foerdermittel.backend.validation.ValidateFieldRelations;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -8,6 +10,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@ValidateFieldRelations
 public record AntragCreateDTO(
         @NotBlank String projnr,
         @NotNull Antragstyp antragstyp,
@@ -17,7 +20,7 @@ public record AntragCreateDTO(
         @NotNull Boolean vorzbeg,
         LocalDate vbdatum,
         LocalDate unbeddat,
-        LocalDate unbedja,
+        @NotNullIfField(field = "unbedbis", message = "unbedbis requires unbedja") LocalDate unbedja,
         LocalDate unbedbis,
         @NotNull @PositiveOrZero @Digits(integer = 10, fraction = 0) BigDecimal asuZ,
         @NotNull @PositiveOrZero @Digits(integer = 10, fraction = 0) BigDecimal asuD,

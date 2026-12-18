@@ -14,4 +14,6 @@ public interface BauleitungRepository extends PagingAndSortingRepository<Bauleit
     @Query("SELECT b." + Bauleitung_.BAULEITUNG + " FROM Bauleitung b")
     List<String> findAllBauleitungen();
 
+    List<Bauleitung> findAllByOrderByBauleitungAsc();
+
 }
