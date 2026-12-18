@@ -35,7 +35,7 @@ jobs:
       RELEASE_VERSION: ${{ steps.release-maven-artifact.outputs.release-version}}
     steps:
       - id: release-maven-artifact
-        uses: it-at-m/lhm_actions/action-templates/actions/action-maven-release@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
+        uses: it-at-m/lhm_actions/action-templates/actions/action-maven-release@5ff833ac4a8f5c952050a8f341a0a1a248e42801 # v1.9.0
         with:
           app-path: ${{ inputs.app-path }}
           releaseVersion: ${{ inputs.release-version }}
@@ -55,7 +55,7 @@ jobs:
     permissions:
       packages: write
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@5ff833ac4a8f5c952050a8f341a0a1a248e42801 # v1.9.0
         with:
           path: ${{ inputs.app-path }}
           artifact-name: ${{ needs.release-maven-artifact.outputs.ARTIFACT_NAME }}
@@ -73,7 +73,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-create-github-release@9bde6576151908ace5f517ca623fea3b98600cb7 # v1.6.5
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-create-github-release@5ff833ac4a8f5c952050a8f341a0a1a248e42801 # v1.9.0
         with:
           artifact-name: ${{ needs.release-maven-artifact.outputs.ARTIFACT_NAME }}
           artifact-path: ${{ inputs.app-path }}/target/*.jar
