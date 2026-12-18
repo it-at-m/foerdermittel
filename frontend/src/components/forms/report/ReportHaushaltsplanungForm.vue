@@ -92,10 +92,10 @@
         <fm-select
           v-model="modelValue.parameters!.type"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
+          required
         />
       </v-col>
     </v-row>
@@ -104,10 +104,10 @@
         <fm-select
           v-model="modelValue.parameters!.sort"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
+          required
         />
       </v-col>
     </v-row>
@@ -128,6 +128,7 @@ import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
 
 import {
   ReportHaushaltsplanungDTOPropertyValidationAttributesMap,
@@ -138,6 +139,8 @@ import FmSelect from "@/components/common/FmSelect.vue";
 import { enumToList, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
+
+const rules = useRules();
 
 const modelValue = defineModel<Partial<GetReportHaushaltsplanungRequest>>({
   required: true,

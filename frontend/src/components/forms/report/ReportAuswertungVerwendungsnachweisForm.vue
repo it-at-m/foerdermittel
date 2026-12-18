@@ -268,10 +268,10 @@
         <fm-select
           v-model="modelValue.parameters!.type"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="formatOptions"
           :label="t('domain.report.common.reportFormat')"
+          required
         />
       </v-col>
       <v-col
@@ -281,10 +281,10 @@
         <fm-select
           v-model="modelValue.parameters!.sort"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
+          required
         />
       </v-col>
     </v-row>
@@ -309,6 +309,7 @@ import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
 
 import {
   ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap,
@@ -320,7 +321,6 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode.ts";
 import {
   enumToList,
   getEnumOptions,
@@ -329,6 +329,8 @@ import {
 } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
+
+const rules = useRules();
 
 const modelValue = defineModel<
   Partial<GetReportAuswertungVerwendungsnachweisRequest>

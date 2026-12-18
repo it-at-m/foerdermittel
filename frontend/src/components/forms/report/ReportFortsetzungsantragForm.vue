@@ -71,10 +71,10 @@
         <fm-select
           v-model="modelValue.parameters!.type"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="formatOptions"
           :label="t('domain.report.common.reportFormat')"
+          required
         />
       </v-col>
     </v-row>
@@ -93,6 +93,7 @@ import type { VForm } from "vuetify/components";
 
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
 
 import {
   ReportFormat,
@@ -103,6 +104,8 @@ import FmSelect from "@/components/common/FmSelect.vue";
 import { getEnumOptions, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
+
+const rules = useRules();
 
 const modelValue = defineModel<Partial<GetReportFortsetzungsantragRequest>>({
   required: true,

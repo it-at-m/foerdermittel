@@ -158,7 +158,7 @@ import type { DeepReadonly } from "vue";
 
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
-import { useRules } from "vuetify/framework";
+import { useRules } from "vuetify";
 
 import {
   Baubeendet,

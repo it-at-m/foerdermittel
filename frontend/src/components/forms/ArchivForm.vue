@@ -90,7 +90,6 @@ import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
-import { useRules } from "vuetify";
 
 import { ArchivCreateDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
@@ -100,7 +99,6 @@ import FmTextArea from "@/components/common/FmTextArea.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 
 const { t } = useI18n();
-const rules = useRules();
 
 const { projekte, displayMode = InputDisplayMode.CREATE } = defineProps<{
   projekte: ProjektFormContextDTO[];

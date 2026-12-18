@@ -355,10 +355,10 @@
         <fm-select
           v-model="modelValue.parameters!.type"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
+          required
         />
       </v-col>
 
@@ -369,10 +369,10 @@
         <fm-select
           v-model="modelValue.parameters!.sort"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
+          required
         />
       </v-col>
     </v-row>
@@ -410,7 +410,6 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode";
 import {
   enumToList,
   krisofpList,

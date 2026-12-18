@@ -92,10 +92,10 @@
         <fm-select
           v-model="modelValue.parameters!.sort"
           :additional-rules="[rules.required()]"
-          required
           density="comfortable"
           :items="sortOptions"
           :label="t('domain.report.common.reportSort')"
+          required
         />
       </v-col>
     </v-row>
@@ -123,7 +123,6 @@ import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { enumToList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
