@@ -401,6 +401,10 @@
         "ohneschluss": "nur mit fehlenden Schlussbeschleid",
         "krh": "Krankenhaus"
       },
+      "vorzeitigerBaubeginn": {
+        "modelName": "Vorzeitiger Baubeginn",
+        "notiz": "Ausgabe Notizen"
+      },
       "auswertungTermine": {
         "modelName": "Auswertung Termine",
         "jahr": "Termin im Jahr",

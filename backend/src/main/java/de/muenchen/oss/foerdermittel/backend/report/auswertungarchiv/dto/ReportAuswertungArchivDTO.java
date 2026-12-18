@@ -16,13 +16,13 @@ public record ReportAuswertungArchivDTO(
         @Size(max = 30) String pname,
         @Size(max = 7) String projnr,
         Krisofp krisofp,
-        boolean film,
-        boolean filmohne,
-        boolean offen,
+        @NotNull Boolean film,
+        @NotNull Boolean filmohne,
+        @NotNull Boolean offen,
         LocalDate planab,
         LocalDate spseit,
-        boolean op,
-        boolean mp,
+        @NotNull Boolean op,
+        @NotNull Boolean mp,
 
         @NotNull ReportAuswertungArchivSort sort)
 
