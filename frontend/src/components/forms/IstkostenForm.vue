@@ -8,7 +8,7 @@
       <v-col cols="5">
         <fm-autocomplete
           v-model="modelValue.projnr"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          disable-edit
           :display-mode="displayMode"
           :error-messages="
             istkostenCombinationError ? [istkostenCombinationError] : []
@@ -26,7 +26,7 @@
       <v-col cols="2">
         <fm-number-input
           v-model="modelValue.jahr"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          disable-edit
           :display-mode="displayMode"
           :error-messages="istkostenCombinationError ? [''] : []"
           :label="t('model.istkosten.jahr')"
@@ -39,7 +39,7 @@
       <v-col cols="2">
         <fm-autocomplete
           v-model="modelValue.monat"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          disable-edit
           :display-mode="displayMode"
           :error-messages="istkostenCombinationError ? [''] : []"
           :items="monatOptions"

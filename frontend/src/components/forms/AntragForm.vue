@@ -9,7 +9,7 @@
         <fm-autocomplete
           v-model="modelValue.projnr"
           :additional-rules="[projektExists, antragstypUnique]"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          disable-edit
           :display-mode="displayMode"
           item-title="displayName"
           item-value="projnr"

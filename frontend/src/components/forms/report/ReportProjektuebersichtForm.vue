@@ -20,7 +20,7 @@
       </v-col>
       <v-col cols="12">
         <fm-text-field
-          :disable-edit="true"
+          disable-edit
           :display-mode="InputDisplayMode.EDIT"
           :label="t('model.projekt.pname')"
           :model-value="selectedProjekt?.pname ?? ''"
@@ -28,7 +28,7 @@
       </v-col>
       <v-col cols="12">
         <fm-text-field
-          :disable-edit="true"
+          disable-edit
           :display-mode="InputDisplayMode.EDIT"
           :label="t('model.projekt.pstrasse')"
           :model-value="selectedProjekt?.pstrasse ?? ''"

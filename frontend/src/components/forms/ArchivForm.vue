@@ -8,7 +8,7 @@
       <v-col cols="3">
         <fm-autocomplete
           v-model="modelValue.projnr"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
+          disable-edit
           :display-mode="displayMode"
           item-title="displayName"
           item-value="projnr"
