@@ -20,8 +20,8 @@ public record ReportAuswertungIstausgabenDTO(
         @Size(max = 7) String projnr,
         Krisofp krisofp,
         String krh,
-        boolean fag,
-        boolean offen,
+        @NotNull Boolean fag,
+        @NotNull Boolean offen,
 
         @NotNull ReportAuswertungIstausgabenSort sort)
 
