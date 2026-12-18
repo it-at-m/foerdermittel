@@ -56,6 +56,9 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungAntraegeRequest> = {
   parameters: {
+    fag: false,
+    offen: false,
+    relevant: false,
     sort: ReportAuswertungAntraegeSort.FOERDERBEREICH_PROJEKTNUMMER,
     type: ReportFormat.PDF,
   },

@@ -32,9 +32,9 @@ public record ReportAuswertungAntraegeDTO(
         Krisofp krisofp,
         Antragstyp antragstyp,
 
-        String fag,
-        String offen,
-        String relevant,
+        @NotNull Boolean fag,
+        @NotNull Boolean offen,
+        @NotNull Boolean relevant,
 
         @NotNull ReportAuswertungAntraegeSort sort,
 

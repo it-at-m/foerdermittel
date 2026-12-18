@@ -222,9 +222,7 @@
           v-model="modelValue.parameters!.mp"
           clearable
           density="compact"
-          false-value="0"
           :label="t('domain.report.auswertungArchiv.mp')"
-          true-value="1"
         />
       </v-col>
 

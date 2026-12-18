@@ -193,6 +193,9 @@ public class ReportAuswertungBewilligungenIntegrationTest {
                             .path(REPORT_PATH)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
+                            .queryParam("fag", false)
+                            .queryParam("notizen", false)
+                            .queryParam("erfolgt", false)
                             .build())
                     .header(
                             HttpHeaders.AUTHORIZATION,

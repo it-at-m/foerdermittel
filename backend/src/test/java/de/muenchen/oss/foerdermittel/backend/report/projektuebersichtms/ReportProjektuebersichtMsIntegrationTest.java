@@ -83,6 +83,8 @@ class ReportProjektuebersichtMsIntegrationTest {
                             .path(REPORT_PATH)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
+                            .queryParam("vn", false)
+                            .queryParam("offen", false)
                             .build())
                     .header(
                             HttpHeaders.AUTHORIZATION,

@@ -190,9 +190,7 @@
         <fm-checkbox
           v-model="modelValue.parameters!.erfolgt"
           density="compact"
-          false-value="0"
           :label="t('domain.report.auswertungBewilligungen.erfolgt')"
-          true-value="1"
         />
       </v-col>
 
@@ -203,9 +201,7 @@
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
           density="compact"
-          false-value="0"
           :label="t('domain.report.common.fag')"
-          true-value="1"
         />
       </v-col>
 
@@ -216,9 +212,7 @@
         <fm-checkbox
           v-model="modelValue.parameters!.notizen"
           density="compact"
-          false-value="0"
           :label="t('domain.report.auswertungBewilligungen.notizen')"
-          true-value="1"
         />
       </v-col>
     </v-row>

@@ -7,6 +7,7 @@ import de.muenchen.oss.foerdermittel.backend.validation.ValidateFieldRelations;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @ValidateFieldRelations
@@ -21,7 +22,7 @@ public record ReportAusstehendeBewilligungenFbDTO(
         @Size(max = 30) String pname,
         @Size(max = 7) String projnr,
         Krisofp krisofp,
-        boolean fag,
-        boolean notiz,
-        boolean offen) {
+        @NotNull Boolean fag,
+        @NotNull Boolean notiz,
+        @NotNull Boolean offen) {
 }

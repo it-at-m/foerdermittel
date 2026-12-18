@@ -59,7 +59,7 @@ const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungProjektRequest> = {
     kauf: false,
     offen: false,
     relevant: false,
-    sort: ReportAuswertungProjekteSort.PROJEKTNUMMER,
+    sort: ReportAuswertungProjekteSort.FOERDERBEREICH_PROJEKTNUMMER,
     type: ReportFormat.PDF,
   },
 };

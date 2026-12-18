@@ -211,9 +211,7 @@
           v-model="modelValue.parameters!.fag"
           clearable
           density="compact"
-          false-value="0"
           :label="t('domain.report.common.fag')"
-          true-value="1"
         />
       </v-col>
 
@@ -225,9 +223,7 @@
           v-model="modelValue.parameters!.offen"
           clearable
           density="compact"
-          false-value="0"
           :label="t('domain.report.common.offen')"
-          true-value="1"
         />
       </v-col>
 
@@ -239,9 +235,7 @@
           v-model="modelValue.parameters!.ohnebewill"
           clearable
           density="compact"
-          false-value="0"
           :label="t('domain.report.common.ohnebewill')"
-          true-value="1"
         />
       </v-col>
 
@@ -253,9 +247,7 @@
           v-model="modelValue.parameters!.erh"
           clearable
           density="compact"
-          false-value="0"
           :label="t('domain.report.auswertungAbrufe.erh')"
-          true-value="1"
         />
       </v-col>
 
@@ -267,9 +259,7 @@
           v-model="modelValue.parameters!.nichterh"
           clearable
           density="compact"
-          false-value="0"
           :label="t('domain.report.auswertungAbrufe.nichtErh')"
-          true-value="1"
         />
       </v-col>
     </v-row>

@@ -25,9 +25,9 @@ public record ReportAuswertungProjekteDTO(
         String bpg,
         Krisofp krisofp,
 
-        boolean kauf,
-        boolean offen,
-        boolean relevant,
+        @NotNull Boolean kauf,
+        @NotNull Boolean offen,
+        @NotNull Boolean relevant,
 
         @NotNull ReportAuswertungProjekteSort sort,
 

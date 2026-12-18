@@ -199,6 +199,11 @@ public class ReportAuswertungAbrufeIntegrationTest {
                             .path(REPORT_PATH)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
+                            .queryParam("nichterh", false)
+                            .queryParam("erh", false)
+                            .queryParam("fag", false)
+                            .queryParam("offen", false)
+                            .queryParam("ohnebewill", false)
                             .build())
                     .header(
                             HttpHeaders.AUTHORIZATION,

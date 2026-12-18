@@ -9,8 +9,10 @@
         cols="12"
         md="2"
       >
-        <fm-text-field
+        <fm-number-input
           v-model="modelValue.parameters!.jahr"
+          clearable
+          control-variant="hidden"
           density="comfortable"
           :label="t('domain.report.common.jahr')"
           validation-attribute-key="jahr"
@@ -29,9 +31,7 @@
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
           density="compact"
-          false-value="0"
           :label="t('domain.report.projektUebersichtMs.offen')"
-          true-value="1"
         />
       </v-col>
 
@@ -42,9 +42,7 @@
         <fm-checkbox
           v-model="modelValue.parameters!.vn"
           density="compact"
-          false-value="0"
           :label="t('domain.report.projektUebersichtMs.vn')"
-          true-value="1"
         />
       </v-col>
     </v-row>
@@ -56,6 +54,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
+          clearable
           density="comfortable"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
@@ -71,6 +70,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
+          clearable
           density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
@@ -86,6 +86,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
+          clearable
           density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
@@ -104,6 +105,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
+          clearable
           density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
@@ -120,6 +122,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
+          clearable
           density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
@@ -147,6 +150,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sgt"
+          clearable
           density="comfortable"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
@@ -165,6 +169,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bpg"
+          clearable
           density="comfortable"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
@@ -236,8 +241,8 @@ import {
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
+import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
-import FmTextField from "@/components/common/FmTextField.vue";
 import {
   enumToList,
   getEnumOptions,

@@ -80,14 +80,14 @@ class ReportProjektuebersichtMsServiceTest {
         void givenAllParameters_thenShouldGenerateCorrectGeneratedReport() {
             // Given
             final ReportProjektuebersichtMsDTO parameters = new ReportProjektuebersichtMsDTO(
-                    "1999",
+                    1999,
                     "1",
                     "1",
                     "1",
                     "1",
                     "KB1",
-                    "0",
-                    "0",
+                    false,
+                    false,
                     X,
                     "1",
                     "1",
