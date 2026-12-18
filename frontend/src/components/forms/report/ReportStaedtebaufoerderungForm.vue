@@ -15,7 +15,6 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.staedtebaufoerderung.jahrVon')"
           validation-attribute-key="jahrVon"
           :validation-attribute-map="
@@ -34,7 +33,6 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.staedtebaufoerderung.jahrBis')"
           validation-attribute-key="jahrBis"
           :validation-attribute-map="
@@ -71,7 +69,6 @@
           v-model="modelValue.parameters!.pname"
           clearable
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.staedtebaufoerderung.pname')"
           validation-attribute-key="pname"
           :validation-attribute-map="

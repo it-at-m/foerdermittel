@@ -12,7 +12,6 @@
         <fm-text-field
           v-model="modelValue.parameters!.jahr"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.jahr')"
           validation-attribute-key="jahr"
           :validation-attribute-map="

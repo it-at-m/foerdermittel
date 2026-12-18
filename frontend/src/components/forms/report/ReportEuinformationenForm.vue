@@ -15,7 +15,6 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.euinformation.jahrVon')"
           validation-attribute-key="jahrVon"
           :validation-attribute-map="
@@ -30,7 +29,6 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.euinformation.jahrBis')"
           validation-attribute-key="jahrBis"
           :validation-attribute-map="
@@ -82,7 +80,6 @@
           v-model="modelValue.parameters!.inhalt"
           clearable
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.euinformation.inhalt')"
           validation-attribute-key="inhalt"
           :validation-attribute-map="

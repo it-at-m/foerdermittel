@@ -15,7 +15,6 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.ausstehendeBewilligungenFb.jahrVon')"
           validation-attribute-key="jahrVon"
           :validation-attribute-map="
@@ -33,7 +32,6 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.ausstehendeBewilligungenFb.jahrBis')"
           validation-attribute-key="jahrBis"
           :validation-attribute-map="
@@ -141,7 +139,6 @@
           v-model="modelValue.parameters!.pstrasse"
           clearable
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.pstrasse')"
           validation-attribute-key="pstrasse"
           :validation-attribute-map="
@@ -158,7 +155,6 @@
           v-model="modelValue.parameters!.pname"
           clearable
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.pname')"
           validation-attribute-key="pname"
           :validation-attribute-map="

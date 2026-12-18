@@ -5,7 +5,6 @@
       md="2"
     >
       <fm-text-field
-        v-if="projnr"
         density="comfortable"
         :display-mode="InputDisplayMode.READ"
         :label="t('model.projekt.projnr')"

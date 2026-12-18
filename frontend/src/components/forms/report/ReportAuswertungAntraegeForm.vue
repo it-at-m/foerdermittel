@@ -14,7 +14,6 @@
           :additional-rules="jahrVonAdditionalRules"
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.jahrVon')"
           validation-attribute-key="jahrVon"
           :validation-attribute-map="
@@ -31,7 +30,6 @@
           :additional-rules="jahrBisAdditionalRules"
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.jahrBis')"
           validation-attribute-key="jahrBis"
           :validation-attribute-map="
@@ -162,7 +160,6 @@
         <fm-text-field
           v-model="modelValue.parameters!.pstrasse"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.pstrasse')"
           validation-attribute-key="pstrasse"
           :validation-attribute-map="
@@ -178,7 +175,6 @@
         <fm-text-field
           v-model="modelValue.parameters!.pname"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.pname')"
           validation-attribute-key="pname"
           :validation-attribute-map="
