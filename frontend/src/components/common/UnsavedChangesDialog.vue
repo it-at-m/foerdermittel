@@ -1,15 +1,15 @@
 <template>
   <v-dialog
-    :model-value="showDialog"
     :max-width="DialogWidth.SMALL"
+    :model-value="showDialog"
   >
     <confirm-card
-      :title="t('component.unsavedChangesDialog.title')"
-      :text="t('component.unsavedChangesDialog.text')"
-      :loading="loading"
+      :cancel-text="t('common.action.discardChanges')"
       :confirm-icon="mdiPencil"
       :confirm-text="t('common.action.continueEditing')"
-      :cancel-text="t('common.action.discardChanges')"
+      :loading="loading"
+      :text="t('component.unsavedChangesDialog.text')"
+      :title="t('component.unsavedChangesDialog.title')"
       @cancel="emit('cancel')"
       @confirm="emit('confirm')"
     />

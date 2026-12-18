@@ -2,25 +2,25 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="terminApi"
         :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
         :enable-actions="isAdmin"
-        :should-load-form-context="isAdmin"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
-        :form-ref="terminFormRef"
         :expandable="true"
+        :form-ref="terminFormRef"
+        :handle-create="handleCreate"
+        :handle-delete="handleDelete"
+        :handle-update="handleUpdate"
+        :loading="baseViewLoading"
+        :should-load-form-context="isAdmin"
+        :table-headers="headers"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <termin-form
             v-if="terminFormContext"
             ref="terminForm"
-            :model-value="item"
             :display-mode="inputDisplayMode"
+            :model-value="item"
             :projekte="projekte"
             @is-valid="updateValidity"
           />

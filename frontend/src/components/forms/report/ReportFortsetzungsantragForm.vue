@@ -11,14 +11,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportFortsetzungsantragFormContext?.sbls"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
+          :items="reportFortsetzungsantragFormContext?.sbls"
+          :label="t('model.stadtbezirksliste.modelName')"
+          validation-attribute-key="sbl"
           :validation-attribute-map="
             ReportFortsetzungsantragDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="sbl"
-          :label="t('model.stadtbezirksliste.modelName')"
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -28,14 +28,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportFortsetzungsantragFormContext?.bezs"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
+          :items="reportFortsetzungsantragFormContext?.bezs"
+          :label="t('model.stadtbezirk.modelName')"
+          validation-attribute-key="bez"
           :validation-attribute-map="
             ReportFortsetzungsantragDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bez"
-          :label="t('model.stadtbezirk.modelName')"
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -66,9 +66,11 @@
       <v-col cols="12">
         <fm-select
           v-model="modelValue.parameters!.type"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="formatOptions"
           :label="t('domain.report.common.reportFormat')"
-          density="comfortable"
+          required
         />
       </v-col>
     </v-row>
@@ -87,6 +89,7 @@ import type { VForm } from "vuetify/components";
 
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
 
 import {
   ReportFormat,
@@ -98,11 +101,13 @@ import { getEnumOptions, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
+const rules = useRules();
+
 const modelValue = defineModel<Partial<GetReportFortsetzungsantragRequest>>({
   required: true,
 });
 
-const { reportFortsetzungsantragFormContext } = defineProps<{
+defineProps<{
   reportFortsetzungsantragFormContext?: DeepReadonly<ReportFortsetzungsantragFormContext>;
 }>();
 

@@ -14,10 +14,10 @@
       </p>
       <v-alert
         v-else
-        :text="t('common.message.noPermission')"
-        :icon="mdiShieldLock"
-        type="error"
         class="flex-grow-0"
+        :icon="mdiShieldLock"
+        :text="t('common.message.noPermission')"
+        type="error"
       />
     </div>
   </v-container>

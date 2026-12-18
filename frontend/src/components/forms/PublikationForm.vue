@@ -8,31 +8,31 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.kurzform"
-          :display-mode="displayMode"
-          disable-edit
-          uppercase
-          :validation-attribute-map="
-            PublikationCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzform"
           :additional-rules="[
             rules['unique']!(
               publikationFormContext.kurzformen,
               currentKurzform
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.publikation.kurzform')"
+          uppercase
+          validation-attribute-key="kurzform"
+          :validation-attribute-map="
+            PublikationCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.publikation.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             PublikationCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.publikation.bezeichnung')"
         />
       </v-col>
     </v-row>
@@ -64,11 +64,10 @@ const modelValue = defineModel<Partial<PublikationResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentKurzform = ref(modelValue.value.kurzform);
 
-const { publikationFormContext, displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    publikationFormContext: DeepReadonly<PublikationFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  publikationFormContext: DeepReadonly<PublikationFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

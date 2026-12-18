@@ -2,10 +2,10 @@
   <base-view :title="title">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportAuswertungAntraegeApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportAuswertungAntraegeFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-auswertung-antraege-form

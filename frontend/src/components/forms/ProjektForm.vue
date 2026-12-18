@@ -7,8 +7,8 @@
       <v-tab
         v-for="item in tabs"
         :key="item.value"
-        :value="item.value"
         :class="{ 'text-error': getTabValidity(item.value) === false }"
+        :value="item.value"
       >
         {{ t(item.title) }}
       </v-tab>
@@ -21,8 +21,8 @@
       <v-tabs-window-item
         v-for="item in tabs"
         :key="item.value"
-        :value="item.value"
         eager
+        :value="item.value"
       >
         <v-sheet class="pt-6">
           <v-form
@@ -60,11 +60,10 @@ import { InputDisplayMode } from "@/types/InputDisplayMode";
 
 const { t } = useI18n();
 const modelValue = defineModel<Partial<ProjektResponseDTO>>({ required: true });
-const { projektFormContext, displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    projektFormContext: DeepReadonly<ProjektFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  projektFormContext: DeepReadonly<ProjektFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 const emit = defineEmits<{ isValid: [boolean | null] }>();
 
 enum ProjektTab {

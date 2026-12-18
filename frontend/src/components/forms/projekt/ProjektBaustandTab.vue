@@ -6,17 +6,17 @@
     >
       <fm-autocomplete
         v-model="modelValue.bauleitung"
-        :items="projektFormContext.baus"
-        item-value="bauleitung"
+        clearable
+        density="comfortable"
+        :display-mode="displayMode"
         :item-title="getBauleitungTitle"
+        item-value="bauleitung"
+        :items="projektFormContext.baus"
         :label="t('model.projekt.bauleitung')"
+        validation-attribute-key="bauleitung"
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
-        :display-mode="displayMode"
-        validation-attribute-key="bauleitung"
-        density="comfortable"
-        clearable
       />
     </v-col>
     <v-col
@@ -25,13 +25,13 @@
     >
       <fm-text-field
         v-model="modelValue.bauleitungkontakt"
+        density="comfortable"
         :display-mode="displayMode"
+        :label="t('model.projekt.bauleitungkontakt')"
+        validation-attribute-key="bauleitungkontakt"
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
-        validation-attribute-key="bauleitungkontakt"
-        :label="t('model.projekt.bauleitungkontakt')"
-        density="comfortable"
       />
     </v-col>
   </v-row>
@@ -42,10 +42,10 @@
     >
       <fm-date-input
         v-model="modelValue.bauvergabe1"
+        clearable
+        density="comfortable"
         :display-mode="displayMode"
         :label="t('model.projekt.bauvergabe1')"
-        density="comfortable"
-        clearable
       />
     </v-col>
     <v-col
@@ -54,10 +54,10 @@
     >
       <fm-date-input
         v-model="modelValue.baubeginn"
+        clearable
+        density="comfortable"
         :display-mode="displayMode"
         :label="t('model.projekt.baubeginn')"
-        density="comfortable"
-        clearable
       />
     </v-col>
     <v-col
@@ -66,10 +66,10 @@
     >
       <fm-date-input
         v-model="modelValue.baumitteilung"
+        clearable
+        density="comfortable"
         :display-mode="displayMode"
         :label="t('model.projekt.baumitteilung')"
-        density="comfortable"
-        clearable
       />
     </v-col>
     <v-col
@@ -78,11 +78,11 @@
     >
       <fm-date-input
         v-model="modelValue.bauende"
+        :additional-rules="bauendeAdditionalRules"
+        clearable
+        density="comfortable"
         :display-mode="displayMode"
         :label="t('model.projekt.bauende')"
-        :additional-rules="bauendeAdditionalRules"
-        density="comfortable"
-        clearable
       />
     </v-col>
     <v-col
@@ -91,12 +91,12 @@
     >
       <fm-select
         v-model="modelValue.baubeendet"
+        :additional-rules="baubeendetAdditionalRules"
+        clearable
+        density="comfortable"
         :display-mode="displayMode"
         :items="enumToList('baubeendet', Baubeendet)"
         :label="t('model.projekt.baubeendet')"
-        :additional-rules="baubeendetAdditionalRules"
-        density="comfortable"
-        clearable
       />
     </v-col>
   </v-row>
@@ -107,13 +107,13 @@
     >
       <fm-text-field
         v-model="modelValue.psbaubuch"
+        density="comfortable"
         :display-mode="displayMode"
+        :label="t('model.projekt.psbaubuch')"
+        validation-attribute-key="psbaubuch"
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
-        validation-attribute-key="psbaubuch"
-        :label="t('model.projekt.psbaubuch')"
-        density="comfortable"
       />
     </v-col>
     <v-col
@@ -122,13 +122,13 @@
     >
       <fm-text-field
         v-model="modelValue.psbaunr"
+        density="comfortable"
         :display-mode="displayMode"
+        :label="t('model.projekt.psbaunr')"
+        validation-attribute-key="psbaunr"
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
-        validation-attribute-key="psbaunr"
-        :label="t('model.projekt.psbaunr')"
-        density="comfortable"
       />
     </v-col>
     <v-col
@@ -137,11 +137,11 @@
     >
       <fm-autocomplete
         v-model="modelValue.psbauref"
+        clearable
+        density="comfortable"
+        :display-mode="displayMode"
         :items="enumToList('psbauref', Psbauref)"
         :label="t('model.projekt.psbauref')"
-        :display-mode="displayMode"
-        density="comfortable"
-        clearable
       />
     </v-col>
   </v-row>
@@ -158,7 +158,7 @@ import type { DeepReadonly } from "vue";
 
 import { computed } from "vue";
 import { useI18n } from "vue-i18n";
-import { useRules } from "vuetify/framework";
+import { useRules } from "vuetify";
 
 import {
   Baubeendet,

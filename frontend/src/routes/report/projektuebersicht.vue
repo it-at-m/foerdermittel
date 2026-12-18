@@ -2,10 +2,10 @@
   <base-view :title="t('domain.report.projektUebersicht')">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportProjektuebersichtApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportProjektuebersichtFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-projektuebersicht-form

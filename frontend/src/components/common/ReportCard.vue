@@ -3,17 +3,17 @@
     <v-card-title class="pa-0">
       <v-row
         align-content="center"
-        justify="center"
         class="mb-4"
+        justify="center"
       >
         <v-col class="d-flex align-center justify-end">
           <v-btn
-            variant="flat"
-            color="accent"
-            class="text-body-large"
             :append-icon="mdiDownload"
-            :text="t('common.action.download')"
+            class="text-body-large"
+            color="accent"
             :disabled="loading || !isFormSlotValid"
+            :text="t('common.action.download')"
+            variant="flat"
             @click="handleDownload"
           />
         </v-col>
@@ -22,8 +22,8 @@
     <v-card-text class="pa-0">
       <div class="d-flex flex-column h-100 pb-5">
         <slot
-          name="form"
           :item="currentValue"
+          name="form"
           :update-validity="updateFormValidity"
         />
       </div>
