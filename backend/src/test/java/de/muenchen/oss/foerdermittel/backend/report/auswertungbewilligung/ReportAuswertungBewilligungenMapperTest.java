@@ -21,7 +21,7 @@ public class ReportAuswertungBewilligungenMapperTest {
         final ReportAuswertungBewilligungenDTO dto = new ReportAuswertungBewilligungenDTO(2023, 2025, "10", LocalDate.of(2024, 3, 12), "1", "1", "11", "KB1",
                 "Projektstraße 1", "Projekt 1",
                 "1234567", "1",
-                "SBL1", "1", Krisofp.K, Bzuwart.G, "1", "1", "1", PROJEKTNUMMER_BEWILLIGTAM, ReportFormat.PDF);
+                "SBL1", "1", Krisofp.K, Bzuwart.G, true, true, true, PROJEKTNUMMER_BEWILLIGTAM, ReportFormat.PDF);
 
         // When
         final Map<String, Object> parameters = reportAuswertungBewilligungenMapper.toJasperParameters(dto);

@@ -8,6 +8,6 @@ public record ReportFortsetzungsantragDTO(
         @Pattern(regexp = "^[A-Z0-9]*$") String sbl,
         @Pattern(regexp = "^([0-9]|[1-9][0-9])?$") String bez,
         @NotNull Boolean fag,
-        @NotNull Boolean ofPro,
+        @NotNull Boolean offen,
         @NotNull ReportFormat type) {
 }

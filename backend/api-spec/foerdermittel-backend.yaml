@@ -5138,6 +5138,7 @@ components:
     ReportHaushaltsplanungDTO:
       required:
       - haushaltsjahr
+      - hh
       - sort
       - type
       type: object
@@ -5186,7 +5187,7 @@ components:
     ReportFortsetzungsantragDTO:
       required:
       - fag
-      - ofPro
+      - offen
       - type
       type: object
       properties:
@@ -5198,7 +5199,7 @@ components:
           type: string
         fag:
           type: boolean
-        ofPro:
+        offen:
           type: boolean
         type:
           $ref: "#/components/schemas/ReportFormat"
@@ -5432,6 +5433,8 @@ components:
     ReportAuswertungTermineDTO:
       required:
       - sort
+      - ueb
+      - zukunft
       type: object
       properties:
         jahr:
@@ -5630,6 +5633,8 @@ components:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
     ReportAuswertungIstausgabenDTO:
       required:
+      - fag
+      - offen
       - sort
       type: object
       properties:
@@ -5831,6 +5836,11 @@ components:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportAuswertungArchivDTO:
       required:
+      - film
+      - filmohne
+      - mp
+      - offen
+      - op
       - sort
       type: object
       properties:
@@ -6175,6 +6185,10 @@ components:
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportAusstehendeBewilligungenFbDTO:
+      required:
+      - fag
+      - notiz
+      - offen
       type: object
       properties:
         jahrVon:
@@ -6249,6 +6263,9 @@ components:
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportAusstehendeBewilligungenDTO:
+      required:
+      - fag
+      - notiz
       type: object
       properties:
         jahrVon:

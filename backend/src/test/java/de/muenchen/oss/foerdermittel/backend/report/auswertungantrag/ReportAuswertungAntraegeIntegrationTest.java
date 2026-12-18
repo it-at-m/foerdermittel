@@ -181,6 +181,9 @@ public class ReportAuswertungAntraegeIntegrationTest {
                             .path(REPORT_PATH)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
+                            .queryParam("relevant", false)
+                            .queryParam("fag", false)
+                            .queryParam("offen", false)
                             .build())
                     .header(
                             HttpHeaders.AUTHORIZATION,

@@ -56,9 +56,9 @@
         md="3"
       >
         <v-checkbox
-          v-model="modelValue.parameters!.ofPro"
-          item-value="ofPro"
-          :label="t('domain.report.fortsetzungsAntrag.ofPro')"
+          v-model="modelValue.parameters!.offen"
+          item-value="offen"
+          :label="t('domain.report.fortsetzungsAntrag.offen')"
         />
       </v-col>
     </v-row>

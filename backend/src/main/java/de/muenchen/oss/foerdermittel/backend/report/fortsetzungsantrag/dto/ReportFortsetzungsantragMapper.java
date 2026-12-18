@@ -12,7 +12,7 @@ public class ReportFortsetzungsantragMapper {
         final Map<String, Object> parameters = new HashMap<>();
         parameters.put("P_BEZ", ReportControllerUtil.toTrimmedStringOrNull(dto.bez()));
         parameters.put("P_SBL", ReportControllerUtil.toTrimmedStringOrNull(dto.sbl()));
-        parameters.put("P_OFFEN", dto.ofPro() ? "1" : "0");
+        parameters.put("P_OFFEN", dto.offen() ? "1" : "0");
         parameters.put("P_FAG", dto.fag() ? "1" : "0");
         return parameters;
     }
