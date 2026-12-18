@@ -2,6 +2,8 @@ package de.muenchen.oss.foerdermittel.backend.report.vorzeitigerbaubeginn.dto;
 
 import de.muenchen.oss.foerdermittel.backend.antrag.Antragstyp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
+import de.muenchen.oss.foerdermittel.backend.validation.LargerThanField;
+import de.muenchen.oss.foerdermittel.backend.validation.SmallerThanField;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -9,8 +11,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record ReportVorzeitigerBaubeginnDTO(
-        @Min(1970) @Max(2100) @Digits(integer = 4, fraction = 0) Integer jahrVon,
-        @Min(1970) @Max(2100) @Digits(integer = 4, fraction = 0) Integer jahrBis,
+        @Min(1970) @Max(2100) @Digits(integer = 4, fraction = 0) @SmallerThanField(field = "jahrBis") Integer jahrVon,
+        @Min(1970) @Max(2100) @Digits(integer = 4, fraction = 0) @LargerThanField(field = "jahrVon") Integer jahrBis,
         String sbl,
         String bez,
         String fb,

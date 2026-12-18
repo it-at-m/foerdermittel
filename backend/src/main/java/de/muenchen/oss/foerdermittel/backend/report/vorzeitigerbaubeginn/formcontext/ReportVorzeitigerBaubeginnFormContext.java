@@ -25,6 +25,5 @@ public record ReportVorzeitigerBaubeginnFormContext(
         uas = List.copyOf(uas);
         kurzs = List.copyOf(kurzs);
         projs = List.copyOf(projs);
-
     }
 }

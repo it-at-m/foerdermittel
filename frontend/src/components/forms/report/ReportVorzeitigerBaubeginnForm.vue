@@ -11,7 +11,6 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrVon"
-          :display-mode="InputDisplayMode.EDIT"
           :validation-attribute-map="
             ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
           "
@@ -223,10 +222,6 @@
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
           :items="krisofpList"
-          :validation-attribute-map="
-            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="krisofp"
           :label="t('domain.report.common.krisofp')"
           density="comfortable"
           clearable
@@ -240,10 +235,6 @@
         <fm-autocomplete
           v-model="modelValue.parameters!.antragstyp"
           :items="antragstypList"
-          :validation-attribute-map="
-            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="antraege"
           :label="t('domain.report.common.antragstyp')"
           density="comfortable"
           clearable

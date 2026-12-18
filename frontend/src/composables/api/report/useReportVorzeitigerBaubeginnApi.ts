@@ -20,7 +20,6 @@ export const {
     ReportVorzeitigerBaubeginnFormContext
   >(ReportVorzeitigerBaubeginnControllerApi, {
     getOpts: (api, req) => api.getReportVorzeitigerBaubeginnRequestOpts(req),
-
     context: (api) => api.getReportVorzeitigerBaubeginnFormContext(),
   })
 );
