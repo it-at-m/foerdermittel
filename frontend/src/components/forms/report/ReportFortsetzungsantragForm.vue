@@ -70,6 +70,8 @@
       <v-col cols="12">
         <fm-select
           v-model="modelValue.parameters!.type"
+          :additional-rules="[rules.required()]"
+          required
           density="comfortable"
           :items="formatOptions"
           :label="t('domain.report.common.reportFormat')"

@@ -354,6 +354,8 @@
       >
         <fm-select
           v-model="modelValue.parameters!.type"
+          :additional-rules="[rules.required()]"
+          required
           density="comfortable"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
@@ -366,6 +368,8 @@
       >
         <fm-select
           v-model="modelValue.parameters!.sort"
+          :additional-rules="[rules.required()]"
+          required
           density="comfortable"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"

@@ -91,6 +91,8 @@
       <v-col md="6">
         <fm-select
           v-model="modelValue.parameters!.sort"
+          :additional-rules="[rules.required()]"
+          required
           density="comfortable"
           :items="sortOptions"
           :label="t('domain.report.common.reportSort')"
