@@ -80,11 +80,10 @@ const modelValue = defineModel<Partial<UnterabschnittResponseDTO>>({
 
 const currentUa = ref(modelValue.value.ua);
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    unterabschnittFormContext: DeepReadonly<UnterabschnittFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  unterabschnittFormContext: DeepReadonly<UnterabschnittFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

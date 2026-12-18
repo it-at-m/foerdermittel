@@ -64,11 +64,10 @@ const modelValue = defineModel<Partial<StichwortbereichResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentBereich = ref(modelValue.value.bereich);
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    stichwortbereichFormContext: DeepReadonly<StichwortbereichFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  stichwortbereichFormContext: DeepReadonly<StichwortbereichFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

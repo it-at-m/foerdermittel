@@ -64,11 +64,10 @@ const modelValue = defineModel<Partial<StadtbezirkResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentStadtbezirk = ref(modelValue.value.stadtbezirk);
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    stadtbezirkFormContext: DeepReadonly<StadtbezirkFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  stadtbezirkFormContext: DeepReadonly<StadtbezirkFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

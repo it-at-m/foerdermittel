@@ -64,11 +64,10 @@ const modelValue = defineModel<Partial<KurzbezeichnungResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentKurzbezeichnung = ref(modelValue.value.kurzbez);
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    kurzbezeichnungFormContext: DeepReadonly<KurzbezeichnungFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  kurzbezeichnungFormContext: DeepReadonly<KurzbezeichnungFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

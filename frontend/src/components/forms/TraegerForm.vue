@@ -59,11 +59,10 @@ const modelValue = defineModel<Partial<TraegerResponseDTO>>({
 });
 const currentTraeger = ref(modelValue.value.kurzform);
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    traegerFormContext: DeepReadonly<TraegerFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  traegerFormContext: DeepReadonly<TraegerFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

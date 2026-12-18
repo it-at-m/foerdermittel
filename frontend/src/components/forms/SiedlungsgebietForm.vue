@@ -64,11 +64,10 @@ const modelValue = defineModel<Partial<SiedlungsgebietResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentSiedlungsgebiet = ref(modelValue.value.siedlungsgebiet);
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    siedlungsgebietFormContext: DeepReadonly<SiedlungsgebietFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  siedlungsgebietFormContext: DeepReadonly<SiedlungsgebietFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

@@ -288,11 +288,10 @@ function addStadtbezirk() {
 // Initialwert merken, damit die Unique-Regel beim Bearbeiten funktioniert
 const currentKurzbez = ref(modelValue.value.kurzbez);
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    listennameFormContext: DeepReadonly<StadtbezirkslisteFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  listennameFormContext: DeepReadonly<StadtbezirkslisteFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];
