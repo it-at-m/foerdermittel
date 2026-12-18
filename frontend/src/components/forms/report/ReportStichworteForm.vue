@@ -43,7 +43,7 @@ const modelValue = defineModel<Partial<GetReportStichworteRequest>>({
   required: true,
 });
 
-const { reportStichworteFormContext } = defineProps<{
+defineProps<{
   reportStichworteFormContext?: DeepReadonly<ReportStichworteFormContext>;
 }>();
 

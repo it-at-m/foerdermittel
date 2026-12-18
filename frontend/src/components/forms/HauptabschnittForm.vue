@@ -60,7 +60,7 @@ const modelValue = defineModel<Partial<HauptabschnittResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentHa = ref(modelValue.value.ha);
 
-const { hauptabschnittFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     hauptabschnittFormContext: DeepReadonly<HauptabschnittFormContext>;
     displayMode?: InputDisplayMode;

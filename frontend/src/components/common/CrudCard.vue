@@ -194,7 +194,6 @@ const showDialog = computed(() => dialogMode.value !== null);
 
 const {
   emptyItemTemplate,
-  filterDefault,
   domainKey,
   loading: loadingProp = false,
   tableHeaders,
@@ -202,7 +201,6 @@ const {
   enableActions = true,
   expandable = false,
   dialogWidth = DialogWidth.MEDIUM,
-  dialogHeight,
   shouldLoadFormContext = false,
   handleCreate,
   handleUpdate,

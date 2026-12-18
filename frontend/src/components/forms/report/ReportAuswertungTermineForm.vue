@@ -241,7 +241,7 @@ const modelValue = defineModel<Partial<GetReportAuswertungTermineRequest>>({
   required: true,
 });
 
-const { reportAuswertungTermineFormContext } = defineProps<{
+defineProps<{
   reportAuswertungTermineFormContext?: DeepReadonly<ReportAuswertungTermineFormContext>;
 }>();
 

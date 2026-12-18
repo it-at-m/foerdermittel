@@ -106,7 +106,7 @@ const modelValue = defineModel<Partial<GetReportFortsetzungsantragRequest>>({
   required: true,
 });
 
-const { reportFortsetzungsantragFormContext } = defineProps<{
+defineProps<{
   reportFortsetzungsantragFormContext?: DeepReadonly<ReportFortsetzungsantragFormContext>;
 }>();
 

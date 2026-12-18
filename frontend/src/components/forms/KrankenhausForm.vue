@@ -61,7 +61,7 @@ const modelValue = defineModel<Partial<KrankenhausResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentKrhName = ref(modelValue.value.krhname);
 
-const { krankenhausFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     krankenhausFormContext: DeepReadonly<KrankenhausFormContext>;
     displayMode?: InputDisplayMode;

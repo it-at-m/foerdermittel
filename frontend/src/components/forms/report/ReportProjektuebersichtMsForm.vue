@@ -269,7 +269,7 @@ const modelValue = defineModel<Partial<GetReportProjektuebersichtMsRequest>>({
   required: true,
 });
 
-const { reportProjektuebersichtMsFormContext } = defineProps<{
+defineProps<{
   reportProjektuebersichtMsFormContext?: DeepReadonly<ReportProjektuebersichtMsFormContext>;
 }>();
 

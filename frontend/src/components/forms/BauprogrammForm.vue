@@ -64,7 +64,7 @@ const modelValue = defineModel<Partial<BauprogrammResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentBauprogramm = ref(modelValue.value.bauprogramm);
 
-const { bauprogrammFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     bauprogrammFormContext: DeepReadonly<BauprogrammFormContext>;
     displayMode?: InputDisplayMode;

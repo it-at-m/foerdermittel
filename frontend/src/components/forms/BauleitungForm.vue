@@ -62,7 +62,7 @@ const modelValue = defineModel<Partial<BauleitungResponseDTO>>({
 });
 const currentBauleitung = ref(modelValue.value.bauleitung);
 
-const { bauleitungFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     bauleitungFormContext: DeepReadonly<BauleitungFormContext>;
     displayMode?: InputDisplayMode;

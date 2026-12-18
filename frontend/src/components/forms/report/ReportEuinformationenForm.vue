@@ -132,7 +132,7 @@ const modelValue = defineModel<Partial<GetReportEuinformationenRequest>>({
   required: true,
 });
 
-const { reportEuinformationenFormContext } = defineProps<{
+defineProps<{
   reportEuinformationenFormContext?: DeepReadonly<ReportEuinformationFormContext>;
 }>();
 

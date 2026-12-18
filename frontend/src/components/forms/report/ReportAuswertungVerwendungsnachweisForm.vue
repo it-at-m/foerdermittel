@@ -376,7 +376,7 @@ const modelValue = defineModel<
   required: true,
 });
 
-const { reportAuswertungVerwendungsnachweisFormContext } = defineProps<{
+defineProps<{
   reportAuswertungVerwendungsnachweisFormContext?: DeepReadonly<ReportAuswertungVerwendungsnachweisFormContext>;
 }>();
 

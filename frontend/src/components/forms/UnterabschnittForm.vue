@@ -80,7 +80,7 @@ const modelValue = defineModel<Partial<UnterabschnittResponseDTO>>({
 
 const currentUa = ref(modelValue.value.ua);
 
-const { unterabschnittFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     unterabschnittFormContext: DeepReadonly<UnterabschnittFormContext>;
     displayMode?: InputDisplayMode;

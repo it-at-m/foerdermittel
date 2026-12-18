@@ -64,7 +64,7 @@ const modelValue = defineModel<Partial<PublikationResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentKurzform = ref(modelValue.value.kurzform);
 
-const { publikationFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     publikationFormContext: DeepReadonly<PublikationFormContext>;
     displayMode?: InputDisplayMode;

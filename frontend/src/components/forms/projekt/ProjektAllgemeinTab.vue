@@ -397,7 +397,7 @@ const modelValue = defineModel<Partial<ProjektResponseDTO>>({
   required: true,
 });
 
-const { projektFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     projektFormContext: DeepReadonly<ProjektFormContext>;
     displayMode?: InputDisplayMode;

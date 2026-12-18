@@ -461,7 +461,7 @@ const modelValue = defineModel<Partial<GetReportAuswertungAbrufeRequest>>({
   required: true,
 });
 
-const { reportAuswertungAbrufeFormContext } = defineProps<{
+defineProps<{
   reportAuswertungAbrufeFormContext?: DeepReadonly<ReportAuswertungAbrufeFormContext>;
 }>();
 

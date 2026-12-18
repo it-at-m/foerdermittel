@@ -98,7 +98,7 @@ const modelValue = defineModel<Partial<FoerderbereichResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentFoerderbereich = ref(modelValue.value.fb);
 
-const { foerderbereichFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     foerderbereichFormContext: DeepReadonly<FoerderbereichFormContext>;
     displayMode?: InputDisplayMode;

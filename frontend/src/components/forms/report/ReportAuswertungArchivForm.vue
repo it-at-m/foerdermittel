@@ -305,7 +305,7 @@ const modelValue = defineModel<Partial<GetReportAuswertungArchivRequest>>({
   required: true,
 });
 
-const { reportAuswertungArchivFormContext } = defineProps<{
+defineProps<{
   reportAuswertungArchivFormContext?: DeepReadonly<ReportAuswertungArchivFormContext>;
 }>();
 

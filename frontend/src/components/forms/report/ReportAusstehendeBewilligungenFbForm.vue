@@ -249,7 +249,7 @@ const modelValue = defineModel<
   required: true,
 });
 
-const { reportAusstehendeBewilligungenFbFormContext } = defineProps<{
+defineProps<{
   reportAusstehendeBewilligungenFbFormContext?: DeepReadonly<ReportAusstehendeBewilligungenFbFormContext>;
 }>();
 

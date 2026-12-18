@@ -60,7 +60,7 @@ import { useSnackbarStore } from "@/stores/snackbar";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { Role } from "@/types/Role";
 
-const { domainKey } = defineProps<{
+defineProps<{
   title?: string;
   domainKey?: string;
 }>();

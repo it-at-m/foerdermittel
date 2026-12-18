@@ -61,7 +61,7 @@ const modelValue = defineModel<Partial<ReferatResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentReferat = ref(modelValue.value.refnr);
 
-const { referatFormContext, displayMode = InputDisplayMode.CREATE } =
+const { displayMode = InputDisplayMode.CREATE } =
   defineProps<{
     referatFormContext: DeepReadonly<ReferatFormContext>;
     displayMode?: InputDisplayMode;
