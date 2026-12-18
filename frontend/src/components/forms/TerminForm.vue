@@ -26,10 +26,10 @@
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.termin"
+          :additional-rules="[rules.required()]"
           clearable
           :display-mode="displayMode"
           :label="t('model.termin.termin')"
-          :rules="[rules.required()]"
         />
       </v-col>
       <v-col cols="2">

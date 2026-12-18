@@ -14,7 +14,6 @@
           item-value="projnr"
           :items="projektItems"
           :label="t('model.archiv.projnr')"
-          :rules="[rules.required()]"
           validation-attribute-key="projnr"
           :validation-attribute-map="
             ArchivCreateDTOPropertyValidationAttributesMap
