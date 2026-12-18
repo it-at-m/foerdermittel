@@ -14,7 +14,7 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :label="t('domain.report.common.jahr')"
+          :label="t('domain.report.projektUebersichtMs.jahr')"
           validation-attribute-key="jahr"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
