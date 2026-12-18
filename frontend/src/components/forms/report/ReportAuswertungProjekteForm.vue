@@ -75,7 +75,7 @@
           density="comfortable"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
-          :items="props.reportAuswertungProjektFormContext?.sbls"
+          :items="reportAuswertungProjektFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
           validation-attribute-key="sbl"
           :validation-attribute-map="
@@ -95,7 +95,7 @@
           density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
-          :items="props.reportAuswertungProjektFormContext?.bezs"
+          :items="reportAuswertungProjektFormContext?.bezs"
           :label="t('domain.report.common.bez')"
           validation-attribute-key="bez"
           :validation-attribute-map="
@@ -115,7 +115,7 @@
           density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
-          :items="props.reportAuswertungProjektFormContext?.fbs"
+          :items="reportAuswertungProjektFormContext?.fbs"
           :label="t('domain.report.common.fb')"
           validation-attribute-key="fb"
           :validation-attribute-map="
@@ -134,7 +134,7 @@
           density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
-          :items="props.reportAuswertungProjektFormContext?.uas"
+          :items="reportAuswertungProjektFormContext?.uas"
           :label="t('domain.report.common.ua')"
           validation-attribute-key="ua"
           :validation-attribute-map="
@@ -155,7 +155,7 @@
           density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
-          :items="props.reportAuswertungProjektFormContext?.kurzs"
+          :items="reportAuswertungProjektFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
           validation-attribute-key="kurz"
           :validation-attribute-map="
@@ -174,7 +174,7 @@
           density="comfortable"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
-          :items="props.reportAuswertungProjektFormContext?.sgts"
+          :items="reportAuswertungProjektFormContext?.sgts"
           :label="t('domain.report.common.sgt')"
           validation-attribute-key="sgt"
           :validation-attribute-map="
@@ -193,7 +193,7 @@
           density="comfortable"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
-          :items="props.reportAuswertungProjektFormContext?.bpgs"
+          :items="reportAuswertungProjektFormContext?.bpgs"
           :label="t('domain.report.common.bpg')"
           validation-attribute-key="bpg"
           :validation-attribute-map="
@@ -323,7 +323,7 @@ const modelValue = defineModel<Partial<GetReportAuswertungProjektRequest>>({
   required: true,
 });
 
-const props = defineProps<{
+const { reportAuswertungProjektFormContext } = defineProps<{
   reportAuswertungProjektFormContext?: DeepReadonly<ReportAuswertungProjektFormContext>;
 }>();
 
