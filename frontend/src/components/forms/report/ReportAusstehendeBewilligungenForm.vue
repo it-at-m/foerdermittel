@@ -52,10 +52,6 @@
           item-value="kurzbez"
           :items="reportAusstehendeBewilligungenFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          validation-attribute-key="kurzbez"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -72,10 +68,6 @@
           item-value="stadtbezirk"
           :items="reportAusstehendeBewilligungenFormContext?.bezs"
           :label="t('domain.report.common.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -93,10 +85,6 @@
           item-value="fb"
           :items="reportAusstehendeBewilligungenFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -111,10 +99,6 @@
           item-value="ua"
           :items="reportAusstehendeBewilligungenFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -129,10 +113,6 @@
           item-value="kurzbez"
           :items="reportAusstehendeBewilligungenFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -198,10 +178,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.common.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -215,10 +191,6 @@
           density="comfortable"
           :items="antragstypList"
           :label="t('domain.report.common.antragstyp')"
-          validation-attribute-key="antraege"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col

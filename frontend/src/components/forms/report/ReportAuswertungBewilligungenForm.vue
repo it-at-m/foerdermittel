@@ -61,10 +61,6 @@
           clearable
           density="comfortable"
           :label="t('domain.report.auswertungBewilligungen.datum')"
-          validation-attribute-key="bdatum"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -78,10 +74,6 @@
           item-value="kurzbez"
           :items="reportAuswertungBewilligungenFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          validation-attribute-key="kurzbez"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -97,10 +89,6 @@
           item-value="stadtbezirk"
           :items="reportAuswertungBewilligungenFormContext?.bezs"
           :label="t('domain.report.common.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -117,10 +105,6 @@
           item-value="fb"
           :items="reportAuswertungBewilligungenFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -134,10 +118,6 @@
           item-value="ua"
           :items="reportAuswertungBewilligungenFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -151,10 +131,6 @@
           item-value="kurzbez"
           :items="reportAuswertungBewilligungenFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -258,10 +234,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('model.projekt.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -275,10 +247,6 @@
           density="comfortable"
           :items="bzuwartList"
           :label="t('domain.report.auswertungBewilligungen.bzuwart')"
-          validation-attribute-key="bzuwart"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -293,10 +261,6 @@
           item-value="siedlungsgebiet"
           :items="reportAuswertungBewilligungenFormContext?.sgts"
           :label="t('domain.report.common.sgt')"
-          validation-attribute-key="siedlungsgebiet"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -311,10 +275,6 @@
           item-value="bauprogramm"
           :items="reportAuswertungBewilligungenFormContext?.bpgs"
           :label="t('domain.report.common.bpg')"
-          validation-attribute-key="bauprogramm"
-          :validation-attribute-map="
-            ReportAuswertungBewilligungenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>

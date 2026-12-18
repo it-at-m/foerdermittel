@@ -272,10 +272,6 @@
         density="comfortable"
         :items="krisofpList"
         :label="t('model.projekt.krisofp')"
-        validation-attribute-key="krisofp"
-        :validation-attribute-map="
-          ProjektCreateDTOPropertyValidationAttributesMap
-        "
       />
     </v-col>
 
@@ -307,10 +303,6 @@
         density="comfortable"
         :items="krhzweckList"
         :label="t('model.projekt.krhzweck')"
-        validation-attribute-key="krhzweck"
-        :validation-attribute-map="
-          ProjektCreateDTOPropertyValidationAttributesMap
-        "
       />
     </v-col>
   </v-row>
@@ -397,11 +389,10 @@ const modelValue = defineModel<Partial<ProjektResponseDTO>>({
   required: true,
 });
 
-const { displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    projektFormContext: DeepReadonly<ProjektFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  projektFormContext: DeepReadonly<ProjektFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const projnr = computed(() => {
   const ua = modelValue.value.uasUa ?? "";

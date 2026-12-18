@@ -34,10 +34,6 @@
           item-value="stadtbezirksliste"
           :items="reportAuswertungIstausgabenFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          validation-attribute-key="stadtbezirksliste"
-          :validation-attribute-map="
-            ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -54,10 +50,6 @@
           item-value="stadtbezirk"
           :items="reportAuswertungIstausgabenFormContext?.bezs"
           :label="t('domain.report.common.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -74,10 +66,6 @@
           item-value="fb"
           :items="reportAuswertungIstausgabenFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -95,10 +83,6 @@
           item-value="ua"
           :items="reportAuswertungIstausgabenFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -115,10 +99,6 @@
           item-value="kurzbez"
           :items="reportAuswertungIstausgabenFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -132,10 +112,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.common.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -151,10 +127,6 @@
           item-value="krhname"
           :items="reportAuswertungIstausgabenFormContext?.krhs"
           :label="t('domain.report.common.krh')"
-          validation-attribute-key="krh"
-          :validation-attribute-map="
-            ReportAuswertungIstausgabenDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>

@@ -64,11 +64,7 @@
           :items="antragstypList"
           :label="t('model.antrag.antragstyp')"
           name="antragstyp"
-          :required="true"
-          validation-attribute-key="antragstyp"
-          :validation-attribute-map="
-            AntragCreateDTOPropertyValidationAttributesMap
-          "
+          required
           @update:model-value="onAntragstypChanged"
         />
       </v-col>

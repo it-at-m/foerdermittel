@@ -18,10 +18,6 @@
           item-value="stadtbezirk"
           :items="reportAuswertungArchivFormContext?.bezs"
           :label="t('domain.report.auswertungArchiv.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportAuswertungArchivDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -38,10 +34,6 @@
           item-value="fb"
           :items="reportAuswertungArchivFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportAuswertungArchivDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -58,10 +50,6 @@
           item-value="ua"
           :items="reportAuswertungArchivFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAuswertungArchivDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -78,10 +66,6 @@
           item-value="kurzbez"
           :items="reportAuswertungArchivFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAuswertungArchivDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -151,10 +135,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.common.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportAuswertungArchivDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -206,10 +186,6 @@
           clearable
           density="comfortable"
           :label="t('domain.report.auswertungArchiv.planab')"
-          validation-attribute-key="planab"
-          :validation-attribute-map="
-            ReportAuswertungArchivDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -222,10 +198,6 @@
           clearable
           density="comfortable"
           :label="t('domain.report.auswertungArchiv.spseit')"
-          validation-attribute-key="spseit"
-          :validation-attribute-map="
-            ReportAuswertungArchivDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>

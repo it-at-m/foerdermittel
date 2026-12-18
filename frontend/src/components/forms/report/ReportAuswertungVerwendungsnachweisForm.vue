@@ -47,10 +47,6 @@
           clearable
           density="comfortable"
           :label="t('domain.report.common.pname')"
-          validation-attribute-key="pname"
-          :validation-attribute-map="
-            ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -63,10 +59,6 @@
           clearable
           density="comfortable"
           :label="t('domain.report.common.pstrasse')"
-          validation-attribute-key="pstrasse"
-          :validation-attribute-map="
-            ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -126,14 +118,8 @@
           density="comfortable"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.sbls
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          validation-attribute-key="sbl"
-          :validation-attribute-map="
-            ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -148,9 +134,7 @@
           density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.bezs
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.bezs"
           :label="t('domain.report.common.bez')"
           validation-attribute-key="bez"
           :validation-attribute-map="
@@ -170,9 +154,7 @@
           density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.fbs
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.fbs"
           :label="t('domain.report.common.fb')"
           validation-attribute-key="fb"
           :validation-attribute-map="
@@ -191,14 +173,8 @@
           density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.uas
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -214,14 +190,8 @@
           density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.kurzs
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -235,9 +205,7 @@
           density="comfortable"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.sgts
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.sgts"
           :label="t('domain.report.common.sgt')"
           validation-attribute-key="sgt"
           :validation-attribute-map="
@@ -256,9 +224,7 @@
           density="comfortable"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.bpgs
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.bpgs"
           :label="t('domain.report.common.bpg')"
           validation-attribute-key="bpg"
           :validation-attribute-map="
@@ -277,14 +243,8 @@
           density="comfortable"
           :item-title="getKrankenhausTitle"
           item-value="krhname"
-          :items="
-            reportAuswertungVerwendungsnachweisFormContext?.krhs
-          "
+          :items="reportAuswertungVerwendungsnachweisFormContext?.krhs"
           :label="t('domain.report.auswertungVerwendungsnachweis.krh')"
-          validation-attribute-key="krh"
-          :validation-attribute-map="
-            ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -299,10 +259,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.common.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportAuswertungVerwendungsnachweisDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col

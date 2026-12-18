@@ -30,6 +30,7 @@
           clearable
           :display-mode="displayMode"
           :label="t('model.termin.termin')"
+          required
         />
       </v-col>
       <v-col cols="2">

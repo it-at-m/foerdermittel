@@ -86,10 +86,6 @@
           item-value="kurzbez"
           :items="reportAuswertungAbrufeFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          validation-attribute-key="kurzbez"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -106,10 +102,6 @@
           item-value="stadtbezirk"
           :items="reportAuswertungAbrufeFormContext?.bezs"
           :label="t('domain.report.common.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -126,10 +118,6 @@
           item-value="fb"
           :items="reportAuswertungAbrufeFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -145,10 +133,6 @@
           item-value="ua"
           :items="reportAuswertungAbrufeFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -164,10 +148,6 @@
           item-value="kurzbez"
           :items="reportAuswertungAbrufeFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -306,10 +286,6 @@
           item-value="refnr"
           :items="reportAuswertungAbrufeFormContext?.refs"
           :label="t('domain.report.common.ref')"
-          validation-attribute-key="ref"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -325,10 +301,6 @@
           item-value="krhname"
           :items="reportAuswertungAbrufeFormContext?.krhs"
           :label="t('domain.report.common.krh')"
-          validation-attribute-key="krh"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -342,10 +314,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.common.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -361,10 +329,6 @@
           item-value="siedlungsgebiet"
           :items="reportAuswertungAbrufeFormContext?.sgts"
           :label="t('domain.report.common.sgt')"
-          validation-attribute-key="siedlungsgebiet"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -380,10 +344,6 @@
           item-value="bauprogramm"
           :items="reportAuswertungAbrufeFormContext?.bpgs"
           :label="t('domain.report.common.bpg')"
-          validation-attribute-key="bauprogramm"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>

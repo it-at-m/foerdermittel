@@ -53,10 +53,6 @@
           item-value="stadtbezirk"
           :items="reportAusstehendeBewilligungenFbFormContext?.bezs"
           :label="t('domain.report.ausstehendeBewilligungenFb.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -71,10 +67,6 @@
           item-value="fb"
           :items="reportAusstehendeBewilligungenFbFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -89,10 +81,6 @@
           item-value="ua"
           :items="reportAusstehendeBewilligungenFbFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -107,10 +95,6 @@
           item-value="kurzbez"
           :items="reportAusstehendeBewilligungenFbFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -172,10 +156,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.common.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>

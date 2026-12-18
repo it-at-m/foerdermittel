@@ -59,14 +59,8 @@
           density="comfortable"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
-          :items="
-            reportProjektuebersichtMsFormContext?.stadtbezirkslisten
-          "
+          :items="reportProjektuebersichtMsFormContext?.stadtbezirkslisten"
           :label="t('domain.report.projektUebersichtMs.sbl')"
-          validation-attribute-key="kurzbez"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -82,10 +76,6 @@
           item-value="stadtbezirk"
           :items="reportProjektuebersichtMsFormContext?.stadtbezirke"
           :label="t('domain.report.projektUebersichtMs.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -119,10 +109,6 @@
           item-value="ua"
           :items="reportProjektuebersichtMsFormContext?.unterabschnitte"
           :label="t('domain.report.projektUebersichtMs.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -139,10 +125,6 @@
           item-value="kurzbez"
           :items="reportProjektuebersichtMsFormContext?.kurzbezeichnungen"
           :label="t('domain.report.projektUebersichtMs.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 
@@ -156,10 +138,6 @@
           density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.projektUebersichtMs.krisofp')"
-          validation-attribute-key="krisofp"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
 

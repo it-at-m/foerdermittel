@@ -50,10 +50,6 @@
           item-value="kurzbez"
           :items="reportAuswertungTermineFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          validation-attribute-key="sbl"
-          :validation-attribute-map="
-            ReportAuswertungTermineDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -70,10 +66,6 @@
           item-value="stadtbezirk"
           :items="reportAuswertungTermineFormContext?.bezs"
           :label="t('domain.report.common.bez')"
-          validation-attribute-key="bez"
-          :validation-attribute-map="
-            ReportAuswertungTermineDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -91,10 +83,6 @@
           item-value="fb"
           :items="reportAuswertungTermineFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportAuswertungTermineDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -109,10 +97,6 @@
           item-value="ua"
           :items="reportAuswertungTermineFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportAuswertungTermineDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -127,10 +111,6 @@
           item-value="kurzbez"
           :items="reportAuswertungTermineFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportAuswertungTermineDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>

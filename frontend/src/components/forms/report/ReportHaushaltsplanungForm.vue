@@ -32,10 +32,6 @@
           item-value="fb"
           :items="reportHaushaltsplanungFormContext?.fbs"
           :label="t('model.foerderbereich.modelName')"
-          validation-attribute-key="foerderbereich"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
     </v-row>
@@ -50,10 +46,6 @@
           item-value="kurzbez"
           :items="reportHaushaltsplanungFormContext?.sbls"
           :label="t('model.stadtbezirksliste.modelName')"
-          validation-attribute-key="kurzbez"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -67,10 +59,6 @@
           item-value="stadtbezirk"
           :items="reportHaushaltsplanungFormContext?.bezs"
           :label="t('model.stadtbezirk.modelName')"
-          validation-attribute-key="kurzbez"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -86,10 +74,6 @@
           item-value="fipo"
           :items="gefilterteFipos"
           :label="t('domain.report.haushaltsplanung.fipo')"
-          validation-attribute-key="fipo"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
