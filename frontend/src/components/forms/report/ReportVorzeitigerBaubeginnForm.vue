@@ -47,7 +47,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportVorzeitigerBaubeginnFormContext?.sbls ?? []"
+          :items="reportVorzeitigerBaubeginnFormContext?.sbls"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
           :validation-attribute-map="
@@ -67,7 +67,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportVorzeitigerBaubeginnFormContext?.bezs ?? []"
+          :items="reportVorzeitigerBaubeginnFormContext?.bezs"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :validation-attribute-map="
@@ -88,7 +88,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportVorzeitigerBaubeginnFormContext?.fbs ?? []"
+          :items="reportVorzeitigerBaubeginnFormContext?.fbs"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :validation-attribute-map="
@@ -106,7 +106,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportVorzeitigerBaubeginnFormContext?.uas ?? []"
+          :items="reportVorzeitigerBaubeginnFormContext?.uas"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :validation-attribute-map="
@@ -124,7 +124,7 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportVorzeitigerBaubeginnFormContext?.kurzs ?? []"
+          :items="reportVorzeitigerBaubeginnFormContext?.kurzs"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :validation-attribute-map="
