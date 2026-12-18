@@ -127,7 +127,7 @@
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.sbls ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.sbls
           "
           :label="t('domain.report.common.sbl')"
           validation-attribute-key="sbl"
@@ -149,7 +149,7 @@
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.bezs ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.bezs
           "
           :label="t('domain.report.common.bez')"
           validation-attribute-key="bez"
@@ -171,7 +171,7 @@
           :item-title="getFoerderbereichTitle"
           item-value="fb"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.fbs ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.fbs
           "
           :label="t('domain.report.common.fb')"
           validation-attribute-key="fb"
@@ -192,7 +192,7 @@
           :item-title="getUnterabschnittTitle"
           item-value="ua"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.uas ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.uas
           "
           :label="t('domain.report.common.ua')"
           validation-attribute-key="ua"
@@ -215,7 +215,7 @@
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.kurzs ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.kurzs
           "
           :label="t('domain.report.common.kurz')"
           validation-attribute-key="kurz"
@@ -236,7 +236,7 @@
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.sgts ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.sgts
           "
           :label="t('domain.report.common.sgt')"
           validation-attribute-key="sgt"
@@ -257,7 +257,7 @@
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.bpgs ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.bpgs
           "
           :label="t('domain.report.common.bpg')"
           validation-attribute-key="bpg"
@@ -278,7 +278,7 @@
           :item-title="getKrankenhausTitle"
           item-value="krhname"
           :items="
-            props.reportAuswertungVerwendungsnachweisFormContext?.krhs ?? []
+            props.reportAuswertungVerwendungsnachweisFormContext?.krhs
           "
           :label="t('domain.report.auswertungVerwendungsnachweis.krh')"
           validation-attribute-key="krh"

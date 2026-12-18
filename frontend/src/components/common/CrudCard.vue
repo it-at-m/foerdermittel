@@ -95,7 +95,7 @@
           expand-strategy="single"
           fixed-header
           :headers="tableHeadersWithActions"
-          :items="getAllData?.content ?? []"
+          :items="getAllData?.content"
           :items-length="getAllData?.page?.totalElements ?? 0"
           :loading="loading"
           :row-props="{
