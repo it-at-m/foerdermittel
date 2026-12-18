@@ -3555,6 +3555,11 @@ components:
           type: string
         bezeichnung:
           type: string
+    Baubeendet:
+      type: string
+      enum:
+      - E
+      - V
     Krhzweck:
       type: string
       enum:
@@ -3573,20 +3578,20 @@ components:
       - "Y"
       - Z
     ProjektUpdateDTO:
+      required:
+      - fobFb
+      - kurKurzbez
       type: object
       properties:
-        pname:
-          maxLength: 100
-          minLength: 0
-          type: string
-        pstrasse:
-          maxLength: 100
-          minLength: 0
-          type: string
         fobFb:
           maximum: 99
           type: integer
           format: int32
+        kurKurzbez:
+          maxLength: 3
+          minLength: 1
+          pattern: "^[A-ZÄÖÜ0-9]+$"
+          type: string
         bezStadtbezirk:
           maximum: 99
           type: integer
@@ -3596,15 +3601,18 @@ components:
           minLength: 0
           pattern: "^[A-ZÄÖÜ]*$"
           type: string
-        kurKurzbez:
-          maxLength: 3
-          minLength: 0
-          pattern: "^[A-ZÄÖÜ0-9]+$"
-          type: string
         sgtSiedlungsgebiet:
           maximum: 99
           type: integer
           format: int32
+        pname:
+          maxLength: 100
+          minLength: 0
+          type: string
+        pstrasse:
+          maxLength: 100
+          minLength: 0
+          type: string
         projart:
           maxLength: 50
           minLength: 0
@@ -3613,15 +3621,6 @@ components:
           type: boolean
         kauf:
           type: boolean
-        kripplatz:
-          minimum: 0
-          type: number
-        kigaplatz:
-          minimum: 0
-          type: number
-        hortplatz:
-          minimum: 0
-          type: number
         notizen:
           maxLength: 4000
           minLength: 0
@@ -3634,6 +3633,56 @@ components:
           $ref: "#/components/schemas/Krisofp"
         krhzweck:
           $ref: "#/components/schemas/Krhzweck"
+        kripplatz:
+          minimum: 0
+          type: number
+        kigaplatz:
+          minimum: 0
+          type: number
+        hortplatz:
+          minimum: 0
+          type: number
+        bauleitung:
+          maxLength: 1
+          minLength: 0
+          pattern: "^[A-Z0-9]+$"
+          type: string
+        bauleitungkontakt:
+          maxLength: 30
+          minLength: 0
+          type: string
+        bauvergabe1:
+          type: string
+          format: date
+        baubeginn:
+          type: string
+          format: date
+        baumitteilung:
+          type: string
+          format: date
+        bauende:
+          type: string
+          format: date
+        baubeendet:
+          $ref: "#/components/schemas/Baubeendet"
+        psbaubuch:
+          maxLength: 2
+          minLength: 0
+          type: string
+        psbauref:
+          $ref: "#/components/schemas/Psbauref"
+        psbaunr:
+          maxLength: 6
+          minLength: 0
+          type: string
+    Psbauref:
+      type: string
+      enum:
+      - GI
+      - GN
+      - HB
+      - HI
+      - HM
     ProjektResponseDTO:
       required:
       - fobFb
@@ -3669,13 +3718,7 @@ components:
           type: number
         krnKrhname:
           type: string
-        krhzweck:
-          $ref: "#/components/schemas/Krhzweck"
-        krisofp:
-          $ref: "#/components/schemas/Krisofp"
         sgtSiedlungsgebiet:
-          type: number
-        bpgBauprogramm:
           type: number
         pname:
           type: string
@@ -3687,13 +3730,43 @@ components:
           type: boolean
         kauf:
           type: boolean
+        notizen:
+          type: string
+        bpgBauprogramm:
+          type: number
+        krisofp:
+          $ref: "#/components/schemas/Krisofp"
+        krhzweck:
+          $ref: "#/components/schemas/Krhzweck"
         kripplatz:
           type: number
         kigaplatz:
           type: number
         hortplatz:
           type: number
-        notizen:
+        bauleitung:
+          type: string
+        bauleitungkontakt:
+          type: string
+        bauvergabe1:
+          type: string
+          format: date
+        baubeginn:
+          type: string
+          format: date
+        baumitteilung:
+          type: string
+          format: date
+        bauende:
+          type: string
+          format: date
+        baubeendet:
+          $ref: "#/components/schemas/Baubeendet"
+        psbaubuch:
+          type: string
+        psbauref:
+          $ref: "#/components/schemas/Psbauref"
+        psbaunr:
           type: string
     KurzbezeichnungUpdateDTO:
       required:
@@ -4381,6 +4454,39 @@ components:
         hortplatz:
           minimum: 0
           type: number
+        bauleitung:
+          maxLength: 1
+          minLength: 0
+          pattern: "^[A-Z0-9]+$"
+          type: string
+        bauleitungkontakt:
+          maxLength: 30
+          minLength: 0
+          type: string
+        bauvergabe1:
+          type: string
+          format: date
+        baubeginn:
+          type: string
+          format: date
+        baumitteilung:
+          type: string
+          format: date
+        bauende:
+          type: string
+          format: date
+        baubeendet:
+          $ref: "#/components/schemas/Baubeendet"
+        psbaubuch:
+          maxLength: 2
+          minLength: 0
+          type: string
+        psbauref:
+          $ref: "#/components/schemas/Psbauref"
+        psbaunr:
+          maxLength: 6
+          minLength: 0
+          type: string
     KurzbezeichnungCreateDTO:
       required:
       - bezeichnung
@@ -6479,8 +6585,19 @@ components:
             $ref: "#/components/schemas/ProjektResponseDTO"
         page:
           $ref: "#/components/schemas/PageMetadata"
+    BauleitungFormContextDTO:
+      required:
+      - bauleitung
+      - bezeichnung
+      type: object
+      properties:
+        bauleitung:
+          type: string
+        bezeichnung:
+          type: string
     ProjektFormContext:
       required:
+      - baus
       - bezs
       - bpgs
       - fbs
@@ -6523,6 +6640,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
+        baus:
+          type: array
+          items:
+            $ref: "#/components/schemas/BauleitungFormContextDTO"
     PagedModelKurzbezeichnungResponseDTO:
       required:
       - content

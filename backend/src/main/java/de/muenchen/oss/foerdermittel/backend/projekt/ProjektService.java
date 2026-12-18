@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.projekt;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.BauleitungService;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichService;
 import de.muenchen.oss.foerdermittel.backend.krankenhaus.KrankenhausService;
@@ -29,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Slf4j
 @RequiredArgsConstructor
 @Transactional
+@SuppressWarnings("PMD.CouplingBetweenObjects")
 public class ProjektService {
 
     private final ProjektRepository projektRepository;
@@ -40,6 +42,7 @@ public class ProjektService {
     private final BauprogrammService bauprogrammService;
     private final SiedlungsgebietService siedlungsgebietService;
     private final KrankenhausService krankenhausService;
+    private final BauleitungService bauleitungService;
 
     @PreAuthorize(Authorities.HAS_ANY_ROLE)
     @Transactional(readOnly = true)
@@ -71,7 +74,8 @@ public class ProjektService {
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
                 bauprogrammService.getBauprogrammFormContextDTOs(),
                 siedlungsgebietService.getSiedlungsgebietFormContextDTOs(),
-                krankenhausService.getKrankenhausFormContextDTOs());
+                krankenhausService.getKrankenhausFormContextDTOs(),
+                bauleitungService.getBauleitungFormContextDTOs());
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
