@@ -420,6 +420,12 @@
         "bez": "Stadtbezirk",
         "notiz": "Ausgabe Notizen"
       },
+      "unbedenklichkeitsAntraege": {
+        "modelName": "Unbedenklichkeitsanträge, Erteilungen, Fristen",
+        "notiz": "Ausgabe Notizen",
+        "frist": "Nur mit Frist",
+        "unbed": "Nur Antragstyp U"
+      },
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",
