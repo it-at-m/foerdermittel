@@ -16,8 +16,8 @@ public record ReportAuswertungTermineDTO(
         @Size(max = 30) String pstrasse,
         @Size(max = 30) String pname,
         String sbl,
-        boolean zukunft,
-        boolean ueb,
+        @NotNull Boolean zukunft,
+        @NotNull Boolean ueb,
 
         @NotNull ReportAuswertungTermineSort sort) {
 }

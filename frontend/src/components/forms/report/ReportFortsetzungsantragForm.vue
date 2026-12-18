@@ -49,8 +49,6 @@
           v-model="modelValue.parameters!.fag"
           item-value="fag"
           :label="t('domain.report.fortsetzungsAntrag.fag')"
-          true-value="1"
-          false-value="0"
         />
       </v-col>
       <v-col
@@ -58,11 +56,9 @@
         md="3"
       >
         <v-checkbox
-          v-model="modelValue.parameters!.ofPro"
-          item-value="ofPro"
-          :label="t('domain.report.fortsetzungsAntrag.ofPro')"
-          true-value="1"
-          false-value="0"
+          v-model="modelValue.parameters!.offen"
+          item-value="offen"
+          :label="t('domain.report.fortsetzungsAntrag.offen')"
         />
       </v-col>
     </v-row>

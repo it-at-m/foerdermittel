@@ -56,11 +56,11 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungAbrufeRequest> = {
   parameters: {
-    fag: "0",
-    offen: "0",
-    ohnebewill: "0",
-    erh: "1",
-    nichterh: "1",
+    fag: false,
+    offen: false,
+    ohnebewill: false,
+    erh: true,
+    nichterh: true,
     sort: ReportAuswertungAbrufeSort.FOERDERBEREICH_PROJEKTNUMMER_ADATUM,
     type: ReportFormat.PDF,
   },

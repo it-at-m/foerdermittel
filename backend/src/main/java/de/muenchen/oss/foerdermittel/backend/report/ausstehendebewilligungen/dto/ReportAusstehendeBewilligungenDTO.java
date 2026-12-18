@@ -8,6 +8,7 @@ import de.muenchen.oss.foerdermittel.backend.validation.ValidateFieldRelations;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @ValidateFieldRelations
@@ -23,8 +24,8 @@ public record ReportAusstehendeBewilligungenDTO(
         @Size(max = 30) String pstrasse,
         @Size(max = 30) String pname,
         @Size(max = 7) String projnr,
-        boolean fag,
-        boolean notiz,
+        @NotNull Boolean fag,
+        @NotNull Boolean notiz,
         Krisofp krisofp,
         Antragstyp antragstyp)
 

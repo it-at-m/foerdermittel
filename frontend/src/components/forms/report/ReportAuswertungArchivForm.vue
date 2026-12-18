@@ -251,8 +251,6 @@
         <fm-checkbox
           v-model="modelValue.parameters!.mp"
           :label="t('domain.report.auswertungArchiv.mp')"
-          true-value="1"
-          false-value="0"
           density="compact"
           clearable
         />

@@ -423,7 +423,7 @@
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",
-        "ofPro": "Nur offene Projekte"
+        "offen": "Nur offene Projekte"
       },
       "euinformation": {
         "publikation": "Publikation",
@@ -475,7 +475,8 @@
         "vn": "Nur Projekte mit VN",
         "krisofp": "Sonderförderprogramm",
         "sgt": "Siedlungsgebiet",
-        "bpg": "Bauprogramm"
+        "bpg": "Bauprogramm",
+        "jahr": "Projektjahr"
       }
     },
     "enum": {

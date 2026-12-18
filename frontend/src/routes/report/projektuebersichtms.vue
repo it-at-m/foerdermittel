@@ -55,16 +55,8 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportProjektuebersichtMsRequest> = {
   parameters: {
-    jahr: "",
-    sbl: "",
-    bez: "",
-    fb: "",
-    ua: "",
-    kurz: "",
-    offen: "",
-    vn: "",
-    sgt: "",
-    bpg: "",
+    offen: false,
+    vn: false,
     sort: ReportProjektuebersichtMsSort.FBPROJNR,
     type: ReportFormat.PDF,
   },
