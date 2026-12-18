@@ -201,6 +201,7 @@ const {
   enableActions = true,
   expandable = false,
   dialogWidth = DialogWidth.MEDIUM,
+  dialogHeight,
   shouldLoadFormContext = false,
   handleCreate,
   handleUpdate,
