@@ -11,15 +11,15 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrVon"
+          :additional-rules="jahrVonAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.common.jahrVon')"
+          validation-attribute-key="jahrVon"
           :validation-attribute-map="
             ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrVon"
-          :additional-rules="jahrVonAdditionalRules"
-          :label="t('domain.report.common.jahrVon')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
       <v-col
@@ -28,16 +28,15 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrBis"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrBisAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.common.jahrBis')"
+          validation-attribute-key="jahrBis"
           :validation-attribute-map="
             ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrBis"
-          :additional-rules="jahrBisAdditionalRules"
-          :label="t('domain.report.common.jahrBis')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
 
@@ -47,16 +46,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportVorzeitigerBaubeginnFormContext?.sbls"
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzbez"
+          :items="reportVorzeitigerBaubeginnFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          density="comfortable"
-          clearable
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -67,16 +62,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportVorzeitigerBaubeginnFormContext?.bezs"
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
-          :validation-attribute-map="
-            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="stadtbezirk"
+          :items="reportVorzeitigerBaubeginnFormContext?.bezs"
           :label="t('domain.report.common.bez')"
-          density="comfortable"
-          clearable
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -88,16 +79,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportVorzeitigerBaubeginnFormContext?.fbs"
+          clearable
+          density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
-          :validation-attribute-map="
-            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="fb"
+          :items="reportVorzeitigerBaubeginnFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -106,16 +93,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportVorzeitigerBaubeginnFormContext?.uas"
+          clearable
+          density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
-          :validation-attribute-map="
-            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="ua"
+          :items="reportVorzeitigerBaubeginnFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -124,16 +107,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportVorzeitigerBaubeginnFormContext?.kurzs"
+          clearable
+          density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurz"
+          :items="reportVorzeitigerBaubeginnFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -142,16 +121,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportVorzeitigerBaubeginnFormContext?.projs"
+          clearable
+          density="comfortable"
           :item-title="getProjektTitle"
           item-value="projnr"
+          :items="reportVorzeitigerBaubeginnFormContext?.projs"
+          :label="t('model.projekt.projnr')"
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :label="t('model.projekt.projnr')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -162,14 +141,13 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pstrasse"
-          :display-mode="InputDisplayMode.EDIT"
+          clearable
+          density="comfortable"
+          :label="t('domain.report.common.pstrasse')"
+          validation-attribute-key="pstrasse"
           :validation-attribute-map="
             ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pstrasse"
-          :label="t('domain.report.common.pstrasse')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -179,14 +157,13 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pname"
-          :display-mode="InputDisplayMode.EDIT"
+          clearable
+          density="comfortable"
+          :label="t('domain.report.common.pname')"
+          validation-attribute-key="pname"
           :validation-attribute-map="
             ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pname"
-          :label="t('domain.report.common.pname')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -197,8 +174,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
-          :label="t('domain.report.common.fag')"
           density="compact"
+          :label="t('domain.report.common.fag')"
         />
       </v-col>
 
@@ -208,8 +185,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.notiz"
-          :label="t('domain.report.vorzeitigerBaubeginn.notiz')"
           density="compact"
+          :label="t('domain.report.vorzeitigerBaubeginn.notiz')"
         />
       </v-col>
     </v-row>
@@ -221,10 +198,10 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
+          clearable
+          density="comfortable"
           :items="krisofpList"
           :label="t('domain.report.common.krisofp')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -234,10 +211,10 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.antragstyp"
+          clearable
+          density="comfortable"
           :items="antragstypList"
           :label="t('domain.report.common.antragstyp')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -267,7 +244,6 @@ import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { antragstypList, krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
@@ -278,7 +254,7 @@ const modelValue = defineModel<Partial<GetReportVorzeitigerBaubeginnRequest>>({
   required: true,
 });
 
-const { reportVorzeitigerBaubeginnFormContext } = defineProps<{
+defineProps<{
   reportVorzeitigerBaubeginnFormContext?: DeepReadonly<ReportVorzeitigerBaubeginnFormContext>;
 }>();
 
