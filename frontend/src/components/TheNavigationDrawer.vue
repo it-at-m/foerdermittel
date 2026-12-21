@@ -313,6 +313,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.report.unbedenklichkeitsAntrag", 2),
+        props: {
+          to: "/report/unbedenklichkeitsantraege",
+        },
       },
       {
         title: t("domain.report.ausstBewilligungProjekt"),
