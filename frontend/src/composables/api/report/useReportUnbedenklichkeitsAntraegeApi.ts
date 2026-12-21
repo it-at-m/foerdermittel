@@ -19,9 +19,7 @@ export const {
     GetReportUnbedenklichkeitsAntraegeRequest,
     ReportUnbedenklichkeitsAntraegeFormContext
   >(ReportUnbedenklichkeitsAntraegeControllerApi, {
-    getOpts: (api, req) =>
-      api.getReportUnbedenklichkeitsAntraegeRequestOpts(req),
-
+    getOpts: (api, req) => api.getReportUnbedenklichkeitsAntraegeRequestOpts(req),
     context: (api) => api.getReportUnbedenklichkeitsAntraegeFormContext(),
   })
 );
