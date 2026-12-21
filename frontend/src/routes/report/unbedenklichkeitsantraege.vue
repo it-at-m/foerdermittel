@@ -2,10 +2,10 @@
   <base-view :title="title">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportUnbedenklichkeitsAntraegeApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportUnbedenklichkeitsAntraegeFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-unbedenklichkeits-antraege-form
