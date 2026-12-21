@@ -37,18 +37,18 @@
       cols="12"
       md="2"
     >
-      <fm-text-field
-        density="comfortable"
-        disable-edit
-        :display-mode="displayMode"
-        :label="t('model.projekt.jahr')"
-        :model-value="modelValue.jahr?.toString()"
-        validation-attribute-key="jahr"
-        :validation-attribute-map="
-          ProjektCreateDTOPropertyValidationAttributesMap
-        "
-        @blur="formatJahr"
-        @update:model-value="updateNumberField('jahr', $event)"
+      <fm-number-input
+          :model-value="modelValue.jahr"
+          :display-mode="displayMode"
+          :label="t('model.projekt.jahr')"
+          :validation-attribute-map="
+            ProjektCreateDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="jahr"
+          :readonly="displayMode !== InputDisplayMode.CREATE"
+          density="comfortable"
+          @update:model-value="updateNumberField('jahr', $event)"
+          @blur="formatNumberField('jahr', 2)"
       />
     </v-col>
 
@@ -56,18 +56,18 @@
       cols="12"
       md="2"
     >
-      <fm-text-field
-        density="comfortable"
-        disable-edit
-        :display-mode="displayMode"
-        :label="t('model.projekt.lfdnr1')"
-        :model-value="modelValue.lfdnr1?.toString()"
-        validation-attribute-key="lfdnr1"
-        :validation-attribute-map="
-          ProjektCreateDTOPropertyValidationAttributesMap
-        "
-        @blur="formatLfdnr1"
-        @update:model-value="updateNumberField('lfdnr1', $event)"
+      <fm-number-input
+          :model-value="modelValue.lfdnr1"
+          :display-mode="displayMode"
+          :label="t('model.projekt.lfdnr1')"
+          :validation-attribute-map="
+            ProjektCreateDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="lfdnr1"
+          :readonly="displayMode !== InputDisplayMode.CREATE"
+          density="comfortable"
+          @update:model-value="updateNumberField('lfdnr1', $event)"
+          @blur="formatNumberField('lfdnr1', 1)"
       />
     </v-col>
 
@@ -75,18 +75,18 @@
       cols="12"
       md="2"
     >
-      <fm-text-field
-        density="comfortable"
-        disable-edit
-        :display-mode="displayMode"
-        :label="t('model.projekt.lfdnr2')"
-        :model-value="modelValue.lfdnr2?.toString()"
-        validation-attribute-key="lfdnr2"
-        :validation-attribute-map="
-          ProjektCreateDTOPropertyValidationAttributesMap
-        "
-        @blur="formatLfdnr2"
-        @update:model-value="updateNumberField('lfdnr2', $event)"
+      <fm-number-input
+          :model-value="modelValue.lfdnr2"
+          :display-mode="displayMode"
+          :label="t('model.projekt.lfdnr2')"
+          :validation-attribute-map="
+            ProjektCreateDTOPropertyValidationAttributesMap
+          "
+          validation-attribute-key="lfdnr2"
+          :readonly="displayMode !== InputDisplayMode.CREATE"
+          density="comfortable"
+          @update:model-value="updateNumberField('lfdnr2', $event)"
+          @blur="formatNumberField('lfdnr2', 2)"
       />
     </v-col>
   </v-row>
@@ -428,42 +428,30 @@ watch(
 );
 
 function updateNumberField(
-  field:
-    | "jahr"
-    | "lfdnr1"
-    | "lfdnr2"
-    | "fobFb"
-    | "bezStadtbezirk"
-    | "sgtSiedlungsgebiet"
-    | "bpgBauprogramm",
-  value: string | number | null | undefined
+    field: "jahr" | "lfdnr1" | "lfdnr2"| "fobFb"
+        | "bezStadtbezirk"
+        | "sgtSiedlungsgebiet"
+        | "bpgBauprogramm",
+    value: string | number | null | undefined
 ) {
   const normalizedValue = String(value ?? "").trim();
   const numericValue = Number(normalizedValue);
 
   modelValue.value[field] =
-    normalizedValue === "" || !Number.isFinite(numericValue)
-      ? undefined
-      : numericValue;
+      normalizedValue === "" || !Number.isFinite(numericValue)
+          ? undefined
+          : numericValue;
 }
 
-function formatJahr() {
-  const value = String(modelValue.value.jahr ?? "").trim();
-  if (!value) return;
-  modelValue.value.jahr = Number(value.slice(-2));
-}
+function formatNumberField(
+    field: "jahr" | "lfdnr1" | "lfdnr2",
+    length: number
+) {
+  const value = String(modelValue.value[field] ?? "").trim();
 
-function formatLfdnr1() {
-  const value = String(modelValue.value.lfdnr1 ?? "").trim();
-  if (!value) return;
-
-  modelValue.value.lfdnr1 = Number(value.slice(-1));
-}
-
-function formatLfdnr2() {
-  const value = String(modelValue.value.lfdnr2 ?? "").trim();
-  if (!value) return;
-  modelValue.value.lfdnr2 = Number(value.slice(-2));
+  if (value) {
+    modelValue.value[field] = Number(value.slice(-length));
+  }
 }
 
 function getFoerderbereichTitle(item: FoerderbereichFormContextDTO) {
