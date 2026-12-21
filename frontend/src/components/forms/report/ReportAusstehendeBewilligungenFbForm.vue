@@ -11,16 +11,15 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrVon"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrVonAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.ausstehendeBewilligungenFb.jahrVon')"
+          validation-attribute-key="jahrVon"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrVon"
-          :additional-rules="jahrVonAdditionalRules"
-          :label="t('domain.report.ausstehendeBewilligungenFb.jahrVon')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
       <v-col
@@ -29,16 +28,15 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrBis"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrBisAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.ausstehendeBewilligungenFb.jahrBis')"
+          validation-attribute-key="jahrBis"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrBis"
-          :additional-rules="jahrBisAdditionalRules"
-          :label="t('domain.report.ausstehendeBewilligungenFb.jahrBis')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
     </v-row>
@@ -49,16 +47,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportAusstehendeBewilligungenFbFormContext?.bezs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="stadtbezirk"
+          :items="reportAusstehendeBewilligungenFbFormContext?.bezs"
           :label="t('domain.report.ausstehendeBewilligungenFb.bez')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -67,16 +61,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportAusstehendeBewilligungenFbFormContext?.fbs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="fb"
+          :items="reportAusstehendeBewilligungenFbFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -85,16 +75,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportAusstehendeBewilligungenFbFormContext?.uas ?? []"
+          clearable
+          density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="ua"
+          :items="reportAusstehendeBewilligungenFbFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -103,16 +89,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportAusstehendeBewilligungenFbFormContext?.kurzs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurz"
+          :items="reportAusstehendeBewilligungenFbFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -121,16 +103,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportAusstehendeBewilligungenFbFormContext?.projs"
+          clearable
+          density="comfortable"
           :item-title="getProjektTitle"
           item-value="projnr"
+          :items="reportAusstehendeBewilligungenFbFormContext?.projs"
+          :label="t('model.projekt.projnr')"
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :label="t('model.projekt.projnr')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -139,14 +121,13 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pstrasse"
-          :display-mode="InputDisplayMode.EDIT"
+          clearable
+          density="comfortable"
+          :label="t('domain.report.common.pstrasse')"
+          validation-attribute-key="pstrasse"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pstrasse"
-          :label="t('domain.report.common.pstrasse')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -156,14 +137,13 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pname"
-          :display-mode="InputDisplayMode.EDIT"
+          clearable
+          density="comfortable"
+          :label="t('domain.report.common.pname')"
+          validation-attribute-key="pname"
           :validation-attribute-map="
             ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pname"
-          :label="t('domain.report.common.pname')"
-          density="comfortable"
-          clearable
         />
       </v-col>
       <v-col
@@ -172,14 +152,10 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="krisofpList"
-          :validation-attribute-map="
-            ReportAusstehendeBewilligungenFbDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="krisofp"
-          :label="t('domain.report.common.krisofp')"
-          density="comfortable"
           clearable
+          density="comfortable"
+          :items="krisofpList"
+          :label="t('domain.report.common.krisofp')"
         />
       </v-col>
     </v-row>
@@ -190,8 +166,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
-          :label="t('domain.report.common.fag')"
           density="compact"
+          :label="t('domain.report.common.fag')"
         />
       </v-col>
       <v-col
@@ -200,8 +176,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.notiz"
-          :label="t('domain.report.ausstehendeBewilligungenFb.notiz')"
           density="compact"
+          :label="t('domain.report.ausstehendeBewilligungenFb.notiz')"
         />
       </v-col>
       <v-col
@@ -210,8 +186,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
-          :label="t('domain.report.common.offen')"
           density="compact"
+          :label="t('domain.report.common.offen')"
         />
       </v-col>
     </v-row>
@@ -240,7 +216,6 @@ import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { krisofpList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
@@ -253,7 +228,7 @@ const modelValue = defineModel<
   required: true,
 });
 
-const { reportAusstehendeBewilligungenFbFormContext } = defineProps<{
+defineProps<{
   reportAusstehendeBewilligungenFbFormContext?: DeepReadonly<ReportAusstehendeBewilligungenFbFormContext>;
 }>();
 

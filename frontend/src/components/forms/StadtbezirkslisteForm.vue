@@ -8,21 +8,21 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.kurzbez"
-          :display-mode="displayMode"
-          disable-edit
-          required
-          uppercase
-          :validation-attribute-map="
-            ListennameCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzbez"
           :additional-rules="[
             rules['unique']!(
               listennameFormContext.stadtbezirkslistenIds,
               currentKurzbez
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.stadtbezirksliste.lnaKurzbez')"
+          required
+          uppercase
+          validation-attribute-key="kurzbez"
+          :validation-attribute-map="
+            ListennameCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
 
@@ -30,12 +30,12 @@
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.stadtbezirksliste.bezeichnung')"
           required
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             ListennameCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.stadtbezirksliste.bezeichnung')"
         />
       </v-col>
     </v-row>
@@ -63,8 +63,8 @@
     <v-sheet
       v-if="assignedStadtbezirkeCount"
       border
-      rounded="lg"
       class="mb-4 overflow-hidden"
+      rounded="lg"
     >
       <div
         v-for="(stadtbezirk, index) in modelValue.assignedStadtbezirke"
@@ -72,9 +72,9 @@
       >
         <div class="d-flex align-center px-4 py-3">
           <v-avatar
+            class="mr-3"
             size="32"
             variant="tonal"
-            class="mr-3"
           >
             <span class="text-caption font-weight-bold">
               {{ stadtbezirk.stadtbezirkId }}
@@ -91,22 +91,22 @@
           <div class="flex-grow-1">
             <fm-text-field
               v-model="stadtbezirk.bezeichnung"
-              :display-mode="displayMode"
-              :label="t('model.stadtbezirksliste.listeBezeichnung')"
-              variant="outlined"
               density="compact"
+              :display-mode="displayMode"
               hide-details
+              :label="t('model.stadtbezirksliste.listeBezeichnung')"
+              validation-attribute-key="bezeichnung"
               :validation-attribute-map="
                 StadtbezirkslisteAssignmentResponseDTOPropertyValidationAttributesMap
               "
-              validation-attribute-key="bezeichnung"
+              variant="outlined"
             />
           </div>
 
           <v-icon-btn
-            :icon="mdiDelete"
             class="ml-2"
             :disabled="displayMode === InputDisplayMode.READ"
+            :icon="mdiDelete"
             @click="removeStadtbezirk(stadtbezirk.stadtbezirkId!)"
           />
         </div>
@@ -119,13 +119,13 @@
     <v-sheet
       v-else
       border
-      rounded="lg"
       class="d-flex flex-column align-center justify-center pa-6 mb-4"
+      rounded="lg"
     >
       <v-icon
+        class="mb-2 text-medium-emphasis"
         :icon="mdiMapMarkerRemoveOutline"
         size="36"
-        class="mb-2 text-medium-emphasis"
       />
       <div class="text-body-1 font-weight-medium">
         {{ t("model.stadtbezirksliste.noDistricts") }}
@@ -138,8 +138,8 @@
     <!-- Stadtbezirk hinzufügen -->
     <v-sheet
       border
-      rounded="lg"
       class="pa-4"
+      rounded="lg"
     >
       <div class="text-subtitle-2 font-weight-medium mb-3">
         {{ t("model.stadtbezirksliste.addBezirke") }}
@@ -155,16 +155,16 @@
         >
           <fm-autocomplete
             v-model="selectedStadtbezirk"
-            :display-mode="displayMode"
-            :loading="stadtbezirkLoading"
-            :items="availableStadtbezirke"
-            :item-title="formatStadtbezirk"
-            :return-object="true"
-            :label="t('model.stadtbezirksliste.bezStadtbezirk')"
             density="compact"
+            :display-mode="displayMode"
+            :item-title="formatStadtbezirk"
+            :items="availableStadtbezirke"
+            :label="t('model.stadtbezirksliste.bezStadtbezirk')"
+            :loading="stadtbezirkLoading"
             :menu-props="{
               location: 'bottom',
             }"
+            :return-object="true"
           />
         </v-col>
 
@@ -174,29 +174,29 @@
         >
           <fm-text-field
             v-model="newBezeichnung"
+            density="compact"
             :display-mode="displayMode"
             :label="t('model.stadtbezirksliste.listeBezeichnung')"
-            density="compact"
+            validation-attribute-key="bezeichnung"
             :validation-attribute-map="
               StadtbezirkslisteAssignmentResponseDTOPropertyValidationAttributesMap
             "
-            validation-attribute-key="bezeichnung"
           />
         </v-col>
 
         <v-col
+          class="d-flex"
           cols="12"
           md="2"
-          class="d-flex"
         >
           <v-btn
-            color="primary"
-            variant="tonal"
             block
-            height="40"
+            color="primary"
             :disabled="
               !selectedStadtbezirk || displayMode === InputDisplayMode.READ
             "
+            height="40"
+            variant="tonal"
             @click="addStadtbezirk"
           >
             {{ t("common.action.add") }}
@@ -288,11 +288,10 @@ function addStadtbezirk() {
 // Initialwert merken, damit die Unique-Regel beim Bearbeiten funktioniert
 const currentKurzbez = ref(modelValue.value.kurzbez);
 
-const { listennameFormContext, displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    listennameFormContext: DeepReadonly<StadtbezirkslisteFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  listennameFormContext: DeepReadonly<StadtbezirkslisteFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

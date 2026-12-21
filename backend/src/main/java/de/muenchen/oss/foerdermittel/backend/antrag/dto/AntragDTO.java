@@ -51,9 +51,4 @@ public interface AntragDTO {
     @AssertTrue(message = "unbeddat, unbedja and unbedbis are only allowed for antragstyp U") default boolean isUnbedenklichkeitOnlyForTypeU() {
         return antragstyp() == Antragstyp.U || unbeddat() == null && unbedja() == null && unbedbis() == null;
     }
-
-    @JsonIgnore
-    @AssertTrue(message = "unbedbis requires unbedja") default boolean isUnbedjaSetForUnbedbis() {
-        return unbedbis() == null || unbedja() != null;
-    }
 }

@@ -21,10 +21,10 @@
   </v-autocomplete>
   <v-textarea
     v-else
-    :model-value="model"
-    :label="label"
-    readonly
     hide-details
+    :label="label"
+    :model-value="model"
+    readonly
     variant="plain"
     v-bind="$attrs"
   />
@@ -75,14 +75,7 @@ const { required, allRules, canNotEdit } = useInputValidation(
   () => requiredOverride
 );
 
-const model = defineModel<T>({
-  get(value) {
-    return value;
-  },
-  set(value) {
-    return value ?? "";
-  },
-});
+const model = defineModel<T>();
 
 const { t } = useI18n();
 </script>

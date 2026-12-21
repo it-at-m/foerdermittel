@@ -8,27 +8,27 @@
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.refnr"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            ReferatCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="refnr"
           :additional-rules="[
             rules['unique']!(referatFormContext.refNrs, currentReferat),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.referat.refnr')"
+          validation-attribute-key="refnr"
+          :validation-attribute-map="
+            ReferatCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.referat.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             ReferatCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.referat.bezeichnung')"
         />
       </v-col>
     </v-row>
@@ -61,11 +61,10 @@ const modelValue = defineModel<Partial<ReferatResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentReferat = ref(modelValue.value.refnr);
 
-const { referatFormContext, displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    referatFormContext: DeepReadonly<ReferatFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  referatFormContext: DeepReadonly<ReferatFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

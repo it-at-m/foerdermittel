@@ -2,26 +2,26 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="stadtbezirkslisteApi"
         :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
         :enable-actions="isAdmin"
         :expandable="true"
-        :should-load-form-context="isAdmin"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
         :form-ref="stadtbezirkslisteFormRef"
+        :handle-create="handleCreate"
+        :handle-delete="handleDelete"
+        :handle-update="handleUpdate"
+        :loading="baseViewLoading"
+        :should-load-form-context="isAdmin"
+        :table-headers="headers"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <stadtbezirksliste-form
             v-if="stadtbezirkslisteFormContext"
             ref="stadtbezirkslisteForm"
-            :model-value="item"
             :display-mode="inputDisplayMode"
             :listenname-form-context="stadtbezirkslisteFormContext"
+            :model-value="item"
             @is-valid="updateValidity"
           />
         </template>
@@ -48,8 +48,8 @@
               class="py-4 pl-6"
             >
               <v-col
-                cols="12"
                 class="text-medium-emphasis"
+                cols="12"
               >
                 {{ t("model.stadtbezirksliste.noDistricts") }}
               </v-col>
@@ -62,8 +62,8 @@
               <v-row class="py-2 pl-6 d-flex align-center">
                 <v-col cols="2">
                   <v-chip
-                    label
                     :append-icon="mdiArrowTopRight"
+                    label
                     to="stadtbezirke"
                   >
                     {{ stadtbezirk.stadtbezirkId }}

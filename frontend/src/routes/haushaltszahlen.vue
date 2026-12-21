@@ -5,14 +5,14 @@
   >
     <template #actions>
       <v-tooltip
-        text="Zur Übersicht Haushaltsplanung"
         location="bottom"
+        text="Zur Übersicht Haushaltsplanung"
       >
         <template #activator="{ props }">
           <v-btn
             v-bind="props"
-            :icon="mdiArrowLeft"
             density="comfortable"
+            :icon="mdiArrowLeft"
             :to="{ path: '/haushaltsplanung' }"
           />
         </template>
@@ -23,20 +23,20 @@
       <crud-card
         v-if="hhjahr !== undefined"
         :key="hhjahr"
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :domain-key="domainKey"
-        :table-headers="headers"
         :api="hhplanApi"
+        :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
         :enable-actions="false"
-        should-load-form-context
         :expandable="true"
+        :loading="baseViewLoading"
+        should-load-form-context
+        :table-headers="headers"
       >
         <template #form="{ item, inputDisplayMode }">
           <v-card
             v-if="inputDisplayMode === InputDisplayMode.READ"
-            variant="flat"
             class="px-4 py-2"
+            variant="flat"
           >
             <div class="text-subtitle-1 font-weight-medium mb-2">
               {{ t("model.haushaltsplanung.details") }}
@@ -50,18 +50,18 @@
                 <v-row
                   v-for="detail in getDetails(item)"
                   :key="detail.label"
-                  dense
                   class="mb-0"
+                  dense
                 >
                   <v-col
-                    cols="4"
                     class="py-1 text-medium-emphasis"
+                    cols="4"
                   >
                     {{ detail.label }}
                   </v-col>
                   <v-col
-                    cols="8"
                     class="py-1"
+                    cols="8"
                   >
                     {{ detail.value }}
                   </v-col>

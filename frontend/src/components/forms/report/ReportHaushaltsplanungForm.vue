@@ -11,14 +11,14 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.haushaltsjahr"
-          :items="haushaltsjahre"
           :item-title="getHaushaltsjahrTitle"
           item-value="haushaltsjahr"
+          :items="haushaltsjahre"
+          :label="t('model.haushaltsjahr.modelName')"
+          validation-attribute-key="haushaltsjahr"
           :validation-attribute-map="
             ReportHaushaltsplanungDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="haushaltsjahr"
-          :label="t('model.haushaltsjahr.modelName')"
         />
       </v-col>
 
@@ -28,13 +28,9 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportHaushaltsplanungFormContext?.fbs"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="foerderbereich"
+          :items="reportHaushaltsplanungFormContext?.fbs"
           :label="t('model.foerderbereich.modelName')"
         />
       </v-col>
@@ -46,13 +42,9 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportHaushaltsplanungFormContext?.sbls"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzbez"
+          :items="reportHaushaltsplanungFormContext?.sbls"
           :label="t('model.stadtbezirksliste.modelName')"
           @update:model-value="delete modelValue.parameters!.bez"
         />
@@ -63,13 +55,9 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportHaushaltsplanungFormContext?.bezs"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzbez"
+          :items="reportHaushaltsplanungFormContext?.bezs"
           :label="t('model.stadtbezirk.modelName')"
           @update:model-value="delete modelValue.parameters!.sbl"
         />
@@ -82,13 +70,9 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fipo"
-          :items="gefilterteFipos"
           :item-title="getFipoTitle"
           item-value="fipo"
-          :validation-attribute-map="
-            ReportHaushaltsplanungDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="fipo"
+          :items="gefilterteFipos"
           :label="t('domain.report.haushaltsplanung.fipo')"
         />
       </v-col>
@@ -107,9 +91,11 @@
       <v-col cols="12">
         <fm-select
           v-model="modelValue.parameters!.type"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
-          density="comfortable"
+          required
         />
       </v-col>
     </v-row>
@@ -117,9 +103,11 @@
       <v-col cols="12">
         <fm-select
           v-model="modelValue.parameters!.sort"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
-          density="comfortable"
+          required
         />
       </v-col>
     </v-row>
@@ -140,6 +128,7 @@ import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
 
 import {
   ReportHaushaltsplanungDTOPropertyValidationAttributesMap,
@@ -150,6 +139,8 @@ import FmSelect from "@/components/common/FmSelect.vue";
 import { enumToList, reportFormatList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
+
+const rules = useRules();
 
 const modelValue = defineModel<Partial<GetReportHaushaltsplanungRequest>>({
   required: true,

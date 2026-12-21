@@ -1,12 +1,12 @@
 <template>
   <v-container
-    fluid
     class="d-flex flex-column fill-height pt-10 px-8 overflow-hidden"
+    fluid
   >
     <benutzerhinweis-dialog
-      :loading="loading"
       :benutzerhinweis="benutzerhinweis ?? emptyItemTemplate"
       :display-mode="displayMode"
+      :loading="loading"
       @close="showBenutzerhinweisDialog = false"
       @save="handleSave"
     />
@@ -23,8 +23,8 @@
         <slot name="actions" />
         <v-icon-btn
           v-tooltip:start="benutzerhinweisOpenText"
-          :icon="mdiHelpCircle"
           :aria-label="benutzerhinweisOpenText"
+          :icon="mdiHelpCircle"
           @click="showBenutzerhinweisDialog = true"
         />
       </v-col>
@@ -60,7 +60,7 @@ import { useSnackbarStore } from "@/stores/snackbar";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { Role } from "@/types/Role";
 
-const { domainKey } = defineProps<{
+defineProps<{
   title?: string;
   domainKey?: string;
 }>();

@@ -8,16 +8,16 @@
       <v-col>
         <fm-autocomplete
           v-model="modelValue.hasHa"
-          :display-mode="displayMode"
           disable-edit
-          :items="unterabschnittFormContext.hasHas"
+          :display-mode="displayMode"
           :item-title="getHaTitle"
           item-value="ha"
+          :items="unterabschnittFormContext.hasHas"
+          :label="t('model.hauptabschnitt.ha')"
+          validation-attribute-key="hasHa"
           :validation-attribute-map="
             UnterabschnittCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="hasHa"
-          :label="t('model.hauptabschnitt.ha')"
         />
       </v-col>
     </v-row>
@@ -26,16 +26,16 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.ua"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            UnterabschnittCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="ua"
           :additional-rules="[
             rules['unique']!(unterabschnittFormContext.uas, currentUa),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.unterabschnitt.ua')"
+          validation-attribute-key="ua"
+          :validation-attribute-map="
+            UnterabschnittCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
 
@@ -43,11 +43,11 @@
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.unterabschnitt.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             UnterabschnittCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.unterabschnitt.bezeichnung')"
         />
       </v-col>
     </v-row>
@@ -80,11 +80,10 @@ const modelValue = defineModel<Partial<UnterabschnittResponseDTO>>({
 
 const currentUa = ref(modelValue.value.ua);
 
-const { unterabschnittFormContext, displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    unterabschnittFormContext: DeepReadonly<UnterabschnittFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  unterabschnittFormContext: DeepReadonly<UnterabschnittFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

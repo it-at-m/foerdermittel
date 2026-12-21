@@ -1,9 +1,9 @@
 <template>
   <v-navigation-drawer
     v-model:rail="isRail"
+    class="d-flex flex-column"
     color="grey-darken-4"
     :expand-on-hover="expandOnHover && !autocompleteMenuOpen"
-    class="d-flex flex-column"
     width="20%"
   >
     <div class="d-flex align-center px-2 pt-2">
@@ -24,9 +24,9 @@
               ? t('component.theNavigationDrawer.pin')
               : t('component.theNavigationDrawer.unpin')
           "
-          variant="text"
           color="accent"
           :icon="expandOnHover ? mdiPinOutline : mdiPin"
+          variant="text"
           @click="expandOnHover = !expandOnHover"
         />
       </div>
@@ -45,25 +45,25 @@
     <v-autocomplete
       v-if="!isRail"
       v-model="selectedTo"
-      theme="dark"
       class="px-2 pt-2"
-      :items="searchableNavigationItems"
-      :label="t('component.theNavigationDrawer.search')"
-      variant="outlined"
       density="compact"
       hide-details
       hide-no-data
+      :items="searchableNavigationItems"
+      :label="t('component.theNavigationDrawer.search')"
+      theme="dark"
+      variant="outlined"
       @update:menu="autocompleteMenuOpen = $event"
       @update:model-value="navigateToNavigationItem"
     />
 
     <v-list
       v-if="hasRole && !autocompleteMenuOpen"
-      :items="navigationItems"
-      open-strategy="single"
-      nav
-      density="compact"
       :color="isRail ? 'transparent' : 'accent'"
+      density="compact"
+      :items="navigationItems"
+      nav
+      open-strategy="single"
     />
   </v-navigation-drawer>
 </template>
@@ -331,6 +331,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.report.ausstGenehmigungVorzBeginn"),
+        props: {
+          to: "/report/vorzeitigerbaubeginn",
+        },
       },
       {
         title: t("domain.report.bewilligungAuszahlungProjekt.modelName"),

@@ -11,31 +11,29 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrVon"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrVonAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.euinformation.jahrVon')"
+          validation-attribute-key="jahrVon"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrVon"
-          :additional-rules="jahrVonAdditionalRules"
-          :label="t('domain.report.euinformation.jahrVon')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
       <v-col md="6">
         <fm-number-input
           v-model="modelValue.parameters!.jahrBis"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrBisAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.euinformation.jahrBis')"
+          validation-attribute-key="jahrBis"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrBis"
-          :additional-rules="jahrBisAdditionalRules"
-          :label="t('domain.report.euinformation.jahrBis')"
-          density="comfortable"
-          control-variant="hidden"
-          clearable
         />
       </v-col>
     </v-row>
@@ -46,30 +44,30 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.publikation"
-          :items="reportEuinformationenFormContext?.publikationen"
+          clearable
+          density="comfortable"
           :item-title="getPublikationTitle"
           item-value="kurzform"
+          :items="reportEuinformationenFormContext?.publikationen"
+          :label="t('domain.report.euinformation.publikation')"
+          validation-attribute-key="publikation"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="publikation"
-          :label="t('domain.report.euinformation.publikation')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
       <v-col md="6">
         <fm-autocomplete
           v-model="modelValue.parameters!.referatId"
+          clearable
+          density="comfortable"
           :items="referatOptions"
+          :label="t('domain.report.euinformation.referat')"
+          validation-attribute-key="referatId"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="referatId"
-          :label="t('domain.report.euinformation.referat')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -80,23 +78,24 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.inhalt"
-          :display-mode="InputDisplayMode.EDIT"
+          clearable
+          density="comfortable"
+          :label="t('domain.report.euinformation.inhalt')"
+          validation-attribute-key="inhalt"
           :validation-attribute-map="
             ReportEuinformationDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="inhalt"
-          :label="t('domain.report.euinformation.inhalt')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
       <v-col md="6">
         <fm-select
           v-model="modelValue.parameters!.sort"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="sortOptions"
           :label="t('domain.report.common.reportSort')"
-          density="comfortable"
+          required
         />
       </v-col>
     </v-row>
@@ -124,7 +123,6 @@ import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { enumToList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
@@ -135,7 +133,7 @@ const modelValue = defineModel<Partial<GetReportEuinformationenRequest>>({
   required: true,
 });
 
-const { reportEuinformationenFormContext } = defineProps<{
+defineProps<{
   reportEuinformationenFormContext?: DeepReadonly<ReportEuinformationFormContext>;
 }>();
 

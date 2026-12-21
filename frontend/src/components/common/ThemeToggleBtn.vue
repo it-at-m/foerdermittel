@@ -1,10 +1,10 @@
 <template>
   <v-icon-btn
     v-tooltip:start="changeText"
-    variant="text"
+    :aria-label="changeText"
     color="accent"
     :icon="isDark ? mdiWeatherSunny : mdiWeatherNight"
-    :aria-label="changeText"
+    variant="text"
     @click="toggleTheme"
   />
 </template>

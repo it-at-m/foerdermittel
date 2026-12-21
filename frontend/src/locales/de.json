@@ -76,7 +76,17 @@
       "hortplatz": "Hortplätze",
       "notizen": "Notizen",
       "bpgBauprogramm": "Bauprogramm",
-      "krhzweck": "Krankenhauszweck"
+      "krhzweck": "Krankenhauszweck",
+      "bauleitung": "Bauleitung",
+      "bauleitungkontakt": "Bauleitungkontakt",
+      "bauvergabe1": "1. Vergabe am",
+      "baubeginn": "Baubeginn am",
+      "baumitteilung": "Mitteilung am",
+      "bauende": "Bauende am",
+      "baubeendet": "Status zum Datum Bauende",
+      "psbaubuch": "Baubuch",
+      "psbaunr": "Baunummer",
+      "psbauref": "Baureferat"
     },
     "antrag": {
       "modelName": "Förderantrag | Förderanträge",
@@ -424,6 +434,10 @@
         "ohneschluss": "nur mit fehlenden Schlussbeschleid",
         "krh": "Krankenhaus"
       },
+      "vorzeitigerBaubeginn": {
+        "modelName": "Vorzeitiger Baubeginn",
+        "notiz": "Ausgabe Notizen"
+      },
       "auswertungTermine": {
         "modelName": "Auswertung Termine",
         "jahr": "Termin im Jahr",
@@ -446,7 +460,7 @@
       "fortsetzungsAntrag": {
         "modelName": "Fortsetzungsantrag | Fortsetzungsanträge",
         "fag": "Nur FAG",
-        "ofPro": "Nur offene Projekte"
+        "offen": "Nur offene Projekte"
       },
       "euinformation": {
         "publikation": "Publikation",
@@ -498,7 +512,8 @@
         "vn": "Nur Projekte mit VN",
         "krisofp": "Sonderförderprogramm",
         "sgt": "Siedlungsgebiet",
-        "bpg": "Bauprogramm"
+        "bpg": "Bauprogramm",
+        "jahr": "Projektjahr"
       }
     },
     "enum": {
@@ -529,6 +544,17 @@
         "J": "Jahreskrankenhausprogramm J",
         "S": "Jahreskrankenhausprogramm S",
         "R": "Jahreskrankenhausprogramm R"
+      },
+      "baubeendet": {
+        "E": "endgültig",
+        "V": "vorläufig"
+      },
+      "psbauref": {
+        "GI": "Abteilung GI im Baureferat",
+        "GN": "Abteilung GN im Baureferat",
+        "HB": "Abteilung HB im Baureferat",
+        "HI": "Abteilung HI im Baureferat",
+        "HM": "Abteilung HM im Baureferat"
       },
       "krw": {
         "Z": "ZTK",
@@ -619,6 +645,12 @@
     }
   },
   "component": {
+    "projektForm": {
+      "tabs": {
+        "allgemein": "Allgemein",
+        "baustand": "Baustand"
+      }
+    },
     "theNavigationDrawer": {
       "pin": "Navigationsleiste anheften",
       "unpin": "Navigationsleiste lösen",
