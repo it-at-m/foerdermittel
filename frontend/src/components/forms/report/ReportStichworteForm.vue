@@ -8,14 +8,14 @@
       <v-col cols="12">
         <fm-autocomplete
           v-model="modelValue.parameters!.bereich"
-          :items="reportStichworteFormContext?.bereiche"
           :item-title="getBereichTitle"
           item-value="bereich"
+          :items="reportStichworteFormContext?.bereiche"
+          :label="t('model.stichwortbereich.modelName')"
+          validation-attribute-key="bereich"
           :validation-attribute-map="
             ReportStichworteDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bereich"
-          :label="t('model.stichwortbereich.modelName')"
         />
       </v-col>
     </v-row>
@@ -43,7 +43,7 @@ const modelValue = defineModel<Partial<GetReportStichworteRequest>>({
   required: true,
 });
 
-const { reportStichworteFormContext } = defineProps<{
+defineProps<{
   reportStichworteFormContext?: DeepReadonly<ReportStichworteFormContext>;
 }>();
 

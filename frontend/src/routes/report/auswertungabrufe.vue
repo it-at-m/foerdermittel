@@ -2,10 +2,10 @@
   <base-view :title="title">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportAuswertungAbrufeApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportAuswertungAbrufeFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-auswertung-abrufe-form
@@ -56,11 +56,11 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungAbrufeRequest> = {
   parameters: {
-    fag: "0",
-    offen: "0",
-    ohnebewill: "0",
-    erh: "1",
-    nichterh: "1",
+    fag: false,
+    offen: false,
+    ohnebewill: false,
+    erh: true,
+    nichterh: true,
     sort: ReportAuswertungAbrufeSort.FOERDERBEREICH_PROJEKTNUMMER_ADATUM,
     type: ReportFormat.PDF,
   },

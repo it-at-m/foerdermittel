@@ -1,7 +1,7 @@
 <template>
   <v-card
-    :title="title"
     :loading="loading"
+    :title="title"
   >
     <template #text>
       <slot>
@@ -13,6 +13,7 @@
 
       <v-btn
         :class="{ 'mr-4': !hideConfirm }"
+        :disabled="loading"
         :text="
           cancelText
             ? cancelText
@@ -20,16 +21,15 @@
               ? t('common.action.close')
               : t('common.action.cancel')
         "
-        :disabled="loading"
         @click="cancel"
       />
       <v-btn
         v-if="!hideConfirm"
-        color="accent"
-        variant="flat"
         :append-icon="confirmIcon"
-        :text="confirmText ?? t('common.action.save')"
+        color="accent"
         :disabled="loading || disableConfirm"
+        :text="confirmText ?? t('common.action.save')"
+        variant="flat"
         @click="confirm"
       />
     </template>

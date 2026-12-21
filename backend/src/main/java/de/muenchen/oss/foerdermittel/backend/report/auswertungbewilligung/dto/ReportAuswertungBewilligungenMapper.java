@@ -36,10 +36,9 @@ public class ReportAuswertungBewilligungenMapper {
 
         parameters.put("P_PROJNR", ReportControllerUtil.toTrimmedStringOrNull(dto.projnr()));
         parameters.put("P_BZUWART", dto.bzuwart() != null ? dto.bzuwart().name() : null);
-        parameters.put("P_FAG", ReportControllerUtil.toTrimmedStringOrNull(dto.fag()));
-
-        parameters.put("P_ERFOLGT", ReportControllerUtil.toTrimmedStringOrNull(dto.erfolgt()));
-        parameters.put("P_NOTIZ", ReportControllerUtil.toTrimmedStringOrNull(dto.notizen()));
+        parameters.put("P_FAG", dto.fag() ? "1" : "0");
+        parameters.put("P_ERFOLGT", dto.erfolgt() ? "1" : "0");
+        parameters.put("P_NOTIZ", dto.notizen() ? "1" : "0");
 
         return parameters;
     }

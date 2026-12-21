@@ -2152,6 +2152,41 @@ paths:
                 $ref: "#/components/schemas/SiedlungsgebietFormContext"
       security:
       - bearerAuth: []
+  /report/vorzeitigerbaubeginn/form-context:
+    get:
+      tags:
+      - report-vorzeitiger-baubeginn-controller
+      operationId: getReportVorzeitigerBaubeginnFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportVorzeitigerBaubeginnFormContext"
+      security:
+      - bearerAuth: []
+  /report/vorzeitigerbaubeginn/:
+    get:
+      tags:
+      - report-vorzeitiger-baubeginn-controller
+      operationId: getReportVorzeitigerBaubeginn
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportVorzeitigerBaubeginnDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/stichworte/form-context:
     get:
       tags:
@@ -3520,6 +3555,11 @@ components:
           type: string
         bezeichnung:
           type: string
+    Baubeendet:
+      type: string
+      enum:
+      - E
+      - V
     Krhzweck:
       type: string
       enum:
@@ -3538,20 +3578,20 @@ components:
       - "Y"
       - Z
     ProjektUpdateDTO:
+      required:
+      - fobFb
+      - kurKurzbez
       type: object
       properties:
-        pname:
-          maxLength: 100
-          minLength: 0
-          type: string
-        pstrasse:
-          maxLength: 100
-          minLength: 0
-          type: string
         fobFb:
           maximum: 99
           type: integer
           format: int32
+        kurKurzbez:
+          maxLength: 3
+          minLength: 1
+          pattern: "^[A-ZÄÖÜ0-9]+$"
+          type: string
         bezStadtbezirk:
           maximum: 99
           type: integer
@@ -3561,15 +3601,18 @@ components:
           minLength: 0
           pattern: "^[A-ZÄÖÜ]*$"
           type: string
-        kurKurzbez:
-          maxLength: 3
-          minLength: 0
-          pattern: "^[A-ZÄÖÜ0-9]+$"
-          type: string
         sgtSiedlungsgebiet:
           maximum: 99
           type: integer
           format: int32
+        pname:
+          maxLength: 100
+          minLength: 0
+          type: string
+        pstrasse:
+          maxLength: 100
+          minLength: 0
+          type: string
         projart:
           maxLength: 50
           minLength: 0
@@ -3578,15 +3621,6 @@ components:
           type: boolean
         kauf:
           type: boolean
-        kripplatz:
-          minimum: 0
-          type: number
-        kigaplatz:
-          minimum: 0
-          type: number
-        hortplatz:
-          minimum: 0
-          type: number
         notizen:
           maxLength: 4000
           minLength: 0
@@ -3599,6 +3633,56 @@ components:
           $ref: "#/components/schemas/Krisofp"
         krhzweck:
           $ref: "#/components/schemas/Krhzweck"
+        kripplatz:
+          minimum: 0
+          type: number
+        kigaplatz:
+          minimum: 0
+          type: number
+        hortplatz:
+          minimum: 0
+          type: number
+        bauleitung:
+          maxLength: 1
+          minLength: 0
+          pattern: "^[A-Z0-9]+$"
+          type: string
+        bauleitungkontakt:
+          maxLength: 30
+          minLength: 0
+          type: string
+        bauvergabe1:
+          type: string
+          format: date
+        baubeginn:
+          type: string
+          format: date
+        baumitteilung:
+          type: string
+          format: date
+        bauende:
+          type: string
+          format: date
+        baubeendet:
+          $ref: "#/components/schemas/Baubeendet"
+        psbaubuch:
+          maxLength: 2
+          minLength: 0
+          type: string
+        psbauref:
+          $ref: "#/components/schemas/Psbauref"
+        psbaunr:
+          maxLength: 6
+          minLength: 0
+          type: string
+    Psbauref:
+      type: string
+      enum:
+      - GI
+      - GN
+      - HB
+      - HI
+      - HM
     ProjektResponseDTO:
       required:
       - fobFb
@@ -3634,13 +3718,7 @@ components:
           type: number
         krnKrhname:
           type: string
-        krhzweck:
-          $ref: "#/components/schemas/Krhzweck"
-        krisofp:
-          $ref: "#/components/schemas/Krisofp"
         sgtSiedlungsgebiet:
-          type: number
-        bpgBauprogramm:
           type: number
         pname:
           type: string
@@ -3652,13 +3730,43 @@ components:
           type: boolean
         kauf:
           type: boolean
+        notizen:
+          type: string
+        bpgBauprogramm:
+          type: number
+        krisofp:
+          $ref: "#/components/schemas/Krisofp"
+        krhzweck:
+          $ref: "#/components/schemas/Krhzweck"
         kripplatz:
           type: number
         kigaplatz:
           type: number
         hortplatz:
           type: number
-        notizen:
+        bauleitung:
+          type: string
+        bauleitungkontakt:
+          type: string
+        bauvergabe1:
+          type: string
+          format: date
+        baubeginn:
+          type: string
+          format: date
+        baumitteilung:
+          type: string
+          format: date
+        bauende:
+          type: string
+          format: date
+        baubeendet:
+          $ref: "#/components/schemas/Baubeendet"
+        psbaubuch:
+          type: string
+        psbauref:
+          $ref: "#/components/schemas/Psbauref"
+        psbaunr:
           type: string
     KurzbezeichnungUpdateDTO:
       required:
@@ -4346,6 +4454,39 @@ components:
         hortplatz:
           minimum: 0
           type: number
+        bauleitung:
+          maxLength: 1
+          minLength: 0
+          pattern: "^[A-Z0-9]+$"
+          type: string
+        bauleitungkontakt:
+          maxLength: 30
+          minLength: 0
+          type: string
+        bauvergabe1:
+          type: string
+          format: date
+        baubeginn:
+          type: string
+          format: date
+        baumitteilung:
+          type: string
+          format: date
+        bauende:
+          type: string
+          format: date
+        baubeendet:
+          $ref: "#/components/schemas/Baubeendet"
+        psbaubuch:
+          maxLength: 2
+          minLength: 0
+          type: string
+        psbauref:
+          $ref: "#/components/schemas/Psbauref"
+        psbaunr:
+          maxLength: 6
+          minLength: 0
+          type: string
     KurzbezeichnungCreateDTO:
       required:
       - bezeichnung
@@ -4805,6 +4946,161 @@ components:
           type: array
           items:
             type: number
+    FoerderbereichFormContextDTO:
+      required:
+      - bezeichnung
+      - fb
+      type: object
+      properties:
+        fb:
+          type: integer
+          description: ""
+          format: int32
+        bezeichnung:
+          type: string
+          description: ""
+    KurzbezeichnungFormContextDTO:
+      required:
+      - bezeichnung
+      - kurzbez
+      type: object
+      properties:
+        kurzbez:
+          type: string
+          description: ""
+        bezeichnung:
+          type: string
+          description: ""
+    ListennameStadtbezirkslisteFormContextDTO:
+      required:
+      - bezeichnung
+      - kurzbez
+      type: object
+      properties:
+        kurzbez:
+          type: string
+          description: ""
+        bezeichnung:
+          type: string
+          description: ""
+    ProjektBasicFormContextDTO:
+      required:
+      - pname
+      - projnr
+      - pstrasse
+      type: object
+      properties:
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+    ReportVorzeitigerBaubeginnFormContext:
+      required:
+      - bezs
+      - fbs
+      - kurzs
+      - projs
+      - sbls
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+    StadtbezirkFormContextDTO:
+      required:
+      - bezeichnung
+      - stadtbezirk
+      type: object
+      properties:
+        stadtbezirk:
+          type: integer
+          description: ""
+          format: int32
+        bezeichnung:
+          type: string
+          description: ""
+    UnterabschnittFormContextDTO:
+      required:
+      - bezeichnung
+      - ua
+      type: object
+      properties:
+        ua:
+          type: string
+          description: ""
+        bezeichnung:
+          type: string
+          description: ""
+    ReportVorzeitigerBaubeginnDTO:
+      required:
+      - fag
+      - notiz
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        fag:
+          type: boolean
+        notiz:
+          type: boolean
+        krisofp:
+          $ref: "#/components/schemas/Krisofp"
+        antragstyp:
+          $ref: "#/components/schemas/Antragstyp"
     ReportStichworteFormContext:
       required:
       - bereiche
@@ -4898,43 +5194,6 @@ components:
         bezeichnung:
           type: string
           description: ""
-    FoerderbereichFormContextDTO:
-      required:
-      - bezeichnung
-      - fb
-      type: object
-      properties:
-        fb:
-          type: integer
-          description: ""
-          format: int32
-        bezeichnung:
-          type: string
-          description: ""
-    KurzbezeichnungFormContextDTO:
-      required:
-      - bezeichnung
-      - kurzbez
-      type: object
-      properties:
-        kurzbez:
-          type: string
-          description: ""
-        bezeichnung:
-          type: string
-          description: ""
-    ListennameStadtbezirkslisteFormContextDTO:
-      required:
-      - bezeichnung
-      - kurzbez
-      type: object
-      properties:
-        kurzbez:
-          type: string
-          description: ""
-        bezeichnung:
-          type: string
-          description: ""
     ReportProjektuebersichtMsFormContext:
       required:
       - bauprogramme
@@ -4987,31 +5246,6 @@ components:
         bezeichnung:
           type: string
           description: ""
-    StadtbezirkFormContextDTO:
-      required:
-      - bezeichnung
-      - stadtbezirk
-      type: object
-      properties:
-        stadtbezirk:
-          type: integer
-          description: ""
-          format: int32
-        bezeichnung:
-          type: string
-          description: ""
-    UnterabschnittFormContextDTO:
-      required:
-      - bezeichnung
-      - ua
-      type: object
-      properties:
-        ua:
-          type: string
-          description: ""
-        bezeichnung:
-          type: string
-          description: ""
     ReportFormat:
       type: string
       enum:
@@ -5020,13 +5254,17 @@ components:
       - EXCEL
     ReportProjektuebersichtMsDTO:
       required:
+      - offen
       - sort
       - type
+      - vn
       type: object
       properties:
         jahr:
-          pattern: "^(|19[7-9]\\d|20\\d{2}|2100)$"
-          type: string
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
         sbl:
           type: string
         bez:
@@ -5040,9 +5278,9 @@ components:
         kurz:
           type: string
         offen:
-          type: string
+          type: boolean
         vn:
-          type: string
+          type: boolean
         krisofp:
           $ref: "#/components/schemas/Krisofp"
         sgt:
@@ -5061,19 +5299,6 @@ components:
       - PROJEKTNUMMER
       - STRASSEPROJNR
       - FBPROJNR
-    ProjektBasicFormContextDTO:
-      required:
-      - pname
-      - projnr
-      - pstrasse
-      type: object
-      properties:
-        projnr:
-          type: string
-        pname:
-          type: string
-        pstrasse:
-          type: string
     ReportProjektuebersichtFormContext:
       required:
       - projekte
@@ -5085,6 +5310,7 @@ components:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportProjektuebersichtDTO:
       required:
+      - notiz
       - projnr
       type: object
       properties:
@@ -5134,6 +5360,7 @@ components:
     ReportHaushaltsplanungDTO:
       required:
       - haushaltsjahr
+      - hh
       - sort
       - type
       type: object
@@ -5181,6 +5408,8 @@ components:
             $ref: "#/components/schemas/StadtbezirkFormContextDTO"
     ReportFortsetzungsantragDTO:
       required:
+      - fag
+      - offen
       - type
       type: object
       properties:
@@ -5191,9 +5420,9 @@ components:
           pattern: "^([0-9]|[1-9][0-9])?$"
           type: string
         fag:
-          type: string
-        ofPro:
-          type: string
+          type: boolean
+        offen:
+          type: boolean
         type:
           $ref: "#/components/schemas/ReportFormat"
     PublikationFormContextDTO:
@@ -5256,6 +5485,7 @@ components:
       - REFERAT_JAHR
     ReportBewilligungAuszahlungProjektDTO:
       required:
+      - erfolgt
       - projnr
       type: object
       properties:
@@ -5426,6 +5656,8 @@ components:
     ReportAuswertungTermineDTO:
       required:
       - sort
+      - ueb
+      - zukunft
       type: object
       properties:
         jahr:
@@ -5529,6 +5761,9 @@ components:
             $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
     ReportAuswertungProjekteDTO:
       required:
+      - kauf
+      - offen
+      - relevant
       - sort
       - type
       type: object
@@ -5621,6 +5856,8 @@ components:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
     ReportAuswertungIstausgabenDTO:
       required:
+      - fag
+      - offen
       - sort
       type: object
       properties:
@@ -5720,6 +5957,9 @@ components:
       - V
     ReportAuswertungBewilligungenDTO:
       required:
+      - erfolgt
+      - fag
+      - notizen
       - sort
       - type
       type: object
@@ -5771,11 +6011,11 @@ components:
         bzuwart:
           $ref: "#/components/schemas/Bzuwart"
         fag:
-          type: string
+          type: boolean
         erfolgt:
-          type: string
+          type: boolean
         notizen:
-          type: string
+          type: boolean
         sort:
           $ref: "#/components/schemas/ReportAuswertungBewilligungenSort"
         type:
@@ -5819,6 +6059,11 @@ components:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportAuswertungArchivDTO:
       required:
+      - film
+      - filmohne
+      - mp
+      - offen
+      - op
       - sort
       type: object
       properties:
@@ -5915,6 +6160,9 @@ components:
             $ref: "#/components/schemas/BauprogrammFormContextDTO"
     ReportAuswertungAntraegeDTO:
       required:
+      - fag
+      - offen
+      - relevant
       - sort
       - type
       type: object
@@ -5960,11 +6208,11 @@ components:
         antragstyp:
           $ref: "#/components/schemas/Antragstyp"
         fag:
-          type: string
+          type: boolean
         offen:
-          type: string
+          type: boolean
         relevant:
-          type: string
+          type: boolean
         sort:
           $ref: "#/components/schemas/ReportAuswertungAntraegeSort"
         type:
@@ -6044,6 +6292,11 @@ components:
             $ref: "#/components/schemas/BauprogrammFormContextDTO"
     ReportAuswertungAbrufeDTO:
       required:
+      - erh
+      - fag
+      - nichterh
+      - offen
+      - ohnebewill
       - sort
       - type
       type: object
@@ -6101,15 +6354,15 @@ components:
         krh:
           type: string
         fag:
-          type: string
+          type: boolean
         offen:
-          type: string
+          type: boolean
         ohnebewill:
-          type: string
+          type: boolean
         erh:
-          type: string
+          type: boolean
         nichterh:
-          type: string
+          type: boolean
         sort:
           $ref: "#/components/schemas/ReportAuswertungAbrufeSort"
         type:
@@ -6155,6 +6408,10 @@ components:
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportAusstehendeBewilligungenFbDTO:
+      required:
+      - fag
+      - notiz
+      - offen
       type: object
       properties:
         jahrVon:
@@ -6229,6 +6486,9 @@ components:
           items:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportAusstehendeBewilligungenDTO:
+      required:
+      - fag
+      - notiz
       type: object
       properties:
         jahrVon:
@@ -6342,8 +6602,19 @@ components:
             $ref: "#/components/schemas/ProjektResponseDTO"
         page:
           $ref: "#/components/schemas/PageMetadata"
+    BauleitungFormContextDTO:
+      required:
+      - bauleitung
+      - bezeichnung
+      type: object
+      properties:
+        bauleitung:
+          type: string
+        bezeichnung:
+          type: string
     ProjektFormContext:
       required:
+      - baus
       - bezs
       - bpgs
       - fbs
@@ -6386,6 +6657,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/KrankenhausFormContextDTO"
+        baus:
+          type: array
+          items:
+            $ref: "#/components/schemas/BauleitungFormContextDTO"
     PagedModelKurzbezeichnungResponseDTO:
       required:
       - content

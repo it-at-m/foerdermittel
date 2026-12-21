@@ -19,7 +19,7 @@ public class ReportAuswertungAntraegeMapperTest {
         // Given
         final ReportAuswertungAntraegeDTO dto = new ReportAuswertungAntraegeDTO(2023, 2025, "1", "1", "11", "KB1", "Projektstraße 1", "Projekt 1",
                 "1234567", "1",
-                "SBL1", "1", Krisofp.K, Antragstyp.A, "1", "1", "1", PROJEKTNUMMER, ReportFormat.PDF);
+                "SBL1", "1", Krisofp.K, Antragstyp.A, true, true, true, PROJEKTNUMMER, ReportFormat.PDF);
 
         // When
         final Map<String, Object> parameters = reportAuswertungAntraegeMapper.toJasperParameters(dto);

@@ -98,6 +98,19 @@ public class ReportAuswertungBewilligungenIntegrationTest {
         private static final String VALID_SORT = "PROJEKTNUMMER_BEWILLIGTAM";
         private static final String VALID_TYPE = "PDF";
 
+        @Test
+        void givenReversedYears_thenReturnBadRequest() {
+            restTestClient.get()
+                    .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
+                            .queryParam("jahrVon", 2025)
+                            .queryParam("jahrBis", 2024)
+                            .queryParam("sort", VALID_SORT)
+                            .queryParam("type", VALID_TYPE)
+                            .build())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .exchange().expectStatus().isBadRequest();
+        }
+
         @BeforeEach
         void setUp() {
             final Foerderbereich foerderbereich = new Foerderbereich(BigDecimal.valueOf(99), "Test", false, false, false, false);
@@ -180,6 +193,9 @@ public class ReportAuswertungBewilligungenIntegrationTest {
                             .path(REPORT_PATH)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
+                            .queryParam("fag", false)
+                            .queryParam("notizen", false)
+                            .queryParam("erfolgt", false)
                             .build())
                     .header(
                             HttpHeaders.AUTHORIZATION,

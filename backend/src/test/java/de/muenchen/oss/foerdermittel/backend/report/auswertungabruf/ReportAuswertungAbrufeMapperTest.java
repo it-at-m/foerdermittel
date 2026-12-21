@@ -34,11 +34,11 @@ public class ReportAuswertungAbrufeMapperTest {
                 Krisofp.K,
                 "1",
                 "1",
-                "1",
-                "1",
-                "1",
-                "1",
-                "0",
+                true,
+                true,
+                true,
+                true,
+                false,
                 FOERDERBEREICH_PROJEKTNUMMER_ADATUM,
                 ReportFormat.PDF);
 

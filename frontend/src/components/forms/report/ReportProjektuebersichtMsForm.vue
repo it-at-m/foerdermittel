@@ -9,15 +9,16 @@
         cols="12"
         md="2"
       >
-        <fm-text-field
+        <fm-number-input
           v-model="modelValue.parameters!.jahr"
-          :display-mode="InputDisplayMode.EDIT"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.projektUebersichtMs.jahr')"
+          validation-attribute-key="jahr"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahr"
-          :label="t('domain.report.common.jahr')"
-          density="comfortable"
         />
       </v-col>
 
@@ -29,10 +30,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
-          :label="t('domain.report.projektUebersichtMs.offen')"
-          true-value="1"
-          false-value="0"
           density="compact"
+          :label="t('domain.report.projektUebersichtMs.offen')"
         />
       </v-col>
 
@@ -42,10 +41,8 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.vn"
-          :label="t('domain.report.projektUebersichtMs.vn')"
-          true-value="1"
-          false-value="0"
           density="compact"
+          :label="t('domain.report.projektUebersichtMs.vn')"
         />
       </v-col>
     </v-row>
@@ -57,17 +54,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="
-            reportProjektuebersichtMsFormContext?.stadtbezirkslisten ?? []
-          "
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzbez"
+          :items="reportProjektuebersichtMsFormContext?.stadtbezirkslisten"
           :label="t('domain.report.projektUebersichtMs.sbl')"
-          density="comfortable"
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -78,15 +70,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportProjektuebersichtMsFormContext?.stadtbezirke ?? []"
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="stadtbezirk"
+          :items="reportProjektuebersichtMsFormContext?.stadtbezirke"
           :label="t('domain.report.projektUebersichtMs.bez')"
-          density="comfortable"
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -97,15 +86,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportProjektuebersichtMsFormContext?.foerderbereiche ?? []"
+          clearable
+          density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
+          :items="reportProjektuebersichtMsFormContext?.foerderbereiche"
+          :label="t('domain.report.projektUebersichtMs.fb')"
+          validation-attribute-key="fb"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="fb"
-          :label="t('domain.report.projektUebersichtMs.fb')"
-          density="comfortable"
         />
       </v-col>
 
@@ -115,15 +105,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportProjektuebersichtMsFormContext?.unterabschnitte ?? []"
+          clearable
+          density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="ua"
+          :items="reportProjektuebersichtMsFormContext?.unterabschnitte"
           :label="t('domain.report.projektUebersichtMs.ua')"
-          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -135,15 +122,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportProjektuebersichtMsFormContext?.kurzbezeichnungen ?? []"
+          clearable
+          density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurz"
+          :items="reportProjektuebersichtMsFormContext?.kurzbezeichnungen"
           :label="t('domain.report.projektUebersichtMs.kurz')"
-          density="comfortable"
         />
       </v-col>
 
@@ -153,14 +137,10 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="krisofpList"
-          :validation-attribute-map="
-            ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="krisofp"
-          :label="t('domain.report.projektUebersichtMs.krisofp')"
-          density="comfortable"
           clearable
+          density="comfortable"
+          :items="krisofpList"
+          :label="t('domain.report.projektUebersichtMs.krisofp')"
         />
       </v-col>
 
@@ -170,15 +150,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sgt"
-          :items="reportProjektuebersichtMsFormContext?.siedlungsgebiete ?? []"
+          clearable
+          density="comfortable"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
+          :items="reportProjektuebersichtMsFormContext?.siedlungsgebiete"
+          :label="t('domain.report.projektUebersichtMs.sgt')"
+          validation-attribute-key="sgt"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="sgt"
-          :label="t('domain.report.projektUebersichtMs.sgt')"
-          density="comfortable"
         />
       </v-col>
 
@@ -188,15 +169,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bpg"
-          :items="reportProjektuebersichtMsFormContext?.bauprogramme ?? []"
+          clearable
+          density="comfortable"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
+          :items="reportProjektuebersichtMsFormContext?.bauprogramme"
+          :label="t('domain.report.projektUebersichtMs.bpg')"
+          validation-attribute-key="bpg"
           :validation-attribute-map="
             ReportProjektuebersichtMsDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bpg"
-          :label="t('domain.report.projektUebersichtMs.bpg')"
-          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -208,9 +190,11 @@
       >
         <fm-select
           v-model="modelValue.parameters!.type"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="formatOptions"
           :label="t('domain.report.common.reportFormat')"
-          density="comfortable"
+          required
         />
       </v-col>
 
@@ -220,9 +204,11 @@
       >
         <fm-select
           v-model="modelValue.parameters!.sort"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="sortOptions"
           :label="t('domain.report.common.reportSort')"
-          density="comfortable"
+          required
         />
       </v-col>
     </v-row>
@@ -246,6 +232,7 @@ import type { VForm } from "vuetify/components";
 
 import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
 
 import {
   ReportFormat,
@@ -254,9 +241,8 @@ import {
 } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
 import FmCheckbox from "@/components/common/FmCheckbox.vue";
+import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
-import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode";
 import {
   enumToList,
   getEnumOptions,
@@ -266,11 +252,13 @@ import {
 
 const { t } = useI18n();
 
+const rules = useRules();
+
 const modelValue = defineModel<Partial<GetReportProjektuebersichtMsRequest>>({
   required: true,
 });
 
-const { reportProjektuebersichtMsFormContext } = defineProps<{
+defineProps<{
   reportProjektuebersichtMsFormContext?: DeepReadonly<ReportProjektuebersichtMsFormContext>;
 }>();
 

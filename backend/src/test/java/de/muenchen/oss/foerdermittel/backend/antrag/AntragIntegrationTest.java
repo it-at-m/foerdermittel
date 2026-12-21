@@ -328,6 +328,15 @@ public class AntragIntegrationTest {
                     .isCreated();
         }
 
+        @Test
+        void givenUnbedbisWithoutUnbedja_thenReturnBadRequest() {
+            final AntragCreateDTO request = new AntragCreateDTO(EXISTING_PROJNR, Antragstyp.U, null,
+                    BigDecimal.ONE, BigDecimal.ONE, false, null, DATUM, null, DATUM,
+                    BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, null);
+
+            post(request).expectStatus().isBadRequest();
+        }
+
         private static Stream<Arguments> invalidRequests() {
             return Stream.of(
                     Arguments.of("U without unbeddat", createRequest(EXISTING_PROJNR, Antragstyp.U, null, null, BigDecimal.ZERO)),
@@ -341,9 +350,6 @@ public class AntragIntegrationTest {
                     Arguments.of("F with unbedbis", new AntragCreateDTO(EXISTING_PROJNR, Antragstyp.F, DATUM,
                             BigDecimal.ONE, BigDecimal.ONE, false, null, null, null, DATUM,
                             BigDecimal.ONE, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, null)),
-                    Arguments.of("unbedbis without unbedja", new AntragCreateDTO(EXISTING_PROJNR, Antragstyp.U, null,
-                            BigDecimal.ONE, BigDecimal.ONE, false, null, DATUM, null, DATUM,
-                            BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, null)),
                     Arguments.of("Betrag with more than 10 digits", createRequest(EXISTING_PROJNR, Antragstyp.E, DATUM, null,
                             new BigDecimal("12345678901"))));
         }
@@ -407,6 +413,22 @@ public class AntragIntegrationTest {
                     .exchange()
                     .expectStatus()
                     .isNotFound();
+        }
+
+        @Test
+        void givenUnbedbisWithoutUnbedja_thenReturnBadRequest() {
+            final AntragResponseDTO existing = createExistingAntrag(erstantrag());
+            final AntragUpdateDTO request = new AntragUpdateDTO(Antragstyp.U, null,
+                    BigDecimal.ONE, BigDecimal.ONE, false, null, DATUM, null, DATUM,
+                    BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, null);
+
+            restTestClient.put()
+                    .uri("/antraege/{id}", existing.id())
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(request)
+                    .exchange()
+                    .expectStatus()
+                    .isBadRequest();
         }
     }
 

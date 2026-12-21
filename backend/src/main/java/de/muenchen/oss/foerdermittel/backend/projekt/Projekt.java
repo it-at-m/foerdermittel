@@ -1,5 +1,6 @@
 package de.muenchen.oss.foerdermittel.backend.projekt;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.Bauleitung;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.Foerderbereich;
@@ -10,6 +11,8 @@ import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.Kurzbezeichnung;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
+import de.muenchen.oss.foerdermittel.backend.validation.NotNullIfField;
+import de.muenchen.oss.foerdermittel.backend.validation.ValidateFieldRelations;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -25,6 +28,7 @@ import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -39,6 +43,7 @@ import org.hibernate.type.SqlTypes;
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
+@ValidateFieldRelations
 @SuppressWarnings("PMD.TooManyFields")
 @Table(name = "projekte")
 public class Projekt extends AuditableEntity implements Serializable {
@@ -49,6 +54,8 @@ public class Projekt extends AuditableEntity implements Serializable {
     // ========= //
     // Variables //
     // ========= //
+
+    // Basisinformationen
 
     @Id
     @Column(nullable = false)
@@ -145,4 +152,40 @@ public class Projekt extends AuditableEntity implements Serializable {
     @EqualsAndHashCode.Exclude
     @OneToMany(mappedBy = Hhplan_.PRO_PROJNR)
     private List<Hhplan> hhplaene;
+
+    // Baustand
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(
+            name = "ble_bauleitung",
+            referencedColumnName = "bauleitung"
+    )
+    private Bauleitung bauleitung;
+
+    @Size(max = 30) private String bauleitungkontakt;
+
+    private LocalDate bauvergabe1;
+
+    private LocalDate baubeginn;
+
+    private LocalDate baumitteilung;
+
+    @NotNullIfField(field = "baubeendet")
+    private LocalDate bauende;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @NotNullIfField(field = "bauende")
+    @Column(columnDefinition = "projekte_baubeendet")
+    private Baubeendet baubeendet;
+
+    @Size(max = 2) private String psbaubuch;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
+    @Column(columnDefinition = "projekte_psbauref")
+    private Psbauref psbauref;
+
+    @Size(max = 6) private String psbaunr;
+
 }

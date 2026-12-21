@@ -9,6 +9,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import de.muenchen.oss.foerdermittel.backend.bauleitung.BauleitungService;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.dto.BauprogrammFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.common.NotFoundException;
@@ -75,6 +77,9 @@ class ProjektServiceTest {
 
     @Mock
     private KrankenhausService krankenhausService;
+
+    @Mock
+    private BauleitungService bauleitungService;
 
     @InjectMocks
     private ProjektService unitUnderTest;
@@ -164,6 +169,7 @@ class ProjektServiceTest {
             final List<BauprogrammFormContextDTO> bpgs = List.of(mock(BauprogrammFormContextDTO.class));
             final List<SiedlungsgebietFormContextDTO> sgts = List.of(mock(SiedlungsgebietFormContextDTO.class));
             final List<KrankenhausFormContextDTO> krhs = List.of(mock(KrankenhausFormContextDTO.class));
+            final List<BauleitungFormContextDTO> baus = List.of(mock(BauleitungFormContextDTO.class));
 
             when(projektRepository.findAll()).thenReturn(projekte);
             when(projektMapper.toFormContext(projekte)).thenReturn(projektDTOs);
@@ -174,6 +180,7 @@ class ProjektServiceTest {
             when(bauprogrammService.getBauprogrammFormContextDTOs()).thenReturn(bpgs);
             when(siedlungsgebietService.getSiedlungsgebietFormContextDTOs()).thenReturn(sgts);
             when(krankenhausService.getKrankenhausFormContextDTOs()).thenReturn(krhs);
+            when(bauleitungService.getBauleitungFormContextDTOs()).thenReturn(baus);
 
             final ProjektFormContext result = unitUnderTest.getProjektFormContext();
 
@@ -185,6 +192,7 @@ class ProjektServiceTest {
             assertThat(result.bpgs()).isEqualTo(bpgs);
             assertThat(result.sgts()).isEqualTo(sgts);
             assertThat(result.krhs()).isEqualTo(krhs);
+            assertThat(result.baus()).isEqualTo(baus);
 
             verify(projektRepository).findAll();
             verify(projektMapper).toFormContext(projekte);
@@ -195,6 +203,7 @@ class ProjektServiceTest {
             verify(bauprogrammService).getBauprogrammFormContextDTOs();
             verify(siedlungsgebietService).getSiedlungsgebietFormContextDTOs();
             verify(krankenhausService).getKrankenhausFormContextDTOs();
+            verify(bauleitungService).getBauleitungFormContextDTOs();
         }
     }
 

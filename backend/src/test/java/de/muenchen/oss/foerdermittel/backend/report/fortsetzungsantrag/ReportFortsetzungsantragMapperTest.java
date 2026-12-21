@@ -18,8 +18,8 @@ class ReportFortsetzungsantragMapperTest {
         final ReportFortsetzungsantragDTO dto = new ReportFortsetzungsantragDTO(
                 "SBL",
                 "BEZ",
-                "FAG",
-                "1",
+                true,
+                true,
                 ReportFormat.PDF);
 
         // when
@@ -31,7 +31,7 @@ class ReportFortsetzungsantragMapperTest {
                 .containsEntry("P_BEZ", "BEZ")
                 .containsEntry("P_SBL", "SBL")
                 .containsEntry("P_OFFEN", "1")
-                .containsEntry("P_FAG", "FAG");
+                .containsEntry("P_FAG", "1");
     }
 
     @Test
@@ -40,8 +40,8 @@ class ReportFortsetzungsantragMapperTest {
         final ReportFortsetzungsantragDTO dto = new ReportFortsetzungsantragDTO(
                 "",
                 "",
-                "1",
-                "",
+                true,
+                false,
                 ReportFormat.PDF);
 
         // when
@@ -52,7 +52,7 @@ class ReportFortsetzungsantragMapperTest {
                 .hasSize(4)
                 .containsEntry("P_BEZ", null)
                 .containsEntry("P_SBL", null)
-                .containsEntry("P_OFFEN", "")
+                .containsEntry("P_OFFEN", "0")
                 .containsEntry("P_FAG", "1");
     }
 

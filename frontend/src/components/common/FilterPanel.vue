@@ -6,9 +6,9 @@
     @update:model-value="checkOpened"
   >
     <v-expansion-panel
-      :expand-icon="mdiMagnify"
-      :collapse-icon="mdiMagnify"
       class="border rounded-lg"
+      :collapse-icon="mdiMagnify"
+      :expand-icon="mdiMagnify"
     >
       <template #title>
         <div class="d-flex align-center justify-start w-100 mr-2">
@@ -16,34 +16,34 @@
 
           <v-btn
             v-if="isFilterActive"
-            size="small"
-            variant="tonal"
             :prepend-icon="mdiClose"
+            size="small"
             :text="t('component.filterPanel.reset')"
+            variant="tonal"
             @click.stop="resetFilter"
           />
         </div>
       </template>
       <v-expansion-panel-text>
         <slot
-          name="form"
           :filter="filterFormValue"
+          name="form"
           :update-validity="updateFormValidity"
         />
 
         <div class="d-flex justify-end mt-4">
           <v-btn
-            :text="t('component.filterPanel.reset')"
             class="mr-3"
             :disabled="loading || !isFilterActive"
+            :text="t('component.filterPanel.reset')"
             @click="resetFilter"
           />
           <v-btn
+            color="accent"
+            :disabled="!formValid"
+            :loading="loading"
             :text="t('component.filterPanel.showResults')"
             variant="flat"
-            color="accent"
-            :loading="loading"
-            :disabled="!formValid"
             @click="applyFilter"
           />
         </div>

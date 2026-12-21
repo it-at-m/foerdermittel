@@ -118,7 +118,8 @@ class ProjektMapperTest {
         void givenCreateDTO_thenReturnsCorrectEntity() {
             final ProjektCreateDTO dto = new ProjektCreateDTO("1124101", 12, "ABC", "12", 26, 0, 1, null, null, null,
                     "Test Projekt", "Teststraße 1", "Test", true, false, "Testnotiz", null, null, null,
-                    BigDecimal.valueOf(10), BigDecimal.valueOf(20), BigDecimal.valueOf(30));
+                    BigDecimal.valueOf(10), BigDecimal.valueOf(20), BigDecimal.valueOf(30),
+                    null, null, null, null, null, null, null, null, null, null);
 
             final Projekt entity = projektMapper.toEntity(dto);
 
@@ -152,23 +153,24 @@ class ProjektMapperTest {
         void givenUpdateDTO_thenUpdatesEntityFields() {
 
             final ProjektUpdateDTO dto = new ProjektUpdateDTO(
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
                     "Neuer Projektname",
                     "Neue Straße 1",
-                    null,
-                    null,
-                    null,
-                    null,
-                    null,
                     "Neu",
                     true,
                     false,
-                    BigDecimal.valueOf(10),
-                    BigDecimal.valueOf(20),
-                    BigDecimal.valueOf(30),
                     "Neue Notiz",
                     null,
                     null,
-                    null);
+                    null,
+                    BigDecimal.valueOf(10),
+                    BigDecimal.valueOf(20),
+                    BigDecimal.valueOf(30),
+                    null, null, null, null, null, null, null, null, null, null);
 
             // When
             final Projekt entity = projektMapper.toEntity(dto);
