@@ -2,27 +2,27 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="bewilligungApi"
-        :domain-key="domainKey"
-        :enable-actions="true"
-        :should-load-form-context="true"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
-        :form-ref="bewilligungFormRef"
-        :expandable="true"
         :dialog-width="DialogWidth.LARGE"
+        :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
+        :enable-actions="true"
+        :expandable="true"
+        :form-ref="bewilligungFormRef"
+        :handle-create="handleCreate"
+        :handle-delete="handleDelete"
+        :handle-update="handleUpdate"
+        :loading="baseViewLoading"
+        :should-load-form-context="true"
+        :table-headers="headers"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <bewilligung-form
             v-if="bewilligungFormContext"
             ref="bewilligungForm"
-            :model-value="item"
             :bewilligung-form-context="bewilligungFormContext"
             :display-mode="inputDisplayMode"
+            :model-value="item"
             @is-valid="updateValidity"
           />
         </template>
@@ -39,18 +39,18 @@
                 <v-row
                   v-for="detail in getBewilligungenDetails(item)"
                   :key="detail.label"
-                  dense
                   class="mb-0"
+                  dense
                 >
                   <v-col
-                    cols="4"
                     class="py-1 text-medium-emphasis"
+                    cols="4"
                   >
                     {{ detail.label }}
                   </v-col>
                   <v-col
-                    cols="8"
                     class="py-1"
+                    cols="8"
                   >
                     {{ detail.value }}
                   </v-col>
@@ -63,18 +63,18 @@
                 <v-row
                   v-for="detail in getAntragDetails(item)"
                   :key="detail.label"
-                  dense
                   class="mb-0"
+                  dense
                 >
                   <v-col
-                    cols="4"
                     class="py-1 text-medium-emphasis"
+                    cols="4"
                   >
                     {{ detail.label }}
                   </v-col>
                   <v-col
-                    cols="8"
                     class="py-1"
+                    cols="8"
                   >
                     {{ detail.value }}
                   </v-col>

@@ -11,20 +11,20 @@
         md="3"
       >
         <fm-autocomplete
-          :model-value="modelValue.projnr"
-          :items="projektItems"
+          :additional-rules="[projektExists]"
+          density="comfortable"
+          disable-edit
+          :display-mode="displayMode"
           item-title="displayName"
           item-value="projnr"
-          :display-mode="displayMode"
+          :items="projektItems"
           :label="t('model.bewilligung.projnr')"
+          :model-value="modelValue.projnr"
           required
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :additional-rules="[projektExists]"
-          disable-edit
-          density="comfortable"
           @update:model-value="modelValue.projnr = $event"
         />
       </v-col>
@@ -36,27 +36,27 @@
         <v-row>
           <v-col cols="3">
             <fm-text-field
-              :model-value="selectedProjekt.projnr"
-              :label="t('model.bewilligung.projnr')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.projnr')"
+              :model-value="selectedProjekt.projnr"
               rows="1"
             />
           </v-col>
 
           <v-col cols="3">
             <fm-text-field
-              :model-value="selectedProjekt.pname"
-              :label="t('model.bewilligung.pname')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.pname')"
+              :model-value="selectedProjekt.pname"
               rows="1"
             />
           </v-col>
 
           <v-col cols="3">
             <fm-number-input
-              :model-value="selectedProjekt.fobFb"
-              :label="t('model.bewilligung.fobFb')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.fobFb')"
+              :model-value="selectedProjekt.fobFb"
               rows="1"
             />
           </v-col>
@@ -71,21 +71,21 @@
         md="3"
       >
         <fm-autocomplete
-          :model-value="modelValue.antId"
-          :items="antragItems"
+          :additional-rules="[requiredProjektAndAntragRule]"
+          density="comfortable"
+          disable-edit
+          :disabled="!modelValue.projnr"
+          :display-mode="displayMode"
           item-title="displayName"
           item-value="antId"
-          :display-mode="displayMode"
+          :items="antragItems"
           :label="t('model.bewilligung.antId')"
+          :model-value="modelValue.antId"
+          required
+          validation-attribute-key="antId"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="antId"
-          :additional-rules="[requiredProjektAndAntragRule]"
-          :disabled="!modelValue.projnr"
-          disable-edit
-          required
-          density="comfortable"
           @update:model-value="modelValue.antId = $event"
         />
       </v-col>
@@ -97,52 +97,52 @@
         <v-row>
           <v-col cols="3">
             <fm-date-input
-              :model-value="selectedAntrag.antragsdatum"
-              :label="t('model.bewilligung.antragsdatum')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.antragsdatum')"
+              :model-value="selectedAntrag.antragsdatum"
               rows="1"
             />
           </v-col>
 
           <v-col cols="3">
             <fm-text-field
+              :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.antragstyp')"
               :model-value="
                 antragstypList
                   .find(({ value }) => value === selectedAntrag?.antragstyp)
                   ?.title.split(': ')
                   .at(-1)
               "
-              :label="t('model.bewilligung.antragstyp')"
-              :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
 
           <v-col cols="3">
             <fm-number-input
+              :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.zwfkosten')"
               :model-value="selectedAntrag.zwfkosten"
               prefix="€"
-              :label="t('model.bewilligung.zwfkosten')"
-              :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
 
           <v-col cols="3">
             <fm-number-input
+              :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.geskosten')"
               :model-value="selectedAntrag.geskosten"
               prefix="€"
-              :label="t('model.bewilligung.geskosten')"
-              :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
 
           <v-col cols="3">
             <fm-number-input
-              :model-value="selectedAntrag.asuZ"
-              :label="t('model.bewilligung.asuZ')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.asuZ')"
+              :model-value="selectedAntrag.asuZ"
               prefix="€"
               rows="1"
             />
@@ -150,20 +150,20 @@
 
           <v-col cols="3">
             <fm-number-input
+              :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.asuD')"
               :model-value="selectedAntrag.asuD"
               prefix="€"
-              :label="t('model.bewilligung.asuD')"
-              :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
 
           <v-col cols="3">
             <fm-number-input
+              :display-mode="InputDisplayMode.READ"
+              :label="t('model.bewilligung.asuK')"
               :model-value="selectedAntrag.asuK"
               prefix="€"
-              :label="t('model.bewilligung.asuK')"
-              :display-mode="InputDisplayMode.READ"
               rows="1"
             />
           </v-col>
@@ -175,128 +175,128 @@
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.afsatz"
-          :label="t('model.bewilligung.afsatz')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.afsatz')"
           prefix="%"
+          validation-attribute-key="afsatz"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="afsatz"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bfsatz"
-          :label="t('model.bewilligung.bfsatz')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.bfsatz')"
           prefix="%"
+          validation-attribute-key="bfsatz"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bfsatz"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzwfkosten"
-          :label="t('model.bewilligung.bzwfkosten')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.bzwfkosten')"
           prefix="€"
+          validation-attribute-key="bzwfkosten"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bzwfkosten"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzuwendungZ"
-          :label="t('model.bewilligung.bzuwendungZ')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.bzuwendungZ')"
           prefix="€"
+          validation-attribute-key="bzuwendungZ"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bzuwendungZ"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzuwendungD"
-          :label="t('model.bewilligung.bzuwendungD')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.bzuwendungD')"
           prefix="€"
+          validation-attribute-key="bzuwendungD"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bzuwendungD"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.bzuwendungK"
-          :label="t('model.bewilligung.bzuwendungK')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.bzuwendungK')"
           prefix="€"
+          validation-attribute-key="bzuwendungK"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bzuwendungK"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.geszuwendungen"
-          :label="t('model.bewilligung.geszuwendungen')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.geszuwendungen')"
           prefix="€"
+          validation-attribute-key="geszuwendungen"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="geszuwendungen"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.geskonnex"
-          :label="t('model.bewilligung.geskonnex')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.geskonnex')"
           prefix="€"
+          validation-attribute-key="geskonnex"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="geskonnex"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -305,65 +305,66 @@
       <v-col cols="3">
         <fm-text-field
           v-model="modelValue.baktenzeichen"
-          :label="t('model.bewilligung.baktenzeichen')"
+          control-variant="hidden"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.baktenzeichen')"
+          validation-attribute-key="baktenzeichen"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="baktenzeichen"
-          :disabled="!hasProjektAndAntrag"
-          control-variant="hidden"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-date-input
           v-model="modelValue.bdatum"
-          :label="t('model.bewilligung.bdatum')"
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.bdatum')"
+          validation-attribute-key="bdatum"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bdatum"
-          :disabled="!hasProjektAndAntrag"
-          density="comfortable"
         />
       </v-col>
 
       <v-col cols="3">
         <fm-autocomplete
           v-model="modelValue.bzuwart"
+          clearable
+          density="comfortable"
+          :disabled="!hasProjektAndAntrag"
           :items="bzuwartList"
           :label="t('model.bewilligung.bzuwart')"
-          :disabled="!hasProjektAndAntrag"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
       <v-col cols="3">
         <fm-autocomplete
           v-model="modelValue.krw"
-          :items="krwList"
-          :label="t('model.bewilligung.krw')"
-          :disabled="!hasProjektAndAntrag"
           clearable
           density="comfortable"
+          :disabled="!hasProjektAndAntrag"
+          :items="krwList"
+          :label="t('model.bewilligung.krw')"
         />
       </v-col>
     </v-row>
+
     <v-row>
       <v-col cols="12">
         <fm-text-area
           v-model="modelValue.notizen"
-          :label="t('model.bewilligung.notizen')"
+          density="comfortable"
           :display-mode="displayMode"
+          :label="t('model.bewilligung.notizen')"
+          validation-attribute-key="notizen"
           :validation-attribute-map="
             BewilligungCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="notizen"
-          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -388,7 +389,7 @@ import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import {antragstypList, bzuwartList, krisofpList, krwList} from "@/utils/enum-utils.ts";
+import { antragstypList, bzuwartList, krwList } from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
