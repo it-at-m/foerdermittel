@@ -335,11 +335,6 @@
         <fm-autocomplete
           v-model="modelValue.bzuwart"
           :items="bzuwartList"
-          :display-mode="displayMode"
-          :validation-attribute-map="
-            BewilligungCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="bzuwart"
           :label="t('model.bewilligung.bzuwart')"
           :disabled="!hasProjektAndAntrag"
           density="comfortable"
@@ -351,15 +346,10 @@
         <fm-autocomplete
           v-model="modelValue.krw"
           :items="krwList"
-          :display-mode="displayMode"
-          :validation-attribute-map="
-            BewilligungCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="krw"
           :label="t('model.bewilligung.krw')"
           :disabled="!hasProjektAndAntrag"
-          density="comfortable"
           clearable
+          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -398,7 +388,7 @@ import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
-import { antragstypList, bzuwartList, krwList } from "@/utils/enum-utils.ts";
+import {antragstypList, bzuwartList, krisofpList, krwList} from "@/utils/enum-utils.ts";
 
 const { t } = useI18n();
 
