@@ -2,25 +2,25 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="antragApi"
         :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
         :enable-actions="true"
-        :should-load-form-context="true"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
-        :form-ref="antragFormRef"
         :expandable="true"
+        :form-ref="antragFormRef"
+        :handle-create="handleCreate"
+        :handle-delete="handleDelete"
+        :handle-update="handleUpdate"
+        :loading="baseViewLoading"
+        :should-load-form-context="true"
+        :table-headers="headers"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <antrag-form
             v-if="antragFormContext"
             ref="antragForm"
-            :model-value="item"
             :display-mode="inputDisplayMode"
+            :model-value="item"
             :projekte="projekte"
             @is-valid="updateValidity"
           />

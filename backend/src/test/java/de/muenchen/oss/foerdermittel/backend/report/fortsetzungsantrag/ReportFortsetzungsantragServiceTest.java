@@ -54,7 +54,7 @@ class ReportFortsetzungsantragServiceTest {
             // Given
             final String sbl = "1";
             final ReportFortsetzungsantragDTO parameters = new ReportFortsetzungsantragDTO(
-                    sbl, "1", "1", "1", ReportFormat.PDF);
+                    sbl, "1", true, true, ReportFormat.PDF);
 
             final Map<String, Object> jasperParameters = new HashMap<>();
             jasperParameters.put(

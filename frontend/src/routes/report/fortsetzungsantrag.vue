@@ -2,10 +2,10 @@
   <base-view :title="title">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportFortsetzungsantragApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportFortsetzungsantragFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-fortsetzungsantrag-form
@@ -52,10 +52,8 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportFortsetzungsantragRequest> = {
   parameters: {
-    sbl: "",
-    bez: "",
-    fag: "1",
-    ofPro: "1",
+    fag: true,
+    offen: true,
     type: ReportFormat.PDF,
   },
 };

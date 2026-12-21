@@ -1,10 +1,10 @@
 <template>
   <v-checkbox
-    :readonly="canNotEdit"
-    :hide-details="displayMode === InputDisplayMode.READ"
     :class="{
       'pointer-events-none': canNotEdit,
     }"
+    :hide-details="displayMode === InputDisplayMode.READ"
+    :readonly="canNotEdit"
     v-bind="$attrs"
   >
     <template #label>

@@ -2,22 +2,22 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="hhjahrApi"
         :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
         :enable-actions="false"
-        :should-load-form-context="false"
         :expandable="true"
+        :loading="baseViewLoading"
+        :should-load-form-context="false"
+        :table-headers="headers"
       >
         <template #form="{}" />
 
         <template #[`item.hhjahr`]="{ item }">
           <v-chip
             v-tooltip:end="item.hhbezeichnung"
-            label
             :append-icon="mdiArrowTopRight"
+            label
             :to="{
               path: '/haushaltsplanung/haushaltszahlen',
               query: {

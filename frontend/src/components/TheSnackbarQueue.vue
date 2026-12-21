@@ -7,8 +7,8 @@
       <v-layout class="align-center">
         <v-icon
           class="mr-3"
-          size="25"
           :icon="textData.item.icon"
+          size="25"
         />
         <p class="my-0 text-body-large">{{ textData.item.text }}</p>
       </v-layout>

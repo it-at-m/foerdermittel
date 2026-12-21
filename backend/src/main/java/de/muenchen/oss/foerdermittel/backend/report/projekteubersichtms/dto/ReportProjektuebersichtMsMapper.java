@@ -18,8 +18,8 @@ public class ReportProjektuebersichtMsMapper {
         parameters.put("P_FB", ReportControllerUtil.toTrimmedStringOrNull(dto.fb()));
         parameters.put("P_UA", ReportControllerUtil.toTrimmedStringOrNull(dto.ua()));
         parameters.put("P_KURZ", ReportControllerUtil.toTrimmedStringOrNull(dto.kurz()));
-        parameters.put("P_OFFEN", ReportControllerUtil.toTrimmedStringOrNull(dto.offen()));
-        parameters.put("P_VN", ReportControllerUtil.toTrimmedStringOrNull(dto.vn()));
+        parameters.put("P_OFFEN", dto.offen() ? "1" : "0");
+        parameters.put("P_VN", dto.vn() ? "1" : "0");
         parameters.put(
                 "P_KRISOFP",
                 dto.krisofp() != null

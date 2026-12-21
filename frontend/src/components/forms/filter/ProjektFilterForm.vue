@@ -7,9 +7,9 @@
       >
         <fm-text-field
           v-model="modelValue.projnr"
-          :label="t('model.projekt.projnr')"
           clearable
           density="comfortable"
+          :label="t('model.projekt.projnr')"
         />
       </v-col>
 
@@ -19,9 +19,9 @@
       >
         <fm-text-field
           v-model="modelValue.fobFb"
-          :label="t('model.projekt.fobFb')"
           clearable
           density="comfortable"
+          :label="t('model.projekt.fobFb')"
         />
       </v-col>
 
@@ -31,9 +31,9 @@
       >
         <fm-text-field
           v-model="modelValue.kurKurzbez"
-          :label="t('model.projekt.kurKurzbez')"
           clearable
           density="comfortable"
+          :label="t('model.projekt.kurKurzbez')"
         />
       </v-col>
 
@@ -43,9 +43,9 @@
       >
         <fm-text-field
           v-model="modelValue.uasUa"
-          :label="t('model.projekt.uasUa')"
           clearable
           density="comfortable"
+          :label="t('model.projekt.uasUa')"
         />
       </v-col>
 
@@ -55,9 +55,9 @@
       >
         <fm-text-field
           v-model="modelValue.pname"
-          :label="t('model.projekt.pname')"
           clearable
           density="comfortable"
+          :label="t('model.projekt.pname')"
         />
       </v-col>
 
@@ -67,9 +67,9 @@
       >
         <fm-text-field
           v-model="modelValue.pstrasse"
-          :label="t('model.projekt.pstrasse')"
           clearable
           density="comfortable"
+          :label="t('model.projekt.pstrasse')"
         />
       </v-col>
     </v-row>

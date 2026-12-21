@@ -8,30 +8,30 @@
       <v-col cols="3">
         <fm-number-input
           v-model="modelValue.stadtbezirk"
-          :display-mode="displayMode"
-          disable-edit
-          :validation-attribute-map="
-            StadtbezirkCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="stadtbezirk"
           :additional-rules="[
             rules['unique']!(
               stadtbezirkFormContext.stadtbezirke,
               currentStadtbezirk
             ),
           ]"
+          disable-edit
+          :display-mode="displayMode"
           :label="t('model.stadtbezirk.stadtbezirk')"
+          validation-attribute-key="stadtbezirk"
+          :validation-attribute-map="
+            StadtbezirkCreateDTOPropertyValidationAttributesMap
+          "
         />
       </v-col>
       <v-col cols="9">
         <fm-text-field
           v-model="modelValue.bezeichnung"
           :display-mode="displayMode"
+          :label="t('model.stadtbezirk.bezeichnung')"
+          validation-attribute-key="bezeichnung"
           :validation-attribute-map="
             StadtbezirkCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bezeichnung"
-          :label="t('model.stadtbezirk.bezeichnung')"
         />
       </v-col>
     </v-row>
@@ -64,11 +64,10 @@ const modelValue = defineModel<Partial<StadtbezirkResponseDTO>>({
 // Reactivity is intentionally dropped here to maintain the initial state when form gets mounted.
 const currentStadtbezirk = ref(modelValue.value.stadtbezirk);
 
-const { stadtbezirkFormContext, displayMode = InputDisplayMode.CREATE } =
-  defineProps<{
-    stadtbezirkFormContext: DeepReadonly<StadtbezirkFormContext>;
-    displayMode?: InputDisplayMode;
-  }>();
+const { displayMode = InputDisplayMode.CREATE } = defineProps<{
+  stadtbezirkFormContext: DeepReadonly<StadtbezirkFormContext>;
+  displayMode?: InputDisplayMode;
+}>();
 
 const emit = defineEmits<{
   isValid: [boolean | null];

@@ -12,37 +12,37 @@
   >
     <confirm-card
       v-if="dialogMode === 'write'"
-      :title="dialogTitle"
-      :loading="loading"
       :disable-confirm="!isFormSlotValid || !isDirty"
+      :loading="loading"
+      :title="dialogTitle"
       @cancel="requestCloseDialog"
       @confirm="saveItem"
     >
       <slot
-        name="form"
-        :item="activeItem"
-        :update-validity="updateFormValidity"
         :input-display-mode="
           isEditing ? InputDisplayMode.EDIT : InputDisplayMode.CREATE
         "
+        :item="activeItem"
+        name="form"
+        :update-validity="updateFormValidity"
       />
     </confirm-card>
 
     <confirm-card
       v-else-if="dialogMode === 'delete'"
-      :title="t('common.generics.delete', [domainSingular])"
-      :text="t('common.message.confirmDelete', [domainSingular])"
-      :loading="loading"
       :confirm-icon="mdiTrashCan"
       :confirm-text="t('common.action.delete')"
+      :loading="loading"
+      :text="t('common.message.confirmDelete', [domainSingular])"
+      :title="t('common.generics.delete', [domainSingular])"
       @cancel="closeDialog"
       @confirm="deleteItem"
     />
   </v-dialog>
 
   <unsaved-changes-dialog
-    :model-value="showUnsavedChangesDialog"
     :loading="loading"
+    :model-value="showUnsavedChangesDialog"
     @cancel="discardDialogChanges"
     @confirm="continueEditing"
   />
@@ -51,18 +51,18 @@
     <v-card-title class="pa-0">
       <v-row
         align-content="center"
-        justify="center"
         class="mb-4"
+        justify="center"
       >
         <v-col class="d-flex align-center justify-end">
           <v-btn
             v-if="enableActions"
-            variant="flat"
-            color="accent"
-            class="text-body-large"
             :append-icon="mdiPlus"
-            :text="t('common.action.create')"
+            class="text-body-large"
+            color="accent"
             :disabled="loading"
+            :text="t('common.action.create')"
+            variant="flat"
             @click="openCreate"
           />
         </v-col>
@@ -72,14 +72,14 @@
       <filter-panel
         v-if="$slots['filter-form']"
         ref="filterPanelRef"
-        :loading="loading"
-        :filter-default="filterDefault"
         class="flex-grow-0"
+        :filter-default="filterDefault"
+        :loading="loading"
       >
         <template #form="{ filter, updateValidity }">
           <slot
-            name="filter-form"
             :filter="filter"
+            name="filter-form"
             :update-validity="updateValidity"
           />
         </template>
@@ -87,22 +87,22 @@
       <div class="d-flex flex-column flex-grow-1 overflow-x-hidden">
         <v-data-table-server
           v-if="!$slots['filter-form'] || filterPanelFormRef"
+          v-model:expanded="expanded"
           v-model:items-per-page="itemsPerPage"
           v-model:page="page"
           v-model:sort-by="sortBy"
-          v-model:expanded="expanded"
+          class="flex-grow-1 w-100"
+          expand-strategy="single"
           fixed-header
-          :search="search"
           :headers="tableHeadersWithActions"
-          :items="getAllData?.content ?? []"
+          :items="getAllData?.content"
           :items-length="getAllData?.page?.totalElements ?? 0"
           :loading="loading"
-          :show-expand="expandable"
-          expand-strategy="single"
-          class="flex-grow-1 w-100"
           :row-props="{
             class: expandable ? 'cursor-pointer hover-row' : 'cursor-auto',
           }"
+          :search="search"
+          :show-expand="expandable"
           @click:row="onRowClick"
           @update:options="refetchEntities"
         >
@@ -115,8 +115,8 @@
           <!-- Static actions for edit and delete -->
           <template #[`item.actions`]="{ item }">
             <v-icon-btn
-              :icon="mdiPencil"
               class="mr-1"
+              :icon="mdiPencil"
               @click.stop="openEdit(item)"
             />
             <v-icon-btn
@@ -131,9 +131,9 @@
           >
             <div class="pa-10">
               <slot
-                name="form"
-                :item="item"
                 :input-display-mode="InputDisplayMode.READ"
+                :item="item"
+                name="form"
                 :update-validity="undefined"
               />
             </div>
@@ -194,7 +194,6 @@ const showDialog = computed(() => dialogMode.value !== null);
 
 const {
   emptyItemTemplate,
-  filterDefault,
   domainKey,
   loading: loadingProp = false,
   tableHeaders,

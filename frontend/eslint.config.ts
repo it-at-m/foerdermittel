@@ -45,6 +45,13 @@ export default defineConfigWithVueTs(
           },
         },
       ],
+      "vue/attributes-order": [
+        "error",
+        {
+          alphabetical: true,
+          ignoreVBindObject: true,
+        },
+      ],
       // Enforce i18n best practices manually as no stylistic ruleset exists yet
       "@intlify/vue-i18n/no-duplicate-keys-in-locale": ["error"],
       "@intlify/vue-i18n/no-missing-keys-in-other-locales": ["error"],

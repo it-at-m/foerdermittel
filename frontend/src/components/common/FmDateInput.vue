@@ -3,9 +3,9 @@
     v-if="displayMode !== InputDisplayMode.READ"
     ref="inputRef"
     v-model="model"
-    :rules="allRules"
-    :readonly="canNotEdit"
     :menu-props="canNotEdit ? { modelValue: false } : undefined"
+    :readonly="canNotEdit"
+    :rules="allRules"
     v-bind="$attrs"
   >
     <template #label>
@@ -22,11 +22,11 @@
   </v-date-input>
   <v-textarea
     v-else
-    :model-value="formattedModel"
-    :label="label"
     auto-grow
-    readonly
     hide-details
+    :label="label"
+    :model-value="formattedModel"
+    readonly
     variant="plain"
     v-bind="$attrs"
   />

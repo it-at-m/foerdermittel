@@ -11,15 +11,14 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrAbrufVon"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrAbrufVonAdditionalRules"
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.auswertungAbrufe.jahrAbrufVon')"
+          validation-attribute-key="jahrAbrufVon"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrAbrufVon"
-          :additional-rules="jahrAbrufVonAdditionalRules"
-          :label="t('domain.report.auswertungAbrufe.jahrAbrufVon')"
-          density="comfortable"
-          control-variant="hidden"
         />
       </v-col>
 
@@ -29,15 +28,14 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrAbrufBis"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrAbrufBisAdditionalRules"
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.auswertungAbrufe.jahrAbrufBis')"
+          validation-attribute-key="jahrAbrufBis"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrAbrufBis"
-          :additional-rules="jahrAbrufBisAdditionalRules"
-          :label="t('domain.report.auswertungAbrufe.jahrAbrufBis')"
-          density="comfortable"
-          control-variant="hidden"
         />
       </v-col>
 
@@ -47,15 +45,14 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrErhaltVon"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrErhaltVonAdditionalRules"
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.auswertungAbrufe.jahrErhaltVon')"
+          validation-attribute-key="jahrErhaltVon"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrErhaltVon"
-          :additional-rules="jahrErhaltVonAdditionalRules"
-          :label="t('domain.report.auswertungAbrufe.jahrErhaltVon')"
-          density="comfortable"
-          control-variant="hidden"
         />
       </v-col>
 
@@ -65,15 +62,14 @@
       >
         <fm-number-input
           v-model="modelValue.parameters!.jahrErhaltBis"
-          :display-mode="InputDisplayMode.EDIT"
+          :additional-rules="jahrErhaltBisAdditionalRules"
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.auswertungAbrufe.jahrErhaltBis')"
+          validation-attribute-key="jahrErhaltBis"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="jahrErhaltBis"
-          :additional-rules="jahrErhaltBisAdditionalRules"
-          :label="t('domain.report.auswertungAbrufe.jahrErhaltBis')"
-          density="comfortable"
-          control-variant="hidden"
         />
       </v-col>
     </v-row>
@@ -84,16 +80,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sbl"
-          :items="reportAuswertungAbrufeFormContext?.sbls ?? []"
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkslisteTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurzbez"
+          :items="reportAuswertungAbrufeFormContext?.sbls"
           :label="t('domain.report.common.sbl')"
-          density="comfortable"
-          clearable
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -104,16 +96,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bez"
-          :items="reportAuswertungAbrufeFormContext?.bezs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getStadtbezirkTitle"
           item-value="stadtbezirk"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="stadtbezirk"
+          :items="reportAuswertungAbrufeFormContext?.bezs"
           :label="t('domain.report.common.bez')"
-          density="comfortable"
-          clearable
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -124,16 +112,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.fb"
-          :items="reportAuswertungAbrufeFormContext?.fbs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getFoerderbereichTitle"
           item-value="fb"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="fb"
+          :items="reportAuswertungAbrufeFormContext?.fbs"
           :label="t('domain.report.common.fb')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -143,16 +127,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ua"
-          :items="reportAuswertungAbrufeFormContext?.uas ?? []"
+          clearable
+          density="comfortable"
           :item-title="getUnterabschnittTitle"
           item-value="ua"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="ua"
+          :items="reportAuswertungAbrufeFormContext?.uas"
           :label="t('domain.report.common.ua')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -162,16 +142,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.kurz"
-          :items="reportAuswertungAbrufeFormContext?.kurzs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getKurzbezeichnungTitle"
           item-value="kurzbez"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="kurz"
+          :items="reportAuswertungAbrufeFormContext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -182,16 +158,16 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.projnr"
-          :items="reportAuswertungAbrufeFormContext?.projs"
+          clearable
+          density="comfortable"
           :item-title="getProjektTitle"
           item-value="projnr"
+          :items="reportAuswertungAbrufeFormContext?.projs"
+          :label="t('model.projekt.projnr')"
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :label="t('model.projekt.projnr')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -201,13 +177,12 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pname"
-          :display-mode="InputDisplayMode.EDIT"
+          density="comfortable"
+          :label="t('domain.report.common.pname')"
+          validation-attribute-key="pname"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pname"
-          :label="t('domain.report.common.pname')"
-          density="comfortable"
         />
       </v-col>
 
@@ -217,13 +192,12 @@
       >
         <fm-text-field
           v-model="modelValue.parameters!.pstrasse"
-          :display-mode="InputDisplayMode.EDIT"
+          density="comfortable"
+          :label="t('domain.report.common.pstrasse')"
+          validation-attribute-key="pstrasse"
           :validation-attribute-map="
             ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pstrasse"
-          :label="t('domain.report.common.pstrasse')"
-          density="comfortable"
         />
       </v-col>
     </v-row>
@@ -235,11 +209,9 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.fag"
-          :label="t('domain.report.common.fag')"
-          true-value="1"
-          false-value="0"
-          density="compact"
           clearable
+          density="compact"
+          :label="t('domain.report.common.fag')"
         />
       </v-col>
 
@@ -249,11 +221,9 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.offen"
-          :label="t('domain.report.common.offen')"
-          true-value="1"
-          false-value="0"
-          density="compact"
           clearable
+          density="compact"
+          :label="t('domain.report.common.offen')"
         />
       </v-col>
 
@@ -263,11 +233,9 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.ohnebewill"
-          :label="t('domain.report.common.ohnebewill')"
-          true-value="1"
-          false-value="0"
-          density="compact"
           clearable
+          density="compact"
+          :label="t('domain.report.common.ohnebewill')"
         />
       </v-col>
 
@@ -277,11 +245,9 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.erh"
-          :label="t('domain.report.auswertungAbrufe.erh')"
-          true-value="1"
-          false-value="0"
-          density="compact"
           clearable
+          density="compact"
+          :label="t('domain.report.auswertungAbrufe.erh')"
         />
       </v-col>
 
@@ -291,11 +257,9 @@
       >
         <fm-checkbox
           v-model="modelValue.parameters!.nichterh"
-          :label="t('domain.report.auswertungAbrufe.nichtErh')"
-          true-value="1"
-          false-value="0"
-          density="compact"
           clearable
+          density="compact"
+          :label="t('domain.report.auswertungAbrufe.nichtErh')"
         />
       </v-col>
     </v-row>
@@ -306,16 +270,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.ref"
-          :items="reportAuswertungAbrufeFormContext?.refs"
+          clearable
+          density="comfortable"
           :item-title="getReferatTitle"
           item-value="refnr"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="ref"
+          :items="reportAuswertungAbrufeFormContext?.refs"
           :label="t('domain.report.common.ref')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -325,16 +285,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krh"
-          :items="reportAuswertungAbrufeFormContext?.krhs"
+          clearable
+          density="comfortable"
           :item-title="getKrankenhausTitle"
           item-value="krhname"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="krh"
+          :items="reportAuswertungAbrufeFormContext?.krhs"
           :label="t('domain.report.common.krh')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -344,14 +300,10 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.krisofp"
-          :items="krisofpList"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="krisofp"
-          :label="t('domain.report.common.krisofp')"
-          density="comfortable"
           clearable
+          density="comfortable"
+          :items="krisofpList"
+          :label="t('domain.report.common.krisofp')"
         />
       </v-col>
 
@@ -361,16 +313,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.sgt"
-          :items="reportAuswertungAbrufeFormContext?.sgts ?? []"
+          clearable
+          density="comfortable"
           :item-title="getSiedlungsgebietTitle"
           item-value="siedlungsgebiet"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="siedlungsgebiet"
+          :items="reportAuswertungAbrufeFormContext?.sgts"
           :label="t('domain.report.common.sgt')"
-          density="comfortable"
-          clearable
         />
       </v-col>
 
@@ -380,16 +328,12 @@
       >
         <fm-autocomplete
           v-model="modelValue.parameters!.bpg"
-          :items="reportAuswertungAbrufeFormContext?.bpgs ?? []"
+          clearable
+          density="comfortable"
           :item-title="getBauprogrammTitle"
           item-value="bauprogramm"
-          :validation-attribute-map="
-            ReportAuswertungAbrufeDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="bauprogramm"
+          :items="reportAuswertungAbrufeFormContext?.bpgs"
           :label="t('domain.report.common.bpg')"
-          density="comfortable"
-          clearable
         />
       </v-col>
     </v-row>
@@ -400,9 +344,11 @@
       >
         <fm-select
           v-model="modelValue.parameters!.type"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="reportFormatList"
           :label="t('domain.report.common.reportFormat')"
-          density="comfortable"
+          required
         />
       </v-col>
 
@@ -412,9 +358,11 @@
       >
         <fm-select
           v-model="modelValue.parameters!.sort"
+          :additional-rules="[rules.required()]"
+          density="comfortable"
           :items="filteredSortOptions"
           :label="t('domain.report.common.reportSort')"
-          density="comfortable"
+          required
         />
       </v-col>
     </v-row>
@@ -452,7 +400,6 @@ import FmCheckbox from "@/components/common/FmCheckbox.vue";
 import FmNumberInput from "@/components/common/FmNumberInput.vue";
 import FmSelect from "@/components/common/FmSelect.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
-import { InputDisplayMode } from "@/types/InputDisplayMode";
 import {
   enumToList,
   krisofpList,
@@ -467,7 +414,7 @@ const modelValue = defineModel<Partial<GetReportAuswertungAbrufeRequest>>({
   required: true,
 });
 
-const { reportAuswertungAbrufeFormContext } = defineProps<{
+defineProps<{
   reportAuswertungAbrufeFormContext?: DeepReadonly<ReportAuswertungAbrufeFormContext>;
 }>();
 
