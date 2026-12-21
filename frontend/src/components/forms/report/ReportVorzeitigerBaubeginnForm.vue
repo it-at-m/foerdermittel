@@ -1,0 +1,316 @@
+<template>
+  <v-form
+    ref="form"
+    :disabled="!reportVorzeitigerBaubeginnFormContext"
+    @update:model-value="onValidityChanged"
+  >
+    <v-row align="center">
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-number-input
+          v-model="modelValue.parameters!.jahrVon"
+          :additional-rules="jahrVonAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.common.jahrVon')"
+          validation-attribute-key="jahrVon"
+          :validation-attribute-map="
+            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
+          "
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-number-input
+          v-model="modelValue.parameters!.jahrBis"
+          :additional-rules="jahrBisAdditionalRules"
+          clearable
+          control-variant="hidden"
+          density="comfortable"
+          :label="t('domain.report.common.jahrBis')"
+          validation-attribute-key="jahrBis"
+          :validation-attribute-map="
+            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
+          "
+        />
+      </v-col>
+
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.sbl"
+          clearable
+          density="comfortable"
+          :item-title="getStadtbezirkslisteTitle"
+          item-value="kurzbez"
+          :items="reportVorzeitigerBaubeginnFormContext?.sbls"
+          :label="t('domain.report.common.sbl')"
+          @update:model-value="delete modelValue.parameters!.bez"
+        />
+      </v-col>
+
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.bez"
+          clearable
+          density="comfortable"
+          :item-title="getStadtbezirkTitle"
+          item-value="stadtbezirk"
+          :items="reportVorzeitigerBaubeginnFormContext?.bezs"
+          :label="t('domain.report.common.bez')"
+          @update:model-value="delete modelValue.parameters!.sbl"
+        />
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.fb"
+          clearable
+          density="comfortable"
+          :item-title="getFoerderbereichTitle"
+          item-value="fb"
+          :items="reportVorzeitigerBaubeginnFormContext?.fbs"
+          :label="t('domain.report.common.fb')"
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.ua"
+          clearable
+          density="comfortable"
+          :item-title="getUnterabschnittTitle"
+          item-value="ua"
+          :items="reportVorzeitigerBaubeginnFormContext?.uas"
+          :label="t('domain.report.common.ua')"
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.kurz"
+          clearable
+          density="comfortable"
+          :item-title="getKurzbezeichnungTitle"
+          item-value="kurzbez"
+          :items="reportVorzeitigerBaubeginnFormContext?.kurzs"
+          :label="t('domain.report.common.kurz')"
+        />
+      </v-col>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.projnr"
+          clearable
+          density="comfortable"
+          :item-title="getProjektTitle"
+          item-value="projnr"
+          :items="reportVorzeitigerBaubeginnFormContext?.projs"
+          :label="t('model.projekt.projnr')"
+          validation-attribute-key="projnr"
+          :validation-attribute-map="
+            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
+          "
+        />
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <fm-text-field
+          v-model="modelValue.parameters!.pstrasse"
+          clearable
+          density="comfortable"
+          :label="t('domain.report.common.pstrasse')"
+          validation-attribute-key="pstrasse"
+          :validation-attribute-map="
+            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
+          "
+        />
+      </v-col>
+
+      <v-col
+        cols="12"
+        md="6"
+      >
+        <fm-text-field
+          v-model="modelValue.parameters!.pname"
+          clearable
+          density="comfortable"
+          :label="t('domain.report.common.pname')"
+          validation-attribute-key="pname"
+          :validation-attribute-map="
+            ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap
+          "
+        />
+      </v-col>
+    </v-row>
+    <v-row>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-checkbox
+          v-model="modelValue.parameters!.fag"
+          density="compact"
+          :label="t('domain.report.common.fag')"
+        />
+      </v-col>
+
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-checkbox
+          v-model="modelValue.parameters!.notiz"
+          density="compact"
+          :label="t('domain.report.vorzeitigerBaubeginn.notiz')"
+        />
+      </v-col>
+    </v-row>
+
+    <v-row>
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.krisofp"
+          clearable
+          density="comfortable"
+          :items="krisofpList"
+          :label="t('domain.report.common.krisofp')"
+        />
+      </v-col>
+
+      <v-col
+        cols="12"
+        md="3"
+      >
+        <fm-autocomplete
+          v-model="modelValue.parameters!.antragstyp"
+          clearable
+          density="comfortable"
+          :items="antragstypList"
+          :label="t('domain.report.common.antragstyp')"
+        />
+      </v-col>
+    </v-row>
+  </v-form>
+</template>
+
+<script setup lang="ts">
+import type {
+  FoerderbereichFormContextDTO,
+  GetReportVorzeitigerBaubeginnRequest,
+  KurzbezeichnungFormContextDTO,
+  ListennameStadtbezirkslisteFormContextDTO,
+  ProjektBasicFormContextDTO,
+  ReportVorzeitigerBaubeginnFormContext,
+  StadtbezirkFormContextDTO,
+  UnterabschnittFormContextDTO,
+} from "@/apis/generated/foerdermittel-backend";
+import type { DeepReadonly } from "vue";
+import type { VForm } from "vuetify/components";
+
+import { computed, useTemplateRef } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRules } from "vuetify";
+
+import { ReportVorzeitigerBaubeginnDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
+import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
+import FmCheckbox from "@/components/common/FmCheckbox.vue";
+import FmNumberInput from "@/components/common/FmNumberInput.vue";
+import FmTextField from "@/components/common/FmTextField.vue";
+import { antragstypList, krisofpList } from "@/utils/enum-utils.ts";
+
+const { t } = useI18n();
+
+const rules = useRules();
+
+const modelValue = defineModel<Partial<GetReportVorzeitigerBaubeginnRequest>>({
+  required: true,
+});
+
+defineProps<{
+  reportVorzeitigerBaubeginnFormContext?: DeepReadonly<ReportVorzeitigerBaubeginnFormContext>;
+}>();
+
+const emit = defineEmits<{
+  isValid: [boolean | null];
+}>();
+
+function onValidityChanged(newIsValid: boolean | null) {
+  emit("isValid", newIsValid);
+}
+
+function getStadtbezirkslisteTitle(
+  item: ListennameStadtbezirkslisteFormContextDTO
+) {
+  return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
+}
+
+function getStadtbezirkTitle(item: StadtbezirkFormContextDTO) {
+  return item ? `${item.stadtbezirk} (${item.bezeichnung})` : "";
+}
+
+function getFoerderbereichTitle(item: FoerderbereichFormContextDTO) {
+  return item ? `${item.fb} (${item.bezeichnung})` : "";
+}
+
+function getUnterabschnittTitle(item: UnterabschnittFormContextDTO) {
+  return item ? `${item.ua} (${item.bezeichnung})` : "";
+}
+
+function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
+  return item ? `${item.kurzbez} (${item.bezeichnung})` : "";
+}
+
+function getProjektTitle(item: ProjektBasicFormContextDTO) {
+  return item ? `${item.projnr} (${item.pname}, ${item.pstrasse})` : "";
+}
+
+const formRef = useTemplateRef<VForm>("form");
+async function validate() {
+  if (formRef.value) {
+    await formRef.value.validate();
+  }
+}
+defineExpose({
+  validate,
+});
+
+const jahrVonAdditionalRules = computed(() => {
+  const jahrBis = modelValue.value.parameters?.jahrBis;
+  const rule = jahrBis != null && rules["max"]?.(jahrBis, false);
+  return rule ? [rule] : [];
+});
+
+const jahrBisAdditionalRules = computed(() => {
+  const jahrVon = modelValue.value.parameters?.jahrVon;
+  const rule = jahrVon != null && rules["min"]?.(jahrVon, false);
+  return rule ? [rule] : [];
+});
+</script>

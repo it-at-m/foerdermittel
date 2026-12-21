@@ -331,6 +331,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.report.ausstGenehmigungVorzBeginn"),
+        props: {
+          to: "/report/vorzeitigerbaubeginn",
+        },
       },
       {
         title: t("domain.report.bewilligungAuszahlungProjekt.modelName"),

@@ -2152,31 +2152,31 @@ paths:
                 $ref: "#/components/schemas/SiedlungsgebietFormContext"
       security:
       - bearerAuth: []
-  /report/unbedenklichkeitsantraege/form-context:
+  /report/vorzeitigerbaubeginn/form-context:
     get:
       tags:
-      - report-unbedenklichkeits-antraege-controller
-      operationId: getReportUnbedenklichkeitsAntraegeFormContext
+      - report-vorzeitiger-baubeginn-controller
+      operationId: getReportVorzeitigerBaubeginnFormContext
       responses:
         "200":
           description: OK
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ReportUnbedenklichkeitsAntraegeFormContext"
+                $ref: "#/components/schemas/ReportVorzeitigerBaubeginnFormContext"
       security:
       - bearerAuth: []
-  /report/unbedenklichkeitsantraege/:
+  /report/vorzeitigerbaubeginn/:
     get:
       tags:
-      - report-unbedenklichkeits-antraege-controller
-      operationId: getReportUnbedenklichkeitsAntraege
+      - report-vorzeitiger-baubeginn-controller
+      operationId: getReportVorzeitigerBaubeginn
       parameters:
       - name: parameters
         in: query
         required: true
         schema:
-          $ref: "#/components/schemas/ReportUnbedenklichkeitsAntraegeDTO"
+          $ref: "#/components/schemas/ReportVorzeitigerBaubeginnDTO"
       responses:
         "200":
           description: OK
@@ -4996,7 +4996,7 @@ components:
           type: string
         pstrasse:
           type: string
-    ReportUnbedenklichkeitsAntraegeFormContext:
+    ReportVorzeitigerBaubeginnFormContext:
       required:
       - bezs
       - fbs
@@ -5055,13 +5055,10 @@ components:
         bezeichnung:
           type: string
           description: ""
-    ReportUnbedenklichkeitsAntraegeDTO:
+    ReportVorzeitigerBaubeginnDTO:
       required:
       - fag
-      - frist
       - notiz
-      - offen
-      - unbed
       type: object
       properties:
         jahrVon:
@@ -5096,18 +5093,14 @@ components:
           maxLength: 7
           minLength: 0
           type: string
-        notiz:
-          type: boolean
         fag:
           type: boolean
-        offen:
-          type: boolean
-        frist:
-          type: boolean
-        unbed:
+        notiz:
           type: boolean
         krisofp:
           $ref: "#/components/schemas/Krisofp"
+        antragstyp:
+          $ref: "#/components/schemas/Antragstyp"
     ReportStichworteFormContext:
       required:
       - bereiche
@@ -5317,6 +5310,7 @@ components:
             $ref: "#/components/schemas/ProjektBasicFormContextDTO"
     ReportProjektuebersichtDTO:
       required:
+      - notiz
       - projnr
       type: object
       properties:
@@ -5491,6 +5485,7 @@ components:
       - REFERAT_JAHR
     ReportBewilligungAuszahlungProjektDTO:
       required:
+      - erfolgt
       - projnr
       type: object
       properties:
