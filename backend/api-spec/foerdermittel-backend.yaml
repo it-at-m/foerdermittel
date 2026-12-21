@@ -4043,12 +4043,6 @@ components:
         nichtRelevant:
           type: boolean
     BewilligungUpdateDTO:
-      required:
-      - afsatz
-      - bfsatz
-      - bzwfkosten
-      - geskonnex
-      - geszuwendungen
       type: object
       properties:
         afsatz:
@@ -4860,12 +4854,6 @@ components:
           type: boolean
     BewilligungCreateDTO:
       required:
-      - afsatz
-      - antId
-      - bfsatz
-      - bzwfkosten
-      - geskonnex
-      - geszuwendungen
       - projnr
       type: object
       properties:
