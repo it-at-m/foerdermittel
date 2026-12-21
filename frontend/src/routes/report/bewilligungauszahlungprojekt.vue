@@ -2,10 +2,10 @@
   <base-view :title="t('domain.report.bewilligungAuszahlungProjekt.modelName')">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportBewilligungAuszahlungProjektApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportBewilligungAuszahlungProjektFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-bewilligung-auszahlung-projekt-form

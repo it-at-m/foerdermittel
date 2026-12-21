@@ -8,17 +8,16 @@
       <v-col cols="3">
         <fm-autocomplete
           v-model="modelValue.projnr"
-          :items="projektItems"
+          disable-edit
+          :display-mode="displayMode"
           item-title="displayName"
           item-value="projnr"
-          :display-mode="displayMode"
+          :items="projektItems"
           :label="t('model.archiv.projnr')"
-          :rules="[rules.required()]"
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             ArchivCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
         />
       </v-col>
     </v-row>
@@ -27,27 +26,27 @@
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.speicherDatum"
+          clearable
           :display-mode="displayMode"
           :label="t('model.archiv.speicherDatum')"
-          clearable
         />
       </v-col>
 
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.mikroDatPlan"
+          clearable
           :display-mode="displayMode"
           :label="t('model.archiv.mikroDatPlan')"
-          clearable
         />
       </v-col>
 
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.mikroDat"
+          clearable
           :display-mode="displayMode"
           :label="t('model.archiv.mikroDat')"
-          clearable
         />
       </v-col>
     </v-row>
@@ -91,7 +90,6 @@ import type { VForm } from "vuetify/components";
 
 import { computed, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
-import { useRules } from "vuetify";
 
 import { ArchivCreateDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
 import FmAutocomplete from "@/components/common/FmAutocomplete.vue";
@@ -101,7 +99,6 @@ import FmTextArea from "@/components/common/FmTextArea.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 
 const { t } = useI18n();
-const rules = useRules();
 
 const { projekte, displayMode = InputDisplayMode.CREATE } = defineProps<{
   projekte: ProjektFormContextDTO[];

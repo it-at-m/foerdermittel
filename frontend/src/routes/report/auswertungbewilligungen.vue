@@ -2,10 +2,10 @@
   <base-view :title="title">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportAuswertungBewilligungenApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportAuswertungBewilligungenFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-auswertung-bewilligungen-form
@@ -56,19 +56,9 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportAuswertungBewilligungenRequest> = {
   parameters: {
-    sbl: "",
-    bez: "",
-    fb: "",
-    ua: "",
-    kurz: "",
-    pname: "",
-    pstrasse: "",
-    projnr: "",
-    sgt: "",
-    bpg: "",
-    fag: "0",
-    erfolgt: "0",
-    notizen: "0",
+    fag: false,
+    erfolgt: false,
+    notizen: false,
     sort: ReportAuswertungBewilligungenSort.FOERDERBEREICH_PROJEKTNUMMER_BEWILLIGTAM,
     type: ReportFormat.PDF,
   },

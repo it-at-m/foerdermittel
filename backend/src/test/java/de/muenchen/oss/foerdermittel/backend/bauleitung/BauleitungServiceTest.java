@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungCreateDTO;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungFormContextDTO;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungMapper;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungResponseDTO;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.dto.BauleitungUpdateDTO;
@@ -187,5 +188,29 @@ class BauleitungServiceTest {
             assertThat(formContext.bauleitungen()).isEqualTo(allBauleitungen);
         }
 
+    }
+
+    @Nested
+    class GetBauleitungFormContextDTOs {
+
+        @Test
+        void givenEntitiesExist_thenReturnFormContextDTOs() {
+            // Given
+            final List<Bauleitung> entities = List.of(new Bauleitung(), new Bauleitung());
+            final List<BauleitungFormContextDTO> expectedDTOs = List.of(
+                    new BauleitungFormContextDTO("1", "Test 1"),
+                    new BauleitungFormContextDTO("2", "Test 2"));
+
+            when(bauleitungRepository.findAllByOrderByBauleitungAsc()).thenReturn(entities);
+            when(bauleitungMapper.toFormContext(entities)).thenReturn(expectedDTOs);
+
+            // When
+            final List<BauleitungFormContextDTO> result = unitUnderTest.getBauleitungFormContextDTOs();
+
+            // Then
+            verify(bauleitungRepository, times(1)).findAllByOrderByBauleitungAsc();
+            verify(bauleitungMapper, times(1)).toFormContext(entities);
+            assertThat(result).isEqualTo(expectedDTOs);
+        }
     }
 }

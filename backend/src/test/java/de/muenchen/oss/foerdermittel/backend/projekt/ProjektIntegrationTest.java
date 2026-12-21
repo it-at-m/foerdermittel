@@ -8,6 +8,8 @@ import static org.mockito.Mockito.when;
 
 import de.muenchen.oss.foerdermittel.backend.TestSecurityConfiguration;
 import de.muenchen.oss.foerdermittel.backend.TestUtils;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.Bauleitung;
+import de.muenchen.oss.foerdermittel.backend.bauleitung.BauleitungRepository;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.Bauprogramm;
 import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammRepository;
 import de.muenchen.oss.foerdermittel.backend.common.AuditableEntity_;
@@ -27,6 +29,7 @@ import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkRepository;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.Unterabschnitt;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittRepository;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -102,6 +105,9 @@ class ProjektIntegrationTest {
     @Autowired
     private BauprogrammRepository bauprogrammRepository;
 
+    @Autowired
+    private BauleitungRepository bauleitungRepository;
+
     @BeforeEach
     public void setUp() {
         when(auditorAware.getCurrentAuditor()).thenReturn(Optional.of("test"));
@@ -128,6 +134,9 @@ class ProjektIntegrationTest {
         final Bauprogramm bauprogramm = new Bauprogramm(BigDecimal.ONE, "Test");
         bauprogrammRepository.save(bauprogramm);
 
+        final Bauleitung bauleitung = new Bauleitung("T", "Test");
+        bauleitungRepository.save(bauleitung);
+
         final Projekt exampleEntity = new Projekt();
         exampleEntity.setProjnr(EXISTING_PROJNR);
         exampleEntity.setJahr("24");
@@ -143,6 +152,7 @@ class ProjektIntegrationTest {
         exampleEntity.setBpgBauprogramm(bauprogramm);
         exampleEntity.setKauf(false);
         exampleEntity.setRefinanzierbar(true);
+        exampleEntity.setBauleitung(bauleitung);
 
         ReflectionTestUtils.setField(exampleEntity, AuditableEntity_.ANLAGEVON, "test");
         ReflectionTestUtils.setField(exampleEntity, AuditableEntity_.ANLAGEDATUM, LocalDateTime.now());
@@ -228,6 +238,7 @@ class ProjektIntegrationTest {
             assertThat(result.kurzs()).hasSize(1);
             assertThat(result.bpgs()).hasSize(1);
             assertThat(result.sgts()).hasSize(1);
+            assertThat(result.baus()).hasSize(1);
         }
 
         private static Stream<Arguments> authorizationMappings() {
@@ -254,7 +265,8 @@ class ProjektIntegrationTest {
 
         private static ProjektCreateDTO createProjektDTO(final String projnr) {
             return new ProjektCreateDTO(projnr, 99, "KB1", "L", 26, 0, 1, 99, null, 1, "Projektname",
-                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null);
+                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null);
         }
 
         private static ProjektCreateDTO createProjektDTO(final String projnr, final String kurzbez) {
@@ -263,7 +275,8 @@ class ProjektIntegrationTest {
 
         private static ProjektCreateDTO createProjektDTO(final String projnr, final String kurzbez, final String pname) {
             return new ProjektCreateDTO(projnr, 99, kurzbez, "L", 26, 0, 1, 99, null, 1, pname,
-                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null);
+                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null);
         }
 
         private static Stream<Arguments> invalidInputRequests() {
@@ -272,6 +285,24 @@ class ProjektIntegrationTest {
                     arguments("kurzbez too long", createProjektDTO(NON_PROJNR, "ABCD")),
                     arguments("kurzbez too short", createProjektDTO(NON_PROJNR, "")),
                     arguments("pname too long", createProjektDTO(NON_PROJNR, "ABC", "a".repeat(101))));
+        }
+
+        @Test
+        void givenBauendeWithoutBaubeendet_thenReturnBadRequest() {
+            final ProjektCreateDTO requestDTO = new ProjektCreateDTO(NON_PROJNR, 99, "KB1", "L", 26, 0, 1,
+                    99, null, 1, "Projektname", "Projektstraße 1", "Test", true, false, "Testnotiz",
+                    1, null, null, null, null, null, null, null, null, null, null,
+                    LocalDate.of(2026, 1, 10), null, null, null, null);
+
+            restTestClient.post()
+                    .uri("/projekte")
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(requestDTO)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .exchange()
+                    .expectStatus().isBadRequest();
+
+            assertThat(projektRepository.findById(NON_PROJNR)).isEmpty();
         }
 
         @Test
@@ -374,8 +405,29 @@ class ProjektIntegrationTest {
     class UpdateProjekt {
 
         private static ProjektUpdateDTO createValidProjektUpdateDTO() {
-            return new ProjektUpdateDTO("Neuer Projektname", "Neue Projektstraße 1", 99, 99, null, "KB1", 1,
-                    "Test", true, false, null, null, null, "Aktualisierte Notiz", 1, null, null);
+            return new ProjektUpdateDTO(99, "KB1", 99, null, 1, "Neuer Projektname", "Neue Projektstraße 1",
+                    "Test", true, false, "Aktualisierte Notiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null);
+        }
+
+        @Test
+        void givenBaubeendetWithoutBauende_thenReturnBadRequest() {
+            final ProjektUpdateDTO requestDTO = new ProjektUpdateDTO(99, "KB1", 99, null, 1, "Neuer Projektname",
+                    "Neue Projektstraße 1", "Test", true, false, "Aktualisierte Notiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, Baubeendet.E, null, null, null);
+
+            restTestClient.put()
+                    .uri("/projekte/{id}", EXISTING_PROJNR)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
+                    .body(requestDTO)
+                    .accept(MediaType.APPLICATION_JSON)
+                    .exchange()
+                    .expectStatus().isBadRequest();
+
+            final Projekt saved = projektRepository.findById(EXISTING_PROJNR).orElseThrow();
+            assertThat(saved.getBauende()).isNull();
+            assertThat(saved.getBaubeendet()).isNull();
+            assertThat(saved.getPname()).isEqualTo("Projektname");
         }
 
         @Test

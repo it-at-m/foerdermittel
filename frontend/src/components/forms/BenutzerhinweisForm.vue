@@ -8,36 +8,36 @@
         <fm-text-area
           v-model="modelValue.funktionsbeschreibung"
           :display-mode="displayMode"
+          :label="t('model.benutzerhinweis.funktionsbeschreibung')"
           :rows="20"
+          validation-attribute-key="funktionsbeschreibung"
           :validation-attribute-map="
             BenutzerhinweisCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="funktionsbeschreibung"
-          :label="t('model.benutzerhinweis.funktionsbeschreibung')"
         />
       </v-col>
       <v-col cols="4">
         <fm-text-area
           v-model="modelValue.bedienung"
           :display-mode="displayMode"
+          :label="t('model.benutzerhinweis.bedienung')"
           :rows="20"
+          validation-attribute-key="bedienung"
           :validation-attribute-map="
             BenutzerhinweisCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bedienung"
-          :label="t('model.benutzerhinweis.bedienung')"
         />
       </v-col>
       <v-col cols="4">
         <fm-text-area
           v-model="modelValue.pruefungVorgaben"
           :display-mode="displayMode"
+          :label="t('model.benutzerhinweis.pruefungVorgaben')"
           :rows="20"
+          validation-attribute-key="pruefungVorgaben"
           :validation-attribute-map="
             BenutzerhinweisCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="pruefungVorgaben"
-          :label="t('model.benutzerhinweis.pruefungVorgaben')"
         />
       </v-col>
     </v-row>

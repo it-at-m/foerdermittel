@@ -2,26 +2,27 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :filter-default="FILTER_DEFAULT"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="projektApi"
-        :domain-key="domainKey"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
-        :form-ref="projektFormRef"
-        should-load-form-context
-        :expandable="true"
+        :dialog-height="950"
         :dialog-width="DialogWidth.LARGE"
+        :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
+        :expandable="true"
+        :filter-default="FILTER_DEFAULT"
+        :form-ref="projektFormRef"
+        :handle-create="handleCreate"
+        :handle-delete="handleDelete"
+        :handle-update="handleUpdate"
+        :loading="baseViewLoading"
+        should-load-form-context
+        :table-headers="headers"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <projekt-form
             v-if="projektFormContext"
             ref="projektForm"
-            :model-value="item"
             :display-mode="inputDisplayMode"
+            :model-value="item"
             :projekt-form-context="projektFormContext"
             @is-valid="updateValidity"
           />
@@ -178,6 +179,16 @@ const EMPTY_ITEM_TEMPLATE: Partial<ProjektResponseDTO> = {
   bpgBauprogramm: undefined,
   krisofp: undefined,
   krhzweck: undefined,
+  bauleitung: undefined,
+  bauleitungkontakt: "",
+  bauvergabe1: undefined,
+  baubeginn: undefined,
+  baumitteilung: undefined,
+  bauende: undefined,
+  baubeendet: undefined,
+  psbaubuch: "",
+  psbaunr: "",
+  psbauref: undefined,
 };
 
 const FILTER_DEFAULT: Partial<ProjektFilter> = {

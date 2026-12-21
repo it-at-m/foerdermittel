@@ -18,14 +18,14 @@ class ReportProjektuebersichtMsMapperTest {
     void givenReportProjektuebersichtMsDTO_thenReturnsCorrectParameters() {
         // given
         final ReportProjektuebersichtMsDTO dto = new ReportProjektuebersichtMsDTO(
-                "1999",
+                1999,
                 "1",
                 "1",
                 "1",
                 "1",
                 "KB1",
-                "0",
-                "0",
+                false,
+                false,
                 X,
                 "1",
                 "1",
@@ -56,14 +56,14 @@ class ReportProjektuebersichtMsMapperTest {
     void givenReportProjektuebersichtMsDTOWithBlankValues_thenReturnsNullParameters() {
         // given
         final ReportProjektuebersichtMsDTO dto = new ReportProjektuebersichtMsDTO(
+                null,
                 "",
                 "",
                 "",
                 "",
                 "",
-                "",
-                "",
-                "",
+                false,
+                false,
                 null,
                 "",
                 "",
@@ -82,8 +82,8 @@ class ReportProjektuebersichtMsMapperTest {
                 .containsEntry("P_FB", null)
                 .containsEntry("P_UA", null)
                 .containsEntry("P_KURZ", null)
-                .containsEntry("P_OFFEN", null)
-                .containsEntry("P_VN", null)
+                .containsEntry("P_OFFEN", "0")
+                .containsEntry("P_VN", "0")
                 .containsEntry("P_KRISOFP", null)
                 .containsEntry("P_SGT", null)
                 .containsEntry("P_BPG", null);

@@ -8,17 +8,17 @@
       <v-col cols="6">
         <fm-autocomplete
           v-model="modelValue.projnr"
-          :items="projektItems"
+          :additional-rules="[projektExists, antragstypUnique]"
+          disable-edit
+          :display-mode="displayMode"
           item-title="displayName"
           item-value="projnr"
-          :display-mode="displayMode"
+          :items="projektItems"
           :label="t('model.antrag.projnr')"
+          validation-attribute-key="projnr"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="projnr"
-          :additional-rules="[projektExists, antragstypUnique]"
-          :disable-edit="displayMode === InputDisplayMode.EDIT"
         />
       </v-col>
       <v-col
@@ -28,25 +28,25 @@
         <v-row>
           <v-col cols="5">
             <fm-text-field
-              :model-value="selectedProjekt.pname"
-              :label="t('model.antrag.pname')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.antrag.pname')"
+              :model-value="selectedProjekt.pname"
               rows="1"
             />
           </v-col>
           <v-col cols="5">
             <fm-text-field
-              :model-value="selectedProjekt.pstrasse"
-              :label="t('model.antrag.pstrasse')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.antrag.pstrasse')"
+              :model-value="selectedProjekt.pstrasse"
               rows="1"
             />
           </v-col>
           <v-col cols="2">
             <fm-number-input
-              :model-value="selectedProjekt.fobFb"
-              :label="t('model.antrag.fobFb')"
               :display-mode="InputDisplayMode.READ"
+              :label="t('model.antrag.fobFb')"
+              :model-value="selectedProjekt.fobFb"
               rows="1"
             />
           </v-col>
@@ -58,30 +58,26 @@
       <v-col cols="4">
         <fm-autocomplete
           v-model="modelValue.antragstyp"
-          :items="antragstypList"
-          :display-mode="displayMode"
-          :label="t('model.antrag.antragstyp')"
-          :validation-attribute-map="
-            AntragCreateDTOPropertyValidationAttributesMap
-          "
-          name="antragstyp"
-          validation-attribute-key="antragstyp"
-          :required="true"
           :additional-rules="[rules.required(), antragstypUnique]"
           :disabled="noProjekt"
+          :display-mode="displayMode"
+          :items="antragstypList"
+          :label="t('model.antrag.antragstyp')"
+          name="antragstyp"
+          required
           @update:model-value="onAntragstypChanged"
         />
       </v-col>
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.antragsdatum"
-          name="antragsdatum"
-          :required="!isU"
-          :display-mode="displayMode"
-          :disabled="locked || isU"
-          :label="t('model.antrag.antragsdatum')"
           :additional-rules="[antragsdatumRequired]"
           clearable
+          :disabled="locked || isU"
+          :display-mode="displayMode"
+          :label="t('model.antrag.antragsdatum')"
+          name="antragsdatum"
+          :required="!isU"
         />
       </v-col>
     </v-row>
@@ -90,34 +86,34 @@
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.unbeddat"
-          name="unbeddat"
-          :required="isU"
-          :display-mode="displayMode"
-          :disabled="locked || !isU"
-          :label="t('model.antrag.unbeddat')"
           :additional-rules="[unbeddatRequired]"
           clearable
+          :disabled="locked || !isU"
+          :display-mode="displayMode"
+          :label="t('model.antrag.unbeddat')"
+          name="unbeddat"
+          :required="isU"
         />
       </v-col>
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.unbedja"
-          name="unbedja"
-          :required="!!modelValue.unbedbis"
-          :display-mode="displayMode"
-          :disabled="locked || !isU"
-          :label="t('model.antrag.unbedja')"
           :additional-rules="[unbedjaRequired]"
           clearable
+          :disabled="locked || !isU"
+          :display-mode="displayMode"
+          :label="t('model.antrag.unbedja')"
+          name="unbedja"
+          :required="!!modelValue.unbedbis"
         />
       </v-col>
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.unbedbis"
-          :display-mode="displayMode"
-          :disabled="locked || !isU"
-          :label="t('model.antrag.unbedbis')"
           clearable
+          :disabled="locked || !isU"
+          :display-mode="displayMode"
+          :label="t('model.antrag.unbedbis')"
         />
       </v-col>
     </v-row>
@@ -126,31 +122,31 @@
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.geskosten"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
           class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
           :label="t('model.antrag.geskosten')"
+          prefix="€"
+          validation-attribute-key="geskosten"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="geskosten"
         />
       </v-col>
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.zwfkosten"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
           class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
           :label="t('model.antrag.zwfkosten')"
+          prefix="€"
+          validation-attribute-key="zwfkosten"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="zwfkosten"
         />
       </v-col>
     </v-row>
@@ -159,52 +155,52 @@
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.asuZ"
-          name="asuZ"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
-          class="currency-input"
-          :label="t('model.antrag.asuZ')"
           :additional-rules="[amountRequested]"
+          class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
+          :label="t('model.antrag.asuZ')"
+          name="asuZ"
+          prefix="€"
+          validation-attribute-key="asuZ"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="asuZ"
         />
       </v-col>
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.asuD"
-          name="asuD"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
-          class="currency-input"
-          :label="t('model.antrag.asuD')"
           :additional-rules="[amountRequested]"
+          class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
+          :label="t('model.antrag.asuD')"
+          name="asuD"
+          prefix="€"
+          validation-attribute-key="asuD"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="asuD"
         />
       </v-col>
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.asuK"
-          name="asuK"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
-          class="currency-input"
-          :label="t('model.antrag.asuK')"
           :additional-rules="[amountRequested]"
+          class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
+          :label="t('model.antrag.asuK')"
+          name="asuK"
+          prefix="€"
+          validation-attribute-key="asuK"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="asuK"
         />
       </v-col>
     </v-row>
@@ -213,46 +209,46 @@
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.bvorSuZ"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
           class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
           :label="t('model.antrag.bvorSuZ')"
+          prefix="€"
+          validation-attribute-key="bvorSuZ"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bvorSuZ"
         />
       </v-col>
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.bvorSuD"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
           class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
           :label="t('model.antrag.bvorSuD')"
+          prefix="€"
+          validation-attribute-key="bvorSuD"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bvorSuD"
         />
       </v-col>
       <v-col cols="4">
         <fm-number-input
           v-model="modelValue.bvorSuK"
-          :display-mode="displayMode"
-          :disabled="locked"
-          prefix="€"
-          grouping
           class="currency-input"
+          :disabled="locked"
+          :display-mode="displayMode"
+          grouping
           :label="t('model.antrag.bvorSuK')"
+          prefix="€"
+          validation-attribute-key="bvorSuK"
           :validation-attribute-map="
             AntragCreateDTOPropertyValidationAttributesMap
           "
-          validation-attribute-key="bvorSuK"
         />
       </v-col>
     </v-row>
@@ -261,18 +257,18 @@
       <v-col cols="4">
         <fm-checkbox
           v-model="modelValue.vorzbeg"
-          :display-mode="displayMode"
           :disabled="locked"
+          :display-mode="displayMode"
           :label="t('model.antrag.vorzbeg')"
         />
       </v-col>
       <v-col cols="4">
         <fm-date-input
           v-model="modelValue.vbdatum"
-          :display-mode="displayMode"
-          :disabled="locked"
-          :label="t('model.antrag.vbdatum')"
           clearable
+          :disabled="locked"
+          :display-mode="displayMode"
+          :label="t('model.antrag.vbdatum')"
         />
       </v-col>
     </v-row>
@@ -281,8 +277,8 @@
       <v-col cols="12">
         <fm-text-area
           v-model="modelValue.notizen"
-          :display-mode="displayMode"
           :disabled="locked"
+          :display-mode="displayMode"
           :label="t('model.antrag.notizen')"
         />
       </v-col>
@@ -290,8 +286,8 @@
 
     <v-row v-if="modelValue.anlagedatum">
       <v-col
-        cols="12"
         class="text-caption"
+        cols="12"
       >
         <div>
           {{

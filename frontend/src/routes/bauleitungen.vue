@@ -2,25 +2,25 @@
   <base-view :domain-key="domainKey">
     <template #default="{ baseViewLoading }">
       <crud-card
-        :empty-item-template="EMPTY_ITEM_TEMPLATE"
-        :loading="baseViewLoading"
-        :table-headers="headers"
         :api="bauleitungApi"
         :domain-key="domainKey"
+        :empty-item-template="EMPTY_ITEM_TEMPLATE"
         :enable-actions="isAdmin"
-        :should-load-form-context="isAdmin"
-        :handle-create="handleCreate"
-        :handle-update="handleUpdate"
-        :handle-delete="handleDelete"
         :form-ref="bauleitungFormRef"
+        :handle-create="handleCreate"
+        :handle-delete="handleDelete"
+        :handle-update="handleUpdate"
+        :loading="baseViewLoading"
+        :should-load-form-context="isAdmin"
+        :table-headers="headers"
       >
         <template #form="{ item, updateValidity, inputDisplayMode }">
           <bauleitung-form
             v-if="bauleitungFormContext"
             ref="bauleitungForm"
-            :model-value="item"
-            :display-mode="inputDisplayMode"
             :bauleitung-form-context="bauleitungFormContext"
+            :display-mode="inputDisplayMode"
+            :model-value="item"
             @is-valid="updateValidity"
           />
         </template>

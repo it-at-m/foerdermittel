@@ -2,10 +2,10 @@
   <base-view :title="title">
     <template #default="{ baseViewLoading }">
       <report-card
-        :empty-form-template="EMPTY_FORM_TEMPLATE"
-        :loading="baseViewLoading"
         :api="reportProjektuebersichtMsApi"
+        :empty-form-template="EMPTY_FORM_TEMPLATE"
         :form-ref="reportProjektuebersichtMsFormRef"
+        :loading="baseViewLoading"
       >
         <template #form="{ item, updateValidity }">
           <report-projektuebersicht-ms-form
@@ -55,16 +55,8 @@ const title = t("common.generics.reportTitle", [
 
 const EMPTY_FORM_TEMPLATE: Partial<GetReportProjektuebersichtMsRequest> = {
   parameters: {
-    jahr: "",
-    sbl: "",
-    bez: "",
-    fb: "",
-    ua: "",
-    kurz: "",
-    offen: "",
-    vn: "",
-    sgt: "",
-    bpg: "",
+    offen: false,
+    vn: false,
     sort: ReportProjektuebersichtMsSort.FBPROJNR,
     type: ReportFormat.PDF,
   },

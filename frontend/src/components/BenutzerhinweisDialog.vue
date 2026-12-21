@@ -1,21 +1,21 @@
 <template>
   <div>
     <unsaved-changes-dialog
-      :model-value="showUnsavedChangesDialog"
       :loading="loading"
+      :model-value="showUnsavedChangesDialog"
       @cancel="closeDialog"
       @confirm="continueEditing"
     />
     <v-dialog
-      :model-value="showDialog"
       :max-width="DialogWidth.LARGE"
+      :model-value="showDialog"
     >
       <confirm-card
         v-if="displayMode"
-        :title="dialogTitle"
-        :loading="loading"
         :disable-confirm="!isFormValid || !isDirty"
         :hide-confirm="displayMode === InputDisplayMode.READ"
+        :loading="loading"
+        :title="dialogTitle"
         @cancel="requestCloseDialog"
         @confirm="emit('save', currentValue)"
       >

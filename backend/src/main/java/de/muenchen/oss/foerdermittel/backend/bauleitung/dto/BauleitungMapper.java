@@ -2,6 +2,7 @@ package de.muenchen.oss.foerdermittel.backend.bauleitung.dto;
 
 import de.muenchen.oss.foerdermittel.backend.bauleitung.Bauleitung;
 import de.muenchen.oss.foerdermittel.backend.bauleitung.Bauleitung_;
+import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
@@ -20,5 +21,7 @@ public abstract class BauleitungMapper {
 
     @Mapping(target = Bauleitung_.BAULEITUNG, ignore = true)
     public abstract void update(Bauleitung source, @MappingTarget Bauleitung target);
+
+    public abstract List<BauleitungFormContextDTO> toFormContext(List<Bauleitung> bauleitungList);
 
 }

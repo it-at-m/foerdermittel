@@ -2,12 +2,12 @@
   <v-textarea
     ref="inputRef"
     v-model="model"
-    :readonly="canNotEdit"
     :counter="counter"
-    :rules="allRules"
-    v-bind="$attrs"
     :hide-details="displayMode === InputDisplayMode.READ"
+    :readonly="canNotEdit"
+    :rules="allRules"
     @blur="trimModel"
+    v-bind="$attrs"
   >
     <template #label>
       {{ label }}

@@ -2,13 +2,13 @@
   <v-text-field
     v-if="displayMode !== InputDisplayMode.READ"
     ref="inputRef"
+    :counter="counter"
     :model-value="model"
     :readonly="canNotEdit"
-    :counter="counter"
     :rules="allRules"
     v-bind="$attrs"
-    @update:model-value="updateModel"
     @blur="trimModel"
+    @update:model-value="updateModel"
   >
     <template #label>
       {{ label }}
@@ -24,11 +24,11 @@
   </v-text-field>
   <v-textarea
     v-else
-    :model-value="model"
-    :label="label"
     auto-grow
-    readonly
     hide-details
+    :label="label"
+    :model-value="model"
+    readonly
     variant="plain"
     v-bind="$attrs"
   />
