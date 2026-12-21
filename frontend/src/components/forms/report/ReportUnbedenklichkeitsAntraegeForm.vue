@@ -33,7 +33,6 @@
           clearable
           control-variant="hidden"
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.jahrBis')"
           validation-attribute-key="jahrBis"
           :validation-attribute-map="
@@ -54,10 +53,6 @@
           item-value="kurzbez"
           :items="reportauswertungantraegeformcontext?.sbls"
           :label="t('domain.report.common.sbl')"
-          validation-attribute-key="kurzbez"
-          :validation-attribute-map="
-            ReportUnbedenklichkeitsAntraegeDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.bez"
         />
       </v-col>
@@ -74,10 +69,6 @@
           item-value="stadtbezirk"
           :items="reportauswertungantraegeformcontext?.bezs"
           :label="t('domain.report.common.bez')"
-          validation-attribute-key="stadtbezirk"
-          :validation-attribute-map="
-            ReportUnbedenklichkeitsAntraegeDTOPropertyValidationAttributesMap
-          "
           @update:model-value="delete modelValue.parameters!.sbl"
         />
       </v-col>
@@ -95,10 +86,6 @@
           item-value="fb"
           :items="reportauswertungantraegeformcontext?.fbs"
           :label="t('domain.report.common.fb')"
-          validation-attribute-key="fb"
-          :validation-attribute-map="
-            ReportUnbedenklichkeitsAntraegeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -113,10 +100,6 @@
           item-value="ua"
           :items="reportauswertungantraegeformcontext?.uas"
           :label="t('domain.report.common.ua')"
-          validation-attribute-key="ua"
-          :validation-attribute-map="
-            ReportUnbedenklichkeitsAntraegeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -131,10 +114,6 @@
           item-value="kurzbez"
           :items="reportauswertungantraegeformcontext?.kurzs"
           :label="t('domain.report.common.kurz')"
-          validation-attribute-key="kurz"
-          :validation-attribute-map="
-            ReportUnbedenklichkeitsAntraegeDTOPropertyValidationAttributesMap
-          "
         />
       </v-col>
       <v-col
@@ -165,7 +144,6 @@
           v-model="modelValue.parameters!.pstrasse"
           clearable
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.pstrasse')"
           validation-attribute-key="pstrasse"
           :validation-attribute-map="
@@ -182,7 +160,6 @@
           v-model="modelValue.parameters!.pname"
           clearable
           density="comfortable"
-          :display-mode="InputDisplayMode.EDIT"
           :label="t('domain.report.common.pname')"
           validation-attribute-key="pname"
           :validation-attribute-map="
@@ -303,7 +280,7 @@ const modelValue = defineModel<
   required: true,
 });
 
-const { reportauswertungantraegeformcontext } = defineProps<{
+defineProps<{
   reportauswertungantraegeformcontext?: DeepReadonly<ReportUnbedenklichkeitsAntraegeFormContext>;
 }>();
 
