@@ -29,3 +29,5 @@ CVE-2026-112366
 CVE-2026-137199
 CVE-2026-137198
 CVE-2026-137197
+#  parse5: parse5: Denial of Service via malformed Unicode
+CVE-2026-133245
