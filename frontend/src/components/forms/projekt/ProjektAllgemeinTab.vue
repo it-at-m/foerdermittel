@@ -13,15 +13,15 @@
         rows="1"
       />
     </v-col>
+
     <v-col
       cols="12"
       md="4"
     >
       <fm-autocomplete
-        v-model="modelValue.uasUa"
+        :model-value="modelValue.uasUa"
         density="comfortable"
-        disable-edit
-        :display-mode="displayMode"
+        :disable-edit="displayMode !== InputDisplayMode.CREATE"
         :item-title="getUnterabschnittTitle"
         item-value="ua"
         :items="projektFormContext.uas"
@@ -30,6 +30,7 @@
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
+        @update:model-value="modelValue.uasUa = $event"
       />
     </v-col>
 
@@ -38,17 +39,16 @@
       md="2"
     >
       <fm-number-input
-          :model-value="modelValue.jahr"
-          :display-mode="displayMode"
-          :label="t('model.projekt.jahr')"
-          :validation-attribute-map="
-            ProjektCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="jahr"
-          :readonly="displayMode !== InputDisplayMode.CREATE"
-          density="comfortable"
-          @update:model-value="updateNumberField('jahr', $event)"
-          @blur="formatNumberField('jahr', 2)"
+        :model-value="modelValue.jahr"
+        :label="t('model.projekt.jahr')"
+        :validation-attribute-map="
+          ProjektCreateDTOPropertyValidationAttributesMap
+        "
+        validation-attribute-key="jahr"
+        :readonly="displayMode !== InputDisplayMode.CREATE"
+        density="comfortable"
+        control-variant="hidden"
+        @update:model-value="updateNumberField('jahr', $event)"
       />
     </v-col>
 
@@ -57,17 +57,16 @@
       md="2"
     >
       <fm-number-input
-          :model-value="modelValue.lfdnr1"
-          :display-mode="displayMode"
-          :label="t('model.projekt.lfdnr1')"
-          :validation-attribute-map="
-            ProjektCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="lfdnr1"
-          :readonly="displayMode !== InputDisplayMode.CREATE"
-          density="comfortable"
-          @update:model-value="updateNumberField('lfdnr1', $event)"
-          @blur="formatNumberField('lfdnr1', 1)"
+        :model-value="modelValue.lfdnr1"
+        :label="t('model.projekt.lfdnr1')"
+        :validation-attribute-map="
+          ProjektCreateDTOPropertyValidationAttributesMap
+        "
+        validation-attribute-key="lfdnr1"
+        :readonly="displayMode !== InputDisplayMode.CREATE"
+        control-variant="hidden"
+        density="comfortable"
+        @update:model-value="updateNumberField('lfdnr1', $event)"
       />
     </v-col>
 
@@ -75,21 +74,21 @@
       cols="12"
       md="2"
     >
-      <fm-number-input
-          :model-value="modelValue.lfdnr2"
-          :display-mode="displayMode"
-          :label="t('model.projekt.lfdnr2')"
-          :validation-attribute-map="
-            ProjektCreateDTOPropertyValidationAttributesMap
-          "
-          validation-attribute-key="lfdnr2"
-          :readonly="displayMode !== InputDisplayMode.CREATE"
-          density="comfortable"
-          @update:model-value="updateNumberField('lfdnr2', $event)"
-          @blur="formatNumberField('lfdnr2', 2)"
+      <fm-text-field
+        density="comfortable"
+        :display-mode="displayMode"
+        :label="t('model.projekt.lfdnr2')"
+        :model-value="lfdnr2Input"
+        :disable-edit="displayMode !== InputDisplayMode.CREATE"
+        validation-attribute-key="lfdnr2"
+        :validation-attribute-map="
+          ProjektCreateDTOPropertyValidationAttributesMap
+        "
+        @update:model-value="updateLfdnr2"
       />
     </v-col>
   </v-row>
+
   <v-row>
     <v-col
       cols="12"
@@ -98,6 +97,7 @@
       <fm-autocomplete
         clearable
         density="comfortable"
+        :display-mode="displayMode"
         :item-title="getFoerderbereichTitle"
         item-value="fb"
         :items="projektFormContext.fbs"
@@ -116,19 +116,22 @@
       md="4"
     >
       <fm-autocomplete
-        v-model="modelValue.kurKurzbez"
         clearable
         density="comfortable"
+        :display-mode="displayMode"
         :item-title="getKurzbezeichnungTitle"
         item-value="kurzbez"
         :items="projektFormContext.kurzs"
         :label="t('model.projekt.kurKurzbez')"
+        :model-value="modelValue.kurKurzbez"
         validation-attribute-key="kurKurzbez"
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
+        @update:model-value="modelValue.kurKurzbez = $event"
       />
     </v-col>
+
     <v-col
       cols="12"
       md="2"
@@ -152,7 +155,6 @@
     </v-col>
   </v-row>
 
-  <!-- Projektinformationen -->
   <v-row>
     <v-col
       cols="12"
@@ -161,7 +163,6 @@
       <fm-text-field
         v-model="modelValue.pstrasse"
         density="comfortable"
-        :display-mode="displayMode"
         :label="t('model.projekt.pstrasse')"
         validation-attribute-key="pstrasse"
         :validation-attribute-map="
@@ -169,6 +170,7 @@
         "
       />
     </v-col>
+
     <v-col
       cols="12"
       md="4"
@@ -176,7 +178,6 @@
       <fm-text-field
         v-model="modelValue.pname"
         density="comfortable"
-        :display-mode="displayMode"
         :label="t('model.projekt.pname')"
         validation-attribute-key="pname"
         :validation-attribute-map="
@@ -184,6 +185,7 @@
         "
       />
     </v-col>
+
     <v-col
       cols="12"
       md="4"
@@ -191,7 +193,6 @@
       <fm-text-field
         v-model="modelValue.projart"
         density="comfortable"
-        :display-mode="displayMode"
         :label="t('model.projekt.projart')"
         validation-attribute-key="projart"
         :validation-attribute-map="
@@ -200,6 +201,7 @@
       />
     </v-col>
   </v-row>
+
   <v-row>
     <v-col
       cols="12"
@@ -208,6 +210,7 @@
       <fm-autocomplete
         clearable
         density="comfortable"
+        :display-mode="displayMode"
         :item-title="getStadtbezirkTitle"
         item-value="stadtbezirk"
         :items="projektFormContext.bezs"
@@ -228,6 +231,7 @@
       <fm-autocomplete
         clearable
         density="comfortable"
+        :display-mode="displayMode"
         :item-title="getBauprogrammTitle"
         item-value="bauprogramm"
         :items="projektFormContext.bpgs"
@@ -240,6 +244,7 @@
         @update:model-value="updateNumberField('bpgBauprogramm', $event)"
       />
     </v-col>
+
     <v-col
       cols="12"
       md="4"
@@ -247,6 +252,7 @@
       <fm-autocomplete
         clearable
         density="comfortable"
+        :display-mode="displayMode"
         :item-title="getSiedlungsgebietTitle"
         item-value="siedlungsgebiet"
         :items="projektFormContext.sgts"
@@ -259,19 +265,19 @@
         @update:model-value="updateNumberField('sgtSiedlungsgebiet', $event)"
       />
     </v-col>
-  </v-row>
 
-  <v-row>
     <v-col
       cols="12"
       md="4"
     >
       <fm-autocomplete
-        v-model="modelValue.krisofp"
-        clearable
+        :model-value="modelValue.krisofp"
         density="comfortable"
+        :display-mode="displayMode"
         :items="krisofpList"
         :label="t('model.projekt.krisofp')"
+        clearable
+        @update:model-value="modelValue.krisofp = $event"
       />
     </v-col>
 
@@ -280,7 +286,8 @@
       md="4"
     >
       <fm-autocomplete
-        v-model="modelValue.krnKrhname"
+        :model-value="modelValue.krnKrhname"
+        :display-mode="displayMode"
         clearable
         density="comfortable"
         :item-title="getKrankenhausTitle"
@@ -291,18 +298,22 @@
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
+        @update:model-value="modelValue.krnKrhname = $event"
       />
     </v-col>
+
     <v-col
       cols="12"
       md="4"
     >
       <fm-autocomplete
-        v-model="modelValue.krhzweck"
-        clearable
+        :model-value="modelValue.krhzweck"
         density="comfortable"
+        :display-mode="displayMode"
         :items="krhzweckList"
         :label="t('model.projekt.krhzweck')"
+        clearable
+        @update:model-value="modelValue.krhzweck = $event"
       />
     </v-col>
   </v-row>
@@ -322,6 +333,7 @@
           ProjektCreateDTOPropertyValidationAttributesMap
         "
       />
+
       <fm-number-input
         v-model="modelValue.kigaplatz"
         density="comfortable"
@@ -332,6 +344,7 @@
           ProjektCreateDTOPropertyValidationAttributesMap
         "
       />
+
       <fm-number-input
         v-model="modelValue.hortplatz"
         density="comfortable"
@@ -343,10 +356,11 @@
         "
       />
     </v-col>
+
     <v-col
-      class="d-flex"
       cols="12"
       md="9"
+      class="d-flex"
     >
       <fm-text-area
         v-model="modelValue.notizen"
@@ -371,7 +385,7 @@ import type {
 } from "@/apis/generated/foerdermittel-backend";
 import type { DeepReadonly } from "vue";
 
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { ProjektCreateDTOPropertyValidationAttributesMap } from "@/apis/generated/foerdermittel-backend";
@@ -394,17 +408,23 @@ const { displayMode = InputDisplayMode.CREATE } = defineProps<{
   displayMode?: InputDisplayMode;
 }>();
 
+const lfdnr2Input = ref(
+  modelValue.value.lfdnr2 === undefined
+    ? ""
+    : String(modelValue.value.lfdnr2).padStart(2, "0")
+);
+
 const projnr = computed(() => {
   const ua = modelValue.value.uasUa ?? "";
   const jahr = modelValue.value.jahr;
   const lfdnr1 = modelValue.value.lfdnr1;
-  const lfdnr2 = modelValue.value.lfdnr2;
+  const lfdnr2 = lfdnr2Input.value.trim();
 
   if (
     !ua ||
     jahr === undefined ||
     lfdnr1 === undefined ||
-    lfdnr2 === undefined
+    !/^\d{1,2}$/.test(lfdnr2)
   ) {
     return "";
   }
@@ -413,7 +433,7 @@ const projnr = computed(() => {
     ua,
     String(jahr).slice(-2).padStart(2, "0"),
     String(lfdnr1),
-    String(lfdnr2).padStart(2, "0"),
+    lfdnr2.padStart(2, "0"),
   ].join("");
 });
 
@@ -427,31 +447,31 @@ watch(
   { immediate: true }
 );
 
+function updateLfdnr2(value: string | number | null | undefined) {
+  const normalizedValue = String(value ?? "").trim();
+
+  lfdnr2Input.value = normalizedValue;
+  modelValue.value.lfdnr2 =
+    normalizedValue === "" ? undefined : Number(normalizedValue);
+}
+
 function updateNumberField(
-    field: "jahr" | "lfdnr1" | "lfdnr2"| "fobFb"
-        | "bezStadtbezirk"
-        | "sgtSiedlungsgebiet"
-        | "bpgBauprogramm",
-    value: string | number | null | undefined
+  field:
+    | "jahr"
+    | "lfdnr1"
+    | "fobFb"
+    | "bezStadtbezirk"
+    | "sgtSiedlungsgebiet"
+    | "bpgBauprogramm",
+  value: string | number | null | undefined
 ) {
   const normalizedValue = String(value ?? "").trim();
   const numericValue = Number(normalizedValue);
 
   modelValue.value[field] =
-      normalizedValue === "" || !Number.isFinite(numericValue)
-          ? undefined
-          : numericValue;
-}
-
-function formatNumberField(
-    field: "jahr" | "lfdnr1" | "lfdnr2",
-    length: number
-) {
-  const value = String(modelValue.value[field] ?? "").trim();
-
-  if (value) {
-    modelValue.value[field] = Number(value.slice(-length));
-  }
+    normalizedValue === "" || !Number.isFinite(numericValue)
+      ? undefined
+      : numericValue;
 }
 
 function getFoerderbereichTitle(item: FoerderbereichFormContextDTO) {
@@ -471,11 +491,11 @@ function getKurzbezeichnungTitle(item: KurzbezeichnungFormContextDTO) {
 }
 
 function getSiedlungsgebietTitle(item: SiedlungsgebietFormContextDTO) {
-  return item ? `${item.siedlungsgebiet ?? ""} (${item.bezeichnung})` : "";
+  return item ? `${item.siedlungsgebiet} (${item.bezeichnung})` : "";
 }
 
 function getBauprogrammTitle(item: BauprogrammFormContextDTO) {
-  return item ? `${item.bauprogramm ?? ""} (${item.bezeichnung})` : "";
+  return item ? `${item.bauprogramm} (${item.bezeichnung})` : "";
 }
 
 function getKrankenhausTitle(item: KrankenhausFormContextDTO) {
