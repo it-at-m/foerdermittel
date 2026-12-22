@@ -434,7 +434,6 @@ const discardDialogChanges = () => {
   dialogMode.value = null;
   discardChanges();
 };
-
 </script>
 
 <style scoped>
