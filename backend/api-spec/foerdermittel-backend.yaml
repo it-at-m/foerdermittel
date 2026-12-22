@@ -2444,6 +2444,45 @@ paths:
                 format: binary
       security:
       - bearerAuth: []
+  /report/bewilligungauszahlungvergleich/form-context:
+    get:
+      tags:
+      - report-bewilligung-auszahlung-vergleich-controller
+      operationId: getReportBewilligungAuszahlungVergleichFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportBewilligungAuszahlungVergleichFormContext"
+      security:
+      - bearerAuth: []
+  /report/bewilligungauszahlungvergleich/:
+    get:
+      tags:
+      - report-bewilligung-auszahlung-vergleich-controller
+      operationId: getReportBewilligungAuszahlungVergleich
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportBewilligungAuszahlungVergleichDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/bewilligungAuszahlungProjekt:
     get:
       tags:
@@ -5483,6 +5522,114 @@ components:
       - JAHR
       - REFERAT
       - REFERAT_JAHR
+    ReportBewilligungAuszahlungVergleichFormContext:
+      required:
+      - bezs
+      - bpgs
+      - fbs
+      - kurzs
+      - projs
+      - sbls
+      - sgts
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+        sgts:
+          type: array
+          items:
+            $ref: "#/components/schemas/SiedlungsgebietFormContextDTO"
+        bpgs:
+          type: array
+          items:
+            $ref: "#/components/schemas/BauprogrammFormContextDTO"
+    ReportBewilligungAuszahlungVergleichDTO:
+      required:
+      - bewillOffen
+      - erfolgt
+      - fag
+      - geschlossen
+      - offen
+      - type
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        monat:
+          maximum: 12
+          minimum: 1
+          type: integer
+          format: int32
+        bdatum:
+          type: string
+          format: date
+        sbl:
+          type: string
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        offen:
+          type: boolean
+        geschlossen:
+          type: boolean
+        erfolgt:
+          type: boolean
+        bewillOffen:
+          type: boolean
+        fag:
+          type: boolean
+        krisofp:
+          $ref: "#/components/schemas/Krisofp"
+        type:
+          $ref: "#/components/schemas/ReportFormat"
     ReportBewilligungAuszahlungProjektDTO:
       required:
       - erfolgt

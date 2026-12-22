@@ -481,6 +481,14 @@
         "sgt": "Siedlungsgebiet",
         "bpg": "Bauprogramm",
         "jahr": "Projektjahr"
+      },
+      "bewilligungAuszahlungVergleich": {
+        "modelName": "Bewilligung und Auszahlung (Vergleich)",
+        "jahrVon": "Bewilligungsjahr von",
+        "datum": "Bewilligungsdatum",
+        "geschlossen": "Nur geschlossene Projekte",
+        "erfolgt": "Nur erfolgte Bewilligungen",
+        "bewillOffen": "Nur offene Bewilligungen"
       }
     },
     "enum": {
