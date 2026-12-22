@@ -1,6 +1,5 @@
 package de.muenchen.oss.foerdermittel.backend.report.bewilligungauszahlungvergleich;
 
-import de.muenchen.oss.foerdermittel.backend.bauprogramm.BauprogrammService;
 import de.muenchen.oss.foerdermittel.backend.foerderbereich.FoerderbereichService;
 import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungService;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
@@ -13,7 +12,6 @@ import de.muenchen.oss.foerdermittel.backend.report.bewilligungauszahlungverglei
 import de.muenchen.oss.foerdermittel.backend.report.validation.CommonSearchParameters;
 import de.muenchen.oss.foerdermittel.backend.report.validation.ReportSearchParameterValidator;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
-import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietService;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.StadtbezirkService;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirksliste.ListennameStadtbezirkslisteService;
 import de.muenchen.oss.foerdermittel.backend.unterabschnitt.UnterabschnittService;
@@ -34,9 +32,7 @@ public class ReportBewilligungAuszahlungVergleichService {
     private final ListennameStadtbezirkslisteService listennameStadtbezirkslisteService;
     private final StadtbezirkService stadtbezirkService;
     private final KurzbezeichnungService kurzbezeichnungService;
-    private final BauprogrammService bauprogrammService;
     private final UnterabschnittService unterabschnittService;
-    private final SiedlungsgebietService siedlungsgebietService;
     private final ReportBewilligungAuszahlungVergleichMapper reportMapper;
     private final ReportService reportService;
     private final ProjektService projektService;
@@ -78,9 +74,7 @@ public class ReportBewilligungAuszahlungVergleichService {
                 foerderbereichService.getFoerderbereichFormContextDTOs(),
                 unterabschnittService.getUnterabschnittFormContextDTOs(),
                 kurzbezeichnungService.getKurzbezeichnungFormContextDTOs(),
-                projektService.getProjektBasicFormContextDTOs(),
-                siedlungsgebietService.getSiedlungsgebietFormContextDTOs(),
-                bauprogrammService.getBauprogrammFormContextDTOs());
+                projektService.getProjektBasicFormContextDTOs());
 
     }
 }

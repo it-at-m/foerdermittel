@@ -17,7 +17,7 @@ import de.muenchen.oss.foerdermittel.backend.kurzbezeichnung.KurzbezeichnungRepo
 import de.muenchen.oss.foerdermittel.backend.projekt.Krisofp;
 import de.muenchen.oss.foerdermittel.backend.projekt.Projekt;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektRepository;
-import de.muenchen.oss.foerdermittel.backend.report.auswertungantrag.formcontext.ReportAuswertungAntraegeFormContext;
+import de.muenchen.oss.foerdermittel.backend.report.bewilligungauszahlungvergleich.formcontext.ReportBewilligungAuszahlungVergleichFormContext;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.Siedlungsgebiet;
 import de.muenchen.oss.foerdermittel.backend.siedlungsgebiet.SiedlungsgebietRepository;
 import de.muenchen.oss.foerdermittel.backend.stadtbezirk.Stadtbezirk;
@@ -258,7 +258,7 @@ public class ReportBewilligungAuszahlungVergleichIntegrationTest {
         @Test
         void givenRequest_thenReturnFormContext() {
             // When
-            final ReportAuswertungAntraegeFormContext result = restTestClient.get()
+            final ReportBewilligungAuszahlungVergleichFormContext result = restTestClient.get()
                     .uri(uriBuilder -> uriBuilder
                             .path(FORM_CONTEXT_PATH)
                             .build())
@@ -266,7 +266,7 @@ public class ReportBewilligungAuszahlungVergleichIntegrationTest {
                     .exchange()
                     .expectStatus().isOk()
                     .expectHeader().contentType(MediaType.APPLICATION_JSON)
-                    .expectBody(ReportAuswertungAntraegeFormContext.class)
+                    .expectBody(ReportBewilligungAuszahlungVergleichFormContext.class)
                     .returnResult()
                     .getResponseBody();
 

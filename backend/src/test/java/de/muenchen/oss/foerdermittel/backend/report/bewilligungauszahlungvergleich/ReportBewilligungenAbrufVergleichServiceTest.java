@@ -61,7 +61,7 @@ class ReportBewilligungenAbrufVergleichServiceTest {
     private ReportService reportService;
 
     @Mock
-    private ReportBewilligungAuszahlungVergleichMapper reportAuswertungantraegeMapper;
+    private ReportBewilligungAuszahlungVergleichMapper reportBewilligungAuszahlungVergleichMapper;
 
     @Mock
     private ReportSearchParameterValidator searchParameterValidator;
@@ -73,10 +73,10 @@ class ReportBewilligungenAbrufVergleichServiceTest {
     private UnterabschnittService unterabschnittService;
 
     @InjectMocks
-    private ReportBewilligungAuszahlungVergleichService reportAuswertungantraegeService;
+    private ReportBewilligungAuszahlungVergleichService reportBewilligungAuszahlungVergleichService;
 
     @Nested
-    class GenerateReportAuswertungantraege {
+    class GenerateReportBewilligungAuszahlungVergleich {
 
         private ReportBewilligungAuszahlungVergleichDTO createProjektParameters() {
             final ReportBewilligungAuszahlungVergleichDTO parameters = mock(ReportBewilligungAuszahlungVergleichDTO.class);
@@ -99,7 +99,7 @@ class ReportBewilligungenAbrufVergleichServiceTest {
 
             when(parameters.type()).thenReturn(ReportFormat.PDF);
 
-            when(reportAuswertungantraegeMapper.toJasperParameters(parameters))
+            when(reportBewilligungAuszahlungVergleichMapper.toJasperParameters(parameters))
                     .thenReturn(jasperParameters);
 
             when(reportService.generateReport(
@@ -110,10 +110,10 @@ class ReportBewilligungenAbrufVergleichServiceTest {
                     .thenReturn(expectedReport);
 
             // When
-            final GeneratedReport generatedReport = reportAuswertungantraegeService.generateReportBewilligungAuszahlungVergleich(parameters);
+            final GeneratedReport generatedReport = reportBewilligungAuszahlungVergleichService.generateReportBewilligungAuszahlungVergleich(parameters);
 
             // Then
-            verify(reportAuswertungantraegeMapper)
+            verify(reportBewilligungAuszahlungVergleichMapper)
                     .toJasperParameters(parameters);
 
             verify(reportService).generateReport(
@@ -137,7 +137,7 @@ class ReportBewilligungenAbrufVergleichServiceTest {
             final Map<String, Object> jasperParameters = new HashMap<>();
             final GeneratedReport expectedReport = mock(GeneratedReport.class);
 
-            when(reportAuswertungantraegeMapper.toJasperParameters(parameters))
+            when(reportBewilligungAuszahlungVergleichMapper.toJasperParameters(parameters))
                     .thenReturn(jasperParameters);
 
             when(reportService.generateReport(
@@ -148,7 +148,7 @@ class ReportBewilligungenAbrufVergleichServiceTest {
                     .thenReturn(expectedReport);
 
             // When
-            final GeneratedReport actualReport = reportAuswertungantraegeService.generateReportBewilligungAuszahlungVergleich(parameters);
+            final GeneratedReport actualReport = reportBewilligungAuszahlungVergleichService.generateReportBewilligungAuszahlungVergleich(parameters);
 
             // Then
             assertThat(actualReport).isSameAs(expectedReport);
@@ -181,7 +181,7 @@ class ReportBewilligungenAbrufVergleichServiceTest {
             // When
             final RuntimeException thrown = Assertions.assertThrows(
                     RuntimeException.class,
-                    () -> reportAuswertungantraegeService
+                    () -> reportBewilligungAuszahlungVergleichService
                             .generateReportBewilligungAuszahlungVergleich(parameters));
 
             // Then
@@ -190,7 +190,7 @@ class ReportBewilligungenAbrufVergleichServiceTest {
                     .validateCommonSearchParameters(
                             new CommonSearchParameters(
                                     "123", null, null, null, null, null, null));
-            verifyNoInteractions(reportAuswertungantraegeMapper, reportService);
+            verifyNoInteractions(reportBewilligungAuszahlungVergleichMapper, reportService);
         }
 
         @Test
@@ -206,11 +206,11 @@ class ReportBewilligungenAbrufVergleichServiceTest {
             when(parameters.ua()).thenReturn("");
             when(parameters.kurz()).thenReturn("");
 
-            when(reportAuswertungantraegeMapper.toJasperParameters(parameters))
+            when(reportBewilligungAuszahlungVergleichMapper.toJasperParameters(parameters))
                     .thenReturn(new HashMap<>());
 
             // When
-            reportAuswertungantraegeService.generateReportBewilligungAuszahlungVergleich(parameters);
+            reportBewilligungAuszahlungVergleichService.generateReportBewilligungAuszahlungVergleich(parameters);
 
             // Then
             verify(searchParameterValidator).validateCommonSearchParameters(
@@ -258,7 +258,7 @@ class ReportBewilligungenAbrufVergleichServiceTest {
                     .thenReturn(kurzbezeichnungContext);
 
             // When
-            final ReportBewilligungAuszahlungVergleichFormContext formContext = reportAuswertungantraegeService
+            final ReportBewilligungAuszahlungVergleichFormContext formContext = reportBewilligungAuszahlungVergleichService
                     .getReportBewilligungAuszahlungVergleichFormContext();
 
             // Then
