@@ -354,12 +354,14 @@ const updateFormValidity = (valid: boolean | null) => {
 };
 
 const openCreate = () => {
+  expanded.value = [];
   track(emptyItemTemplate);
   isFormSlotValid.value = false;
   dialogMode.value = "write";
 };
 
 const openEdit = (item: TGetResponse) => {
+  expanded.value = [];
   track(item);
   isFormSlotValid.value = false;
   dialogMode.value = "write";
@@ -432,6 +434,7 @@ const discardDialogChanges = () => {
   dialogMode.value = null;
   discardChanges();
 };
+
 </script>
 
 <style scoped>
