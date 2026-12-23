@@ -75,8 +75,8 @@ class ProjektIntegrationTest {
     private static final PostgreSQLContainer POSTGRE_SQL_CONTAINER = new PostgreSQLContainer(
             DockerImageName.parse(TestUtils.getImageFromDockerCompose("postgres")));
 
-    private static final String EXISTING_PROJNR = "3003000";
-    private static final String NON_PROJNR = "3003001";
+    private static final String EXISTING_PROJNR = "1224001";
+    private static final String NON_PROJNR = "1226002";
 
     @MockitoBean
     private AuditorAware<String> auditorAware;
@@ -122,7 +122,7 @@ class ProjektIntegrationTest {
         final Hauptabschnitt exampleHa2 = new Hauptabschnitt("ha", "bz2");
         hauptabschnittRepository.save(exampleHa2);
 
-        final Unterabschnitt unterabschnitt = new Unterabschnitt("L", "Test", exampleHa2);
+        final Unterabschnitt unterabschnitt = new Unterabschnitt("12", "Test", exampleHa2);
         unterabschnittRepository.save(unterabschnitt);
 
         final Kurzbezeichnung kurzbezeichnung = new Kurzbezeichnung("KB1", "Test");
@@ -264,7 +264,7 @@ class ProjektIntegrationTest {
     class CreateProjekt {
 
         private static ProjektCreateDTO createProjektDTO(final String projnr) {
-            return new ProjektCreateDTO(projnr, 99, "KB1", "L", 26, 0, 1, 99, null, 1, "Projektname",
+            return new ProjektCreateDTO(projnr, 99, "KB1", "12", 26, 0, 2, 99, null, 1, "Projektname",
                     "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null,
                     null, null, null, null, null, null, null, null, null, null);
         }
@@ -273,8 +273,9 @@ class ProjektIntegrationTest {
             return createProjektDTO(projnr, kurzbez, "Projektname");
         }
 
-        private static ProjektCreateDTO createProjektDTO(final String projnr, final String kurzbez, final String pname) {
-            return new ProjektCreateDTO(projnr, 99, kurzbez, "L", 26, 0, 1, 99, null, 1, pname,
+        private static ProjektCreateDTO createProjektDTO(
+                final String projnr, final String kurzbez, final String pname) {
+            return new ProjektCreateDTO(projnr, 99, kurzbez, "12", 26, 0, 2, 99, null, 1, pname,
                     "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null,
                     null, null, null, null, null, null, null, null, null, null);
         }
@@ -289,7 +290,7 @@ class ProjektIntegrationTest {
 
         @Test
         void givenBauendeWithoutBaubeendet_thenReturnBadRequest() {
-            final ProjektCreateDTO requestDTO = new ProjektCreateDTO(NON_PROJNR, 99, "KB1", "L", 26, 0, 1,
+            final ProjektCreateDTO requestDTO = new ProjektCreateDTO(NON_PROJNR, 99, "KB1", "12", 26, 0, 1,
                     99, null, 1, "Projektname", "Projektstraße 1", "Test", true, false, "Testnotiz",
                     1, null, null, null, null, null, null, null, null, null, null,
                     LocalDate.of(2026, 1, 10), null, null, null, null);
@@ -378,10 +379,15 @@ class ProjektIntegrationTest {
 
         @Test
         void givenEntityAlreadyExists_thenReturnConflict() {
+            final ProjektCreateDTO requestDTO = new ProjektCreateDTO(
+                    EXISTING_PROJNR, 99, "KB1", "12", 24, 0, 1, 99, null, 1, "Projektname",
+                    "Projektstraße 1", "Test", true, false, "Testnotiz", 1, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null);
+
             restTestClient.post()
                     .uri("/projekte")
                     .header(HttpHeaders.AUTHORIZATION, "Bearer admin")
-                    .body(createProjektDTO(EXISTING_PROJNR))
+                    .body(requestDTO)
                     .accept(MediaType.APPLICATION_JSON)
                     .exchange()
                     .expectStatus().isEqualTo(HttpStatus.CONFLICT);
@@ -470,7 +476,7 @@ class ProjektIntegrationTest {
             assertThat(entity.getNotizen()).isEqualTo(requestDTO.notizen());
             assertThat(entity.getFobFb().getFb()).isEqualByComparingTo(BigDecimal.valueOf(requestDTO.fobFb()));
             assertThat(entity.getBezStadtbezirk().getStadtbezirk()).isEqualByComparingTo(BigDecimal.valueOf(requestDTO.bezStadtbezirk()));
-            assertThat(entity.getUasUa().getUa()).isEqualTo("L");
+            assertThat(entity.getUasUa().getUa()).isEqualTo("12");
             assertThat(entity.getKurKurzbez().getKurzbez()).isEqualTo(requestDTO.kurKurzbez());
             assertThat(entity.getSgtSiedlungsgebiet().getSiedlungsgebiet()).isEqualByComparingTo(BigDecimal.valueOf(requestDTO.sgtSiedlungsgebiet()));
             assertThat(entity.getBpgBauprogramm().getBauprogramm()).isEqualByComparingTo(BigDecimal.valueOf(requestDTO.bpgBauprogramm()));
