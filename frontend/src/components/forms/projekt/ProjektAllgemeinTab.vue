@@ -360,10 +360,10 @@
       class="d-flex"
     >
       <fm-text-area
-          v-model="modelValue.notizen"
-          :display-mode="displayMode"
-          :label="t('model.projekt.notizen')"
-          :variant="displayMode === InputDisplayMode.READ ? 'plain' : 'outlined'"
+        v-model="modelValue.notizen"
+        :display-mode="displayMode"
+        :label="t('model.projekt.notizen')"
+        :variant="displayMode === InputDisplayMode.READ ? 'plain' : 'outlined'"
       />
     </v-col>
   </v-row>
@@ -394,6 +394,7 @@ import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { krhzweckList, krisofpList } from "@/utils/enum-utils.ts";
+
 const { t } = useI18n();
 
 const modelValue = defineModel<Partial<ProjektResponseDTO>>({
@@ -405,42 +406,50 @@ const { displayMode = InputDisplayMode.CREATE } = defineProps<{
   displayMode?: InputDisplayMode;
 }>();
 
-
 // Use a text field for lfdnr2 to preserve leading zeros, which are removed by number fields.
 const lfdnr2Input = ref(
-    modelValue.value.lfdnr2 != null
-        ? String(modelValue.value.lfdnr2).padStart(2, '0')
-        : '',
-)
+  modelValue.value.lfdnr2 != null
+    ? String(modelValue.value.lfdnr2).padStart(2, "0")
+    : ""
+);
 
 const projnr = computed(() => {
   const { uasUa, jahr, lfdnr1 } = modelValue.value;
   const lfdnr2 = lfdnr2Input.value.trim();
 
-  if (!uasUa || jahr === undefined || lfdnr1 === undefined || !/^\d{1,2}$/.test(lfdnr2)) {
+  if (
+    !uasUa ||
+    jahr === undefined ||
+    lfdnr1 === undefined ||
+    !/^\d{1,2}$/.test(lfdnr2)
+  ) {
     return "";
   }
 
   return `${uasUa}${String(jahr).slice(-2).padStart(2, "0")}${lfdnr1}${lfdnr2.padStart(2, "0")}`;
 });
 
-watch(projnr, (value) => {
-  if (displayMode === InputDisplayMode.CREATE) {
-    modelValue.value.projnr = value;
-  }
-}, { immediate: true });
+watch(
+  projnr,
+  (value) => {
+    if (displayMode === InputDisplayMode.CREATE) {
+      modelValue.value.projnr = value;
+    }
+  },
+  { immediate: true }
+);
 
 function updateNumberField(
-    field: "jahr" | "lfdnr1" | "lfdnr2",
-    value: string | number | null | undefined
+  field: "jahr" | "lfdnr1" | "lfdnr2",
+  value: string | number | null | undefined
 ) {
   const normalizedValue = String(value ?? "").trim();
   const numericValue = Number(normalizedValue);
 
   modelValue.value[field] =
-      normalizedValue === "" || !Number.isFinite(numericValue)
-          ? undefined
-          : numericValue;
+    normalizedValue === "" || !Number.isFinite(numericValue)
+      ? undefined
+      : numericValue;
 
   if (field === "lfdnr2") {
     lfdnr2Input.value = normalizedValue;
