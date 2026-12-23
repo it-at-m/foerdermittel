@@ -35,7 +35,6 @@ mvn clean install
 ```bash
 npm install
 ```
-
 ## Start the local development stack
 
 **The local development stack consists of.**
@@ -57,31 +56,53 @@ _Describe how to start the applications for local development._
 
 ### Backend
 
-**.......**
+Compile the backend:
+```bash
+mvn clean compile
+```
+Start the FoerdermittelBackendApplication main class from your IDE.
+Start FoerdermittelBackendApplication
+
+Generate the OpenAPI specification:
+```bash
+mvn sprindoc-openapi:generate
+```
 
 ### Frontend
 
-**.......**
+Download the OpenAPI JAR:
+```bash
+./download-openapi-jar.sh 
+```
+Run the frontend pre-build:
+```bash
+npm run pre-build
+```
+Start the frontend development server:
+```bash
+npm run dev
+```
 
 ### Local services and ports
 
 | Service               | Default port |
 | --------------------- | :----------: |
 | \<Frontend(Link)\>    |  \<Port-1\>  |
-| \<API Gateway(Link)\> |  \<Port-2\>  |
-| \<Backend (Link)\>    |  \<Port-3\>  |
-| \<Keykloak (Link)\>   |  \<Port-4\>  |
-| \<pgAdmin (Link)\>    |  \<Port-5\>  |
+| \<API Gateway(Link)\> |  :8083  |
+| \<Backend (Link)\>    |  :8086  |
+| \<Keykloak (http://keycloak:8100)\>   |  :8100 |
+| \<pgAdmin (http://localhost:5432/postgres)\>    |  :5050  |
 
 ## Application Profiles
 
 | Profilename | Description          |
 | ----------- | -------------------- |
-| local       | _<\Description-1 \>_ |
+| local       | _<\Provides a local development configuration with PostgreSQL integration, Flyway migrations, Keycloak authentication, enabled Swagger UI, detailed logging, and health monitoring._ |
 
 ## Default User
 
 | Profilename | Password      | Description         |
 | ----------- | ------------- | ------------------- |
-| fmad        | foerdermittel | _<\Description-1\>_ |
-| fmsb        | foerdermittel | _<\Description-2\>_ |
+| fmad        | foerdermittel | _Admin - Role, write/read/edit |
+| fmsb        | foerdermittel | _Role Sachbearbeitung, read_ |
+
