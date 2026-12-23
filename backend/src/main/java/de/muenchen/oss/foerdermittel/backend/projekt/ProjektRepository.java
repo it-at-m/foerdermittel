@@ -24,7 +24,4 @@ public interface ProjektRepository extends
     @Query("SELECT p." + Projekt_.PROJNR + ", p." + Projekt_.PNAME + ", p." + Projekt_.PSTRASSE + " FROM Projekt p order by p." + Projekt_.PROJNR)
     List<ProjektBasicDAO> findAllBasic();
 
-    @Query("SELECT p." + Projekt_.PROJNR + " FROM Projekt p")
-    List<String> findAllProjekte();
-
 }

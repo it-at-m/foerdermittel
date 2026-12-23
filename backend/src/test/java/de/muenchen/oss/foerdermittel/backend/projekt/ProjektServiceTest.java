@@ -2,6 +2,8 @@ package de.muenchen.oss.foerdermittel.backend.projekt;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -47,6 +49,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.web.server.ResponseStatusException;
 
 @ExtendWith(MockitoExtension.class)
 class ProjektServiceTest {
@@ -248,6 +251,25 @@ class ProjektServiceTest {
             verify(projektMapper).toDTO(Mockito.same(insertedProjekt));
             assertThat(result).isSameAs(expected);
         }
+
+        @Test
+        void givenProjektWithExistingProjnr_thenThrowConflictException() {
+            final ProjektCreateDTO dto = mock(ProjektCreateDTO.class);
+
+            when(dto.uasUa()).thenReturn("12");
+            when(dto.jahr()).thenReturn(26);
+            when(dto.lfdnr1()).thenReturn(1);
+            when(dto.lfdnr2()).thenReturn(22);
+            when(projektRepository.existsById("1226122")).thenReturn(true);
+
+            assertThatThrownBy(() -> unitUnderTest.createProjekt(dto))
+                    .isInstanceOf(ResponseStatusException.class)
+                    .hasMessageContaining("Ein Projekt mit der Projektnummer 1226122 existiert bereits.");
+
+            verify(projektRepository).existsById("1226122");
+            verify(projektRepository, never()).insert(any(), anyBoolean());
+            verify(projektMapper, never()).toDTO(any());
+        }
     }
 
     @Nested
@@ -290,9 +312,9 @@ class ProjektServiceTest {
 
             verify(projektMapper, never()).toEntity(dto);
             verify(projektRepository).findById(id);
-            verify(projektMapper, never()).update(Mockito.any(), Mockito.any());
-            verify(projektRepository, never()).update(Mockito.any(Projekt.class), eq(true));
-            verify(projektMapper, never()).toDTO(Mockito.any(Projekt.class));
+            verify(projektMapper, never()).update(any(), any());
+            verify(projektRepository, never()).update(any(Projekt.class), eq(true));
+            verify(projektMapper, never()).toDTO(any(Projekt.class));
         }
     }
 
