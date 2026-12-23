@@ -31,5 +31,4 @@ public abstract class AntragMapper {
     @Mapping(target = Antrag_.ID, ignore = true)
     @Mapping(target = Antrag_.PROJEKT, ignore = true)
     public abstract void update(Antrag source, @MappingTarget Antrag target);
-
 }

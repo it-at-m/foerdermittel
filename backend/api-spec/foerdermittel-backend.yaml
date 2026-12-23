@@ -630,6 +630,47 @@ paths:
           description: OK
       security:
       - bearerAuth: []
+  /bewilligungen/{id}:
+    put:
+      tags:
+      - bewilligung-controller
+      operationId: updateBewilligung
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BewilligungUpdateDTO"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BewilligungResponseDTO"
+      security:
+      - bearerAuth: []
+    delete:
+      tags:
+      - bewilligung-controller
+      operationId: deleteBewilligung
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+      security:
+      - bearerAuth: []
   /benutzerhinweise/{id}:
     get:
       tags:
@@ -1786,6 +1827,67 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/FoerderbereichResponseDTO"
+      security:
+      - bearerAuth: []
+  /bewilligungen:
+    get:
+      tags:
+      - bewilligung-controller
+      operationId: getBewilligungen
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          minimum: 0
+          type: integer
+          default: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          minimum: 1
+          type: integer
+          default: 10
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+          default:
+          - "id,ASC"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagedModelBewilligungResponseDTO"
+      security:
+      - bearerAuth: []
+    post:
+      tags:
+      - bewilligung-controller
+      operationId: createBewilligung
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BewilligungCreateDTO"
+        required: true
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BewilligungResponseDTO"
       security:
       - bearerAuth: []
   /benutzerhinweise:
@@ -3130,6 +3232,27 @@ paths:
                 $ref: "#/components/schemas/FoerderbereichFormContext"
       security:
       - bearerAuth: []
+  /bewilligungen/form-context:
+    get:
+      tags:
+      - bewilligung-controller
+      operationId: getBewilligungFormContext
+      parameters:
+      - name: antId
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BewilligungFormContext"
+      security:
+      - bearerAuth: []
   /bauprogramme/form-context:
     get:
       tags:
@@ -3954,6 +4077,162 @@ components:
           type: boolean
         nichtRelevant:
           type: boolean
+    BewilligungUpdateDTO:
+      type: object
+      properties:
+        afsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 0
+          exclusiveMinimum: false
+          type: number
+        bfsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 0
+          exclusiveMinimum: false
+          type: number
+        bzwfkosten:
+          minimum: 0
+          type: number
+        bzuwendungZ:
+          type: number
+        bzuwendungD:
+          type: number
+        bzuwendungK:
+          type: number
+        geszuwendungen:
+          minimum: 0
+          type: number
+        geskonnex:
+          minimum: 0
+          type: number
+        baktenzeichen:
+          maxLength: 20
+          minLength: 0
+          type: string
+        notizen:
+          maxLength: 4000
+          minLength: 0
+          type: string
+        bdatum:
+          type: string
+          format: date
+        bzuwart:
+          $ref: "#/components/schemas/Bzuwart"
+        krw:
+          $ref: "#/components/schemas/Krw"
+    Bzuwart:
+      type: string
+      enum:
+      - G
+      - R
+      - T
+      - V
+    Krw:
+      type: string
+      enum:
+      - Z
+      - H
+      - P
+    Antragstyp:
+      type: string
+      enum:
+      - A
+      - E
+      - F
+      - U
+      - V
+    BewilligungResponseDTO:
+      required:
+      - afsatz
+      - anlagedatum
+      - anlagevon
+      - antId
+      - antragstyp
+      - asuD
+      - asuK
+      - asuZ
+      - bfsatz
+      - bzwfkosten
+      - fobFb
+      - geskonnex
+      - geskosten
+      - geszuwendungen
+      - id
+      - pname
+      - projnr
+      - pstrasse
+      - zwfkosten
+      type: object
+      properties:
+        id:
+          type: string
+        antId:
+          type: number
+        antragsdatum:
+          type: string
+          format: date
+        antragstyp:
+          $ref: "#/components/schemas/Antragstyp"
+        zwfkosten:
+          type: number
+        asuZ:
+          type: number
+        asuD:
+          type: number
+        asuK:
+          type: number
+        geskosten:
+          type: number
+        unbeddat:
+          type: string
+          format: date
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        fobFb:
+          type: number
+        afsatz:
+          type: number
+        bfsatz:
+          type: number
+        bzwfkosten:
+          type: number
+        bzuwendungZ:
+          type: number
+        bzuwendungD:
+          type: number
+        bzuwendungK:
+          type: number
+        geszuwendungen:
+          type: number
+        geskonnex:
+          type: number
+        baktenzeichen:
+          type: string
+        notizen:
+          type: string
+        bdatum:
+          type: string
+          format: date
+        bzuwart:
+          $ref: "#/components/schemas/Bzuwart"
+        krw:
+          $ref: "#/components/schemas/Krw"
+        anlagedatum:
+          type: string
+          format: date-time
+        anlagevon:
+          type: string
+        aenderungsdatum:
+          type: string
+          format: date-time
+        aenderungvon:
+          type: string
     BenutzerhinweisUpdateDTO:
       required:
       - bedienung
@@ -4150,14 +4429,6 @@ components:
           type: number
         notizen:
           type: string
-    Antragstyp:
-      type: string
-      enum:
-      - A
-      - E
-      - F
-      - U
-      - V
     AntragResponseDTO:
       required:
       - anlagedatum
@@ -4616,6 +4887,58 @@ components:
           type: boolean
         nichtRelevant:
           type: boolean
+    BewilligungCreateDTO:
+      required:
+      - projnr
+      type: object
+      properties:
+        antId:
+          type: integer
+          format: int64
+        projnr:
+          type: string
+        afsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 0
+          exclusiveMinimum: false
+          type: number
+        bfsatz:
+          maximum: 100
+          exclusiveMaximum: false
+          minimum: 0
+          exclusiveMinimum: false
+          type: number
+        bzwfkosten:
+          minimum: 0
+          type: number
+        bzuwendungZ:
+          type: number
+        bzuwendungD:
+          type: number
+        bzuwendungK:
+          type: number
+        geszuwendungen:
+          minimum: 0
+          type: number
+        geskonnex:
+          minimum: 0
+          type: number
+        baktenzeichen:
+          maxLength: 20
+          minLength: 0
+          type: string
+        notizen:
+          maxLength: 4000
+          minLength: 0
+          type: string
+        bdatum:
+          type: string
+          format: date
+        bzuwart:
+          $ref: "#/components/schemas/Bzuwart"
+        krw:
+          $ref: "#/components/schemas/Krw"
     BenutzerhinweisCreateDTO:
       required:
       - bedienung
@@ -6070,13 +6393,6 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/BauprogrammFormContextDTO"
-    Bzuwart:
-      type: string
-      enum:
-      - G
-      - R
-      - T
-      - V
     ReportAuswertungBewilligungenDTO:
       required:
       - erfolgt
@@ -7004,6 +7320,70 @@ components:
           type: array
           items:
             type: number
+    PagedModelBewilligungResponseDTO:
+      required:
+      - content
+      - page
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: "#/components/schemas/BewilligungResponseDTO"
+        page:
+          $ref: "#/components/schemas/PageMetadata"
+    AntragBasicFormContextDTO:
+      required:
+      - antId
+      - antragstyp
+      - asuD
+      - asuK
+      - asuZ
+      - fobFb
+      - geskosten
+      - pname
+      - projnr
+      - pstrasse
+      - zwfkosten
+      type: object
+      properties:
+        antId:
+          type: integer
+          format: int64
+        antragstyp:
+          $ref: "#/components/schemas/Antragstyp"
+        antragsdatum:
+          type: string
+          format: date
+        geskosten:
+          type: number
+        zwfkosten:
+          type: number
+        asuZ:
+          type: number
+        asuD:
+          type: number
+        asuK:
+          type: number
+        projnr:
+          type: string
+        pname:
+          type: string
+        pstrasse:
+          type: string
+        fobFb:
+          type: number
+    BewilligungFormContext:
+      type: object
+      properties:
+        bewilligungen:
+          type: array
+          items:
+            $ref: "#/components/schemas/BewilligungResponseDTO"
+        antraege:
+          type: array
+          items:
+            $ref: "#/components/schemas/AntragBasicFormContextDTO"
     PagedModelBauprogrammResponseDTO:
       required:
       - content
