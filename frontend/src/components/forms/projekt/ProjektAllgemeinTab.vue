@@ -21,6 +21,7 @@
       <fm-autocomplete
         v-model="modelValue.uasUa"
         density="comfortable"
+        :display-mode="displayMode"
         :readonly="displayMode !== InputDisplayMode.CREATE"
         :item-title="getUnterabschnittTitle"
         item-value="ua"
@@ -44,6 +45,7 @@
           ProjektCreateDTOPropertyValidationAttributesMap
         "
         validation-attribute-key="jahr"
+        :display-mode="displayMode"
         :readonly="displayMode !== InputDisplayMode.CREATE"
         density="comfortable"
         control-variant="hidden"
@@ -62,6 +64,7 @@
           ProjektCreateDTOPropertyValidationAttributesMap
         "
         validation-attribute-key="lfdnr1"
+        :display-mode="displayMode"
         :readonly="displayMode !== InputDisplayMode.CREATE"
         control-variant="hidden"
         density="comfortable"
@@ -83,7 +86,7 @@
         :validation-attribute-map="
           ProjektCreateDTOPropertyValidationAttributesMap
         "
-        @update:model-value="updateLfdnr2"
+        @update:model-value="updateNumberField('lfdnr2', $event)"
       />
     </v-col>
   </v-row>
@@ -357,9 +360,10 @@
       class="d-flex"
     >
       <fm-text-area
-        v-model="modelValue.notizen"
-        :display-mode="displayMode"
-        :label="t('model.projekt.notizen')"
+          v-model="modelValue.notizen"
+          :display-mode="displayMode"
+          :label="t('model.projekt.notizen')"
+          :variant="displayMode === InputDisplayMode.READ ? 'plain' : 'outlined'"
       />
     </v-col>
   </v-row>
@@ -390,7 +394,6 @@ import FmTextArea from "@/components/common/FmTextArea.vue";
 import FmTextField from "@/components/common/FmTextField.vue";
 import { InputDisplayMode } from "@/types/InputDisplayMode";
 import { krhzweckList, krisofpList } from "@/utils/enum-utils.ts";
-
 const { t } = useI18n();
 
 const modelValue = defineModel<Partial<ProjektResponseDTO>>({
@@ -402,64 +405,46 @@ const { displayMode = InputDisplayMode.CREATE } = defineProps<{
   displayMode?: InputDisplayMode;
 }>();
 
+
+// Use a text field for lfdnr2 to preserve leading zeros, which are removed by number fields.
 const lfdnr2Input = ref(
-  modelValue.value.lfdnr2 === undefined
-    ? ""
-    : String(modelValue.value.lfdnr2).padStart(2, "0")
-);
+    modelValue.value.lfdnr2 != null
+        ? String(modelValue.value.lfdnr2).padStart(2, '0')
+        : '',
+)
 
 const projnr = computed(() => {
-  const ua = modelValue.value.uasUa ?? "";
-  const jahr = modelValue.value.jahr;
-  const lfdnr1 = modelValue.value.lfdnr1;
+  const { uasUa, jahr, lfdnr1 } = modelValue.value;
   const lfdnr2 = lfdnr2Input.value.trim();
 
-  if (
-    !ua ||
-    jahr === undefined ||
-    lfdnr1 === undefined ||
-    !/^\d{1,2}$/.test(lfdnr2)
-  ) {
+  if (!uasUa || jahr === undefined || lfdnr1 === undefined || !/^\d{1,2}$/.test(lfdnr2)) {
     return "";
   }
 
-  return [
-    ua,
-    String(jahr).slice(-2).padStart(2, "0"),
-    String(lfdnr1),
-    lfdnr2.padStart(2, "0"),
-  ].join("");
+  return `${uasUa}${String(jahr).slice(-2).padStart(2, "0")}${lfdnr1}${lfdnr2.padStart(2, "0")}`;
 });
 
-watch(
-  projnr,
-  (newProjnr) => {
-    if (displayMode === InputDisplayMode.CREATE) {
-      modelValue.value.projnr = newProjnr;
-    }
-  },
-  { immediate: true }
-);
+watch(projnr, (value) => {
+  if (displayMode === InputDisplayMode.CREATE) {
+    modelValue.value.projnr = value;
+  }
+}, { immediate: true });
 
-function toNumber(value: string | number | null | undefined) {
+function updateNumberField(
+    field: "jahr" | "lfdnr1" | "lfdnr2",
+    value: string | number | null | undefined
+) {
   const normalizedValue = String(value ?? "").trim();
   const numericValue = Number(normalizedValue);
 
-  return normalizedValue === "" || !Number.isFinite(numericValue)
-    ? undefined
-    : numericValue;
-}
+  modelValue.value[field] =
+      normalizedValue === "" || !Number.isFinite(numericValue)
+          ? undefined
+          : numericValue;
 
-function updateLfdnr2(value: string | number | null | undefined) {
-  lfdnr2Input.value = String(value ?? "").trim();
-  modelValue.value.lfdnr2 = toNumber(value);
-}
-
-function updateNumberField(
-  field: "jahr" | "lfdnr1",
-  value: string | number | null | undefined
-) {
-  modelValue.value[field] = toNumber(value);
+  if (field === "lfdnr2") {
+    lfdnr2Input.value = normalizedValue;
+  }
 }
 
 function getFoerderbereichTitle(item: FoerderbereichFormContextDTO) {

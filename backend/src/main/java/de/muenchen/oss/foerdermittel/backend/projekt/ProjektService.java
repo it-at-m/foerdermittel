@@ -22,9 +22,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Slf4j
@@ -81,9 +83,27 @@ public class ProjektService {
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
     public ProjektResponseDTO createProjekt(final ProjektCreateDTO projektCreateDTO) {
         final Projekt projekt = projektMapper.toEntity(projektCreateDTO);
+        final String projnr = buildProjnr(projektCreateDTO);
+
+        if (projektRepository.existsById(projnr)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Ein Projekt mit der Projektnummer " + projnr + " existiert bereits.");
+        }
+
+        projekt.setProjnr(projnr);
+
         log.debug("Create Projekt {}", projekt);
-        final Projekt saved = projektRepository.insert(projekt, true); // Immediate flushing required to return populated auditable fields
+
+        final Projekt saved = projektRepository.insert(projekt, true);
         return projektMapper.toDTO(saved);
+    }
+
+    private String buildProjnr(final ProjektCreateDTO projektCreateDTO) {
+        return projektCreateDTO.uasUa()
+                + "%02d".formatted(projektCreateDTO.jahr())
+                + projektCreateDTO.lfdnr1()
+                + "%02d".formatted(projektCreateDTO.lfdnr2());
     }
 
     @PreAuthorize(Authorities.HAS_ROLE_ADMIN)
