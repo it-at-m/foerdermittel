@@ -2289,6 +2289,41 @@ paths:
                 format: binary
       security:
       - bearerAuth: []
+  /report/unbedenklichkeitsantraege/form-context:
+    get:
+      tags:
+      - report-unbedenklichkeits-antraege-controller
+      operationId: getReportUnbedenklichkeitsAntraegeFormContext
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportUnbedenklichkeitsAntraegeFormContext"
+      security:
+      - bearerAuth: []
+  /report/unbedenklichkeitsantraege/:
+    get:
+      tags:
+      - report-unbedenklichkeits-antraege-controller
+      operationId: getReportUnbedenklichkeitsAntraege
+      parameters:
+      - name: parameters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ReportUnbedenklichkeitsAntraegeDTO"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+      security:
+      - bearerAuth: []
   /report/stichworte/form-context:
     get:
       tags:
@@ -5424,6 +5459,93 @@ components:
           $ref: "#/components/schemas/Krisofp"
         antragstyp:
           $ref: "#/components/schemas/Antragstyp"
+    ReportUnbedenklichkeitsAntraegeFormContext:
+      required:
+      - bezs
+      - fbs
+      - kurzs
+      - projs
+      - sbls
+      - uas
+      type: object
+      properties:
+        sbls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ListennameStadtbezirkslisteFormContextDTO"
+        bezs:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadtbezirkFormContextDTO"
+        fbs:
+          type: array
+          items:
+            $ref: "#/components/schemas/FoerderbereichFormContextDTO"
+        uas:
+          type: array
+          items:
+            $ref: "#/components/schemas/UnterabschnittFormContextDTO"
+        kurzs:
+          type: array
+          items:
+            $ref: "#/components/schemas/KurzbezeichnungFormContextDTO"
+        projs:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProjektBasicFormContextDTO"
+    ReportUnbedenklichkeitsAntraegeDTO:
+      required:
+      - fag
+      - frist
+      - notiz
+      - offen
+      - unbed
+      type: object
+      properties:
+        jahrVon:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        jahrBis:
+          maximum: 2100
+          minimum: 1970
+          type: integer
+          format: int32
+        sbl:
+          type: string
+        bez:
+          type: string
+        fb:
+          type: string
+        ua:
+          type: string
+        kurz:
+          type: string
+        pstrasse:
+          maxLength: 30
+          minLength: 0
+          type: string
+        pname:
+          maxLength: 30
+          minLength: 0
+          type: string
+        projnr:
+          maxLength: 7
+          minLength: 0
+          type: string
+        notiz:
+          type: boolean
+        fag:
+          type: boolean
+        offen:
+          type: boolean
+        frist:
+          type: boolean
+        unbed:
+          type: boolean
+        krisofp:
+          $ref: "#/components/schemas/Krisofp"
     ReportStichworteFormContext:
       required:
       - bereiche
