@@ -102,7 +102,7 @@ public class ReportKinderbetreuungseinrichtungenIntegrationTest {
         void givenReversedYears_thenReturnBadRequest() {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
-                            .queryParam("jahr", 2025)
+                            .queryParam("jahr", 1969)
                             .queryParam("offen", false)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
