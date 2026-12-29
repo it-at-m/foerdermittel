@@ -103,6 +103,7 @@ public class ReportKinderbetreuungseinrichtungenIntegrationTest {
             restTestClient.get()
                     .uri(uriBuilder -> uriBuilder.path(REPORT_PATH)
                             .queryParam("jahr", 2025)
+                            .queryParam("offen", false)
                             .queryParam("sort", VALID_SORT)
                             .queryParam("type", VALID_TYPE)
                             .build())
