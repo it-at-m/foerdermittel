@@ -1,4 +1,4 @@
-import type { Ref } from "vue";
+import type { ComputedRef, Ref } from "vue";
 
 import { computed, onMounted, onUnmounted, ref, toRaw } from "vue";
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from "vue-router";
@@ -7,6 +7,18 @@ import { deepEqualTrimmed } from "@/utils/validation";
 
 function cloneValue<T>(value: T): T {
   return structuredClone(toRaw(value));
+}
+
+export interface UseDirtyFlagReturn<T> {
+  currentValue: Ref<T>;
+  isDirty: ComputedRef<boolean>;
+  showUnsavedChangesDialog: Ref<boolean>;
+  reset: (value?: T) => void;
+  track: (value: T) => void;
+  requestClose: (onClose: () => void) => void;
+  continueEditing: () => void;
+  continuePendingNavigation: () => void;
+  discardChanges: () => void;
 }
 
 export function useDirtyFlag<T>(
