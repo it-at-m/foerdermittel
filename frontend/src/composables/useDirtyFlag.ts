@@ -1,9 +1,21 @@
-import type { Ref } from "vue";
+import type { ComputedRef, Ref } from "vue";
 
 import { computed, onMounted, onUnmounted, ref, toRaw } from "vue";
 import { onBeforeRouteLeave, onBeforeRouteUpdate } from "vue-router";
 
 import { deepEqualTrimmed } from "@/utils/validation";
+
+export interface UseDirtyFlagReturn<T> {
+  currentValue: Ref<T>;
+  isDirty: ComputedRef<boolean>;
+  showUnsavedChangesDialog: Ref<boolean>;
+  reset: (value?: T) => void;
+  track: (value: T) => void;
+  requestClose: (onClose: () => void) => void;
+  continueEditing: () => void;
+  continuePendingNavigation: () => void;
+  discardChanges: () => void;
+}
 
 function cloneValue<T>(value: T): T {
   return structuredClone(toRaw(value));
@@ -12,10 +24,11 @@ function cloneValue<T>(value: T): T {
 export function useDirtyFlag<T>(
   defaultValue: T,
   enabled: Ref<boolean> = ref(true)
-) {
-  const currentValue = ref(cloneValue(defaultValue));
+): UseDirtyFlagReturn<T> {
+  const currentValue = ref(cloneValue(defaultValue)) as Ref<T>;
   const initialValue = ref(null) as Ref<T | null>;
   const showUnsavedChangesDialog = ref(false);
+
   const pendingNavigationDecision = ref<
     ((allowNavigation: boolean) => void) | null
   >(null);
@@ -48,6 +61,7 @@ export function useDirtyFlag<T>(
       showUnsavedChangesDialog.value = true;
       return;
     }
+
     onClose();
   };
 
@@ -62,17 +76,13 @@ export function useDirtyFlag<T>(
     pendingNavigationDecision.value = null;
   };
 
-  const discardChanges = () => {
-    reset();
-    continuePendingNavigation();
-  };
-
   function onBeforeRouteChange() {
     if (!isDirty.value) {
       return true;
     }
 
     showUnsavedChangesDialog.value = true;
+
     return new Promise<boolean>((resolve) => {
       pendingNavigationDecision.value?.(false);
       pendingNavigationDecision.value = resolve;
@@ -107,6 +117,9 @@ export function useDirtyFlag<T>(
     requestClose,
     continueEditing,
     continuePendingNavigation,
-    discardChanges,
+    discardChanges: () => {
+      reset();
+      continuePendingNavigation();
+    },
   };
 }

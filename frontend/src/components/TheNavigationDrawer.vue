@@ -352,6 +352,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.kinderbetreuungsEinrichtung", 2),
+        props: {
+          to: "/report/kinderbetreuungseinrichtungen",
+        },
       },
       {
         title: t("model.haushaltsplanung.modelName", 2),

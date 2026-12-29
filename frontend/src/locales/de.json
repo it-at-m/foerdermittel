@@ -487,6 +487,10 @@
         "sgt": "Siedlungsgebiet",
         "bpg": "Bauprogramm",
         "jahr": "Projektjahr"
+      },
+      "kinderbetreuungseinrichtungen": {
+        "modelName": "Kinderbetreuungseinrichtungen",
+        "jahr": "Seit Erstantrag im Jahr"
       }
     },
     "enum": {
@@ -603,6 +607,11 @@
         "PROJEKTNUMMER": "Projektnummer",
         "STRASSEPROJNR": "Straße, Projektnummer",
         "FBPROJNR": "Förderbereich, Projektnummer"
+      },
+      "reportKinderbetreuungseinrichtungenSort": {
+        "FOERDERBEREICH_PROJEKTNUMMER": "Förderbereich, Projektnummer",
+        "FOERDERBEREICH_STRASSE": "Förderbereich, Projektstraße",
+        "FOERDERBEREICH_ANTRAGSDATUM": "Förderbereich, Antragsdatum"
       }
     }
   },
