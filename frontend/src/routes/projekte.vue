@@ -28,42 +28,6 @@
           />
         </template>
 
-        <template #expanded="{ item }">
-          <div class="pa-4">
-            <v-row>
-              <v-col
-                v-for="field in expandedFields"
-                :key="field"
-                cols="12"
-                md="2"
-              >
-                <div class="text-subtitle-2 mb-2">
-                  {{ t(`model.projekt.${field}`) }}
-                </div>
-                <div>
-                  {{
-                    ["refinanzierbar", "kauf"].includes(field)
-                      ? item[field]
-                        ? "Ja"
-                        : "Nein"
-                      : (item[field] ?? "—")
-                  }}
-                </div>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-divider />
-              <v-col cols="12">
-                <div class="text-subtitle-2 mb-2">
-                  {{ t("model.projekt.notizen") }}
-                </div>
-                <div style="white-space: pre-wrap">
-                  {{ item.notizen || "—" }}
-                </div>
-              </v-col>
-            </v-row>
-          </div>
-        </template>
         <template #filter-form="{ filter, updateValidity }">
           <projekt-filter-form
             :model-value="filter"
@@ -139,21 +103,6 @@ const headers: DataTableHeader<Partial<ProjektResponseDTO>>[] = [
     sortable: true,
   },
 ];
-
-const expandedFields = [
-  "projart",
-  "bezStadtbezirk",
-  "krnKrhname",
-  "sgtSiedlungsgebiet",
-  "bpgBauprogramm",
-  "krisofp",
-  "krhzweck",
-  "refinanzierbar",
-  "kauf",
-  "kripplatz",
-  "kigaplatz",
-  "hortplatz",
-] as const satisfies readonly (keyof ProjektResponseDTO)[];
 
 const EMPTY_ITEM_TEMPLATE: Partial<ProjektResponseDTO> = {
   id: "",
