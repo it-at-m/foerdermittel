@@ -343,6 +343,9 @@ const navigationItems: NavigationItem[] = [
       },
       {
         title: t("domain.report.bewilligungAuzahlungVergleich"),
+        props: {
+          to: "/report/bewilligungauszahlungvergleich",
+        },
       },
       {
         title: t("domain.report.fortsetzungsAntrag.modelName", 2),

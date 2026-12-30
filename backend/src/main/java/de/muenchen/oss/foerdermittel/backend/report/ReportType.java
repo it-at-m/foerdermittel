@@ -26,8 +26,9 @@ public enum ReportType {
     FMW_ANTRAEGE3(Set.of(ReportFormat.PDF)),
     FMW_TERMINE(Set.of(ReportFormat.PDF)),
     FMW_VN(Set.of(ReportFormat.PDF, ReportFormat.PDF_FLAT)),
-    FMW_ANTRAEGE2(Set.of(ReportFormat.PDF)),
-    FMW_ANTRAEGE4(Set.of(ReportFormat.PDF));
+    FMW_ANTRAEGE4(Set.of(ReportFormat.PDF)),
+    FMW_BEWILL3(Set.of(ReportFormat.PDF, ReportFormat.EXCEL)),
+    FMW_ANTRAEGE2(Set.of(ReportFormat.PDF));
 
     private final Set<ReportFormat> supportedFormats;
 
