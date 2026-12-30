@@ -1,6 +1,9 @@
 <template>
   <v-snackbar-queue
     v-model="snackbarStore.queue"
+    data-test="snackbar"
+    :timeout="5000"
+    :color="STATUS_INDICATORS.INFO"
     closable
   >
     <template #text="textData">
@@ -17,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import { STATUS_INDICATORS } from "@/constants";
 import { useSnackbarStore } from "@/stores/snackbar";
 
 const snackbarStore = useSnackbarStore();
