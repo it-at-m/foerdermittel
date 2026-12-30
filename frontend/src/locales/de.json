@@ -128,7 +128,40 @@
       }
     },
     "bewilligung": {
-      "modelName": "Bewilligung | Bewilligungen"
+      "modelName": "Bewilligung | Bewilligungen",
+      "projnr": "Projektnummer",
+      "fobFb": "Förderbereich",
+      "pname": "Projektname",
+      "antId": "Antragsnummer",
+      "antragstyp": "Antragstyp",
+      "antragsdatum": "Antragsdatum",
+      "geskosten": "Beantragte Gesamtkosten",
+      "zwfkosten": "Beantragte zuwendungsfähige Kosten",
+      "asuZ": "Beantragte Zuwendung",
+      "asuD": "Beantragtes Darlehen",
+      "asuK": "Beantragte Konnexität",
+      "unbeddat": "Unbedenklichkeit gestellt am",
+      "afsatz": "Fördersatz bewilligt",
+      "bfsatz": "Fördersatz beantragt",
+      "bzwfkosten": "Zuwendungsfähige Kosten",
+      "bzuwendungZ": "Bewilligte Zuwendung",
+      "bzuwendungD": "Bewilligte Darlehen",
+      "bzuwendungK": "Bewilligte Konnexität",
+      "geszuwendungen": "vorauss. Gesamt Zuwend.",
+      "geskonnex": "vorauss. Gesamt Konnex.",
+      "baktenzeichen": "Aktenzeichen",
+      "notizen": "Notizen zu Bewilligung",
+      "bdatum": "Bewilligung vom",
+      "bzuwart": "Zuwendungsart",
+      "krw": "Kostenrichtwert",
+      "anlagedatum": "Anlage am",
+      "anlagevon": "von",
+      "aenderungvon": "von",
+      "aenderungdatum": "Letzte Änderung am",
+      "details": "Weitere Details",
+      "validation": {
+        "ProjektAntragRequired": "Dieses Feld ist erforderlich"
+      }
     },
     "abruf": {
       "modelName": "Abruf | Abrufe"
@@ -528,6 +561,11 @@
         "HB": "Abteilung HB im Baureferat",
         "HI": "Abteilung HI im Baureferat",
         "HM": "Abteilung HM im Baureferat"
+      },
+      "krw": {
+        "Z": "ZTK",
+        "H": "Höchstwert",
+        "P": "Pauschale oder Festbetrag"
       },
       "reportFormat": {
         "PDF": "PDF mit Gruppierung",

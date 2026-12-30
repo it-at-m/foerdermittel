@@ -12,6 +12,7 @@ import de.muenchen.oss.foerdermittel.backend.common.DeleteNotAllowedException;
 import de.muenchen.oss.foerdermittel.backend.projekt.ProjektService;
 import de.muenchen.oss.foerdermittel.backend.security.Authorities;
 import de.muenchen.oss.foerdermittel.backend.util.ServiceUtils;
+
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -105,4 +106,5 @@ public class AntragService {
             throw new ConflictException(String.format("Projekt %s already has an Antrag of type %s", projnr, antragstyp));
         }
     }
+
 }
